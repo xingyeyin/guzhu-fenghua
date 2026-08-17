@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>保定钟楼 · 古筑风华</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* 与占位页相同的样式（同 changchunsi.html） */
+    .main-content { max-width: 1200px; margin: 90px auto 40px; padding: 0 2rem; }
+    .detail-title { font-size: 32px; margin-bottom: 20px; color: #222; }
+    .back-link { display: inline-block; margin-bottom: 15px; padding: 4px 8px; color: #2d5f54; text-decoration: none; transition: all 0.2s ease; cursor: pointer; background-color: transparent; border-radius: 20px; }
+    .back-link:hover { transform: translateX(-4px); color: #1f4a41; background-color: rgba(45,95,84,0.1); }
+    .detail-img { width: 100%; border-radius: 16px; margin-bottom: 30px; box-shadow: 0 6px 20px rgba(0,0,0,0.1); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .detail-img:hover { transform: scale(1.01); box-shadow: 0 12px 28px rgba(0,0,0,0.15); }
+    .cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .heritage-card { background: rgba(255,255,255,0.4); backdrop-filter: blur(12px); border-radius: 20px; padding: 32px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); transition: all 0.35s cubic-bezier(0.2,0,0,1); }
+    .heritage-card:hover { transform: translateY(-8px); background: rgba(255,255,255,0.55); box-shadow: 0 20px 32px rgba(0,0,0,0.15); }
+    .card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .card-header i { color: #2d5f54; font-size: 20px; }
+    .card-header h3 { font-size: 20px; color: #222; }
+    .card-body p { margin-bottom: 18px; text-align: justify; font-size: 15px; color: #333; line-height: 1.9; }
+    .feature-list { list-style: none; margin: 20px 0; }
+    .feature-list li { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; font-size: 15px; line-height: 1.8; padding: 4px 0; border-radius: 12px; }
+    .feature-list li i { color: #2d5f54; margin-top: 4px; width: 20px; text-align: center; }
+    .stat-row { display: flex; gap: 12px; margin: 24px 0; flex-wrap: wrap; }
+    .stat-item { flex: 1; background: rgba(255,255,255,0.6); padding: 10px 12px; border-radius: 50px; text-align: center; font-size: 14px; white-space: nowrap; }
+    .stat-number { font-weight: bold; color: #2d5f54; }
+    .quote-touch { border-left: 3px solid #2d5f54; padding: 12px 0 12px 16px; margin: 24px 0; font-style: italic; color: #555; font-size: 14px; }
+    .badge-category { display: inline-block; background: rgba(45,95,84,0.15); color: #2d5f54; padding: 8px 16px; border-radius: 50px; font-size: 13px; margin-top: 10px; }
+    hr.card-divider { border: none; height: 1px; background: #ddd; margin: 24px 0; }
+    .footer { text-align: center; padding: 30px 20px; font-size: 14px; color: #666; }
+    .highlight-person { color: #2d5f54; font-weight: 600; }
+    .favorite-btn { position: fixed; bottom: 30px; right: 30px; background: rgba(45,95,84,0.85); backdrop-filter: blur(4px); border: none; border-radius: 50%; width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+    .favorite-btn i { font-size: 28px; color: white; }
+    .favorite-btn.favorited i { color: #ff4757; }
+    .favorite-btn:hover { transform: scale(1.05); background: rgba(45,95,84,1); }
+    @media (max-width: 768px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .main-content { margin-top: 80px; padding: 0 1rem; }
+      .favorite-btn { width: 48px; height: 48px; bottom: 20px; right: 20px; }
+      .favorite-btn i { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar transparent">
+    <div class="nav-container">
+      <div class="logo"><a href="../index.html" class="calligraphy">古筑风华</a></div>
+      <nav class="nav-menu" id="navMenu">
+        <ul>
+          <li><a href="../index.html" class="nav-link">首页</a></li>
+          <li><a href="../jianzhuxuejia.html" class="nav-link">建筑学家</a></li>
+          <li><a href="../guji.html" class="nav-link">古籍</a></li>
+          <li><a href="../ditu.html" class="nav-link active">建筑分布</a></li>
+          <li><a href="../gerenzhongxin.html" class="nav-link"><i class="far fa-user-circle"></i> 个人中心</a></li>
+        </ul>
+      </nav>
+      <div class="menu-toggle" id="mobileToggle"><i class="fas fa-bars"></i></div>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <a href="../ditu.html" class="back-link" id="backToMapLink"><i class="fas fa-arrow-left"></i> 返回地图</a>
+    <h1 class="detail-title">保定钟楼</h1>
+    <img src="../images/buildings/保定钟楼.jpg" alt="保定钟楼" class="detail-img" onerror="this.onerror=null; this.src='../images/placeholder.jpg';">
+    <div class="cards-grid">
+      <div class="heritage-card">
+        <div class="card-header"><i class="fas fa-pray"></i><h3>保定钟楼 · 古城标志</h3></div>
+        <div class="card-body">
+          <p>保定钟楼位于河北省保定市，明代建筑，与鼓楼对峙，是保定古城的标志性建筑。</p><p>楼内悬有铁钟，报时之用。</p>
+          <div class="stat-row"><div class="stat-item"><span class="stat-number">明</span> 朝代</div><div class="stat-item"><span class="stat-number">河北省保定市</span> 位置</div><div class="stat-item"><span class="stat-number">全国重点文物保护单位</span> 级别</div></div>
+          <ul class="feature-list"><li><i class="fas fa-temple"></i> 二层楼阁，砖木结构</li><li><i class="fas fa-temple"></i> 底层为砖台，四面拱门</li><li><i class="fas fa-temple"></i> 上层木构，重檐歇山顶</li></ul>
+          <div class="quote-touch">“保定钟楼，闻钟而起，听鼓而息。”——保定府志</div>
+          <div class="badge-category"><i class="fas fa-tag"></i> 明代钟楼 · 古城地标</div>
+        </div>
+      </div>
+      <div class="heritage-card">
+        <div class="card-header"><i class="fas fa-church"></i><h3>晨钟暮鼓 · 城市记忆</h3></div>
+        <div class="card-body">
+          <p>保定钟楼曾悬挂铸铁巨钟，钟声传遍全城。</p>
+          <ul class="feature-list"><li><i class="fas fa-archway"></i> 台基高约8米，登台可览城景</li><li><i class="fas fa-archway"></i> 楼内铁钟现存，高2.45米</li><li><i class="fas fa-archway"></i> 清代曾进行过大修</li></ul>
+          <hr class="card-divider">
+          <p>钟楼周边街区繁华，古今交融。</p>
+          <div class="badge-category"><i class="fas fa-university"></i> 全国重点文保 · 保定古城象征</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:30px; font-size:14px; color:#666; text-align:right;"><i class="fas fa-history"></i> 资料来源：地方文物志、全国重点文物保护单位档案</div>
+  </div>
+
+  <div class="footer">© 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新</div>
+
+  <button id="favHeartBtn" class="favorite-btn" title="收藏此建筑"><i class="far fa-heart"></i></button>
+  <div id="toastMsg" style="position:fixed; bottom:30px; left:50%; transform:translateX(-50%); background:#2c241a; color:#f3deba; padding:8px 20px; border-radius:40px; font-size:0.9rem; z-index:1001; display:none;"></div>
+
+  <script src="../js/auth.js"></script>
+  <script src="../js/favorites.js"></script>
+  <script>
+    function showToast(msg) {
+      const toast = document.getElementById('toastMsg');
+      toast.textContent = msg;
+      toast.style.display = 'block';
+      setTimeout(() => toast.style.display = 'none', 2000);
+    }
+    const currentBuilding = { id: '保定钟楼', name: '保定钟楼', type: '古建筑' };
+    const favBtn = document.getElementById('favHeartBtn');
+    function updateFavUI() {
+      const user = Auth.getCurrentUser();
+      if (user && FavoritesManager.isFavorited(user.id, currentBuilding.id)) {
+        favBtn.innerHTML = '<i class="fas fa-heart"></i>';
+        favBtn.classList.add('favorited');
+      } else {
+        favBtn.innerHTML = '<i class="far fa-heart"></i>';
+        favBtn.classList.remove('favorited');
+      }
+    }
+    function toggleFav(e) {
+      e.stopPropagation();
+      const user = Auth.getCurrentUser();
+      if (!user) {
+        if (confirm('请先登录个人中心后再收藏。\n点击“确定”前往登录。')) {
+          window.location.href = '../gerenzhongxin.html';
+        }
+        return;
+      }
+      if (FavoritesManager.isFavorited(user.id, currentBuilding.id)) {
+        if (FavoritesManager.removeCurrentUserFavorite(currentBuilding.id)) {
+          showToast('已取消收藏');
+          updateFavUI();
+        }
+      } else {
+        if (FavoritesManager.addCurrentUserFavorite(currentBuilding)) {
+          showToast('收藏成功！可在个人中心查看');
+          updateFavUI();
+        }
+      }
+    }
+    if (favBtn) {
+      favBtn.addEventListener('click', toggleFav);
+      updateFavUI();
+      window.addEventListener('storage', (e) => {
+        if (e.key === 'gujian_current_user') updateFavUI();
+      });
+    }
+    // 移动端菜单交互（完全复制长椿寺）
+    (function() {
+      const toggleBtn = document.getElementById('mobileToggle');
+      const navMenu = document.getElementById('navMenu');
+      if (toggleBtn && navMenu) {
+        toggleBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          navMenu.classList.toggle('active');
+          const icon = toggleBtn.querySelector('i');
+          if (icon) {
+            if (navMenu.classList.contains('active')) {
+              icon.classList.remove('fa-bars');
+              icon.classList.add('fa-times');
+            } else {
+              icon.classList.remove('fa-times');
+              icon.classList.add('fa-bars');
+            }
+          }
+        });
+        const navLinks = navMenu.querySelectorAll('a');
+        navLinks.forEach(link => {
+          link.addEventListener('click', function() {
+            if (window.innerWidth <= 768 && navMenu.classList.contains('active')) {
+              navMenu.classList.remove('active');
+              const icon = toggleBtn.querySelector('i');
+              if (icon) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+              }
+            }
+          });
+        });
+        window.addEventListener('resize', function() {
+          if (window.innerWidth > 768 && navMenu.classList.contains('active')) {
+            navMenu.classList.remove('active');
+            const icon = toggleBtn.querySelector('i');
+            if (icon) {
+              icon.classList.remove('fa-times');
+              icon.classList.add('fa-bars');
+            }
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
