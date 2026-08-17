@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>五亭桥（莲花桥）· 中国最美古桥 | 古筑风华</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ========== 媒体网格布局 & 视频模块 (与嘉峪关完全一致) ========== */
+    .main-content {
+      max-width: 1200px;
+      margin: 100px auto 40px;
+      padding: 0 2rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 6px 12px;
+      color: #2d5f54;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      background-color: transparent;
+      border-radius: 30px;
+    }
+    .back-link:hover {
+      transform: translateX(-4px);
+      color: #1f4a41;
+      background-color: rgba(45, 95, 84, 0.1);
+    }
+
+    .detail-title {
+      font-size: 2.4rem;
+      font-family: "Ma Shan Zheng", cursive;
+      border-left: 6px solid #bc7a3a;
+      padding-left: 1.2rem;
+      margin-bottom: 1rem;
+      color: #2c1a0c;
+    }
+
+    /* 图文网格容器 */
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    /* 左侧图片 */
+    .media-left img {
+      width: 100%;
+      height: auto;
+      border-radius: 24px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease;
+      object-fit: cover;
+      aspect-ratio: 16/9;
+    }
+    .media-left img:hover {
+      transform: scale(1.01);
+    }
+
+    /* 右侧视频容器 */
+    .video-wrapper {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+      background-color: #000;
+    }
+    .video-wrapper video {
+      width: 100%;
+      aspect-ratio: 16/9;
+      display: block;
+    }
+
+    /* 收藏按钮（位于视频左上角） */
+    .favorite-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+      border: none;
+      border-radius: 40px;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    .favorite-btn i {
+      font-size: 24px;
+      color: #ff6b6b;
+      transition: transform 0.2s ease;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+    }
+    .favorite-btn:hover {
+      transform: scale(1.05);
+      background: rgba(0, 0, 0, 0.7);
+    }
+    .favorite-btn:hover i {
+      transform: scale(1.1);
+    }
+    .favorite-btn.favorited i {
+      color: #ff4757;
+      text-shadow: 0 0 6px rgba(255, 71, 87, 0.4);
+    }
+
+    /* 声音提示 */
+    .sound-hint {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #b87c4f;
+      cursor: pointer;
+      background: rgba(255, 245, 235, 0.8);
+      display: inline-block;
+      width: auto;
+      padding: 4px 12px;
+      border-radius: 30px;
+      transition: opacity 0.3s;
+    }
+
+    /* 卡片样式 (与原五亭桥内容完全一致) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      margin-top: 20px;
+    }
+    .heritage-card {
+      background: rgba(255, 255, 245, 0.4);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+      transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .heritage-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 245, 0.68);
+      box-shadow: 0 24px 36px rgba(0, 0, 0, 0.12);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      border-bottom: 2px dashed #dbbf94;
+      padding-bottom: 12px;
+    }
+    .card-header i {
+      color: #b87c4f;
+      font-size: 26px;
+    }
+    .card-header h3 {
+      font-size: 1.6rem;
+      font-family: "Ma Shan Zheng", cursive;
+      color: #2c1a0c;
+      margin: 0;
+    }
+    .card-body p {
+      margin-bottom: 18px;
+      text-align: justify;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: #2c1a0c;
+    }
+    .feature-list {
+      list-style: none;
+      margin: 20px 0;
+    }
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .feature-list li i {
+      color: #b87c4f;
+      margin-top: 4px;
+      width: 22px;
+      text-align: center;
+    }
+    .stat-row {
+      display: flex;
+      gap: 10px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      background: rgba(255, 245, 235, 0.7);
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      color: #5a3a22;
+    }
+    .stat-number {
+      font-weight: 700;
+      color: #b87c4f;
+    }
+    .quote-touch {
+      border-left: 4px solid #b87c4f;
+      padding: 12px 0 12px 20px;
+      margin: 24px 0;
+      font-style: italic;
+      color: #5a3a22;
+      background: rgba(255, 245, 235, 0.3);
+      border-radius: 0 16px 16px 0;
+    }
+    .badge-category {
+      display: inline-block;
+      background: rgba(184, 124, 79, 0.15);
+      color: #8b5a2e;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      margin-top: 16px;
+    }
+    hr.card-divider {
+      border: none;
+      height: 1px;
+      background: #e2cfb0;
+      margin: 20px 0;
+    }
+    .footer {
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.85rem;
+      color: #5a3a22;
+      border-top: 1px solid rgba(210, 180, 140, 0.3);
+      margin-top: 40px;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2c241a;
+      color: #f3deba;
+      padding: 8px 24px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      z-index: 1001;
+      display: none;
+      white-space: nowrap;
+      font-family: "Noto Serif SC", serif;
+    }
+
+    /* 响应式布局 */
+    @media (max-width: 768px) {
+      .main-content {
+        margin-top: 80px;
+        padding: 0 1rem;
+      }
+      .media-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .detail-title {
+        font-size: 1.8rem;
+      }
+      .favorite-btn {
+        width: 40px;
+        height: 40px;
+        top: 12px;
+        left: 12px;
+      }
+      .favorite-btn i {
+        font-size: 22px;
+      }
+      .toast-msg {
+        white-space: normal;
+        font-size: 0.8rem;
+        width: 90%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar transparent">
+    <div class="nav-container">
+      <div class="logo">
+        <a href="index.html" class="calligraphy">古筑风华</a>
+      </div>
+      <nav class="nav-menu" id="navMenu">
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+          <li><a href="guji.html">古籍</a></li>
+          <li><a href="ditu.html">建筑分布</a></li>
+          <li><a href="gerenzhongxin.html"><i class="far fa-user-circle"></i> 个人中心</a></li>
+        </ul>
+      </nav>
+      <div class="menu-toggle" id="mobileToggle">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <a href="qiaohanmatou.html" class="back-link">
+      <i class="fas fa-arrow-left"></i> 返回桥涵码头
+    </a>
+    <h1 class="detail-title">五亭桥（莲花桥）· 中国最美古桥</h1>
+
+    <!-- 媒体网格布局：左侧图片 + 右侧视频（与嘉峪关完全一致） -->
+    <div class="media-grid">
+      <div class="media-left">
+        <img src="images/wutingqiao.jpg" alt="五亭桥（莲花桥）· 中国最美古桥" 
+             onerror="this.onerror=null; this.src='images/wutingqiao.jpg';" />
+      </div>
+      <div class="media-right">
+        <div class="video-wrapper">
+          <video id="wutingqiaoVideo" controls autoplay muted playsinline poster="images/wutingqiao_poster.jpg">
+            <source src="videos/wutingqiao.mp4" type="video/mp4" />
+            您的浏览器不支持 video 标签。
+          </video>
+          <button id="favHeartBtn" class="favorite-btn" title="点击收藏">
+            <i class="far fa-heart"></i>
+          </button>
+        </div>
+        <div id="soundHint" class="sound-hint">
+          <i class="fas fa-volume-mute"></i> 点击此处开启声音
+        </div>
+      </div>
+    </div>
+
+    <!-- 文化卡片内容（与原五亭桥内容完全一致，保留所有细节） -->
+    <div class="cards-grid">
+      <div class="heritage-card">
+        <div class="card-header">
+          <i class="fas fa-archway"></i>
+          <h3>莲花出水 · 桥亭合一</h3>
+        </div>
+        <div class="card-body">
+          <p><strong>五亭桥</strong>，俗称“莲花桥”，位于江苏省扬州市瘦西湖风景区内，是中国古代桥梁与亭台建筑结合的典范，被誉为“中国最美古桥”。五亭桥始建于清乾隆二十二年（1757年），由两淮盐运使高恒为迎接乾隆皇帝南巡而建造，仿北京北海五龙亭和颐和园十七孔桥风格，融北国之雄浑与江南之秀美于一体。桥上建有五座风亭，形似莲花盛开，桥身由12个桥墩支撑，共有15个桥洞（含引桥洞），拱券形式多样。每逢月圆之夜，每个桥洞映出一轮明月，形成“十五月亮十五桥”奇观。</p>
+          <p>五亭桥全长约55米，宽约6米，桥面铺青石，桥亭为黄瓦红柱，飞檐翘角。中央一亭为重檐，四角各为单檐，亭与亭之间以石栏相连。桥拱有方形、圆形、马蹄形等多种券式，利于泄洪通船。五亭桥巧妙地将桥、亭、拱融为一体，既满足交通功能又富观赏性，成为瘦西湖的标志性景观。清代李斗《扬州画舫录》称其“花为桥，桥为花”。1993年，扬州五亭桥作为“瘦西湖”核心景点被列为江苏省文物保护单位，2014年作为“中国大运河”遗产点列入《世界遗产名录》。</p>
+          <div class="stat-row">
+            <div class="stat-item"><span class="stat-number">1757年</span> 始建</div>
+            <div class="stat-item"><span class="stat-number">15孔</span> 桥洞</div>
+            <div class="stat-item"><span class="stat-number">世界遗产</span> 2014年</div>
+          </div>
+          <ul class="feature-list">
+            <li><i class="fas fa-water"></i> 五亭桥横跨瘦西湖，桥下画舫穿梭，桥上风铃悦耳。</li>
+            <li><i class="fas fa-crown"></i> 桥梁专家茅以升评价：中国最具艺术美的桥，为古桥建筑之瑰宝。</li>
+            <li><i class="fas fa-moon"></i> 中秋“宝塔串月”“桥洞衔月”为扬州著名民俗活动。</li>
+          </ul>
+          <div class="quote-touch">
+            “扬州好，高跨五亭桥。面面清波涵月影，头头空洞过云桡。” —— 清·黄惺庵
+          </div>
+          <div class="badge-category">
+            <i class="fas fa-tag"></i> 江苏省文物保护单位 · 世界文化遗产 · 瘦西湖核心景观
+          </div>
+        </div>
+      </div>
+      <div class="heritage-card">
+        <div class="card-header">
+          <i class="fas fa-church"></i>
+          <h3>瘦西湖魂 · 名桥揽胜</h3>
+        </div>
+        <div class="card-body">
+          <p>五亭桥作为瘦西湖的标志，与白塔、凫庄、徐园、钓鱼台等景点相衬，构成“桥塔辉映”的经典画面。游客可驻足桥上，欣赏“两堤花柳全依水，一路楼台直到山”的湖光山色。桥畔提供画舫游船，可穿梭桥洞，感受“船在桥上走，人在画中游”的诗意。瘦西湖景区每年举办“荷花节”“菊花展”，五亭桥夜间灯光秀点亮古桥轮廓，成为打卡胜地。“烟花三月下扬州”，五亭桥更是游客必到之处。</p>
+          <p>五亭桥体历经多次修缮，采用传统工艺加固石构件、更换破损望柱。景区实施数字化监控，对桥体沉降、倾斜、裂缝进行实时监测。同时整治瘦西湖水质，恢复“碧波荡漾”景观。五亭桥作为大运河扬州段重要遗产点，配合运河文化带建设，周边修建了运河文化广场、牌坊、碑亭等。每年春季举办的“中国扬州烟花三月国际经贸旅游节”，开幕式中五亭桥常作为主舞台背景，向世界展示扬州园林与桥梁文化。</p>
+          <ul class="feature-list">
+            <li><i class="fas fa-tree"></i> 桥上石栏望柱雕有莲花、如意纹，工艺精美。</li>
+            <li><i class="fas fa-crown"></i> 桥亭匾额“莲花桥”为现代书法家题写，与古桥相得益彰。</li>
+            <li><i class="fas fa-map-marked-alt"></i> 景区与大明寺、个园、何园等串联成扬州世界遗产游线。</li>
+          </ul>
+          <hr class="card-divider" />
+          <p>五亭桥不仅是扬州城市地标，更是大运河文化带上一颗璀璨明珠。景区推出“夜游瘦西湖”演艺，融合灯光、水幕、音乐，五亭桥化身“金桥”，如梦如幻。2022年，五亭桥入选“江苏省运河文化地标”，持续彰显古桥独特魅力。</p>
+          <div class="badge-category">
+            <i class="fas fa-university"></i> 江苏省爱国主义教育基地 · 大运河国家文化公园示范点 · 扬州城市名片
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px; font-size: 0.85rem; color: #6b4c2c; text-align: right; border-top: 1px solid #eeddcc; padding-top: 20px;">
+      <i class="fas fa-scroll"></i> 参考资料：《扬州画舫录》《扬州园林》《瘦西湖志》《中国大运河遗产》
+    </div>
+  </div>
+
+  <div class="footer">
+    © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+  </div>
+  <div id="toastMsg" class="toast-msg"></div>
+
+  <script>
+    // ======================= 认证与收藏模块（与嘉峪关/个人中心完全兼容） =======================
+    const USERS_KEY = "gujian_users";
+    const CURRENT_USER_KEY = "gujian_current_user";
+    const FAV_PREFIX = "gujian_fav_";
+
+    function showToast(msg) {
+      const toast = document.getElementById("toastMsg");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.style.display = "block";
+      setTimeout(() => {
+        toast.style.display = "none";
+      }, 2200);
+    }
+
+    function getCurrentUser() {
+      const s = localStorage.getItem(CURRENT_USER_KEY);
+      return s ? JSON.parse(s) : null;
+    }
+
+    function getFavorites(userId) {
+      if (!userId) return [];
+      const key = FAV_PREFIX + userId;
+      const stored = localStorage.getItem(key);
+      return stored ? JSON.parse(stored) : [];
+    }
+
+    function addFavorite(userId, item) {
+      if (!userId) return false;
+      const list = getFavorites(userId);
+      if (list.some(i => i.id === item.id)) return false;
+      list.push({
+        id: item.id,
+        name: item.name,
+        type: item.type || "桥涵码头",
+        date: new Date().toLocaleString(),
+      });
+      localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(list));
+      return true;
+    }
+
+    function removeFavorite(userId, id) {
+      if (!userId) return false;
+      let list = getFavorites(userId);
+      const newList = list.filter(i => i.id !== id);
+      if (newList.length === list.length) return false;
+      localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(newList));
+      return true;
+    }
+
+    function isFavorited(userId, id) {
+      return getFavorites(userId).some(i => i.id === id);
+    }
+
+    const building = { id: "wutingqiao", name: "五亭桥", type: "桥涵码头" };
+    const favBtn = document.getElementById("favHeartBtn");
+    const heartIcon = favBtn?.querySelector("i");
+
+    function updateFavUI() {
+      if (!favBtn || !heartIcon) return;
+      const user = getCurrentUser();
+      if (user && isFavorited(user.id, building.id)) {
+        heartIcon.classList.remove("far");
+        heartIcon.classList.add("fas");
+        favBtn.classList.add("favorited");
+      } else {
+        heartIcon.classList.remove("fas");
+        heartIcon.classList.add("far");
+        favBtn.classList.remove("favorited");
+      }
+    }
+
+    function toggleFav(e) {
+      e.stopPropagation();
+      const user = getCurrentUser();
+      if (!user) {
+        if (confirm("您尚未登录，请先登录个人中心后再收藏。\n点击“确定”前往登录页面。")) {
+          window.location.href = "gerenzhongxin.html";
+        }
+        return;
+      }
+      if (isFavorited(user.id, building.id)) {
+        if (removeFavorite(user.id, building.id)) {
+          showToast("已取消收藏");
+          updateFavUI();
+          if (favBtn) {
+            favBtn.style.transform = "scale(0.95)";
+            setTimeout(() => { if (favBtn) favBtn.style.transform = ""; }, 150);
+          }
+        } else {
+          showToast("取消收藏失败");
+        }
+      } else {
+        if (addFavorite(user.id, building)) {
+          showToast("收藏成功！可在个人中心查看");
+          updateFavUI();
+          if (favBtn) {
+            favBtn.style.transform = "scale(1.1)";
+            setTimeout(() => { if (favBtn) favBtn.style.transform = ""; }, 150);
+          }
+        } else {
+          showToast("收藏失败");
+        }
+      }
+    }
+
+    if (favBtn) {
+      favBtn.addEventListener("click", toggleFav);
+      updateFavUI();
+      window.addEventListener("storage", (e) => {
+        if (e.key === CURRENT_USER_KEY || e.key?.startsWith(FAV_PREFIX)) {
+          updateFavUI();
+        }
+      });
+    }
+
+    // ======================= 视频声音解锁逻辑（与嘉峪关完全一致） =======================
+    (function() {
+      const video = document.getElementById("wutingqiaoVideo");
+      const hint = document.getElementById("soundHint");
+      if (video && hint) {
+        let soundUnlocked = false;
+        // 手动点击提示开启声音
+        hint.addEventListener("click", () => {
+          if (video.muted) {
+            video.muted = false;
+            soundUnlocked = true;
+            hint.innerHTML = '<i class="fas fa-volume-up"></i> 声音已开启';
+            setTimeout(() => {
+              hint.style.opacity = "0.5";
+            }, 2000);
+          }
+        });
+        // 额外全局点击解锁（保证首次交互自动有声）
+        const unlockAudio = () => {
+          if (!soundUnlocked && video.muted) {
+            video.muted = false;
+            soundUnlocked = true;
+            hint.innerHTML = '<i class="fas fa-volume-up"></i> 声音已开启';
+            setTimeout(() => {
+              hint.style.opacity = "0.5";
+            }, 2000);
+            document.removeEventListener("click", unlockAudio);
+          }
+        };
+        document.addEventListener("click", unlockAudio);
+      }
+    })();
+
+    // ======================= 移动端导航菜单交互（与嘉峪关及全局保持一致） =======================
+    (function () {
+      const toggleBtn = document.getElementById("mobileToggle");
+      const navMenu = document.getElementById("navMenu");
+      if (toggleBtn && navMenu) {
+        toggleBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          navMenu.classList.toggle("active");
+          const icon = toggleBtn.querySelector("i");
+          if (icon) {
+            icon.classList.toggle("fa-bars");
+            icon.classList.toggle("fa-times");
+          }
+        });
+        const links = navMenu.querySelectorAll("a");
+        links.forEach((link) => {
+          link.addEventListener("click", () => {
+            if (window.innerWidth <= 768 && navMenu.classList.contains("active")) {
+              navMenu.classList.remove("active");
+              const icon = toggleBtn?.querySelector("i");
+              if (icon) {
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+              }
+            }
+          });
+        });
+        window.addEventListener("resize", function () {
+          if (window.innerWidth > 768 && navMenu.classList.contains("active")) {
+            navMenu.classList.remove("active");
+            const icon = toggleBtn?.querySelector("i");
+            if (icon) {
+              icon.classList.remove("fa-times");
+              icon.classList.add("fa-bars");
+            }
+          }
+        });
+      }
+    })();
+
+    // 图片后备容错处理
+    const mainImg = document.querySelector('.media-left img');
+    if (mainImg && mainImg.complete && mainImg.naturalWidth === 0) {
+      mainImg.onerror = function() {
+        if (!this.dataset.fallback) {
+          this.dataset.fallback = 'true';
+          this.src = 'images/wutingqiao.jpg';
+        }
+      };
+    }
+  </script>
+
+  <!-- 
+    =========================  视频文件命名及放置说明（与嘉峪关规范一致） =========================
+    1. 视频文件路径：   videos/wutingqiao.mp4          （请准备五亭桥的相关视频，H.264编码，16:9）
+    2. 视频封面图路径： images/wutingqiao_poster.jpg   （用于视频未播放时的预览图，推荐1280x720）
+    3. 左侧主图沿用：   images/wutingqiao.jpg          （静态建筑图片，保持不变）
+    
+    若暂时没有视频文件，浏览器会在video区域显示“不支持或无法加载”，但仍会保留控件区域，布局完整。
+    声音交互逻辑：默认自动静音播放，用户点击“开启声音”按钮或任意点击页面后自动开启有声播放。
+  -->
+</body>
+</html>

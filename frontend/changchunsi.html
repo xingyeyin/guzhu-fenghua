@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>北京长椿寺 · 宣南第一古刹 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，不包含导航栏定义 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">北京长椿寺</h1>
+      <img
+        src="images/changchunsi.jpg"
+        alt="北京长椿寺"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-pray"></i>
+            <h3>敕建长椿 · 慈寿宏恩</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              长椿寺位于北京市西城区长椿街，始建于明万历二十年（1592年），是明神宗<span
+                class="highlight-person"
+                >朱翊钧</span
+              >为母亲<span class="highlight-person">李太后</span
+              >敕建的一座皇家寺院。寺名取《庄子·逍遥游》“大椿”长寿之意，寓意祝福太后圣寿无疆。寺院由万历朝国师<span
+                class="highlight-person"
+                >憨山大师（德清）</span
+              >主持修建并担任住持，成为明代后期北京著名的禅宗寺院。
+            </p>
+            <p>
+              明清两代，长椿寺香火鼎盛，被誉为“宣南第一古刹”。寺内曾藏有明神宗御赐的渗金多宝佛铜塔以及大量佛经、文物，李太后也常在此礼佛。清代诗人查慎行、王士禛等均留有诗篇。民国以后寺院渐趋衰微，部分建筑被占用。2002年北京市文物局对长椿寺进行全面修缮，并辟为<span
+                class="highlight-person"
+                >北京宣南文化博物馆</span
+              >，于2005年正式对外开放。
+            </p>
+
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">1592</span> 年敕建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">400+</span> 年历史
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">宣南文化</span> 核心地标
+              </div>
+            </div>
+
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                万历年间由明神宗为母祝寿敕建，憨山大师亲自主持，规格极高，享有“首刹”之誉。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                清代文人查慎行、王士禛、朱彝尊等多次游历并题咏，现存诗碑记载了当年的盛景。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                民国时期曾为贫儿学校、机关仓库，2002年经大规模修缮恢复原貌，现为北京宣南文化博物馆。
+              </li>
+            </ul>
+
+            <div class="quote-touch">
+              “长椿寺，万历中敕建，为宣南第一丛林。寺有渗金多宝佛塔，高丈余，妙丽无比。”——《日下旧闻考》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 北京市文物保护单位 · 北京宣南文化博物馆
+              · 明代皇家寺院
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>古刹遗珍 · 塔院风韵</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              长椿寺现存建筑为明代官式风格，中轴线上依次分布山门、大雄宝殿、东西配殿及后殿。大雄宝殿面阔三间，单檐歇山顶，殿内明代彩绘依稀可辨。寺院最珍贵的文物原为“渗金多宝佛铜塔”，高约4米，通体鎏金，铸造精美，由万历皇帝御赐。该塔于20世纪70年代移至万寿寺保存，现长椿寺内复建了一座仿制铜塔作为纪念。
+            </p>
+            <p>
+              如今，长椿寺作为宣南文化博物馆，设有《宣南士乡》展厅，系统展示宣南地区的士人文化、会馆文化和戏曲文化。寺内石碑林立，其中“长椿寺碑”记述了建寺缘由，为研究明代宗教与宫廷历史提供了珍贵资料。
+            </p>
+
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-tower-cell"></i>
+                原渗金多宝佛塔为明代皇家铜铸艺术的杰作，现为万寿寺镇寺之宝，长椿寺内设有其复制品及详细图文介绍。
+              </li>
+              <li>
+                <i class="fas fa-landmark"></i>
+                大雄宝殿保留了明代原木梁架和部分彩绘，梁枋上的旋子彩画历经数百年仍可窥见当年辉煌。
+              </li>
+              <li>
+                <i class="fas fa-book-open"></i>
+                寺内常设展览“长椿寺历史沿革”和“宣南名人展”，免费向公众开放，成为宣南文化的重要展示窗口。
+              </li>
+            </ul>
+
+            <hr class="card-divider" />
+            <p>
+              2019年，长椿寺完成新一轮文物数字化保护工程，游客可通过AR技术了解渗金宝塔的原貌及明代佛寺规制。每逢春季，寺内玉兰盛开，与古建红墙相映成趣，成为北京市民踏青寻古的雅致去处。
+            </p>
+
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 宣南文化发祥地 · 明代古建精品 ·
+              北京小众博物馆打卡地
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《日下旧闻考》《北京寺庙志》、北京宣南文化博物馆资料、北京市文物局档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

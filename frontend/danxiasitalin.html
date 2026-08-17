@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>丹霞寺塔林 · 元明清禅师墓塔 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">丹霞寺塔林</h1>
+      <img
+        src="images/danxiasitalin.jpg"
+        alt="丹霞寺塔林"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-pray"></i>
+            <h3>禅林胜迹 · 塔影千年</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              丹霞寺塔林位于河南省南阳市南召县留山镇丹霞山麓，是<span
+                class="highlight-person"
+                >丹霞寺</span
+              >历代高僧的墓塔群。丹霞寺始建于唐长庆四年（824年），为天然禅师卓锡之地，因“每日晨夕，彩霞赫炽”而得名。塔林现存元、明、清时期墓塔四十余座，形制多样，有方形、六角形、圆形石塔及砖塔，高者约5米，低者不足2米，是豫西南地区规模最大、保存最完整的佛教塔林之一。2019年被公布为第八批全国重点文物保护单位。
+            </p>
+            <p>
+              丹霞寺历史上为豫西南禅宗名刹，清代曾与少林寺、白马寺、相国寺并称“中原四大名寺”。塔林中的墓塔多为丹霞寺历代住持及高僧所建，塔身刻有塔铭、年号及浮雕图案，是研究豫西南佛教史与石雕艺术的重要实物。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">元至清</span> 历代塔
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">40余座</span> 现存
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">豫西南</span> 最大塔林
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                塔林中最古老的是元代“海公和尚塔”，六角形石塔，塔铭为至元二年（1265年）所刻。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                明代“无嗔禅师塔”为方形石塔，塔身浮雕罗汉像，线条遒劲，为明代石雕精品。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                清《南召县志》载：“丹霞寺塔林，在寺西半里许，自元至清，历代禅师塔数十座，苍松覆之。”
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “丹霞古刹白云封，石塔参差翠霭中。千载禅灯何处觅，松涛犹带晚钟风。”
+              —— 清·任恺
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 中原佛教塔林典范
+              · 丹霞寺附属遗珍
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>石铭百尊 · 梵韵犹存</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              丹霞寺塔林的墓塔造型丰富，既有中原常见的覆钵式石塔，也有仿木构楼阁式砖塔。塔身雕刻包含莲瓣、缠枝纹、飞天、瑞兽及佛教人物故事。其中一座明代石塔塔檐下雕有“二龙戏珠”及“八宝”图案，栩栩如生。部分塔身还保留有墓志铭，记载了禅师生平行实及法嗣传承，是研究禅宗宗派源流的珍贵文献。
+            </p>
+            <p>
+              2008—2010年，南召县文物部门对塔林进行了全面清理、编号和加固，修复了部分倾斜的塔体，并建立了保护围栏。2019年列入国保后，实施了环境整治及安防工程。如今，丹霞寺塔林掩映于松柏之间，与丹霞寺遗址、天然禅师石室等共同构成“丹霞胜境”，是访古探幽的清净之地。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-puzzle-piece"></i>
+                清代“彼岸禅师塔”为六角形楼阁式砖塔，高4.2米，塔身镶嵌瓷质罗汉像，为豫南地区特有工艺。
+              </li>
+              <li>
+                <i class="fas fa-mountain"></i>
+                塔林东侧有古井一口，名为“洗钵泉”，相传为丹霞寺僧众洗濯钵盂之处，泉畔石壁刻有“丹霞第一泉”。
+              </li>
+              <li>
+                <i class="fas fa-book-open"></i>
+                2020年完成数字化三维扫描，建立了塔林GIS数据库，可供线上研究每座塔的精确尺寸与铭文。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              每年农历四月初八，丹霞寺遗址附近仍有居士聚集，绕塔诵经。塔林静默，梵音回响，延续着千年禅寺的香火记忆。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 元代至清代石塔博物馆 ·
+              佛教雕塑艺术 · 南召文化地标
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《南召县志》《南阳佛教史》《河南古塔》、南召县文物管理所、国家文物局第八批国保档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+        const toggleBtn = document.getElementById("mobileToggle"),
+          navMenu = document.getElementById("navMenu");
+        if (toggleBtn && navMenu && !window._menuHooked) {
+          toggleBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            navMenu.classList.toggle("active");
+            const icon = toggleBtn.querySelector("i");
+            if (icon)
+              icon.classList = navMenu.classList.contains("active")
+                ? "fas fa-times"
+                : "fas fa-bars";
+          });
+          window._menuHooked = true;
+        }
+        document.querySelectorAll(".nav-menu a").forEach((link) => {
+          if (link.getAttribute("href") === "ditu.html")
+            link.classList.add("active");
+        });
+      })();
+    </script>
+  </body>
+</html>

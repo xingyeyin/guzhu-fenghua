@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>花山谜窟 · 古代石窟群 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 统一模板样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">花山谜窟</h1>
+      <img
+        src="images/huashanmiku.jpg"
+        alt="花山谜窟"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-crown"></i>
+            <h3>天下奇观 · 千古谜窟</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              花山谜窟，位于安徽省黄山山脉的延伸部分，坐落在新安江两岸，是古代巧夺天工的人工开凿石窟群[reference:0]。其原称“古徽州石窟群”，又因其地理上的特殊性，被称为“北纬30度神秘线上的第九大奇观”[reference:1][reference:2]。这个规模宏大的石窟群由36处大小不一、形态各异的古石窟组成，它们或藏于水底，或隐于荆丛，呈线性分散于近5平方公里的花山风景区内[reference:3]。
+            </p>
+            <p>
+              关于花山谜窟的开凿年代，众说纷纭。有专家从洞内发现的钟乳石推断，石窟至少已有1700年历史，开凿年代应不晚于晋朝[reference:4]。也有观点认为，其始建于西晋年间，距今已有1700多年[reference:5]。然而，石窟是如何在科技落后的古代被精确设计和开凿出来的，它们又是作何用途，至今仍是悬而未决的谜团，吸引着无数专家学者和探秘游客的目光。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">1700年+</span> 历史
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">36处</span> 石窟
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">35号窟</span> 12000m²
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-axe-battle"></i>
+                屯兵说，《新安志》记载三国时期孙权派大将贺齐驻扎于此，石窟可能是其屯兵和储备兵器弹药的地方[reference:6]。
+              </li>
+              <li>
+                <i class="fas fa-hammer"></i>
+                采石场说，花山谜窟紧邻新安江，这些巨大的人工空间可能是古人为了采集优质石料用于徽州各地建筑而开凿的[reference:7]。
+              </li>
+              <li>
+                <i class="fas fa-boxes"></i>
+                徽商屯盐说，徽州自古缺盐，徽州盐商实力雄厚，这些石窟可能是盐商们储存货物的秘密仓库[reference:8]。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “江左新安景色饶，谜藏青嶂洞天遥。不知石破天机者，鬼斧神工廿四朝。”——《游花山谜窟》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 国家AAAA级景区 · 国家重点风景名胜区 ·
+              北纬30度神秘线上的奇观
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-dungeon"></i>
+            <h3>鬼斧神工 · 石破天惊</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              目前，景区对游客开放的主要是2号窟和35号窟。2号窟内空间巨大，结构奇妙，洞中有洞，迂回通幽，气候宜人，独特的岩壁上还保留着无数条笔直的凿痕。游客在此可以亲身感受到古代工匠在坚硬山体上留下的劳作印记，每一道凿痕都是那个时代力量的无声见证。
+            </p>
+            <p>
+              而35号窟，因其恢弘的体积，又被称为“地下宫殿”或“清凉宫”，是中国现存最大的古代人工石窟。它深处达176米，洞内最高处有18米，总面积超过12000平方米[reference:12][reference:13]。其中26根巨大粗壮的石柱呈品字形排列，巧妙地支撑着这个地下空间，显示了当时设计师与建造者们深谙几何原理与力学的精髓。
+            </p>
+
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-fire"></i>
+                洞窟内四季恒温，保持在15℃左右，形成冬暖夏凉的独特“小气候”，令人叹为观止[reference:14][reference:15]。
+              </li>
+              <li>
+                <i class="fas fa-water"></i>
+                部分石窟洞口开在新安江的水面之下，石窟最低处甚至比江面还要低上2米，水文现象至今仍是未解难题[reference:16]。
+              </li>
+              <li>
+                <i class="fas fa-fingerprint"></i>
+                令人称奇的是，石窟石壁上没有任何壁画和文字，也没有佛像或宗教痕迹，精细的工程与“空白”的内涵形成了巨大的反差[reference:17]。
+              </li>
+            </ul>
+
+            <hr class="card-divider" />
+            <p>
+              2010年，花山谜窟被评为国家4A级旅游景区。如今，景区内修建了跨江索桥和沿江栈道，并引入了先进的夜游光影游览模式，将声、光、电科技与古老的地下建筑相融合[reference:18][reference:19]。这使得花山谜窟的魅力日夜绽放，续写着“北纬30°线”上的不朽传奇，诚邀世界各地的游客前来探索。
+            </p>
+
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 4A级景区 · 地下宫殿 · 灯光夜游 ·
+              寻幽探古
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《新安志》、《徽州府志》、《屯溪镇军用地形图》、《花山谜窟风景区》百度百科、新华社、CCTV纪录片、海内外游客游记、黄山旅游官网
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

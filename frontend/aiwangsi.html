@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>艾旺寺 · 汉藏印于阗多元艺术的融合｜古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">艾旺寺 · 汉藏印于阗多元艺术的融合</h1>
+      <img
+        src="images/aiwangsi.jpg"
+        alt="西藏康马艾旺寺"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：历史沿革 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-tree"></i>
+            <h3>千年古刹 · 后弘遗珍</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">艾旺寺</span
+              >（藏语称“叶玛寺”），位于西藏自治区日喀则市康马县萨玛达乡萨鲁村西南山谷左侧，坐落在冲巴涌曲河西岸、艾旺普山脚下，海拔约<span
+                class="highlight-number"
+                >4336米</span
+              >。寺院始建于<span class="highlight-person">11世纪</span
+              >，属藏传佛教<span class="highlight-person">“下路弘法”</span
+              >时期的重要遗存，已有近千年历史[reference:0][reference:1]。关于寺院的起源，有观点认为可能与吐蕃王朝时期大臣所建红色佛殿有关；亦有学者依据寺内碑铭推断，为班智达释迦室利的前身拉吉曲羌创建[reference:2]。原信宁玛派，后改奉格鲁派[reference:3]。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">11</span> 世纪始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">4336</span> 米海拔
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">第八批</span> 国保单位
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                2019年10月7日，艾旺寺被国务院公布为<span
+                  class="highlight-person"
+                  >第八批全国重点文物保护单位</span
+                >，编号8-0458-3-261[reference:4][reference:5]。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                文化价值：艾旺寺是目前已知的11世纪卫藏后弘期最早的佛教美术遗存之一，是研究西藏佛教艺术、文化交流及“下路弘法”的珍贵实物资料[reference:6]。
+              </li>
+              <li>
+                <i class="fas fa-gem"></i>
+                历史地位：寺内泥塑佛像具有典型的唐代风格，在西藏属罕见，被誉为藏传佛教后弘期初期艺术“萨玛达类型”的杰出代表[reference:7]。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 ·
+              西藏11世纪佛教艺术瑰宝 · 后弘期“萨玛达类型”代表
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：建筑格局 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-archway"></i>
+            <h3>品字三殿 · 石墙红塔</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              艾旺寺坐南朝北，砌石结构，占地面积<span class="highlight-number"
+                >925平方米</span
+              >[reference:8]。围墙平面呈长方形，东西长<span
+                class="highlight-number"
+                >37米</span
+              >、南北宽<span class="highlight-number">25米</span>，高<span
+                class="highlight-number"
+                >3米</span
+              >，厚<span class="highlight-number">1.5米</span>，墙上砌石塔<span
+                class="highlight-number"
+                >108座</span
+              >，寓意消除烦恼、众生普度[reference:9]。北面围墙正中开有<span
+                class="highlight-number"
+                >9米宽</span
+              >大门，殿堂向外的墙体与围墙均涂饰红色颜料，故又有“红色佛殿”之称[reference:10][reference:11]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-water"></i>
+                庭院通透：寺院内三座殿堂的正中围出一个长<span
+                  class="highlight-number"
+                  >17米</span
+                >、宽<span class="highlight-number">12米</span
+                >的庭院，殿堂与围墙之间形成一条宽<span class="highlight-number"
+                  >1.3米</span
+                >的回廊，供信众转经[reference:12]。
+              </li>
+              <li>
+                <i class="fas fa-mountain"></i>
+                展线层次：正殿（南殿）位于院落后方，东/西配殿分列两侧，顺应冲巴涌曲河谷台地地形，既有藏传佛教转经仪轨，又富于山地寺院韵律感[reference:13]。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 砌石结构 · 品字形三殿 · 红色佛殿
+              · 108石塔围墙
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片三：艺术风格揭秘 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-palette"></i>
+            <h3>三艺交融 · 风格之谜</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              艾旺寺最引人注目的，是三大殿堂截然不同的艺术风格。中外学者围绕其渊源争论逾百年，意大利藏学家杜齐将其命名为<span
+                class="highlight-person"
+                >“波罗/中亚”</span
+              >艺术风格，为中国藏学界提供了重要研究范本；西藏考古队则认为三大殿涵盖了汉地、印度、于阗三种风格[reference:14]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-dragon"></i>
+                <strong>汉唐风韵（正殿）</strong
+                >：造像具有浓郁的汉地唐代风格，面部端庄安详，广袖宽袍，衣褶流畅如“曹衣出水”，带有云冈、龙门石窟佛像的雄健气韵[reference:15][reference:16]。
+              </li>
+              <li>
+                <i class="fas fa-crown"></i>
+                <strong>中亚/于阗风（东配殿）</strong
+                >：菩萨造像融合波斯萨珊王朝服饰元素，袍饰大朵圆形团花，腰带雕蛇皮纹及神兽璎珞，带有明显的佛教“胡化”面貌[reference:17][reference:18]。
+              </li>
+              <li>
+                <i class="fas fa-church"></i>
+                <strong>印度遗风（西配殿）</strong
+                >：龛形、柱头石狮以及S形纹饰皆源自南亚佛教艺术体系，与东印度波罗王朝造像一脉相承[reference:19]。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-id-card"></i> 汉唐中亚印度 · 三风格同殿 ·
+              多元艺术活化石
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片四：珍贵文物与泥塑语言 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-gem"></i>
+            <h3>泥塑遗珍 · 千年手泽</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              艾旺寺正殿现存7尊释迦牟尼像，正中主尊<span
+                class="highlight-person"
+                >结跏趺坐</span
+              >高2.3米，两侧善跏趺坐像高3米，佛像广袖宽袍，衣褶稠密，带有北魏至唐代佛教造像的“秀骨清相”之美[reference:20]。正殿还遗存5尊残破的释迦头像[reference:21]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-pray"></i> 东配殿原供奉泥塑造像<span
+                  class="highlight-number"
+                  >19尊</span
+                >，现存菩萨像11尊和金刚力士像2尊。菩萨高2.2米，站立姿，袍饰大型团花，腰束雕花方牌，璎珞上雕狮头、幼狮和神鼠[reference:22][reference:23]。
+              </li>
+              <li>
+                <i class="fas fa-water"></i> 金刚力士为<span
+                  class="highlight-person"
+                  >密迹金刚</span
+                >形貌，上身赤裸，缠蛇为带，双腿呈弓箭步，足踏裸体女妖，威猛刚劲，为西藏早期护法神造型的重要例证[reference:24]。
+              </li>
+              <li>
+                <i class="fas fa-leaf"></i>
+                <span class="highlight-person">“汉式旃檀佛”样式</span
+                >：正殿佛像倚坐姿态与流线衣褶直接模仿唐代“旃檀佛”，藏人称“汉式旃檀佛像”，体现藏文化对汉地仪轨的高度认同[reference:25]。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-id-card"></i> 7尊释迦佛 · 11尊菩萨 · 金刚力士 ·
+              旃檀样式
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片五：修缮保护与国保新阶 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>保护历程 · 科学修护</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              艾旺寺于1995年被列为西藏自治区文物保护单位[reference:26][reference:27]。在国家与地方各级政府的努力下，艾旺寺展开了多项科学保护举措，包括建筑垃圾清理、青石板散水铺设、围墙及佛塔归安、排水沟修复等[reference:28]。2019年成功晋升为第八批全国重点文物保护单位，使这片藏南高原的多元艺术寺院得到更好庇护。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                1995年6月，艾旺寺被西藏自治区公布为自治区文物保护单位；2019年10月7日，升格为第八批全国重点文物保护单位[reference:29]。
+              </li>
+              <li>
+                <i class="fas fa-tools"></i>
+                2021年启动新一轮本体修缮，涉及建筑装饰、安装工程、挡土墙及排水沟等，中标金额155万余元，于2022年底修缮完工[reference:30]。
+              </li>
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                海拔约4300米的高原干燥寒冷气候，使彩塑得以较好保存，也为文物保护带来环境优势[reference:31]。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 区保→国保 · 科学修缮 ·
+              多元艺术殿堂 · 后弘期瑰宝
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片六：文化研究意义 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-globe-asia"></i>
+            <h3>文明互鉴 · 千年交汇</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              艾旺寺是藏传佛教“后弘期”宗教复兴与艺术创新的直接见证。它的艺术范本——汉式佛衣、中亚团花、印度佛龛，沉淀了吐蕃王朝崩溃后，卫藏地区重新接纳外来文化的开放姿态。艾旺寺、扎塘寺与桑耶寺等遗址共同勾勒出10—12世纪西藏文化多民族、多来源的历史画像。作为青藏高原后弘期初期的孤高遗珍，艾旺寺将继续向全世界讲述那一段文明交汇的古史传奇。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                公元8至12世纪吐蕃至后弘期早期，丝绸之路藏道和喜马拉雅走廊的多条文明带在此交汇，艾旺寺的“三殿三风”是重要视觉证明。
+              </li>
+              <li>
+                <i class="fas fa-dove"></i>
+                正殿的北魏-唐代风格、东配殿的中亚风格、西配殿的印度波罗风格共存于一座千年古寺，在藏传佛教寺庙中极为罕见。
+              </li>
+              <li>
+                <i class="fas fa-crown"></i>
+                意大利藏学家杜齐、维塔利及中国西藏文物普查队的多次调查与讨论，使艾旺寺成为藏学艺术史研究的重要症结和学术资源[reference:32][reference:33]。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-id-card"></i> 中意藏学家学术关注 ·
+              汉藏印于阗多元对话 · 后弘期艺术风向标
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《康马县文物志》、张亚莎《艾旺寺雕塑研究及其艺术风格分析》、西藏文物局、《国宝档案》、百度百科、日喀则市文化局档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

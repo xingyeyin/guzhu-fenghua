@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>永乐宫 · 东方艺术画廊 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .main-content {
+        max-width: 1200px;
+        margin: 100px auto 40px;
+        padding: 0 2rem;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 20px;
+        padding: 6px 12px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 30px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-title {
+        font-size: 2.4rem;
+        font-family: "Ma Shan Zheng", cursive;
+        border-left: 6px solid #bc7a3a;
+        padding-left: 1.2rem;
+        margin-bottom: 1rem;
+        color: #2c1a0c;
+      }
+      .hero-image-wrapper {
+        position: relative;
+        margin-bottom: 40px;
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.16);
+        background-color: #f3ede5;
+      }
+      .hero-image {
+        width: 100%;
+        display: block;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+      }
+      .hero-image:hover {
+        transform: scale(1.01);
+      }
+      .favorite-btn {
+        position: absolute;
+        top: 18px;
+        left: 18px;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(8px);
+        border: none;
+        border-radius: 44px;
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        z-index: 20;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      }
+      .favorite-btn i {
+        font-size: 26px;
+        color: #ff6b6b;
+        transition: transform 0.2s ease;
+        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+      }
+      .favorite-btn:hover {
+        transform: scale(1.06);
+        background: rgba(0, 0, 0, 0.7);
+      }
+      .favorite-btn:hover i {
+        transform: scale(1.1);
+      }
+      .favorite-btn.favorited i {
+        color: #ff4757;
+        text-shadow: 0 0 8px rgba(255, 71, 87, 0.5);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+        margin-top: 20px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 245, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 28px;
+        padding: 28px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-6px);
+        background: rgba(255, 255, 245, 0.68);
+        box-shadow: 0 24px 36px rgba(0, 0, 0, 0.12);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        border-bottom: 2px dashed #dbbf94;
+        padding-bottom: 12px;
+      }
+      .card-header i {
+        color: #b87c4f;
+        font-size: 26px;
+      }
+      .card-header h3 {
+        font-size: 1.6rem;
+        font-family: "Ma Shan Zheng", cursive;
+        color: #2c1a0c;
+        margin: 0;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 1rem;
+        line-height: 1.75;
+        color: #2c1a0c;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 14px;
+        font-size: 0.95rem;
+        line-height: 1.65;
+      }
+      .feature-list li i {
+        color: #b87c4f;
+        margin-top: 4px;
+        width: 22px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 10px;
+        margin: 20px 0;
+        flex-wrap: wrap;
+      }
+      .stat-item {
+        background: rgba(255, 245, 235, 0.7);
+        padding: 6px 14px;
+        border-radius: 40px;
+        font-size: 0.85rem;
+        color: #5a3a22;
+      }
+      .stat-number {
+        font-weight: 700;
+        color: #b87c4f;
+      }
+      .quote-touch {
+        border-left: 4px solid #b87c4f;
+        padding: 12px 0 12px 20px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #5a3a22;
+        background: rgba(255, 245, 235, 0.3);
+        border-radius: 0 16px 16px 0;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(184, 124, 79, 0.15);
+        color: #8b5a2e;
+        padding: 6px 16px;
+        border-radius: 40px;
+        font-size: 0.8rem;
+        margin-top: 16px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #e2cfb0;
+        margin: 20px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 0.85rem;
+        color: #5a3a22;
+        border-top: 1px solid rgba(210, 180, 140, 0.3);
+        margin-top: 40px;
+      }
+      .toast-msg {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #2c241a;
+        color: #f3deba;
+        padding: 8px 24px;
+        border-radius: 40px;
+        font-size: 0.9rem;
+        z-index: 1001;
+        display: none;
+        white-space: nowrap;
+        font-family: "Noto Serif SC", serif;
+      }
+      @media (max-width: 768px) {
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+        .cards-grid {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .detail-title {
+          font-size: 1.8rem;
+        }
+        .favorite-btn {
+          width: 40px;
+          height: 40px;
+          top: 12px;
+          left: 12px;
+        }
+        .favorite-btn i {
+          font-size: 22px;
+        }
+        .toast-msg {
+          white-space: normal;
+          font-size: 0.8rem;
+          width: 90%;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="nav-link active">建筑分布</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="siquantadong.html" class="back-link">
+        <i class="fas fa-arrow-left"></i> 返回寺观塔幢
+      </a>
+      <h1 class="detail-title">永乐宫 · 东方艺术画廊</h1>
+
+      <div class="hero-image-wrapper">
+        <img
+          class="hero-image"
+          src="images/yonglegong.jpg"
+          alt="永乐宫"
+          onerror="
+            this.onerror = null;
+            this.src = 'images/yonglegong.jpg';
+          "
+        />
+        <button id="favHeartBtn" class="favorite-btn" title="点击收藏">
+          <i class="far fa-heart"></i>
+        </button>
+      </div>
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-pray"></i>
+            <h3>全真祖庭 · 壁画巅峰</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <strong>永乐宫</strong
+              >，原名大纯阳万寿宫，位于山西省运城市芮城县城北3公里的龙泉村，是为纪念道教全真派祖师吕洞宾而建，与北京白云观、陕西重阳宫并称“全真教三大祖庭”。永乐宫始建于元定宗二年（1247年），至元至正十八年（1358年）基本建成，历时百余年。宫内保存有举世闻名的元代壁画，总面积达960平方米，其中三清殿《朝元图》为中国壁画之冠，被誉为“东方艺术画廊”。1961年，永乐宫被国务院公布为第一批全国重点文物保护单位，1998年列入《世界文化遗产预备名录》。
+            </p>
+            <p>
+              永乐宫坐北朝南，沿中轴线依次为龙虎殿、三清殿、纯阳殿、重阳殿。三清殿为宫内主殿，殿内四壁满绘《朝元图》，高4.26米，长94.68米，描绘诸神朝拜元始天尊的宏大场面，共绘神像286身，人物身高2米以上，线条遒劲，色彩绚丽。纯阳殿绘《纯阳帝君神游显化之图》52幅，以连环画形式展现吕洞宾生平故事。重阳殿绘全真教创始人王重阳及七弟子传教故事。龙虎殿绘神荼、郁垒等神将，威严生动。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">1247年</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">960㎡</span> 壁画面积
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">世界遗产预备</span> 1998年
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                《朝元图》是中国古代寺观壁画中规模最大、保存最完好的鸿篇巨制。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                永乐宫建筑为元代官式建筑代表，保留着典型的宋元风格。
+              </li>
+              <li>
+                <i class="fas fa-flag-checkered"></i>
+                1959年因三门峡水库建设，永乐宫整体搬迁至现址，开文物整体迁移保护先河。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “永乐三清铁线勾，曹衣出水带当风。” —— 现代壁画评论
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 ·
+              世界文化遗产预备名录 · 国家4A级景区
+            </div>
+          </div>
+        </div>
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>整体搬迁 · 智慧守护</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              永乐宫原址位于芮城古魏镇，1959年因三门峡水库蓄水面临淹没。经周恩来总理批示，对永乐宫实施整体迁移保护，将建筑构件、壁画、石碑等逐一编号、拆解，运输至现址复建。壁画的揭取采用当时最先进技术，共切割550余块，用特殊胶料重新粘贴。这次搬迁被誉为“世界文物搬迁史上的奇迹”。如今，永乐宫博物馆内展陈搬迁实物和珍贵历史照片，向游客讲述这段保护传奇。
+            </p>
+            <p>
+              永乐宫景区内还设有壁画临摹馆，常年有美术学院师生临摹写生。宫内定期举办“永乐宫壁画研讨会”“道教文化节”。数字化保护项目已对全部壁画完成高清扫描，建立3D数据库，游客可通过VR沉浸式观赏《朝元图》。景区开发壁画丝巾、拓片、复制画等文创产品，深受艺术爱好者喜爱。永乐宫与解州关帝庙、普救寺、鹳雀楼等组成晋南历史文化游线，年接待游客近50万人次。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                三清殿藻井为元代原构，斗拱繁复，极具研究价值。
+              </li>
+              <li>
+                <i class="fas fa-water"></i>
+                龙虎殿内壁画“青龙君”“白虎君”彩绘保存完好，线条流畅。
+              </li>
+              <li>
+                <i class="fas fa-map-marked-alt"></i>
+                景区毗邻大禹渡、圣天湖、风陵渡，可串联黄河风情游。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              永乐宫壁画保护工程持续开展，采用微环境监测、防霉防潮措施，并引入中科院团队研发新型保护材料。2022年，“永乐宫壁画数字化保护与传播”项目入选国家文物局“互联网+中华文明”示范项目。这里不仅是道教圣地，更是世界壁画艺术宝库，闪耀着中国古代画工的卓绝才华。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 山西省爱国主义教育基地 ·
+              中国壁画研究基地 · 国家二级博物馆
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 0.85rem;
+          color: #6b4c2c;
+          text-align: right;
+          border-top: 1px solid #eeddcc;
+          padding-top: 20px;
+        "
+      >
+        <i class="fas fa-scroll"></i>
+        参考资料：《永乐宫志》《芮城县志》《山西寺观壁画》《中国美术全集·寺观壁画》
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <div id="toastMsg" class="toast-msg"></div>
+
+    <script>
+      // 认证与收藏模块
+      const USERS_KEY = "gujian_users";
+      const CURRENT_USER_KEY = "gujian_current_user";
+      const FAV_PREFIX = "gujian_fav_";
+
+      function showToast(msg) {
+        const toast = document.getElementById("toastMsg");
+        toast.textContent = msg;
+        toast.style.display = "block";
+        setTimeout(() => {
+          toast.style.display = "none";
+        }, 2200);
+      }
+
+      function getCurrentUser() {
+        const s = localStorage.getItem(CURRENT_USER_KEY);
+        return s ? JSON.parse(s) : null;
+      }
+
+      function getFavorites(userId) {
+        if (!userId) return [];
+        const key = FAV_PREFIX + userId;
+        const stored = localStorage.getItem(key);
+        return stored ? JSON.parse(stored) : [];
+      }
+
+      function addFavorite(userId, item) {
+        if (!userId) return false;
+        const list = getFavorites(userId);
+        if (list.some((i) => i.id === item.id)) return false;
+        list.push({
+          id: item.id,
+          name: item.name,
+          type: item.type || "寺观塔幢",
+          date: new Date().toLocaleString(),
+        });
+        localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(list));
+        return true;
+      }
+
+      function removeFavorite(userId, id) {
+        if (!userId) return false;
+        let list = getFavorites(userId);
+        const newList = list.filter((i) => i.id !== id);
+        if (newList.length === list.length) return false;
+        localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(newList));
+        return true;
+      }
+
+      function isFavorited(userId, id) {
+        return getFavorites(userId).some((i) => i.id === id);
+      }
+
+      const building = {
+        id: "yonglegong",
+        name: "永乐宫",
+        type: "寺观塔幢",
+      };
+      const favBtn = document.getElementById("favHeartBtn");
+      const heartIcon = favBtn?.querySelector("i");
+
+      function updateFavUI() {
+        if (!favBtn || !heartIcon) return;
+        const user = getCurrentUser();
+        if (user && isFavorited(user.id, building.id)) {
+          heartIcon.classList.remove("far");
+          heartIcon.classList.add("fas");
+          favBtn.classList.add("favorited");
+        } else {
+          heartIcon.classList.remove("fas");
+          heartIcon.classList.add("far");
+          favBtn.classList.remove("favorited");
+        }
+      }
+
+      function toggleFav(e) {
+        e.stopPropagation();
+        const user = getCurrentUser();
+        if (!user) {
+          if (
+            confirm(
+              "您尚未登录，请先登录个人中心后再收藏。\n点击“确定”前往登录页面。",
+            )
+          ) {
+            window.location.href = "gerenzhongxin.html";
+          }
+          return;
+        }
+        if (isFavorited(user.id, building.id)) {
+          if (removeFavorite(user.id, building.id)) {
+            showToast("已取消收藏");
+            updateFavUI();
+            if (favBtn) {
+              favBtn.style.transform = "scale(0.95)";
+              setTimeout(() => {
+                if (favBtn) favBtn.style.transform = "";
+              }, 150);
+            }
+          } else {
+            showToast("取消收藏失败");
+          }
+        } else {
+          if (addFavorite(user.id, building)) {
+            showToast("收藏成功！可在个人中心查看");
+            updateFavUI();
+            if (favBtn) {
+              favBtn.style.transform = "scale(1.1)";
+              setTimeout(() => {
+                if (favBtn) favBtn.style.transform = "";
+              }, 150);
+            }
+          } else {
+            showToast("收藏失败");
+          }
+        }
+      }
+
+      if (favBtn) {
+        favBtn.addEventListener("click", toggleFav);
+        updateFavUI();
+        window.addEventListener("storage", () => updateFavUI());
+      }
+
+      // 移动端菜单
+      (function () {
+        const toggleBtn = document.getElementById("mobileToggle");
+        const navMenu = document.getElementById("navMenu");
+        if (toggleBtn && navMenu) {
+          toggleBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            navMenu.classList.toggle("active");
+            const icon = toggleBtn.querySelector("i");
+            if (icon) {
+              icon.classList.toggle("fa-bars");
+              icon.classList.toggle("fa-times");
+            }
+          });
+          const links = navMenu.querySelectorAll("a");
+          links.forEach((link) => {
+            link.addEventListener("click", () => {
+              if (
+                window.innerWidth <= 768 &&
+                navMenu.classList.contains("active")
+              ) {
+                navMenu.classList.remove("active");
+                const icon = toggleBtn?.querySelector("i");
+                if (icon) {
+                  icon.classList.remove("fa-times");
+                  icon.classList.add("fa-bars");
+                }
+              }
+            });
+          });
+          window.addEventListener("resize", function () {
+            if (
+              window.innerWidth > 768 &&
+              navMenu.classList.contains("active")
+            ) {
+              navMenu.classList.remove("active");
+              const icon = toggleBtn?.querySelector("i");
+              if (icon) {
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+              }
+            }
+          });
+        }
+      })();
+    </script>
+    <!-- 图片命名：yonglegong.jpg，放置于 images/ 文件夹，建议16:9比例，可选用三清殿外景或《朝元图》局部 -->
+  </body>
+</html>

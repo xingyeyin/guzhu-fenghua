@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>北张泰山庙 · 元至清古建 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 统一模板样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">北张泰山庙</h1>
+      <img
+        src="images/beizhangtaishanmiao.jpg"
+        alt="北张泰山庙"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-mountain"></i>
+            <h3>东岳行宫 · 元构遗珍</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              北张泰山庙位于山西省临汾市襄汾县北张村，始建于元代，明清时期屡有修葺，是晋南地区保存较为完整的祭祀东岳泰山神（黄飞虎）的庙宇。庙宇坐北朝南，现存献殿、正殿、东西配殿及戏台等建筑，整体布局严谨，正殿为元代遗构，具有典型的元代木构风格。
+            </p>
+            <p>
+              据清乾隆《太平县志》载：“泰山庙，在北张镇，元至正年间建，祀东岳大帝。明清重修，殿宇宏丽，为镇中香火最盛之处。”
+              正殿面阔三间，进深二间，单檐悬山顶，檐下斗拱五铺作双下昂，梁架采用“四椽栿对前乳栿”结构，脊槫下施蜀柱、叉手，古朴雄浑。殿内原供东岳大帝及侍臣塑像，仪态威严，惜于近代损毁，现仅存石质神台及木雕神龛。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">元至正</span> 年间始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">正殿悬山</span> 顶
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">五铺作</span> 斗拱
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                泰山庙为东岳泰山神行宫，明清时期每年农历三月二十八东岳圣诞，庙会盛大，方圆数十里村民前来进香祈福。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                明代兵部尚书、襄汾人张凤翼曾为庙撰写《重修泰山庙碑记》，称赞“庙制壮丽，为河东冠”。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                抗日战争时期，泰山庙曾为山西新军决死队驻地，庙墙留有抗日标语，新中国成立后曾作粮库，1990年代恢复为文保单位。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “北张泰山庙，元至正建，祀东岳。殿宇深广，梁架简朴，为晋南元代木构之佳例。”——清乾隆《太平县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 山西省文物保护单位 · 元代木构 ·
+              东岳信仰
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-paintbrush"></i>
+            <h3>献殿雕饰 · 戏台遗韵</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              献殿为明代建筑，面阔三间，进深一间，卷棚顶，前檐透雕蟠龙、花卉、八仙人物，刀法细腻，线条流畅，为晋南明代木雕之精品。殿内梁枋彩绘为清代重绘，以青绿为主，枋心绘有龙纹、锦纹，色彩沉稳。献殿与正殿之间设月台，青石栏杆雕有石狮、莲花望柱，古朴典雅。
+            </p>
+            <p>
+              庙内戏台为清代乾隆年间增建，坐南朝北，与正殿相对，硬山顶，台口设木隔扇，彩绘戏剧故事。戏台两侧墙壁上存有清代戏曲班社题记多处，记录了当时上演的剧目及名伶姓名，是研究晋南戏曲史的重要资料。庙内存有元、明、清碑刻共8通，其中元至正二年《创建泰山庙记》为最早纪年碑，记载了建庙缘起及工匠姓名。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                正殿梁架保留元代原始墨书题记“大元至正七年三月重建”，为确认建筑年代提供了确凿证据。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                清代嘉庆年间庙内增建钟鼓二楼，铁钟铸于康熙五十六年，铭文清晰，音色洪亮，晨钟暮鼓沿用至今。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                庙前古槐一株，树龄约700年，传为元代道士所植，枝干苍虬，与古庙相映成趣，被列入襄汾古树名木保护名录。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              2022年，襄汾县文物部门对泰山庙进行了全面维修，加固了正殿梁架，修复了献殿木雕，清理了戏台题记，并安装了防雷设施和消防系统。现庙内设有庙史陈列室，展示历代碑刻拓片和庙会老照片，每年庙会期间仍举办传统戏曲演出，古老民俗得以延续。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 元代木构标本 · 明代献殿雕刻 ·
+              晋南戏曲活化石
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《太平县志》《襄汾文物志》《山西古建筑》、襄汾县文物旅游局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

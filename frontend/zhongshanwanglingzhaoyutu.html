@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>中山王陵兆域图 · 古籍典藏 | 古筑风华</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background-image: url("images/home4-bg.jpg") !important;
+      background-size: 100% auto;
+      background-position: top center;
+      background-repeat: no-repeat;
+      background-attachment: scroll;
+      background-color: #2a241e;
+      min-height: 100vh;
+      font-family: "Noto Serif SC", serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.2);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: transparent;
+      z-index: 1000;
+    }
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0.6rem 1rem 0.6rem 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .logo .calligraphy {
+      font-family: "Ma Shan Zheng", "华文行书", cursive;
+      font-size: 3.2rem;
+      font-weight: 400;
+      color: #000000;
+      text-decoration: none;
+      letter-spacing: 6px;
+      transition: opacity 0.2s;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
+      display: inline-block;
+      transform: rotate(-0.8deg);
+      white-space: nowrap;
+    }
+    .logo .calligraphy:hover { opacity: 0.85; }
+    .nav-menu ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-menu li a {
+      font-family: "Noto Serif SC", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #000000;
+      text-decoration: none;
+      padding: 0.5rem 0;
+      transition: all 0.2s ease;
+    }
+    .nav-menu li a i { margin-right: 6px; color: #000000; }
+    .nav-menu li a:hover {
+      opacity: 0.7;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 0.3rem;
+    }
+    .nav-menu li a.active {
+      border-bottom: 2px solid #000000;
+      font-weight: 600;
+    }
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      color: #000000;
+      cursor: pointer;
+    }
+    .detail-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 100px 2rem 4rem;
+      position: relative;
+      z-index: 10;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+      color: #e6cf9e;
+      text-decoration: none;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 6px 16px;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+      transition: 0.2s;
+    }
+    .back-link i { margin-right: 6px; }
+    .back-link:hover {
+      background: rgba(0, 0, 0, 0.6);
+      color: #f3deba;
+      transform: translateX(-4px);
+    }
+    .detail-grid {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+    .portrait-area {
+      flex: 1.2;
+      min-width: 260px;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+    .portrait-img {
+      width: 100%;
+      display: block;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      transition: transform 0.3s;
+    }
+    .portrait-img:hover { transform: scale(1.02); }
+    .info-card {
+      flex: 2;
+      background: rgba(30, 26, 22, 0.78);
+      backdrop-filter: blur(16px);
+      border-radius: 2rem;
+      padding: 2rem 2rem 2.5rem;
+      color: #fef7e8;
+      border: 1px solid rgba(200, 170, 120, 0.6);
+      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.3);
+    }
+    /* 名字悬浮视频窗 */
+    .name-video-tooltip {
+      position: fixed;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 215, 150, 0.6);
+      transition: transform 0.2s ease, opacity 0.2s;
+      width: 520px;
+      height: 292px;
+      cursor: pointer;
+    }
+    .name-video-tooltip:hover {
+      transform: scale(1.05);
+      z-index: 1001;
+    }
+    .name-video-tooltip video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      background: #1a1a1a;
+    }
+    .hoverable-name {
+      cursor: pointer;
+      display: inline-block;
+      border-bottom: 1px dashed #dbb87c;
+      transition: all 0.2s;
+    }
+    .hoverable-name:hover {
+      color: #ffe0b5;
+      border-bottom-color: #ffcd94;
+    }
+    .info-card h1 {
+      font-size: 2.8rem;
+      font-family: "Ma Shan Zheng", cursive;
+      color: #f3deba;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+    }
+    .favorite-btn {
+      float: right;
+      font-size: 1.8rem;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #e6cf9e;
+    }
+    .favorite-btn:hover { transform: scale(1.1); }
+    .favorite-btn.favorited { color: #e34234; }
+    .subtitle {
+      font-size: 1rem;
+      color: #e6cf9e;
+      border-left: 3px solid #c2a15b;
+      padding-left: 1rem;
+      margin: 0.5rem 0 1.5rem 0;
+      clear: both;
+    }
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 1.5rem 0 0.8rem;
+      color: #f3deba;
+      border-bottom: 1px dashed #b5926a;
+      display: inline-block;
+    }
+    .info-card p {
+      line-height: 1.75;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+    .achievement-list {
+      list-style: none;
+      margin: 0.8rem 0;
+    }
+    .achievement-list li {
+      margin-bottom: 0.6rem;
+      padding-left: 1.4rem;
+      position: relative;
+    }
+    .achievement-list li:before {
+      content: "◆";
+      color: #dbb87c;
+      position: absolute;
+      left: 0;
+    }
+    .quote-text {
+      font-style: italic;
+      margin: 1rem 0;
+      padding: 0.8rem 1.2rem;
+      background: rgba(0, 0, 0, 0.3);
+      border-left: 4px solid #c2a15b;
+      border-radius: 12px;
+      color: #f3e7cf;
+    }
+    @media (max-width: 768px) {
+      .detail-grid { flex-direction: column; }
+      .portrait-area { max-width: 80%; margin: 0 auto; }
+      .info-card h1 { font-size: 2rem; }
+      .logo .calligraphy { font-size: 2.5rem; }
+      .menu-toggle { display: block; }
+      .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        border-radius: 0 0 12px 12px;
+      }
+      .nav-menu.active { max-height: 320px; }
+      .nav-menu ul {
+        flex-direction: column;
+        padding: 1rem 0;
+        gap: 1rem;
+        align-items: center;
+      }
+      .nav-menu li a { color: #000000; font-size: 1.1rem; }
+      .name-video-tooltip {
+        width: 94% !important;
+        height: auto !important;
+        aspect-ratio: 16/9;
+        left: 3% !important;
+      }
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #cbbd9c;
+      font-size: 0.85rem;
+      position: relative;
+      z-index: 10;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2c241a;
+      color: #f3deba;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      z-index: 1001;
+      display: none;
+      white-space: nowrap;
+    }
+    @media (max-width: 480px) {
+      .toast-msg { white-space: normal; font-size: 0.8rem; width: 90%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+<header class="navbar">
+  <div class="nav-container">
+    <div class="logo">
+      <a href="index.html" class="calligraphy">古筑风华</a>
+    </div>
+    <nav class="nav-menu" id="navMenu">
+      <ul>
+        <li><a href="index.html">首页</a></li>
+        <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+        <li><a href="guji.html" class="active">古籍</a></li>
+        <li><a href="ditu.html">建筑分布</a></li>
+        <li><a href="gerenzhongxin.html"><i class="far fa-user-circle"></i> 个人中心</a></li>
+      </ul>
+    </nav>
+    <div class="menu-toggle" id="mobileToggle">
+      <i class="fas fa-bars"></i>
+    </div>
+  </div>
+</header>
+
+<div class="detail-container">
+  <a href="guji.html" class="back-link"><i class="fas fa-arrow-left"></i> 返回古籍列表</a>
+  <div class="detail-grid">
+    <div class="portrait-area">
+      <img class="portrait-img" src="images/zhongshanwanglingzhaoyutu.jpg" alt="中山王陵兆域图"
+           onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20500%22%3E%3Crect%20width%3D%22400%22%20height%3D%22500%22%20fill%3D%22%233d2b1a%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23c9aa7b%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3E中山王陵兆域图%3C%2Ftext%3E%3C%2Fsvg%3E'">
+    </div>
+    <div class="info-card">
+      <h1><span class="hoverable-name" id="nameHover">中山王陵兆域图</span></h1>
+      <i class="fas fa-heart favorite-btn" id="favBtn"></i>
+      <div class="subtitle">战国 · 佚名 (铜版错金银) | 中国最早的王陵建筑规划图</div>
+
+      <div class="section-title">📜 惊世发现与历史背景</div>
+      <p>《中山王陵兆域图》于1977年在河北省平山县三汲村战国中山王厝墓出土，镌刻在一块长94厘米、宽48厘米的铜版上，一面为错金银兆域图，背面为中山王训诫铭文。战国中期，中山国作为北方千乘之国，国力强盛，其王陵规划融合周礼与戎狄特色。该铜版是中国迄今发现最早的陵园建筑规划图，比古罗马建筑师维特鲁威的《建筑十书》早约300年，以精确的比例尺和详尽的建筑标注震惊学界。</p>
+
+      <div class="section-title">🗺️ 核心内容与规划制度</div>
+      <ul class="achievement-list">
+        <li><strong>铜版比例尺</strong> —— 图上标注“王堂方二百尺”、“中宫方百尺”，实测后确认采用1:500的比例尺，开中国建筑比例制图先河。</li>
+        <li><strong>兆域格局</strong> —— 三进陵垣，中央为“王堂”（享殿），两侧为哀后、王后墓，后部设夫人、少妃等五座墓，严格遵循昭穆制度。</li>
+        <li><strong>建筑标注系统</strong> —— 明确标示“堂”“宫”“垣”“门”等各类建筑名称及尺度，并且刻有“诏”字体现王命权威。</li>
+        <li><strong>错金银工艺</strong> —— 线条以金丝错嵌，银线勾边，文字为阴刻涂朱，兼具实用规划与礼仪器物之美。</li>
+        <li><strong>陵寝守护制度</strong> —— 铭文记载“治宫室、修兆域、祀先王”等职官体系，反映战国陵邑管理规范。</li>
+      </ul>
+
+      <div class="section-title">🏛️ 建筑史价值与后世影响</div>
+      <p>《兆域图》是研究先秦陵园制度、建筑制图学的第一手材料。其矩形平面、中轴对称、分级墓位的设计，与《周礼·冢人》记载“掌公墓之地，辨其兆域而为之图”相印证。汉代以后陵园“兆域”概念及陵区规划均衍生于战国制度。中国科学院自然科学史研究所认定该图为“世界最早的建筑平面设计图”，2002年列入首批禁止出境展览文物。当代建筑史家傅熹年先生据之复原中山王陵建筑群，揭示了战国高台建筑的真实尺度体系。</p>
+
+      <div class="quote-text">
+        “中山王陵兆域图以精确的比例和完整的图式，展示了中华民族早在2300年前就已具备成熟的建筑规划设计能力，是世界建筑制图史上的奇迹。” —— 国际建筑评论家 肯尼斯·弗兰姆普敦
+      </div>
+
+      <div class="section-title">🔍 铭文实录与现代启示</div>
+      <p>铜版背面铭文共450余字，记载中山王厝告诫子孙“毋忘尔邦”及修陵筑园的准则。其中关于“毋壅泉、毋堕高”的生态墓葬观，与当代绿色基建思想不谋而合。图上的“尺”“步”单位换算，为研究先秦度量衡提供了宝贵锚点。如今河北省博物院藏此国宝，其数字化模型已被用于古建教学与BIM技术溯源，显现出永恒的科学魅力。</p>
+    </div>
+  </div>
+</div>
+<footer>古筑风华 · 兆域有度 大匠无言</footer>
+<div id="toastMsg" class="toast-msg"></div>
+
+<script>
+  // ======================= 认证与收藏模块 =======================
+  const USERS_KEY = "gujian_users", CURRENT_USER_KEY = "gujian_current_user", FAV_PREFIX = "gujian_fav_";
+  let isVideoFullscreen = false;
+
+  function showToast(msg) {
+    const toast = document.getElementById("toastMsg");
+    toast.textContent = msg;
+    toast.style.display = "block";
+    setTimeout(() => { toast.style.display = "none"; }, 2000);
+  }
+  function getCurrentUser() {
+    const s = localStorage.getItem(CURRENT_USER_KEY);
+    return s ? JSON.parse(s) : null;
+  }
+  function getFavorites(u) {
+    if (!u) return [];
+    const k = FAV_PREFIX + u, s = localStorage.getItem(k);
+    return s ? JSON.parse(s) : [];
+  }
+  function addFavorite(u, item) {
+    if (!u) return false;
+    const list = getFavorites(u);
+    if (list.some(i => i.id === item.id)) return false;
+    list.push({ id: item.id, name: item.name, type: item.type || "古籍", date: new Date().toLocaleString() });
+    localStorage.setItem(FAV_PREFIX + u, JSON.stringify(list));
+    return true;
+  }
+  function removeFavorite(u, id) {
+    if (!u) return false;
+    let list = getFavorites(u);
+    const newList = list.filter(i => i.id !== id);
+    if (newList.length === list.length) return false;
+    localStorage.setItem(FAV_PREFIX + u, JSON.stringify(newList));
+    return true;
+  }
+  function isFavorited(u, id) {
+    return getFavorites(u).some(i => i.id === id);
+  }
+
+  const bookItem = { id: "zhongshanwanglingzhaoyutu", name: "中山王陵兆域图", type: "古籍" };
+  const favBtn = document.getElementById("favBtn");
+
+  function updateFavUI() {
+    const user = getCurrentUser();
+    if (user && isFavorited(user.id, bookItem.id)) favBtn.classList.add("favorited");
+    else favBtn.classList.remove("favorited");
+  }
+
+  function toggleFavorite() {
+    const user = getCurrentUser();
+    if (!user) { showToast("请登录个人中心后收藏"); return; }
+    if (isFavorited(user.id, bookItem.id)) {
+      if (removeFavorite(user.id, bookItem.id)) { showToast("已取消收藏"); updateFavUI(); }
+    } else {
+      if (addFavorite(user.id, bookItem)) { showToast("收藏成功！可在个人中心查看"); updateFavUI(); }
+    }
+  }
+
+  favBtn.addEventListener("click", toggleFavorite);
+  updateFavUI();
+  window.addEventListener("storage", (e) => {
+    if (e.key === CURRENT_USER_KEY || e.key?.startsWith(FAV_PREFIX)) updateFavUI();
+  });
+
+  // ======================= 悬浮视频（书名：中山王陵兆域图） =======================
+  const nameElement = document.getElementById("nameHover");
+  let videoTooltip = null, hideVideoTimeout = null, isVideoHovered = false;
+
+  function startHideVideoTimer() {
+    if (hideVideoTimeout) clearTimeout(hideVideoTimeout);
+    hideVideoTimeout = setTimeout(() => {
+      if (!isVideoHovered && !isVideoFullscreen) destroyVideoTooltip();
+    }, 300);
+  }
+  function cancelHideVideoTimer() {
+    if (hideVideoTimeout) { clearTimeout(hideVideoTimeout); hideVideoTimeout = null; }
+  }
+  function destroyVideoTooltip() {
+    if (videoTooltip) {
+      const videoElem = videoTooltip.querySelector("video");
+      if (videoElem) {
+        videoElem.pause();
+        if (document.exitFullscreen && videoElem === document.fullscreenElement) document.exitFullscreen();
+      }
+      videoTooltip.remove();
+      videoTooltip = null;
+      isVideoFullscreen = false;
+    }
+  }
+  function showVideoTooltip() {
+    if (videoTooltip) return;
+    videoTooltip = document.createElement("div");
+    videoTooltip.className = "name-video-tooltip";
+    const video = document.createElement("video");
+    video.src = "videos/zhongshanwanglingzhaoyutu.mp4";
+    video.autoplay = true;
+    video.loop = false;
+    video.muted = true;
+    video.controls = true;
+    video.playsInline = true;
+    video.style.width = "100%";
+    video.style.height = "100%";
+    video.play().catch(e => console.log("自动播放失败", e));
+    videoTooltip.appendChild(video);
+    document.body.appendChild(videoTooltip);
+
+    const fullscreenChangeHandler = () => {
+      isVideoFullscreen = !!document.fullscreenElement;
+      if (!isVideoFullscreen && !isVideoHovered && !isNameHovered()) startHideVideoTimer();
+    };
+    video.addEventListener("fullscreenchange", fullscreenChangeHandler);
+    video.addEventListener("webkitfullscreenchange", fullscreenChangeHandler);
+    videoTooltip._fullscreenHandler = fullscreenChangeHandler;
+
+    const rect = nameElement.getBoundingClientRect();
+    let left = rect.left + rect.width / 2 - 260;
+    let top = rect.top - 310;
+    if (top < 10) top = rect.bottom + 10;
+    if (left < 10) left = 10;
+    if (left + 520 > window.innerWidth - 10) left = window.innerWidth - 530;
+    videoTooltip.style.left = left + "px";
+    videoTooltip.style.top = top + "px";
+    videoTooltip.style.opacity = "1";
+
+    videoTooltip.addEventListener("mouseenter", () => { isVideoHovered = true; cancelHideVideoTimer(); });
+    videoTooltip.addEventListener("mouseleave", () => { isVideoHovered = false; startHideVideoTimer(); });
+  }
+  function isNameHovered() {
+    return document.querySelector(".hoverable-name:hover") === nameElement;
+  }
+  nameElement.addEventListener("mouseenter", () => { cancelHideVideoTimer(); showVideoTooltip(); });
+  nameElement.addEventListener("mouseleave", () => { cancelHideVideoTimer(); if (!isVideoHovered && !isVideoFullscreen) startHideVideoTimer(); });
+
+  // ======================= 移动端菜单折叠与高亮 =======================
+  (function() {
+    const toggleBtn = document.getElementById("mobileToggle");
+    const navMenu = document.getElementById("navMenu");
+    if (toggleBtn && navMenu) {
+      toggleBtn.addEventListener("click", function(e) {
+        e.stopPropagation();
+        navMenu.classList.toggle("active");
+        const icon = toggleBtn.querySelector("i");
+        if (icon) {
+          if (navMenu.classList.contains("active")) {
+            icon.classList.remove("fa-bars");
+            icon.classList.add("fa-times");
+          } else {
+            icon.classList.remove("fa-times");
+            icon.classList.add("fa-bars");
+          }
+        }
+      });
+      const links = navMenu.querySelectorAll("a");
+      links.forEach(link => {
+        link.addEventListener("click", () => {
+          if (window.innerWidth <= 768 && navMenu.classList.contains("active")) {
+            navMenu.classList.remove("active");
+            const icon = toggleBtn.querySelector("i");
+            if (icon) {
+              icon.classList.remove("fa-times");
+              icon.classList.add("fa-bars");
+            }
+          }
+        });
+      });
+    }
+    document.querySelectorAll(".nav-menu a").forEach(a => {
+      if (a.getAttribute("href") === "guji.html") a.classList.add("active");
+    });
+  })();
+</script>
+</body>
+</html>

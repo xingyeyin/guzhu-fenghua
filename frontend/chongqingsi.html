@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>涉县崇庆寺 · 太行山麓明代古刹 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">涉县崇庆寺 · 太行山麓明代古刹</h1>
+      <img
+        src="images/chongqingsi.jpg"
+        alt="河北涉县崇庆寺"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：历史沿革与格局 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-history"></i>
+            <h3>伽蓝七堂 · 明代遗珍</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">崇庆寺</span
+              >位于河北省邯郸市涉县井店镇井店村，始建于<span
+                class="highlight-person"
+                >明代</span
+              >，原规模宏大，局部呈标准的<span class="highlight-person"
+                >伽蓝七堂式</span
+              >布局[reference:0]。寺院历经数百年变迁，现存<span
+                class="highlight-person"
+                >天王殿、水陆殿、大佛殿及东西配房</span
+              >，占地<span class="highlight-number">1000平方米</span
+              >，坐北面南[reference:1]。1993年7月，崇庆寺被河北省人民政府核定公布为<span
+                class="highlight-person"
+                >省级文物保护单位</span
+              >[reference:2]。
+            </p>
+            <p>
+              崇庆寺位于县城东北约8.5公里处[reference:3]，建筑群沿中轴线依次分布，布局严谨。前殿面阔三间、进深一间，单檐硬山筒瓦顶，檐下施<span
+                class="highlight-person"
+                >三踩单昂斗拱</span
+              >；中殿为寺内主体建筑，面阔三间、进深二间，高<span
+                class="highlight-number"
+                >6.82米</span
+              >，单檐悬山筒瓦顶[reference:4]；后殿面阔三间、进深二间，高<span
+                class="highlight-number"
+                >7.3米</span
+              >，同样施三踩单昂斗拱[reference:5]。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">明代</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">1000㎡</span> 占地面积
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">省级文保</span> 1993年
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-church"></i>
+                伽蓝七堂式布局原样规模宏大，展现了明代佛教寺院的完整形制[reference:6]。
+              </li>
+              <li>
+                <i class="fas fa-gem"></i>
+                寺院保存有文献中罕见的带纪年迹象的石柱、大木结构，是中原地带晚期木构建筑的重要实例[reference:7]。
+              </li>
+              <li>
+                <i class="fas fa-leaf"></i>
+                根据涉县文物保护档案，《涉县寺庙大观》已对崇庆寺的建筑规模、修葺沿革、历史典故等进行详细记录[reference:8]。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 河北省重点文物保护单位 ·
+              伽蓝七堂经典格局 · 明代嘉靖遗构
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：大佛殿与明代木构 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>大佛雄殿 · 木构珠玑</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              大佛殿为寺内主体建筑，建于<span class="highlight-person"
+                >明成化十七年（1481年）</span
+              >，面阔三间、进深二间，悬山布瓦顶，绿琉璃瓦剪边。大木结构采用七架梁，前后檐柱为小八角石柱，柱头与平身科施<span
+                class="highlight-person"
+                >三踩斗拱</span
+              >，明间平身科加<span class="highlight-number">45度斜昂</span
+              >，形制独特[reference:9]。
+            </p>
+            <p>
+              梁架结构<span class="highlight-person"
+                >保留了早期建筑的显著特征</span
+              >——驼峰、叉手、攀间等构件的巧妙施用，是元、明建筑结构处理手法演变的重要实例。天王殿的柱子使用小八角形石柱，水陆殿门窗为拱券式，这些做法在冀南地区晚期寺庙建筑中极为珍贵[reference:10][reference:11]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-dragon"></i>
+                水陆殿面阔三间、进深三间，悬山布瓦顶，琉璃瓦剪边，门窗全为拱券式，三踩斗拱与木石结合的精美效果一览无余[reference:12]。
+              </li>
+              <li>
+                <i class="fas fa-trowel"></i>
+                天王殿、中殿及后殿均继承明代早期小八角石柱、斗拱三踩单昂等精工细作，是保存完整的晚期官式庙宇构筑范本[reference:13]。
+              </li>
+              <li>
+                <i class="fas fa-crown"></i>
+                建筑用柱全为石质，截面为小八角形，前檐下全部用砖砌筑，在防潮抗腐蚀的同时极大维持了明代寺院原貌[reference:14]。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “天王殿面阔三间，进深一间，硬山布瓦顶，琉璃瓦剪边，用柱全为小八角石柱，柱上施三踩斗拱。”——
+              邯郸市政府文物志
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 明成化七架梁 · 驼峰叉手攀间 ·
+              元明木构演变实证
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《涉县寺庙大观》、邯郸市人民政府官网、涉县人民政府公开档案等。
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

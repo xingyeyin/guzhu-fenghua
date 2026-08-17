@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>拙政园 · 天下园林之母 | 古筑风华</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ========== 媒体网格布局 & 视频模块 (与嘉峪关完全一致) ========== */
+    .main-content {
+      max-width: 1200px;
+      margin: 100px auto 40px;
+      padding: 0 2rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 6px 12px;
+      color: #2d5f54;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      background-color: transparent;
+      border-radius: 30px;
+    }
+    .back-link:hover {
+      transform: translateX(-4px);
+      color: #1f4a41;
+      background-color: rgba(45, 95, 84, 0.1);
+    }
+
+    .detail-title {
+      font-size: 2.4rem;
+      font-family: "Ma Shan Zheng", cursive;
+      border-left: 6px solid #bc7a3a;
+      padding-left: 1.2rem;
+      margin-bottom: 1rem;
+      color: #2c1a0c;
+    }
+
+    /* 图文网格容器 */
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    /* 左侧图片 */
+    .media-left img {
+      width: 100%;
+      height: auto;
+      border-radius: 24px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease;
+      object-fit: cover;
+      aspect-ratio: 16/9;
+    }
+    .media-left img:hover {
+      transform: scale(1.01);
+    }
+
+    /* 右侧视频容器 */
+    .video-wrapper {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+      background-color: #000;
+    }
+    .video-wrapper video {
+      width: 100%;
+      aspect-ratio: 16/9;
+      display: block;
+    }
+
+    /* 收藏按钮（位于视频左上角） */
+    .favorite-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+      border: none;
+      border-radius: 40px;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    .favorite-btn i {
+      font-size: 24px;
+      color: #ff6b6b;
+      transition: transform 0.2s ease;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+    }
+    .favorite-btn:hover {
+      transform: scale(1.05);
+      background: rgba(0, 0, 0, 0.7);
+    }
+    .favorite-btn:hover i {
+      transform: scale(1.1);
+    }
+    .favorite-btn.favorited i {
+      color: #ff4757;
+      text-shadow: 0 0 6px rgba(255, 71, 87, 0.4);
+    }
+
+    /* 声音提示 */
+    .sound-hint {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #b87c4f;
+      cursor: pointer;
+      background: rgba(255, 245, 235, 0.8);
+      display: inline-block;
+      width: auto;
+      padding: 4px 12px;
+      border-radius: 30px;
+      transition: opacity 0.3s;
+    }
+
+    /* 卡片样式 (与原拙政园内容完全一致) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      margin-top: 20px;
+    }
+    .heritage-card {
+      background: rgba(255, 255, 245, 0.4);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+      transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .heritage-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 245, 0.68);
+      box-shadow: 0 24px 36px rgba(0, 0, 0, 0.12);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      border-bottom: 2px dashed #dbbf94;
+      padding-bottom: 12px;
+    }
+    .card-header i {
+      color: #b87c4f;
+      font-size: 26px;
+    }
+    .card-header h3 {
+      font-size: 1.6rem;
+      font-family: "Ma Shan Zheng", cursive;
+      color: #2c1a0c;
+      margin: 0;
+    }
+    .card-body p {
+      margin-bottom: 18px;
+      text-align: justify;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: #2c1a0c;
+    }
+    .feature-list {
+      list-style: none;
+      margin: 20px 0;
+    }
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .feature-list li i {
+      color: #b87c4f;
+      margin-top: 4px;
+      width: 22px;
+      text-align: center;
+    }
+    .stat-row {
+      display: flex;
+      gap: 10px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      background: rgba(255, 245, 235, 0.7);
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      color: #5a3a22;
+    }
+    .stat-number {
+      font-weight: 700;
+      color: #b87c4f;
+    }
+    .quote-touch {
+      border-left: 4px solid #b87c4f;
+      padding: 12px 0 12px 20px;
+      margin: 24px 0;
+      font-style: italic;
+      color: #5a3a22;
+      background: rgba(255, 245, 235, 0.3);
+      border-radius: 0 16px 16px 0;
+    }
+    .badge-category {
+      display: inline-block;
+      background: rgba(184, 124, 79, 0.15);
+      color: #8b5a2e;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      margin-top: 16px;
+    }
+    hr.card-divider {
+      border: none;
+      height: 1px;
+      background: #e2cfb0;
+      margin: 20px 0;
+    }
+    .footer {
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.85rem;
+      color: #5a3a22;
+      border-top: 1px solid rgba(210, 180, 140, 0.3);
+      margin-top: 40px;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2c241a;
+      color: #f3deba;
+      padding: 8px 24px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      z-index: 1001;
+      display: none;
+      white-space: nowrap;
+      font-family: "Noto Serif SC", serif;
+    }
+
+    /* 响应式布局 */
+    @media (max-width: 768px) {
+      .main-content {
+        margin-top: 80px;
+        padding: 0 1rem;
+      }
+      .media-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .detail-title {
+        font-size: 1.8rem;
+      }
+      .favorite-btn {
+        width: 40px;
+        height: 40px;
+        top: 12px;
+        left: 12px;
+      }
+      .favorite-btn i {
+        font-size: 22px;
+      }
+      .toast-msg {
+        white-space: normal;
+        font-size: 0.8rem;
+        width: 90%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar transparent">
+    <div class="nav-container">
+      <div class="logo">
+        <a href="index.html" class="calligraphy">古筑风华</a>
+      </div>
+      <nav class="nav-menu" id="navMenu">
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+          <li><a href="guji.html">古籍</a></li>
+          <li><a href="ditu.html">建筑分布</a></li>
+          <li><a href="gerenzhongxin.html"><i class="far fa-user-circle"></i> 个人中心</a></li>
+        </ul>
+      </nav>
+      <div class="menu-toggle" id="mobileToggle">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <a href="yuanyouyuanlin.html" class="back-link">
+      <i class="fas fa-arrow-left"></i> 返回苑囿园林
+    </a>
+    <h1 class="detail-title">拙政园 · 天下园林之母</h1>
+
+    <!-- 媒体网格布局：左侧图片 + 右侧视频（与嘉峪关完全一致） -->
+    <div class="media-grid">
+      <div class="media-left">
+        <img src="images/zhuozhengyuan.jpg" alt="拙政园 · 江南园林典范" 
+             onerror="this.onerror=null; this.src='images/zhuozhengyuan.jpg';" />
+      </div>
+      <div class="media-right">
+        <div class="video-wrapper">
+          <video id="zhuozhengyuanVideo" controls autoplay muted playsinline poster="images/zhuozhengyuan_poster.jpg">
+            <source src="videos/zhuozhengyuan.mp4" type="video/mp4" />
+            您的浏览器不支持 video 标签。
+          </video>
+          <button id="favHeartBtn" class="favorite-btn" title="点击收藏">
+            <i class="far fa-heart"></i>
+          </button>
+        </div>
+        <div id="soundHint" class="sound-hint">
+          <i class="fas fa-volume-mute"></i> 点击此处开启声音
+        </div>
+      </div>
+    </div>
+
+    <!-- 文化卡片内容（与原拙政园内容完全一致，保留所有细节） -->
+    <div class="cards-grid">
+      <div class="heritage-card">
+        <div class="card-header">
+          <i class="fas fa-leaf"></i>
+          <h3>明贤筑园 · 山水间</h3>
+        </div>
+        <div class="card-body">
+          <p><strong>拙政园</strong>，位于江苏省苏州市姑苏区东北街178号，是江南私家园林的典范，与北京颐和园、承德避暑山庄、苏州留园并称“中国四大名园”。拙政园始建于明正德四年（1509年），由御史王献臣弃官回乡后，以大弘寺址拓建为园，取西晋潘岳《闲居赋》“灌园鬻蔬，以供朝夕之膳……此亦拙者之为政也”意，命名“拙政园”。明代画家文徵明曾参与造园设计并绘制《拙政园三十一景图》，使园林兼具诗画意境。拙政园历经明、清、民国多次易主和改建，现存园貌主要为清末及20世纪50年代修复成果。1961年，拙政园被国务院公布为第一批全国重点文物保护单位。1997年，作为苏州古典园林的典型代表，拙政园被联合国教科文组织列入《世界遗产名录》。</p>
+          <p>拙政园占地约78亩（5.2公顷），分为东、中、西三部分，以水为中心，山水萦绕，花木繁茂。中部为精华所在，远香堂、荷风四面亭、香洲、见山楼、小飞虹、枇杷园等景点错落有致。远香堂是中部主体建筑，四面通透，夏日荷风送香。小飞虹为苏州园林中唯一的廊桥，朱红色桥栏倒映水中，如彩虹飞跨。园中借景北寺塔，将一公里外的古塔纳入园景，为园林借景手法的典范。园内植有荷花、玉兰、紫藤、竹、梅等，四时景色各异。</p>
+          <div class="stat-row">
+            <div class="stat-item"><span class="stat-number">1509年</span> 始建</div>
+            <div class="stat-item"><span class="stat-number">5.2公顷</span> 面积</div>
+            <div class="stat-item"><span class="stat-number">世界遗产</span> 1997年</div>
+          </div>
+          <ul class="feature-list">
+            <li><i class="fas fa-water"></i> 拙政园水面约占全园面积的五分之三，建筑多临水而建。</li>
+            <li><i class="fas fa-archway"></i> 小飞虹为江南园林唯一廊桥，三跨石梁，上覆廊屋。</li>
+            <li><i class="fas fa-mountain"></i> 见山楼取自陶渊明“采菊东篱下，悠然见南山”，可远眺园外山景。</li>
+          </ul>
+          <div class="quote-touch">
+            “拙政园者，余所为也。性拙，故以拙自名。” —— 王献臣
+          </div>
+          <div class="badge-category">
+            <i class="fas fa-tag"></i> 全国重点文物保护单位 · 世界文化遗产 · 国家5A级景区
+          </div>
+        </div>
+      </div>
+      <div class="heritage-card">
+        <div class="card-header">
+          <i class="fas fa-church"></i>
+          <h3>园中园 · 画中画</h3>
+        </div>
+        <div class="card-body">
+          <p>拙政园西部补园（又称“园中园”）以鸳鸯厅、留听阁、浮翠阁、倒影楼等为主，布局紧凑。东部归园田居以土坡、草地、松岗、平桥为主，旷朗疏明。园内常年举办花展，春季杜鹃、夏季荷花、秋季菊花、冬季水仙，各具特色。园林中设有园林博物馆（苏州园林博物馆），展示园林历史、造园艺术、园居生活。游客可租借语音导览，或参加清晨“游园惊梦”昆曲实景演出，沉浸式体验园居文化。</p>
+          <p>拙政园的保护始终坚持“修旧如旧”原则，近年对古建筑进行了精细化修缮，并安装沉降、湿度监测系统。景区实行预约限流，维护游览舒适度。每年世界遗产日，拙政园免费向公众开放，并举办“园林写生”“园林拍花”“非遗体验”等公益活动。拙政园也是影视热门取景地，《红楼梦》《新白娘子传奇》《如懿传》等均曾在此拍摄。</p>
+          <ul class="feature-list">
+            <li><i class="fas fa-tree"></i> 拙政园内紫藤为明代文徵明手植，树龄逾400年。</li>
+            <li><i class="fas fa-crown"></i> 沈周、文徵明、唐寅、仇英等吴门画家常聚园中，留下画作与诗篇。</li>
+            <li><i class="fas fa-map-marked-alt"></i> 园区紧邻苏州博物馆、平江路、狮子林，构成古城东北街文旅核心区。</li>
+          </ul>
+          <hr class="card-divider" />
+          <p>2023年“拙政园”数字化保护项目上线，游客可通过小程序VR全景游园、识别植物花卉。园内咖啡店推出“拙政园特调”，文创店售卖文徵明画作书签、荷香香囊。拙政园已成为来苏游客“必到之处”，年接待量超过500万人次。这座活着的古典园林，持续讲述着江南文人的旷达与雅致。</p>
+          <div class="badge-category">
+            <i class="fas fa-university"></i> 江苏省爱国主义教育基地 · 中国园林艺术研究中心 · 苏州城市文化金名片
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px; font-size: 0.85rem; color: #6b4c2c; text-align: right; border-top: 1px solid #eeddcc; padding-top: 20px;">
+      <i class="fas fa-scroll"></i> 参考资料：《长物志》《拙政园志》《苏州园林》《中国古典园林史》
+    </div>
+  </div>
+
+  <div class="footer">
+    © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+  </div>
+  <div id="toastMsg" class="toast-msg"></div>
+
+  <script>
+    // ======================= 认证与收藏模块（与嘉峪关/个人中心完全兼容） =======================
+    const USERS_KEY = "gujian_users";
+    const CURRENT_USER_KEY = "gujian_current_user";
+    const FAV_PREFIX = "gujian_fav_";
+
+    function showToast(msg) {
+      const toast = document.getElementById("toastMsg");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.style.display = "block";
+      setTimeout(() => {
+        toast.style.display = "none";
+      }, 2200);
+    }
+
+    function getCurrentUser() {
+      const s = localStorage.getItem(CURRENT_USER_KEY);
+      return s ? JSON.parse(s) : null;
+    }
+
+    function getFavorites(userId) {
+      if (!userId) return [];
+      const key = FAV_PREFIX + userId;
+      const stored = localStorage.getItem(key);
+      return stored ? JSON.parse(stored) : [];
+    }
+
+    function addFavorite(userId, item) {
+      if (!userId) return false;
+      const list = getFavorites(userId);
+      if (list.some(i => i.id === item.id)) return false;
+      list.push({
+        id: item.id,
+        name: item.name,
+        type: item.type || "苑囿园林",
+        date: new Date().toLocaleString(),
+      });
+      localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(list));
+      return true;
+    }
+
+    function removeFavorite(userId, id) {
+      if (!userId) return false;
+      let list = getFavorites(userId);
+      const newList = list.filter(i => i.id !== id);
+      if (newList.length === list.length) return false;
+      localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(newList));
+      return true;
+    }
+
+    function isFavorited(userId, id) {
+      return getFavorites(userId).some(i => i.id === id);
+    }
+
+    const building = { id: "zhuozhengyuan", name: "拙政园", type: "苑囿园林" };
+    const favBtn = document.getElementById("favHeartBtn");
+    const heartIcon = favBtn?.querySelector("i");
+
+    function updateFavUI() {
+      if (!favBtn || !heartIcon) return;
+      const user = getCurrentUser();
+      if (user && isFavorited(user.id, building.id)) {
+        heartIcon.classList.remove("far");
+        heartIcon.classList.add("fas");
+        favBtn.classList.add("favorited");
+      } else {
+        heartIcon.classList.remove("fas");
+        heartIcon.classList.add("far");
+        favBtn.classList.remove("favorited");
+      }
+    }
+
+    function toggleFav(e) {
+      e.stopPropagation();
+      const user = getCurrentUser();
+      if (!user) {
+        if (confirm("您尚未登录，请先登录个人中心后再收藏。\n点击“确定”前往登录页面。")) {
+          window.location.href = "gerenzhongxin.html";
+        }
+        return;
+      }
+      if (isFavorited(user.id, building.id)) {
+        if (removeFavorite(user.id, building.id)) {
+          showToast("已取消收藏");
+          updateFavUI();
+          if (favBtn) {
+            favBtn.style.transform = "scale(0.95)";
+            setTimeout(() => { if (favBtn) favBtn.style.transform = ""; }, 150);
+          }
+        } else {
+          showToast("取消收藏失败");
+        }
+      } else {
+        if (addFavorite(user.id, building)) {
+          showToast("收藏成功！可在个人中心查看");
+          updateFavUI();
+          if (favBtn) {
+            favBtn.style.transform = "scale(1.1)";
+            setTimeout(() => { if (favBtn) favBtn.style.transform = ""; }, 150);
+          }
+        } else {
+          showToast("收藏失败");
+        }
+      }
+    }
+
+    if (favBtn) {
+      favBtn.addEventListener("click", toggleFav);
+      updateFavUI();
+      window.addEventListener("storage", (e) => {
+        if (e.key === CURRENT_USER_KEY || e.key?.startsWith(FAV_PREFIX)) {
+          updateFavUI();
+        }
+      });
+    }
+
+    // ======================= 视频声音解锁逻辑（与嘉峪关完全一致） =======================
+    (function() {
+      const video = document.getElementById("zhuozhengyuanVideo");
+      const hint = document.getElementById("soundHint");
+      if (video && hint) {
+        let soundUnlocked = false;
+        // 手动点击提示开启声音
+        hint.addEventListener("click", () => {
+          if (video.muted) {
+            video.muted = false;
+            soundUnlocked = true;
+            hint.innerHTML = '<i class="fas fa-volume-up"></i> 声音已开启';
+            setTimeout(() => {
+              hint.style.opacity = "0.5";
+            }, 2000);
+          }
+        });
+        // 额外全局点击解锁（保证首次交互自动有声）
+        const unlockAudio = () => {
+          if (!soundUnlocked && video.muted) {
+            video.muted = false;
+            soundUnlocked = true;
+            hint.innerHTML = '<i class="fas fa-volume-up"></i> 声音已开启';
+            setTimeout(() => {
+              hint.style.opacity = "0.5";
+            }, 2000);
+            document.removeEventListener("click", unlockAudio);
+          }
+        };
+        document.addEventListener("click", unlockAudio);
+      }
+    })();
+
+    // ======================= 移动端导航菜单交互（与嘉峪关及全局保持一致） =======================
+    (function () {
+      const toggleBtn = document.getElementById("mobileToggle");
+      const navMenu = document.getElementById("navMenu");
+      if (toggleBtn && navMenu) {
+        toggleBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          navMenu.classList.toggle("active");
+          const icon = toggleBtn.querySelector("i");
+          if (icon) {
+            icon.classList.toggle("fa-bars");
+            icon.classList.toggle("fa-times");
+          }
+        });
+        const links = navMenu.querySelectorAll("a");
+        links.forEach((link) => {
+          link.addEventListener("click", () => {
+            if (window.innerWidth <= 768 && navMenu.classList.contains("active")) {
+              navMenu.classList.remove("active");
+              const icon = toggleBtn?.querySelector("i");
+              if (icon) {
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+              }
+            }
+          });
+        });
+        window.addEventListener("resize", function () {
+          if (window.innerWidth > 768 && navMenu.classList.contains("active")) {
+            navMenu.classList.remove("active");
+            const icon = toggleBtn?.querySelector("i");
+            if (icon) {
+              icon.classList.remove("fa-times");
+              icon.classList.add("fa-bars");
+            }
+          }
+        });
+      }
+    })();
+
+    // 图片后备容错处理
+    const mainImg = document.querySelector('.media-left img');
+    if (mainImg && mainImg.complete && mainImg.naturalWidth === 0) {
+      mainImg.onerror = function() {
+        if (!this.dataset.fallback) {
+          this.dataset.fallback = 'true';
+          this.src = 'images/zhuozhengyuan.jpg';
+        }
+      };
+    }
+  </script>
+
+  <!-- 
+    =========================  视频文件命名及放置说明（与嘉峪关规范一致） =========================
+    1. 视频文件路径：   videos/zhuozhengyuan.mp4          （请准备拙政园的相关视频，H.264编码，16:9）
+    2. 视频封面图路径： images/zhuozhengyuan_poster.jpg   （用于视频未播放时的预览图，推荐1280x720）
+    3. 左侧主图沿用：   images/zhuozhengyuan.jpg          （静态建筑图片，保持不变）
+    
+    若暂时没有视频文件，浏览器会在video区域显示“不支持或无法加载”，但仍会保留控件区域，布局完整。
+    声音交互逻辑：默认自动静音播放，用户点击“开启声音”按钮或任意点击页面后自动开启有声播放。
+  -->
+</body>
+</html>

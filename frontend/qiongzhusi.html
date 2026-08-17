@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>筇竹寺墓塔群 · 禅宗入滇第一古刹 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">筇竹寺墓塔群 · 禅宗入滇第一古刹</h1>
+      <img
+        src="images/qiongzhusi.jpg"
+        alt="云南昆明筇竹寺墓塔群"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：墓塔群概述与历史沿革 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-tower-cell"></i>
+            <h3>高僧灵塔 · 秘藏山林</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              筇竹寺位于云南省昆明市西北郊玉案山上，距城区12公里，是中国佛教禅宗传入云南的第一寺，也是汉族地区全国重点寺院[reference:0]。寺内有20座从元代至民国时期的僧侣墓塔，散落分布在寺院西面山坡上，是云南现存数量最多、跨越朝代最长的僧人墓塔群之一[reference:1]。
+            </p>
+            <p>
+              筇竹寺始建于唐宋年间，元初高僧雄辩法师在此开坛讲经，声誉渐隆。据寺内《雄辩法师大寂塔铭》载，雄辩法师（1228—1301年）是筇竹寺的创建人[reference:2]。明永乐十七年（1419年），筇竹寺毁于大火，永乐二十年至宣德三年（1422—1428年）重建，以后又经清康熙、乾隆、光绪年间多次修葺[reference:3]。2001年6月25日，筇竹寺被国务院列为第五批全国重点文物保护单位[reference:4]。墓塔群于2019年并入全国重点文物保护单位，标志着其文物价值得到国家最高级别的认可。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">20</span> 余座墓塔
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">元至民国</span> 跨越六百年
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">2001</span> 年全国重点文保
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-church"></i>
+                墓塔形制包括喇嘛塔、密檐式塔、亭阁式塔等多种类型，反映了云南元明清时期汉藏佛教相互交融的历史图景。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                墓塔群掩映在古木参天的山林之中，与筇竹寺殿堂建筑群共同构成完整的佛教文化遗产景观。
+              </li>
+              <li>
+                <i class="fas fa-water"></i>
+                2020年，检察机关对墓塔文物保护进行调查，元代高僧墓塔曾因年久失修出现险情，现已编制修缮方案，待国家文物局审批后实施修复[reference:5]。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “寺后山上有雄辩大师之大寂塔。”—— 筇竹寺古迹记载[reference:6]
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 禅宗入滇第一寺 ·
+              跨越六百年高僧灵塔
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：雄辩法师大寂塔与历代高僧墓 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-archway"></i>
+            <h3>雄辩灵塔 · 藏汉交融</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              墓塔群中最具代表性的是元代开山祖师雄辩法师的大寂塔。雄辩法师（1228—1301年），昆明人，法名雄辩，师从国师杨子云，入内地求法二十年，深得释学精髓。还乡后，梁王以其道德学问过人，师事之。雄辩法师在滇省首开讲宗，用少数民族语言讲解《华严经》《维摩诘》等佛教法典。卒于大德五年（1301年），火化后，有五色舍利露现，弟子玄妙、玄坚等起塔于玉案山之阳而葬之[reference:7]。
+            </p>
+            <p>
+              雄辩法师塔为砖砌喇嘛塔式墓，通高3.5米，矩形台基，围5×3米，高0.5米，分档多面须弥座式，4面8角曳棱。上为覆钵状塔身。塔刹基部为砖砌多面须弥座，上置砂石十三天相轮，再上为伞盖宝珠（今已毁）。塔为喇嘛塔中和尚舍利塔，内贮法师遗骨。喇嘛教传入昆明自元代始，彼时最为盛行，雄辩法师塔是昆明地区保存最好的喇嘛塔之一[reference:8]。雄辩法师塔两侧略后方还各建有一座弟子墓[reference:9]。三塔各有碑，犹可读，中塔为雄辩塔，左为玄坚塔，右为明景泰四年（1453年）黄龙庵主无相大师寂塔[reference:10]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-gem"></i>
+                覆钵塔身、须弥座叠加喇嘛塔形制，在云南元代佛教造塔中实属珍稀，是元代佛教政策下的“入滇融合”活态样本。
+              </li>
+              <li>
+                <i class="fas fa-scroll"></i>
+                寺内藏有雄辩法师塔铭、元代蒙汉文圣旨碑等珍贵碑刻，是研究元代云南佛教和民族关系的珍贵实物资料。
+              </li>
+              <li>
+                <i class="fas fa-dove"></i>
+                近代名僧戒尘法师曾重修筇竹寺，《徐霞客游记》亦记载了明代地理学家徐霞客到此探访的见闻[reference:11]。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 雄辩法师大寂塔 · 元代喇嘛塔 ·
+              昆明地区保存最完好
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：五华区人民检察院档案、《徐霞客游记》、云南省佛教协会、昆明市文物保护档案等。
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

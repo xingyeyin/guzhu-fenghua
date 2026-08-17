@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>流杯亭 · 曲水流觞｜中国园林特有建筑 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">流杯亭 · 曲水流觞</h1>
+      <img
+        src="images/liubeiting.jpg"
+        alt="流杯亭（曲水流觞）"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：起源与演变 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-history"></i>
+            <h3>祓禊之源 · 兰亭风雅</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">流杯亭</span>，亦称<span
+                class="highlight-person"
+                >流觞亭</span
+              >，是中国园林所特有的一种娱乐性建筑，也是一种特殊形式的凉亭[reference:0]。其核心功能是进行“<span
+                class="highlight-person"
+                >曲水流觞</span
+              >”活动，即在亭内石面上凿刻弯曲回绕的水槽，文人雅士围坐于水槽边，将盛酒的酒杯置于渠中任其漂流，酒杯停驻在谁的面前，谁便需即兴赋诗一首，如吟不出诗句，则罚酒一杯[reference:1]。
+            </p>
+            <p>
+              这一习俗可追溯至上古<span class="highlight-person">上巳节</span
+              >的“<span class="highlight-person">祓禊</span
+              >”传统。古人于每年农历三月上已日（三月三）临水沐浴，以祛灾祈福。后与春游结合，发展出临流赋诗、饮酒赏景的风雅之乐[reference:2]。魏晋时期，礼仪与娱乐并重，地点也从自然溪水逐渐转向人工水渠。南宋画家马远、李嵩等创作《赤壁图》题材，生动描绘文人雅集场景，亦可视为“曲水流觞”雅集意趣的延伸。西晋已有石渠曲水流觞的记载，而关于流杯亭建筑形式的最早明确记载，则见于三国曹魏时期——魏明帝曹叡在洛阳天渊池南侧“设流杯石渠”，引水流觞，欢宴群臣，被视为中国历史上最早的流杯亭雏形[reference:3]。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">周代</span> 祓禊习俗
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">东晋</span> 兰亭雅集
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">清代</span> 皇家专用
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-scroll"></i>
+                东晋永和九年（公元353年）三月初三，王羲之、谢安等四十一位名士会于会稽山阴的兰亭举行修禊雅集，临流赋诗，结集成册，由王羲之作序——《兰亭集序》被誉为“天下第一行书”，此后“曲水流觞”成为了中国文人雅士的千古风雅与文化典范[reference:4]。
+              </li>
+              <li>
+                <i class="fas fa-book-open"></i> 至北宋，官订的建筑典籍《<span
+                  class="highlight-person"
+                  >营造法式</span
+                >》对流杯渠的样式进行了规范化，书中附有“国字流杯渠”和“风字流杯渠”的标准图样，标志着这种建筑形式已趋于成熟[reference:5]。
+              </li>
+              <li>
+                <i class="fas fa-globe-asia"></i>
+                明清时期流杯亭的使用呈现出鲜明的等级色彩，在清代很大程度上成为皇家专用的建筑形式。这种建筑形式于宋代传入朝鲜，后又传至日本，在东亚文化圈都有所传播[reference:6][reference:7]。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “永和九年，岁在癸丑，暮春之初，会于会稽山阴之兰亭，修禊事也。群贤毕至，少长咸集。”——
+              东晋·王羲之《兰亭集序》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 中国特有建筑形式 · 文人雅集巅峰 ·
+              《营造法式》有载
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：建筑特征 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>凿石为渠 · 九曲流觞</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              流杯亭的核心是<span class="highlight-person">流杯渠</span
+              >，亦称“九曲流觞渠”——在亭内地面石板上凿刻出蜿蜒曲折的水槽，用于曲水流觞活动。北宋《营造法式》中记载了“国字流杯渠”和“风字流杯渠”的标准样式，将流杯渠的形制与建造方法规范化[reference:8][reference:9]。
+            </p>
+            <p>
+              北京地区曾拥有至少七座流杯亭，分布于皇家园林与王府寺庙之中，包括故宫的<span
+                class="highlight-person"
+                >禊赏亭</span
+              >、中南海的<span class="highlight-person">流水音亭</span
+              >、圆明园的坐石临流亭和寄情咸畅亭、恭王府的<span
+                class="highlight-person"
+                >沁秋亭</span
+              >以及潭柘寺的猗玕亭等[reference:10][reference:11]。同治年间建筑史家陶湘刊印《李明仲营造法式》，沿用“国字流觞”等宋代图式。圆明园流杯亭遗址的大理石基座，1860年遭毁后几经散落，1981年运回圆明园，今展陈于西洋楼远瀛观遗址东侧[reference:12]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-gem"></i>
+                <strong>石刻水槽</strong
+                >——渠道宽度与深度均精心设计，水流经石门入渠，蜿蜒曲折，既能带动酒杯缓行，又不会冲洒酒液。
+              </li>
+              <li>
+                <i class="fas fa-dragon"></i>
+                <strong>曲水之形</strong
+                >——渠道常凿刻成“风”字或“国”字形，屈曲回环，总长达数丈至数十丈不等，如故宫禊赏亭流杯渠全长27米，号称“九曲十八弯”[reference:13]。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                <strong>园林点缀</strong
+                >——流杯亭通常置于假山与碧水之间，周围点缀奇石与竹木，营造“茂林修竹”的自然雅趣，亭内设石桌石凳供人休憩。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 九曲流觞渠 · 风字国字造型 ·
+              北京七亭现仅存四
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片三：北京四大流杯亭 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-crown"></i>
+            <h3>京华名亭 · 宫廷胜迹</h3>
+          </div>
+          <div class="card-body bisheng">
+            <p>
+              北京地区现存最富盛名的流杯亭共有四座，其中潭柘寺流杯亭因位于千年古刹之中且向公众常年开放，延续了百余年的“御亭流杯”雅趣[reference:14]。
+            </p>
+            <ul class="feature-list bisheng">
+              <li>
+                <i class="fas fa-dragon"></i>
+                <strong>潭柘寺猗玕亭</strong
+                >——位于门头沟潭柘寺行宫院内，为乾隆皇帝赐名。亭内汉白玉石铺地，上刻蜿蜒水槽，从南向北看形似龙头，从北向南看则似虎头，暗含“龙虎把门”之意，泉水从亭东北角石雕龙口吐出[reference:15]。民国旅行家田树藩诗赞：“猗玕亭畔景殊出，修竹风清送晚秋。隔院钟声传耳底，石间泉水入亭留。”[reference:16]
+              </li>
+              <li>
+                <i class="fas fa-church"></i>
+                <strong>故宫禊赏亭</strong
+                >——位于宁寿宫花园（乾隆花园），建于乾隆三十七年至四十一年。亭名“禊赏”暗合兰亭修禊之典故，内外装修均饰竹纹，以追仿“茂林修竹”之环境[reference:17]。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                <strong>恭王府沁秋亭</strong
+                >——位于什刹海南岸的恭王府花园内，为恭亲王奕訢所建。流杯渠呈“水”“寿”字形，寓意深远，是王府私家流杯亭的珍品[reference:18][reference:19]。
+              </li>
+              <li>
+                <i class="fas fa-water"></i>
+                <strong>中南海流水音亭</strong
+                >——为北京现存年代最古老的流杯亭，建于明代。亭后假山上有人造瀑布流泉，引水入亭九曲回转后排入湖中，上悬乾隆帝手书“流水音”匾额[reference:20]。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-id-card"></i> 皇家园林砖雕精粹 · 清代帝王驻跸 ·
+              石槽图案奇巧
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片四：兼收并蓄——全国流杯亭与流杯池 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-mountain-city"></i>
+            <h3>兼收并蓄 · 胜迹遗珍</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              流杯亭与流杯池南北兼存，宜宾、绍兴等地依托溪山自然之势，将流杯之俗推向了新高峰[reference:21]。
+            </p>
+            <ul class="feature-list bisheng">
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                <strong>宜宾流杯池</strong
+                >——位于四川宜宾流杯池公园，北宋元符元年（1098年）由大诗人、大书法家黄庭坚仿《兰亭集序》意境修建，距今900余年。池周摩岩石壁上留下黄庭坚、杨升庵等历代名人雅士书法石刻100余通，现为全国重点文物保护单位[reference:22][reference:23]。
+              </li>
+              <li>
+                <i class="fas fa-dove"></i>
+                <strong>连州流杯亭</strong
+                >——位于广东连州燕喜山，始建于北宋元祐六年，初称“勿幕亭”，历宋元明清屡建屡葺，为连州依井泉而形成的水文化知名景观[reference:24]。
+              </li>
+              <li>
+                <i class="fas fa-archway"></i>
+                <strong>晋祠流杯亭</strong
+                >——太原晋祠公园东大门广场南侧设流杯亭，与北侧醉翁轩对称而立，楹联选取欧阳修《晋祠》诗句，南北二亭遥相呼应[reference:25]。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              近年流杯池公园已纳入历史文化遗产司法保护基地；各地古流杯亭及流杯池在文人雅集与当代文保双重布道下，继续传承着曲水流觞的绵长文脉[reference:26]。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 黄庭坚谪居题咏 · 连州溪泉栈渠 ·
+              宜宾“流杯池及石刻题记”
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《营造法式》、北京文博机构、宜宾流杯池公园、恭王府博物馆、永陵博物馆及中山公园社稷坛史料
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

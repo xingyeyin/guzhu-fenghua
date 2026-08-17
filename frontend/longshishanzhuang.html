@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>屏山龙氏山庄 · 川南徽派古堡典范 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">屏山龙氏山庄 · 川南徽派古堡典范</h1>
+      <img
+        src="images/longshishanzhuang.jpg"
+        alt="四川屏山龙氏山庄"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：历史沿革 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-history"></i>
+            <h3>百年龙氏 · 客家迁徙</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">龙氏山庄</span
+              >位于四川省宜宾市屏山县大乘镇岩门村，小地名“骑龙埂”，横卧金沙江和岷江流域三角地带，是清代晚期川南官宦大族家庭堡寨式民居的典型代表。<span
+                class="highlight-person"
+              ></span
+              >据2000年重修的《龙氏宗谱》记载，龙氏祖先于清乾隆初期从广东嘉应州（今梅州市）长乐县龙村乡迁至荣昌县，后一支继续西迁至屏山县岩门村木槐溪定居。<span
+                class="highlight-person"
+              ></span
+              >清嘉庆年间，龙家六十五世后裔<span class="highlight-person"
+                >龙德华</span
+              >诰封中宪大夫，清道光年间（1817—1824年）受封资政大夫，开始出资在骑龙埂上修建庄园。<span
+                class="highlight-person"
+              ></span
+              >其后，次子<span class="highlight-person">龙瑞图</span
+              >受封中宪大夫，于清咸丰年间重修，清同治庚午年（1870年）荣归故里后再次大规模扩建翻修，最终形成了这一座金碧辉煌、雕梁画栋的豪华庄园。<span
+                class="highlight-person"
+              ></span>
+            </p>
+            <p>
+              龙氏山庄始建于清同治二年（1863年），建成于清光绪初年，距今已有160余年历史。<span
+                class="highlight-person"
+              ></span
+              >1950年后，山庄曾作为岩门乡政府使用；20世纪60年代，部分戏楼和碉堡被毁。<span
+                class="highlight-person"
+              ></span
+              >如今，山庄虽人去楼空，但依然在川南深山守护着百年的故事。<span
+                class="highlight-person"
+              ></span
+              >2019年10月，龙氏山庄被国务院公布为<span class="highlight-person"
+                >第八批全国重点文物保护单位</span
+              >，编号8-0433-1-236。<span class="highlight-person"></span>
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">1817—1824</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">5000㎡</span> 占地面积
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">全国重点文保</span> 第八批
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                2019年10月，龙氏山庄被国务院公布为<span class="highlight-person"
+                  >第八批全国重点文物保护单位</span
+                >，编号8-0433-1-236，与全国762处新国保一同入列，屏山县国保单位增至2处。<span
+                  class="highlight-person"
+                ></span>
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                山庄坐西向东，依麒麟山峦层层上升，视野开阔，群山环抱，梯田簇拥，气度不凡，选址深合中国传统风水理念。
+              </li>
+              <li>
+                <i class="fas fa-scroll"></i>
+                2018年至2019年，国家文物局启动第八批国保申报遴选，全国共提交3123个项目，经99名专家评议、71名专家实地复核后，龙氏山庄成功入列。<span
+                  class="highlight-person"
+                ></span>
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “龙氏山庄规模宏大，建筑精美，生活防御功能齐全，是晚清社会动乱时期官宦大族家庭的典型建筑。”——
+              屏山县文管所
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 川南客家堡寨 ·
+              第八批国保
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：建筑格局 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-fort-awesome"></i>
+            <h3>品字格局 · 阶梯城堡</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              龙氏山庄占地面积约<span class="highlight-number">5000平方米</span
+              >，建筑面积约<span class="highlight-number">3750平方米</span
+              >，呈<span class="highlight-person">品字形结构</span
+              >，由六个四合院组成，依山势而建呈阶梯式分布，地面落差近8米，共有房舍53间。<span
+                class="highlight-person"
+              ></span
+              >整体坐西向东，前低后高，由外部的寨墙和内部庭院共同构成。寨墙以条石为基础，形成一个超过2米的高台，长约200米，上有夯土垛墙，垛墙上开设枪眼，居高临下，一览无余。<span
+                class="highlight-person"
+              ></span
+              >初建时，寨墙上架木构房架可避风雨，坚如城垣，将整座宅院环抱其中。<span
+                class="highlight-person"
+              ></span>
+            </p>
+            <p>
+              山庄大门高耸雄壮，为品字型连门墙，两侧各有一幅一人多高的深浮雕石刻图，并刻有石联一副：“业绍箕裘祥凝凤阁，王言纶綍恩满龙门”，横额“恩承北阙”。<span
+                class="highlight-person"
+              ></span
+              >穿过寨门，正面为建筑主体的八字朝门，两侧厢房的封火墙为典型的岭南<span
+                class="highlight-person"
+                >“猫拱背”</span
+              >风格，而后院封火墙平直高耸，为典型的徽派<span
+                class="highlight-person"
+                >马头墙</span
+              >造型，将岭南民居与徽派特征巧妙融合于一体。<span
+                class="highlight-person"
+              ></span
+              >山庄后方左右两侧原建有碉楼各一，高度超过10米，拱卫西东，现存一座，与村寨寨墙共同形成了严密的防御体系。<span
+                class="highlight-person"
+              ></span>
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-shield-alt"></i>
+                寨门墙厚六尺，门为两重，门联彰显官宦家族威仪；风水传说因“主人姓龙”，三进院落刻意不在一线中轴，取“龙走蛇形”以合地利。<span
+                  class="highlight-person"
+                ></span>
+              </li>
+              <li>
+                <i class="fas fa-tower-cell"></i>
+                现存一座碉楼高达十余米，四角设观察射击孔，是晚清川南匪患年代官宦家族武装自卫的直接见证。
+              </li>
+              <li>
+                <i class="fas fa-water"></i>
+                庄园前院底楼原为家丁住房和杂屋间，楼上为私塾，龙家子孙和当地孩童在此读书习字，全部费用由龙家承担。<span
+                  class="highlight-person"
+                ></span>
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 品字形四合院 · 岭南徽派融合 ·
+              阶梯式城堡堡垒
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片三：雕刻艺术 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-palette"></i>
+            <h3>精美三雕 · 渔樵耕读</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              龙氏山庄的木雕、石雕、砖雕“三雕”技艺精湛，堪称清代川南民间雕刻艺术宝库。<span
+                class="highlight-person"
+              ></span
+              >山庄前院墙壁上镶嵌着两块大型精致浮雕，每壁十二幅，系清代早期<span
+                class="highlight-person"
+                >“二十四孝”</span
+              >石刻深浮雕，刀工娴熟，雕刻精致，历经百余年依然图案分明，为山庄石刻艺术的扛鼎之作。<span
+                class="highlight-person"
+              ></span
+              >大门两侧各有一幅一人多高的深浮雕石刻图，图中刻画山水、房舍、楼阁、人物，以<span
+                class="highlight-person"
+                >“渔樵耕读”</span
+              >为主题，生动展现了龙氏家族对农耕与诗礼传家的理想追求，人物须眉毕现，构图繁而不乱。<span
+                class="highlight-person"
+              ></span>
+            </p>
+            <p>
+              厅房门窗均镂空雕花，刻有千姿百态、栩栩如生的<span
+                class="highlight-person"
+                >“八仙过海”</span
+              >等图案，线条流畅，造型生动。窗格、门扇的木雕题材涵盖花鸟瑞兽、戏曲故事，细节处见巧思。<span
+                class="highlight-person"
+              ></span
+              >后院中堂供奉佛龛的九节石香炉，造型别致，上面镂空雕刻有龙、狮、人物、莲花等图案，立体生动，工艺精湛，现为山庄珍贵传世文物。<span
+                class="highlight-person"
+              ></span
+              >后院还残存一对半人高的等边六角形石制鱼缸，附有花边底座，每侧均有精雕图案，为清代达官贵人庭院陈设之精品。<span
+                class="highlight-person"
+              ></span>
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-camera-retro"></i>
+                “二十四孝”石刻占据前院两面墙壁，以连环画式布局展现传统孝道文化，是清代道德教化与建筑装饰结合的典范。
+              </li>
+              <li>
+                <i class="fas fa-photo-video"></i>
+                八字朝门两侧一人多高的深浮雕石刻图，构图繁密，雕工精细，是研究晚清川南社会生活与世俗观念的重要图像资料。
+              </li>
+              <li>
+                <i class="fas fa-id-card"></i>
+                厢房窗格、门扇等处木雕保存相对完好，八仙过海等图案线条流畅，人物传神，体现了清代晚期民间木刻的高超水准。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-id-card"></i> 二十四孝浮雕 · 八仙过海木雕 ·
+              九节镂空石香炉 · 石制鱼缸双珍
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片四：文保历程与活化 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>分级保护 · 深山新生</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              龙氏山庄于1982年7月由屏山县人民政府公布为县级重点文物保护单位；2002年5月升格为宜宾市重点文物保护单位；2007年6月晋升四川省文物保护单位；2019年10月正式入选第八批全国重点文物保护单位，保护级别逐级升高，见证了屏山县文化遗产保护工作的持续进步。<span
+                class="highlight-person"
+              ></span>
+            </p>
+            <p>
+              自入选国保以来，屏山县文化广播电视和旅游局先后争取国家文物局专项资金，实施龙氏山庄保护修缮工程。2020年，向国家文物局成功争取两处国家级文物保护单位保护修缮资金，龙氏山庄在其中位列第一。<span
+                class="highlight-person"
+              ></span
+              >修缮严格遵循<span class="highlight-person">“不改变文物原状”</span
+              >和<span class="highlight-person">“最小干预”</span
+              >原则，针对屋顶漏水、墙体开裂、木构糟朽等问题进行科学治理，恢复风火墙、碉楼及重点雕刻构件的稳定性。<span
+                class="highlight-person"
+              ></span
+              >目前山林间碉楼巍巍，台阶隐入青苔，整座庄园在持续的科学维护下正稳步重现古建气韵。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                龙氏山庄是全国<b>唯一一座川南客家迁徙古堡型民居</b>，是研究客家移民路线、徽派与岭南建筑风格融合的珍贵实例。
+              </li>
+              <li>
+                <i class="fas fa-bus"></i>
+                山庄周边万亩茶园环绕，已纳入“宜宾茶山休闲带”旅游规划，晴天可远眺群山，阴雨则山中云雾缭绕，汉服摄影、古建研学活动近年逐年增多。<span
+                  class="highlight-person"
+                ></span>
+              </li>
+              <li>
+                <i class="fas fa-dove"></i>
+                2023年，屏山县政协组织国省级文物保护单位修复专题视察，龙氏山庄被列为县内古建筑保护教育培训基地，定期举办公众考古、石刻拓印、榫卯修复等乡村体验课程。<span
+                  class="highlight-person"
+                ></span>
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <div class="badge-category">
+              <i class="fas fa-china-railway"></i> 县级—市级—省级—全国重点文保 ·
+              茶山古堡 · 可预约参观
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《屏山县地方志》《龙氏宗谱》、屏山县文物管理所、四川省文物局、第八批全国重点文物保护单位名单、大乘镇岩门村现场调查资料
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

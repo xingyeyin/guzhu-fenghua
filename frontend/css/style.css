@@ -1,0 +1,185 @@
+/* ===== 重置 & 全局 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-image: url("../images/home-bg.jpg");
+  background-size: cover;
+  background-position: center center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  font-family: "Noto Serif SC", "Times New Roman", serif;
+  min-height: 100vh;
+}
+
+/* ===== 透明导航栏（已调整：完全靠左，Logo 更大）===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: transparent;
+  z-index: 1000;
+}
+
+.nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0.6rem 1rem 0.6rem 0.8rem; /* 左侧内边距几乎为0，完全靠左 */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* 行楷毛笔 Logo —— 字体放大至 3.2rem，更醒目 */
+.logo .calligraphy {
+  font-family: "Ma Shan Zheng", "华文行书", "Xingkai SC", cursive;
+  font-size: 3.2rem; /* 原 2.8rem / 2.2rem，现在显著变大 */
+  font-weight: 400;
+  color: #000000;
+  text-decoration: none;
+  letter-spacing: 6px;
+  transition: opacity 0.2s;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
+  display: inline-block;
+  transform: rotate(-0.8deg);
+  white-space: nowrap; /* 防止换行 */
+}
+
+.logo .calligraphy:hover {
+  opacity: 0.85;
+}
+
+/* 导航菜单 */
+.nav-menu ul {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  align-items: center;
+}
+
+.nav-menu li a {
+  font-family: "Noto Serif SC", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #000000;
+  text-decoration: none;
+  padding: 0.5rem 0;
+  transition: all 0.2s ease;
+}
+
+.nav-menu li a i {
+  margin-right: 6px;
+  color: #000000;
+}
+
+.nav-menu li a:hover {
+  opacity: 0.7;
+  border-bottom: 2px solid #000000;
+  padding-bottom: 0.3rem;
+}
+
+.nav-menu li a.active {
+  border-bottom: 2px solid #000000;
+  font-weight: 600;
+}
+
+/* 移动端按钮 */
+.menu-toggle {
+  display: none;
+  font-size: 1.8rem;
+  color: #000000;
+  cursor: pointer;
+}
+
+/* 页面主体内容区（避开导航栏） */
+.page-content {
+  padding-top: 100px;
+  min-height: 100vh;
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: brightness(0.98);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: rgba(255, 255, 245, 0.85);
+  border-radius: 24px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.page-content h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: #2c2418;
+  border-left: 6px solid #b87c4a;
+  padding-left: 1rem;
+}
+
+.page-content p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #2e2a24;
+}
+
+/* 响应式 */
+@media screen and (max-width: 768px) {
+  .nav-container {
+    padding: 0.6rem 1rem 0.6rem 0.8rem; /* 移动端依然靠左 */
+  }
+  .logo .calligraphy {
+    font-size: 2.5rem; /* 手机端适当缩小，依然醒目 */
+    letter-spacing: 4px;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  }
+  .nav-menu.active {
+    max-height: 320px;
+  }
+  .nav-menu ul {
+    flex-direction: column;
+    padding: 1rem 0;
+    gap: 1rem;
+    align-items: center;
+  }
+  .nav-menu li a {
+    color: #000000;
+    font-size: 1.1rem;
+  }
+  .page-content {
+    padding-top: 80px;
+  }
+  .container {
+    padding: 1.2rem;
+    margin: 0 1rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .logo .calligraphy {
+    font-size: 2.2rem;
+    letter-spacing: 3px;
+  }
+  .nav-container {
+    padding: 0.5rem 0.8rem 0.5rem 0.5rem;
+  }
+}

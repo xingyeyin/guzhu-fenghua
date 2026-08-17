@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>登封崇福宫 · 嵩阳道韵 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">登封崇福宫 · 嵩阳道韵</h1>
+      <img
+        src="images/chongfugong.jpg"
+        alt="登封崇福宫"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-yin-yang"></i>
+            <h3>道源嵩山 · 名儒驻跸</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">崇福宫</span
+              >位于河南省登封市太室山南麓，毗邻嵩阳书院，始建于汉武帝元封元年（公元前110年），初名“万岁观”，为汉武帝祭祀嵩山时所建。唐代改名为“太乙观”，宋真宗大中祥符年间（1008–1016年）扩建为皇家道观，赐名“崇福宫”，位列嵩山七十二福地之首。崇福宫不仅是道教重要宫观，更是宋代名儒“提举崇福宫”制度的发源地——朝廷设置“提举嵩山崇福宫”一职，由名臣、大儒以“祠禄官”身份管理宫观，范仲淹、司马光、程颢、程颐、李纲、朱熹等均曾“提举崇福宫”或在此讲学，形成“道儒合一”的独特文化现象。
+            </p>
+            <p>
+              崇福宫原建筑规模宏大，中轴线依次有山门、三清殿、玉皇殿、三官殿，东西配殿祀奉历代名儒，并有藏经楼、斋堂等。金末毁于战火，元代重建，明清多次修葺。现存建筑为清代乾隆年间遗构，主要有玉皇殿、三官殿及东西廊房，殿内存有明代道教壁画《朝元图》残部。宫前古柏森森，据传为唐代道士司马承祯手植，树龄逾1200年。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">汉武帝</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">千年道脉</span> 七十二福地
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">名儒提举</span> 道儒融合
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                宋代“提举崇福宫”定制，使崇福宫成为名臣赋闲、著书立说之所，司马光曾在此编修《资治通鉴》部分章节。
+              </li>
+              <li>
+                <i class="fas fa-dove"></i>
+                范仲淹《嵩山》诗有“崇福宫中寻古柏，太室山下读遗碑”之句，记录其提举崇福宫时期的访古情怀。
+              </li>
+              <li>
+                <i class="fas fa-torah"></i>
+                二程（程颢、程颐）在崇福宫讲学期间，与道教高士论道，其“体用一源，显微无间”哲学受道家启发。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “嵩山崇福宫，天下名祠禄也。自范文正、司马温公、赵清献、吕申公诸贤皆尝领之。”
+              —— 宋·周密《癸辛杂识》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 河南省文物保护单位 ·
+              嵩山“天地之中”历史建筑群扩展项目 · 道儒共融圣地
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-pagelines"></i>
+            <h3>古柏森森 · 洞天福地</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              崇福宫现存玉皇殿为单檐硬山式建筑，面阔三间，殿内梁架保留清代彩绘，内容为“八仙过海”“老子出关”等道教故事。三官殿前立有元代《崇福宫圣旨碑》（八思巴文与汉文合璧）及明代《重修崇福宫碑》，元代碑刻记载了全真教道士张志仙住持崇福宫的史实。宫后有一天然石洞，名曰“紫虚洞”，传为吕洞宾修炼处，洞壁有历代题刻十余处。
+            </p>
+            <p>
+              崇福宫地处嵩山国家森林公园核心区，周边古树名木众多，除唐代古柏外，还有明代银杏、清代槐树等。每年农历三月三，崇福宫举办“嵩山道教文化节”，有道家武术表演、养生讲座、道乐演奏等。2018年，崇福宫与嵩阳书院联合推出“儒道双修”研学课程，体验者可在书院读经、在宫观习太极，感受嵩山“佛儒道三教荟萃”的独特魅力。数字化保护工程已完成对《朝元图》壁画的超高精度扫描，未来将在数字博物馆中再现明代壁画神韵。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-tree"></i>
+                唐代古柏高约18米，胸围4.5米，被誉为“嵩山第一柏”，传说司马承祯每晨于树下练气，树身存有古拙石刻“守一”二字。
+              </li>
+              <li>
+                <i class="fas fa-mountain"></i>
+                紫虚洞前有“登真岩”，传为唐代道士司马承祯撰写《坐忘论》之地，岩面摩崖刻“坐忘”两大字，为明代书法家王铎题。
+              </li>
+              <li>
+                <i class="fas fa-dharmachakra"></i>
+                崇福宫藏有明代《道藏》残本及清代手抄《嵩山崇福宫志》，为研究嵩山道教史提供了珍贵文献。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              2021年，崇福宫启动了“嵩山道教音乐”非遗传承项目，组建道乐团复排古谱，演奏的《步虚韵》《三皈依》已被列入郑州市非物质文化遗产名录。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 嵩山文化地标 ·
+              宋代祠禄制度活化石 · 道教与儒家思想交汇处
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《嵩山志》《登封县志》《崇福宫碑刻考》、登封市文物局档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

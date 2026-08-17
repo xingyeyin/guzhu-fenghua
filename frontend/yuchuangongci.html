@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>自贡玉川公祠 · 川南盐商建筑瑰宝 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">自贡玉川公祠 · 川南盐商建筑瑰宝</h1>
+      <img
+        src="images/yuchuangongci.jpg"
+        alt="自贡玉川公祠"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-landmark"></i>
+            <h3>千年盐都·王三畏堂之首</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              玉川公祠位于四川省自贡市自流井区板仓街道(高新区板仓街)尖山社区，是一座承载“盐都”自贡井盐文化辉煌历史的清代宗祠，始建于<span
+                class="highlight-person"
+                >清同治十二年(1873年)</span
+              >，由自贡地区四大盐业家族之首——<span class="highlight-person"
+                >王三畏堂</span
+              >的发家人<span class="highlight-person">王余照(王朗云)</span
+              >，联合其弟、侄共同修建，为纪念其祖父<span
+                class="highlight-person"
+                >王玉川</span
+              >而定名“玉川公祠”。玉川公祠的所在地板仓坝，相传曾是明朝建文帝避难之时储藏木材、粮食的仓库地域，后为王朗云祖遗地块。[reference:0][reference:1]
+            </p>
+            <p>
+              玉川公祠作为自贡现存不多的盐商生活场地及家族祠堂，见证了第一次<span
+                class="highlight-person"
+                >“川盐济楚”</span
+              >(太平天国运动时期)以来，自贡盐业经济发展变化及盐商的兴衰史。自贡盐产量曾在清咸同时期占全川一半以上、全国五分之一以上，玉川公祠正是那个黄金时代的缩影。2019年10月，玉川公祠被国务院公布为<span
+                class="highlight-person"
+                >第八批全国重点文物保护单位</span
+              >，编号8-0434-3-237。[reference:2][reference:3][reference:4]
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">1873</span> 年始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">6383㎡</span> 占地面积
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">全国重点</span> 文保单位
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                玉川公祠由自贡四大盐商之首王朗云在最风光之时建造，是研究自贡盐业史、盐商家族史与宗祠文化弥足珍贵的实证物。[reference:5]
+              </li>
+              <li>
+                <i class="fas fa-scroll"></i>
+                祠门上楹联“支系下邳于太原，瓜绵瓞衍；世居江阳之自井，玉润金熙”，上追山西太原王氏源流，下叙家族辗转入川、定居自贡的迁徙历程。[reference:6]
+              </li>
+              <li>
+                <i class="fas fa-church"></i>
+                王氏家族自明朝初年“湖广填四川”进入自流井，一直从事田产和盐业经营，形成“金、木、水、火、土”五支，王三畏堂属于木支，玉川公祠即为王氏木支支祠。[reference:7]
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “玉川公祠占地6000多平方米，东西长约110米，南北宽45米，大小房屋60余间，天井48个……即使放到全川，它也是现存宗祠建筑中的上乘之作。”——自贡盐业历史博物馆馆长程龙刚[reference:8]
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 自贡盐商宗祠 ·
+              川盐济楚时代丰碑
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>川南民居 · 承德双璧</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              玉川公祠是川南民居的典型构架，整体呈四合院布局，坐东南朝西北，砖木结构，穿斗式梁架，小青瓦屋面，硬山、悬山式屋顶，四周以山墙、封火墙环绕与衔接。整体建筑由“玉川公祠”和<span
+                class="highlight-person"
+                >“承德堂”</span
+              >两座院落组成，共有大小房屋<span class="highlight-number"
+                >60余间</span
+              >，天井<span class="highlight-number">48个</span
+              >，建构工整、用材考究，是传统川南民居建筑的典范之作。[reference:9][reference:10]
+            </p>
+            <p>
+              祠堂大门高近3米，门楣刻“玉川公祠”，大门厚重，其上原镶金门神至今仍依稀可辨。大门两侧镌刻精美楹联，记录王氏家族源流与迁徙。穿过大门进入敞厅，再经天井和空旷院坝，即为通高<span
+                class="highlight-number"
+                >9米多</span
+              >的祠堂主体建筑。正厅檐廊采用了别具风格的“驼峰轩棚”结构，为川南宗祠中罕见的独特装饰手法。[reference:11][reference:12]
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-tree"></i>
+                承德堂由王朗云的继任者王惠堂建造，正殿5开间，殿前5根檐柱为金丝楠木做就，每根直径1尺有余，虽历百余年，金丝楠木仍隐现华光。[reference:13]
+              </li>
+              <li>
+                <i class="fas fa-palette"></i>
+                柱础上的动物石雕栩栩如生，斗拱、额枋、衬枋上的木雕精美绝伦，仙鹿、花瓶、祥云等遍布梁架与衬枋，雕刻作品蕴含丰富的文化内涵和历史信息。[reference:14]
+              </li>
+              <li>
+                <i class="fas fa-gem"></i>
+                黄浆石精雕细刻的狮、象瑞兽柱础至今没有一点风化迹象，足见当年用材之考究、工艺之精湛。[reference:15]
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “高大的木质檐柱下，用自贡最上等的黄浆石精雕细刻的狮、象瑞兽柱础至今没有一点风化迹象；仙鹿、花瓶、祥云等栩栩如生的木雕密布于梁架、衬枋上，处处体现了王朗云的实力。”——《四川日报》[reference:16]
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 川南民居典型 · 金丝楠木承德堂 ·
+              驼峰轩棚独特结构
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-scroll"></i>
+            <h3>文教启蒙·红色秘境</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              玉川公祠不仅是一座盐商宗祠，更是自贡地区<span
+                class="highlight-person"
+                >第一所新学堂</span
+              >的诞生地。清光绪二十七年（1901年），王氏家族在此开办<span
+                class="highlight-person"
+                >私立树人高等学堂</span
+              >，成为全川最早开办的新式学堂之一，在四川教育史上具有特殊的地位。1951年，书院改为板仓小学，直至2003年学校迁出。[reference:17][reference:18]
+            </p>
+            <p>
+              在20世纪30年代，玉川公祠还曾是<span class="highlight-person"
+                >自流井地区中共地下党的重要活动中心</span
+              >，承载着不可磨灭的红色文化基因。同期，王朗云后人所建的王家大院（子诚公祠）与玉川公祠两相对望，共同见证自贡百年沧桑，是自贡盐业遗产的重要补充。[reference:19][reference:20]
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                清光绪三年（1877年），祠内立“井田碑”，距今已148年。碑文是研究王三畏堂井产分布、分家析产规则的珍贵文献。[reference:21]
+              </li>
+              <li>
+                <i class="fas fa-clock"></i>
+                王氏宗祠一般每年举行四次祭祀，分别在春节、清明节、中元节和冬至，春节和中元节的祭祀形式基本相似，体现了传统的宗族礼仪文化。[reference:22]
+              </li>
+              <li>
+                <i class="fas fa-leaf"></i>
+                祠内曾长期陈列“王三畏堂井田公义碑”，记载王氏家族的井田公益事业，目前此碑已安全移存保护。[reference:23]
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “玉川公祠还是自贡地区的第一所新学堂，也是全川最早开办的新学堂之一，在四川教育史上也有其特殊的地位。同时，在二十世纪三十年代，这里还曾被作为自流井地区中共地下党的活动中心，具有一定的红色文化基因。”[reference:24]
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全川最早新学堂 · 红色地下据点 ·
+              井田碑实证盐史
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-tools"></i>
+            <h3>国保新辉·修缮重光</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              自2019年入选第八批全国重点文物保护单位以来，玉川公祠的保护利用进入全新阶段。四川省人民政府于2025年正式公布了玉川公祠的保护范围：以文物本体占地范围为界，向东外延7米，向南、向西外延9米，向北外延13米。[reference:25]
+            </p>
+            <p>
+              2023年，玉川公祠修缮保护工程被列为自贡市文物建筑修缮保护“三年行动”的重要项目，总投资高达<span
+                class="highlight-number"
+                >2234.66万元</span
+              >，分三期实施。一期工程于2023年10月27日开工，工期14个月，聚焦玉川公祠主祠堂本体，实施揭顶维修、修补破损和裂缝、加固现存瓷片、清除木构表面油灰、挖补墩接等保护措施。一期工程已于2024年11月29日通过竣工验收。[reference:26][reference:27]
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-gavel"></i>
+                修缮严格遵循“修旧如旧、保留历史痕迹、恢复原有风貌”的原则，拆除各个时期无价值的加、改建部分，恢复各建筑群的历史风貌和格局。[reference:28]
+              </li>
+              <li>
+                <i class="fas fa-gallery"></i>
+                全部修缮完成后，高新区将聚焦“展陈、研学、体验”三大定位，将该建筑群打造为自贡盐商历史文化博物馆、自贡盐商历史文化研学基地和自贡盐商历史文化体验基地。[reference:29]
+              </li>
+              <li>
+                <i class="fas fa-crown"></i>
+                玉川公祠项目是目前高新区唯一的国家文物保护修缮工程，采用传统工艺与现代技术相结合的方式，确保修复工程既尊重历史原貌，又满足现代保护需求。[reference:30]
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              2024年12月27日，自贡市委副书记、市长石钢带队实地调研玉川公祠修缮情况，强调要严格按照国家文物保护施工标准开展后续工作，确保工程质量与历史文脉的双重保护。这座承载着“千年盐都”辉煌记忆的清代宗祠，正在精心呵护下焕发出新的时代光彩。[reference:31]
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 八批国保 · 2234万元修缮工程 ·
+              盐商文化博物馆规划
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《自贡市志》《自贡盐业历史》、自贡市地方志办公室、自贡网、四川日报、四川省文物局档案、第八批全国重点文物保护单位名录
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>龙泉澧河石桥 · 明代石桥 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">龙泉澧河石桥</h1>
+      <img
+        src="images/longquanliheshiqiao.jpg"
+        alt="龙泉澧河石桥"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-bridge"></i>
+            <h3>澧水飞虹 · 明代石桥</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              龙泉澧河石桥位于河南省漯河市舞阳县龙泉村东的澧河之上，始建于明万历年间（1573—1620年），为一座三孔石拱桥。桥长约35米，宽约6米，桥面青石铺墁，两侧设望柱栏板。桥墩为分水尖式，尖上雕有石兽。该桥是豫中南地区现存规模最大、保存最完整的明代石拱桥之一，至今仍通行行人。2019年被公布为第八批全国重点文物保护单位。
+            </p>
+            <p>
+              据《舞阳县志》记载，此桥由当地乡绅李朝阳捐资倡建，历时三年而成。桥名“龙泉”因附近有古泉“龙泉”而得名。桥拱采用纵联砌置法，拱石间以铁腰榫固定，结构稳固。桥面中间高两侧低，利于排水。桥栏望柱共36根，柱头雕有莲瓣、石狮等，造型朴拙。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">明·万历</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">3孔</span> 石拱桥
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">35米</span> 全长
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                中孔拱券顶部嵌有石匾，阴刻“龙泉桥”三字，旁镌“万历丁巳年建”题记。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                分水尖上雕刻蚣蝮（避水兽）四只，形象各异，寓意镇水安澜，为明代石雕珍品。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                清《舞阳县志》载：“龙泉桥在县东南三十里，跨澧河，万历经始，至今坚固，商民称便。”
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “澧水潺潺石桥横，四百年来车马行。石兽昂头分水势，犹闻万历凿石声。”
+              —— 现代乡土诗人 张玉林
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 明代石拱桥典范 ·
+              豫南交通史迹
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>石构精工 · 水韵长存</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              龙泉澧河石桥的建筑工艺体现了明代中晚期地方石桥的高超水平。桥基采用木桩与石灰土夯筑，桥上建筑均用青石砌筑，石料采自附近山区。拱券结构合理，受力均匀，历经四百余年洪水冲刷和重车碾压，主体结构安然无恙。桥面两侧栏板雕刻有缠枝莲、宝相花等图案，部分栏板留有明代题诗刻石。
+            </p>
+            <p>
+              2008—2010年，漯河市文物局对石桥进行了全面加固，清理了淤积，修复了断裂的栏板，并在桥两端设置限宽石墩以保护桥体。2018年实施了数字化测绘与监测系统。如今，龙泉澧河石桥虽已退出主要交通干线，但仍是两岸村民往来的便道，夕阳西下时，古桥、流水、人家相映成画。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-puzzle-piece"></i>
+                桥东端立有清代道光年间“重修龙泉桥碑”一通，记载了当时村民集资修补桥面的经过。
+              </li>
+              <li>
+                <i class="fas fa-mountain"></i>
+                桥下澧河段为水源保护地，水质清澈，常有白鹭栖于桥墩，生态与古迹和谐共生。
+              </li>
+              <li>
+                <i class="fas fa-book-open"></i>
+                2021年完成三维激光扫描，建立了高精度模型，供学术研究与线上展示。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              每年端午节，龙泉村村民仍会在桥下举行“祭龙神”仪式，供品投入河中，祈求桥梁永固、风调水顺。古桥不仅承载着历史，更连接着乡土人文。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 明代水利智慧 · 石雕艺术宝库 ·
+              乡村振兴文化地标
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《舞阳县志》《漯河市文物志》《河南古桥》、舞阳县文物管理所、国家文物局第八批国保档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+        const toggleBtn = document.getElementById("mobileToggle"),
+          navMenu = document.getElementById("navMenu");
+        if (toggleBtn && navMenu && !window._menuHooked) {
+          toggleBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            navMenu.classList.toggle("active");
+            const icon = toggleBtn.querySelector("i");
+            if (icon)
+              icon.classList = navMenu.classList.contains("active")
+                ? "fas fa-times"
+                : "fas fa-bars";
+          });
+          window._menuHooked = true;
+        }
+        document.querySelectorAll(".nav-menu a").forEach((link) => {
+          if (link.getAttribute("href") === "ditu.html")
+            link.classList.add("active");
+        });
+      })();
+    </script>
+  </body>
+</html>

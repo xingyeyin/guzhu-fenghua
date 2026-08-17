@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>归化塔 · 唐代密檐古塔 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式（导航栏、基础容器） -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 本页面独有样式，沿袭长椿寺卡片风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，与长椿寺结构完全一致 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">归化塔</h1>
+      <img
+        src="images/guihuata.jpg"
+        alt="归化塔 · 唐代密檐砖塔"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：历史沿革与佛教渊源 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-pray"></i>
+            <h3>归化圣境 · 唐风遗构</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              归化塔位于山东省菏泽市巨野县麒麟镇，始建于唐开元年间（713—741年），为一座方形密檐式砖塔，是唐代佛教盛行时期的典型建筑遗存。塔名“归化”，取“皈依佛法、化导众生”之意，相传为高僧慧云禅师为镇水患而建。塔身原有浮雕佛像及经咒，惜岁月侵蚀多已漫漶。归化塔历经宋、元、明、清多次修缮，现存塔体为宋代重修风貌，但仍保留唐代密檐塔的基本特征。2019年，归化塔被公布为第八批全国重点文物保护单位。
+            </p>
+            <p>
+              归化塔原属归化寺的一部分，寺院早毁，唯塔独立。塔高约28米，平面呈方形，底层边长4.6米，塔身收分明显。塔檐叠涩出挑，共十三层，代表了唐代密檐塔“高耸峻拔”的审美风格。塔内中空，原有木梯可登临，现已毁损。古塔屹立千载，是鲁西南地区现存最古老的砖塔之一。
+            </p>
+
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">唐·开元</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">13层</span> 密檐
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">28米</span> 高度
+              </div>
+            </div>
+
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                塔身底层南面辟券门，门额上原有石匾“归化塔”，为元代至正年间重修时所刻，今已风化但隐约可辨。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                塔身第二层以上各层均设假窗，部分隐出方形倚柱，体现了唐代砖塔模仿木构的典型手法。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                明嘉靖《巨野县志》载：“归化塔在县东南二十五里，唐建，高十三级，为一邑之胜。”可见古时已是地标。
+              </li>
+            </ul>
+
+            <div class="quote-touch">
+              “古塔岿然，若巨灵拄天。每夕阳西下，塔影横斜，与麦浪相映，堪入画图。”
+              —— 清乾隆《曹州府志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 山东现存最早砖塔
+              · 唐代密檐塔典范
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：建筑形制与修缮保护 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>密檐孤例 · 匠心千载</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              归化塔的建筑材料以青砖为主，黄泥与糯米浆勾缝，坚固异常。塔檐叠涩逐层内收，檐间嵌有仿木构的菱角牙子，线条简洁而富有韵律。塔顶原有铁制塔刹，由覆钵、相轮、宝珠组成，清代遭雷击坠落，现存刹座为后世补配。塔身四面均不同程度残损，尤以上部三层风化严重，但整体结构稳定。
+            </p>
+            <p>
+              2002—2005年，山东省文物局拨专款对归化塔进行加固修缮，填补了塔身裂缝，恢复了部分缺失的檐砖，并安装了防雷设施。修缮过程中，在塔底层发现地宫，出土了唐代石函、舍利瓶及开元通宝钱币，现藏于巨野县博物馆。如今，归化塔已成为鲁西南重要的历史文化地标，每年吸引众多访古爱好者前来探访。
+            </p>
+
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-puzzle-piece"></i>
+                塔身第二层东面嵌有一块宋代题记碑，记载了宋元祐七年（1092年）重修归化塔的经过，为研究古塔沿革提供直接证据。
+              </li>
+              <li>
+                <i class="fas fa-mountain"></i>
+                塔周原有古井一口，名“归化泉”，相传水质甘甜，当年寺僧汲水煮茶以供香客，井圈石上绳痕深达寸余。
+              </li>
+              <li>
+                <i class="fas fa-book-open"></i>
+                2020年，归化塔数字化保护项目完成，利用三维激光扫描建立了精细模型，可在线观察每一块砖雕的细节。
+              </li>
+            </ul>
+
+            <hr class="card-divider" />
+            <p>
+              如今，归化塔矗立在沃野之间，与周围的麦田、村庄构成一幅鲁西平原的沧桑画卷。每逢农历四月初八佛诞日，当地信众还会在塔下举行简单的祈福仪式，延续着古塔的宗教记忆。
+            </p>
+
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 唐代营造技艺 · 鲁西南文物地标 ·
+              访古寻幽胜地
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《巨野县志》《曹州府志》《山东古塔研究》、巨野县文物管理所资料、国家文物局第八批国保档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        // 确保返回地图链接正确
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+        // 移动端菜单交互（与main.js协同）
+        const toggleBtn = document.getElementById("mobileToggle");
+        const navMenu = document.getElementById("navMenu");
+        if (toggleBtn && navMenu && !window._menuHooked) {
+          toggleBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            navMenu.classList.toggle("active");
+            const icon = toggleBtn.querySelector("i");
+            if (icon) {
+              if (navMenu.classList.contains("active")) {
+                icon.classList.remove("fa-bars");
+                icon.classList.add("fa-times");
+              } else {
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+              }
+            }
+          });
+          window._menuHooked = true;
+        }
+        // 高亮地图导航
+        document.querySelectorAll(".nav-menu a").forEach((link) => {
+          if (link.getAttribute("href") === "ditu.html")
+            link.classList.add("active");
+        });
+      })();
+    </script>
+  </body>
+</html>

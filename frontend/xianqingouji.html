@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>闲情偶寄 · 古籍典藏 | 古筑风华</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background-image: url("images/home4-bg.jpg") !important;
+      background-size: 100% auto;
+      background-position: top center;
+      background-repeat: no-repeat;
+      background-attachment: scroll;
+      background-color: #2a241e;
+      min-height: 100vh;
+      font-family: "Noto Serif SC", serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.2);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: transparent;
+      z-index: 1000;
+    }
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0.6rem 1rem 0.6rem 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .logo .calligraphy {
+      font-family: "Ma Shan Zheng", "华文行书", cursive;
+      font-size: 3.2rem;
+      font-weight: 400;
+      color: #000000;
+      text-decoration: none;
+      letter-spacing: 6px;
+      transition: opacity 0.2s;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
+      display: inline-block;
+      transform: rotate(-0.8deg);
+      white-space: nowrap;
+    }
+    .logo .calligraphy:hover { opacity: 0.85; }
+    .nav-menu ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-menu li a {
+      font-family: "Noto Serif SC", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #000000;
+      text-decoration: none;
+      padding: 0.5rem 0;
+      transition: all 0.2s ease;
+    }
+    .nav-menu li a i { margin-right: 6px; color: #000000; }
+    .nav-menu li a:hover {
+      opacity: 0.7;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 0.3rem;
+    }
+    .nav-menu li a.active {
+      border-bottom: 2px solid #000000;
+      font-weight: 600;
+    }
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      color: #000000;
+      cursor: pointer;
+    }
+    .detail-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 100px 2rem 4rem;
+      position: relative;
+      z-index: 10;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+      color: #e6cf9e;
+      text-decoration: none;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 6px 16px;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+      transition: 0.2s;
+    }
+    .back-link i { margin-right: 6px; }
+    .back-link:hover {
+      background: rgba(0, 0, 0, 0.6);
+      color: #f3deba;
+      transform: translateX(-4px);
+    }
+    .detail-grid {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+    .portrait-area {
+      flex: 1.2;
+      min-width: 260px;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+    .portrait-img {
+      width: 100%;
+      display: block;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      transition: transform 0.3s;
+    }
+    .portrait-img:hover { transform: scale(1.02); }
+    .info-card {
+      flex: 2;
+      background: rgba(30, 26, 22, 0.78);
+      backdrop-filter: blur(16px);
+      border-radius: 2rem;
+      padding: 2rem 2rem 2.5rem;
+      color: #fef7e8;
+      border: 1px solid rgba(200, 170, 120, 0.6);
+      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.3);
+    }
+    /* 书名悬浮视频窗 */
+    .name-video-tooltip {
+      position: fixed;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 215, 150, 0.6);
+      transition: transform 0.2s ease, opacity 0.2s;
+      width: 520px;
+      height: 292px;
+      cursor: pointer;
+    }
+    .name-video-tooltip:hover {
+      transform: scale(1.05);
+      z-index: 1001;
+    }
+    .name-video-tooltip video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      background: #1a1a1a;
+    }
+    .hoverable-name {
+      cursor: pointer;
+      display: inline-block;
+      border-bottom: 1px dashed #dbb87c;
+      transition: all 0.2s;
+    }
+    .hoverable-name:hover {
+      color: #ffe0b5;
+      border-bottom-color: #ffcd94;
+    }
+    .info-card h1 {
+      font-size: 2.8rem;
+      font-family: "Ma Shan Zheng", cursive;
+      color: #f3deba;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+    }
+    .favorite-btn {
+      float: right;
+      font-size: 1.8rem;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #e6cf9e;
+    }
+    .favorite-btn:hover { transform: scale(1.1); }
+    .favorite-btn.favorited { color: #e34234; }
+    .subtitle {
+      font-size: 1rem;
+      color: #e6cf9e;
+      border-left: 3px solid #c2a15b;
+      padding-left: 1rem;
+      margin: 0.5rem 0 1.5rem 0;
+      clear: both;
+    }
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 1.5rem 0 0.8rem;
+      color: #f3deba;
+      border-bottom: 1px dashed #b5926a;
+      display: inline-block;
+    }
+    .info-card p {
+      line-height: 1.75;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+    .achievement-list {
+      list-style: none;
+      margin: 0.8rem 0;
+    }
+    .achievement-list li {
+      margin-bottom: 0.6rem;
+      padding-left: 1.4rem;
+      position: relative;
+    }
+    .achievement-list li:before {
+      content: "◆";
+      color: #dbb87c;
+      position: absolute;
+      left: 0;
+    }
+    .quote-text {
+      font-style: italic;
+      margin: 1rem 0;
+      padding: 0.8rem 1.2rem;
+      background: rgba(0, 0, 0, 0.3);
+      border-left: 4px solid #c2a15b;
+      border-radius: 12px;
+      color: #f3e7cf;
+    }
+    @media (max-width: 768px) {
+      .detail-grid { flex-direction: column; }
+      .portrait-area { max-width: 80%; margin: 0 auto; }
+      .info-card h1 { font-size: 2rem; }
+      .logo .calligraphy { font-size: 2.5rem; }
+      .menu-toggle { display: block; }
+      .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        border-radius: 0 0 12px 12px;
+      }
+      .nav-menu.active { max-height: 320px; }
+      .nav-menu ul {
+        flex-direction: column;
+        padding: 1rem 0;
+        gap: 1rem;
+        align-items: center;
+      }
+      .nav-menu li a { color: #000000; font-size: 1.1rem; }
+      .name-video-tooltip {
+        width: 94% !important;
+        height: auto !important;
+        aspect-ratio: 16/9;
+        left: 3% !important;
+      }
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #cbbd9c;
+      font-size: 0.85rem;
+      position: relative;
+      z-index: 10;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2c241a;
+      color: #f3deba;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      z-index: 1001;
+      display: none;
+      white-space: nowrap;
+    }
+    @media (max-width: 480px) {
+      .toast-msg { white-space: normal; font-size: 0.8rem; width: 90%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+<header class="navbar">
+  <div class="nav-container">
+    <div class="logo">
+      <a href="index.html" class="calligraphy">古筑风华</a>
+    </div>
+    <nav class="nav-menu" id="navMenu">
+      <ul>
+        <li><a href="index.html">首页</a></li>
+        <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+        <li><a href="guji.html" class="active">古籍</a></li>
+        <li><a href="ditu.html">建筑分布</a></li>
+        <li><a href="gerenzhongxin.html"><i class="far fa-user-circle"></i> 个人中心</a></li>
+      </ul>
+    </nav>
+    <div class="menu-toggle" id="mobileToggle">
+      <i class="fas fa-bars"></i>
+    </div>
+  </div>
+</header>
+
+<div class="detail-container">
+  <a href="guji.html" class="back-link"><i class="fas fa-arrow-left"></i> 返回古籍列表</a>
+  <div class="detail-grid">
+    <div class="portrait-area">
+      <img class="portrait-img" src="images/xianqingouji.jpg" alt="闲情偶寄"
+           onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20500%22%3E%3Crect%20width%3D%22400%22%20height%3D%22500%22%20fill%3D%22%233d2b1a%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23c9aa7b%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3E闲情偶寄%3C%2Ftext%3E%3C%2Fsvg%3E'">
+    </div>
+    <div class="info-card">
+      <h1><span class="hoverable-name" id="nameHover">闲情偶寄</span></h1>
+      <i class="fas fa-heart favorite-btn" id="favBtn"></i>
+      <div class="subtitle">清 · 李渔 | 生活美学与居室营造的百科全书</div>
+
+      <div class="section-title">📜 成书背景与作者</div>
+      <p>《闲情偶寄》为清代文学家、戏剧家、园林家李渔（1611—1680）晚年所著，刊于康熙十年（1671年）。李渔字笠鸿，号笠翁，浙江兰溪人，一生未仕，以卖文、营建园林、组织戏班为生。他精于造园，曾营建“芥子园”、“伊园”等名园，并著有《笠翁对韵》《芥子园画谱》等。本书共八部，其中《居室部》《器玩部》专论建筑装修、家具陈设、园林营造，被誉为“中国古代生活美学的巅峰”。</p>
+
+      <div class="section-title">🏛️ 居室部：建筑与室内设计思想</div>
+      <ul class="achievement-list">
+        <li><strong>房舍第一</strong> —— 主张“因地制宜，不拘成法”，提倡“贵精不贵丽”，论述地基、朝向、空间分隔及“借景”之法，强调建筑与自然的和谐。</li>
+        <li><strong>窗栏第二</strong> —— 详述窗棂、栏杆的式样（几何纹、冰裂纹、万字纹），并发明“无心窗”（可移动画窗）、“尺幅窗”（取景框），将绘画构图原理引入建筑装饰。</li>
+        <li><strong>墙壁第三</strong> —— 记载“界墙”、“女墙”、“书房墙”的做法，提倡用“书画墙”、“梅窗”增加文人意趣。</li>
+        <li><strong>联匾第四</strong> —— 论述匾额、对联的形制、悬挂位置及书法字体对空间氛围的影响。</li>
+        <li><strong>山石第五</strong> —— 叠山置石要诀，提出“瘦、透、漏、皱”的美学标准（与米芾相承），并反对过度堆砌，主张“片石生情”。</li>
+      </ul>
+
+      <div class="section-title">🪑 器玩部：家具与陈设艺术</div>
+      <ul class="achievement-list">
+        <li><strong>制度第一</strong> —— 规范床、榻、椅、几、橱、架等家具的尺度与造型，强调功能与舒适并重，如“凉杌”（带风道的坐具）的巧妙设计。</li>
+        <li><strong>位置第二</strong> —— 系统阐述室内陈设的“虚实”、“疏密”、“高低”原则，提出“时宜”、“便用”的布局方法，是古代室内设计理论的奠基之作。</li>
+      </ul>
+
+      <div class="section-title">🌿 园林美学与后世影响</div>
+      <p>李渔在“种植部”、“饮馔部”中亦涉及园林植物配置与生活雅趣，其造园思想与计成《园冶》一脉相承，更注重文人个体的审美体验。书中“取景在借”、“开窗莫妙于借景”等观点，直接影响了清代私家园林（如苏州拙政园“远香堂”、留园“明瑟楼”）的框景设计。现代室内设计中的“软装”理念，亦可追溯至李渔对帘幕、屏风、字画的灵活运用。</p>
+
+      <div class="quote-text">
+        “李渔《闲情偶寄》，于居室、器玩、山石、花木，无不精究，且文笔隽妙，读之如对名园，如居雅室。笠翁可谓千古生活艺术第一人。” —— 文学史家 林语堂
+      </div>
+
+      <div class="section-title">📖 历史地位与现代价值</div>
+      <p>《闲情偶寄》在中国建筑与设计史上具有独特地位——它是第一部由文人系统阐述居室营造与室内设计的专著。其“俭朴、自然、实用、新颖”的设计观，与当代“极简主义”、“绿色设计”不谋而合。书中关于空间弹性分隔（“碧纱橱”、“博古架”）、多功能家具（“暖椅”）、动线规划等理念，至今仍被室内设计师借鉴。2020年，该书被纳入《中华优秀传统文化百部经典》，其建筑思想成为高校建筑学人文素养课程的重要教材。</p>
+    </div>
+  </div>
+</div>
+<footer>古筑风华 · 闲情寄趣 居室雅道</footer>
+<div id="toastMsg" class="toast-msg"></div>
+
+<script>
+  // ======================= 认证与收藏模块 =======================
+  const USERS_KEY = "gujian_users", CURRENT_USER_KEY = "gujian_current_user", FAV_PREFIX = "gujian_fav_";
+  let isVideoFullscreen = false;
+
+  function showToast(m) {
+    const t = document.getElementById("toastMsg");
+    t.textContent = m;
+    t.style.display = "block";
+    setTimeout(() => { t.style.display = "none"; }, 2000);
+  }
+  function getCurrentUser() {
+    const s = localStorage.getItem(CURRENT_USER_KEY);
+    return s ? JSON.parse(s) : null;
+  }
+  function getFavorites(u) {
+    if (!u) return [];
+    const k = FAV_PREFIX + u, s = localStorage.getItem(k);
+    return s ? JSON.parse(s) : [];
+  }
+  function addFavorite(u, item) {
+    if (!u) return false;
+    const list = getFavorites(u);
+    if (list.some(i => i.id === item.id)) return false;
+    list.push({ id: item.id, name: item.name, type: item.type || "古籍", date: new Date().toLocaleString() });
+    localStorage.setItem(FAV_PREFIX + u, JSON.stringify(list));
+    return true;
+  }
+  function removeFavorite(u, id) {
+    if (!u) return false;
+    let list = getFavorites(u);
+    const newList = list.filter(i => i.id !== id);
+    if (newList.length === list.length) return false;
+    localStorage.setItem(FAV_PREFIX + u, JSON.stringify(newList));
+    return true;
+  }
+  function isFavorited(u, id) {
+    return getFavorites(u).some(i => i.id === id);
+  }
+
+  const bookItem = { id: "xianqingouji", name: "闲情偶寄", type: "古籍" };
+  const favBtn = document.getElementById("favBtn");
+
+  function updateFavUI() {
+    const user = getCurrentUser();
+    if (user && isFavorited(user.id, bookItem.id)) favBtn.classList.add("favorited");
+    else favBtn.classList.remove("favorited");
+  }
+
+  function toggleFavorite() {
+    const user = getCurrentUser();
+    if (!user) { showToast("请登录个人中心后收藏"); return; }
+    if (isFavorited(user.id, bookItem.id)) {
+      if (removeFavorite(user.id, bookItem.id)) { showToast("已取消收藏"); updateFavUI(); }
+    } else {
+      if (addFavorite(user.id, bookItem)) { showToast("收藏成功！可在个人中心查看"); updateFavUI(); }
+    }
+  }
+
+  favBtn.addEventListener("click", toggleFavorite);
+  updateFavUI();
+  window.addEventListener("storage", (e) => {
+    if (e.key === CURRENT_USER_KEY || e.key?.startsWith(FAV_PREFIX)) updateFavUI();
+  });
+
+  // ======================= 悬浮视频（书名：闲情偶寄） =======================
+  const nameElement = document.getElementById("nameHover");
+  let videoTooltip = null, hideVideoTimeout = null, isVideoHovered = false;
+
+  function startHideVideoTimer() {
+    if (hideVideoTimeout) clearTimeout(hideVideoTimeout);
+    hideVideoTimeout = setTimeout(() => {
+      if (!isVideoHovered && !isVideoFullscreen) destroyVideoTooltip();
+    }, 300);
+  }
+  function cancelHideVideoTimer() {
+    if (hideVideoTimeout) { clearTimeout(hideVideoTimeout); hideVideoTimeout = null; }
+  }
+  function destroyVideoTooltip() {
+    if (videoTooltip) {
+      const videoElem = videoTooltip.querySelector("video");
+      if (videoElem) {
+        videoElem.pause();
+        if (document.exitFullscreen && videoElem === document.fullscreenElement) document.exitFullscreen();
+      }
+      videoTooltip.remove();
+      videoTooltip = null;
+      isVideoFullscreen = false;
+    }
+  }
+  function showVideoTooltip() {
+    if (videoTooltip) return;
+    videoTooltip = document.createElement("div");
+    videoTooltip.className = "name-video-tooltip";
+    const video = document.createElement("video");
+    // 汉语拼音 .mp4 格式：xianqingouji.mp4
+    video.src = "videos/xianqingouji.mp4";
+    video.autoplay = true;
+    video.loop = false;
+    video.muted = true;
+    video.controls = true;
+    video.playsInline = true;
+    video.style.width = "100%";
+    video.style.height = "100%";
+    video.play().catch(e => console.log("自动播放失败", e));
+    videoTooltip.appendChild(video);
+    document.body.appendChild(videoTooltip);
+
+    const fullscreenChangeHandler = () => {
+      isVideoFullscreen = !!document.fullscreenElement;
+      if (!isVideoFullscreen && !isVideoHovered && !isNameHovered()) startHideVideoTimer();
+    };
+    video.addEventListener("fullscreenchange", fullscreenChangeHandler);
+    video.addEventListener("webkitfullscreenchange", fullscreenChangeHandler);
+    videoTooltip._fullscreenHandler = fullscreenChangeHandler;
+
+    const rect = nameElement.getBoundingClientRect();
+    let left = rect.left + rect.width / 2 - 260;
+    let top = rect.top - 310;
+    if (top < 10) top = rect.bottom + 10;
+    if (left < 10) left = 10;
+    if (left + 520 > window.innerWidth - 10) left = window.innerWidth - 530;
+    videoTooltip.style.left = left + "px";
+    videoTooltip.style.top = top + "px";
+    videoTooltip.style.opacity = "1";
+
+    videoTooltip.addEventListener("mouseenter", () => { isVideoHovered = true; cancelHideVideoTimer(); });
+    videoTooltip.addEventListener("mouseleave", () => { isVideoHovered = false; startHideVideoTimer(); });
+  }
+  function isNameHovered() {
+    return document.querySelector(".hoverable-name:hover") === nameElement;
+  }
+  nameElement.addEventListener("mouseenter", () => { cancelHideVideoTimer(); showVideoTooltip(); });
+  nameElement.addEventListener("mouseleave", () => { cancelHideVideoTimer(); if (!isVideoHovered && !isVideoFullscreen) startHideVideoTimer(); });
+
+  // ======================= 移动端菜单折叠与高亮 =======================
+  (function() {
+    const toggleBtn = document.getElementById("mobileToggle");
+    const navMenu = document.getElementById("navMenu");
+    if (toggleBtn && navMenu) {
+      toggleBtn.addEventListener("click", function(e) {
+        e.stopPropagation();
+        navMenu.classList.toggle("active");
+        const icon = toggleBtn.querySelector("i");
+        if (icon) {
+          if (navMenu.classList.contains("active")) {
+            icon.classList.remove("fa-bars");
+            icon.classList.add("fa-times");
+          } else {
+            icon.classList.remove("fa-times");
+            icon.classList.add("fa-bars");
+          }
+        }
+      });
+      const links = navMenu.querySelectorAll("a");
+      links.forEach(link => {
+        link.addEventListener("click", () => {
+          if (window.innerWidth <= 768 && navMenu.classList.contains("active")) {
+            navMenu.classList.remove("active");
+            const icon = toggleBtn.querySelector("i");
+            if (icon) {
+              icon.classList.remove("fa-times");
+              icon.classList.add("fa-bars");
+            }
+          }
+        });
+      });
+    }
+    document.querySelectorAll(".nav-menu a").forEach(a => {
+      if (a.getAttribute("href") === "guji.html") a.classList.add("active");
+    });
+  })();
+</script>
+</body>
+</html>

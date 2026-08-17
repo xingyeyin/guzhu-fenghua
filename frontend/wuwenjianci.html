@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>吴文简祠 · 明代宗祠 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 统一模板样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">吴文简祠</h1>
+      <img
+        src="images/wuwenjianci.jpg"
+        alt="吴文简祠"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>文简专祠 · 明代宗庙</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              吴文简祠位于浙江省丽水市庆元县举水乡月山村，始建于明代，是为纪念明代著名学者、庆元乡贤吴文简而建的专祠。吴文简，名吴廷简，字文简，明嘉靖年间进士，官至监察御史，为官清廉，晚年回乡讲学，著述颇丰，深得乡人敬仰。祠堂坐北朝南，现存门厅、正堂及两厢房等建筑，正堂为明代遗构，具有典型的明代浙西南木构风格，是研究明代地方性祭祀建筑的重要实例。
+            </p>
+            <p>
+              据清光绪《庆元县志》及《吴氏宗谱》记载，吴文简祠建于明万历年间，由乡人集资兴建，岁时祭祀。清康熙、乾隆年间屡有修葺。正堂面阔三间，进深二间，单檐悬山顶，檐下斗拱五铺作双下昂，梁架为抬梁式与穿斗式结合，用材粗壮。堂内原供吴文简泥塑坐像，惜已不存。后壁嵌有《吴文简公祠碑记》一通，详细记述了建祠缘由及吴文简生平事迹。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">明万历</span> 年间建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">悬山顶</span> 正堂
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">乡贤专祠</span> 祭祀
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                月山村位于庆元县举水乡，始建于宋代，为吴氏单姓聚落，该村因建有多座古桥（如如龙桥、步蟾桥）而闻名，有“二里十桥”之称。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                明代著名戏曲家汤显祖与吴文简友善，曾为祠堂题写“清风高节”匾额，赞其“清白自守，不愧古人”。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                抗日战争时期，祠堂曾作乡村小学，培养了一批地方人才，新中国成立后曾作仓库，现为浙江省文物保护单位。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “吴文简祠，明万历建，祀先儒吴文简，岁时俎豆，乡人敬仰。”——清光绪《庆元县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 浙江省文物保护单位 · 明代宗祠 ·
+              庆元乡贤纪念建筑
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-palette"></i>
+            <h3>木构遗珍 · 村桥映祠</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              吴文简祠正堂梁架为明代原构，脊檩下保留有明代墨书题记“大明万历三十六年岁次戊申重建”，为确认建筑年代提供了确凿证据。梁架采用“扁作”做法，月梁造形卷杀柔和，檩、枋之间的斗拱用“蜂头”式，雕饰简洁大方。前廊设船篷轩，荷包梁、轩梁雕有花卉、云纹，刀法圆润。祠内明间悬“文简公祠”“清风高节”匾额，为清代原物。天井地面铺设青石，两侧设厢房，门窗雕花精美。
+            </p>
+            <p>
+              祠堂与月山村其他古建筑（如如龙桥、来凤桥、白云桥等）共同构成了风格统一、山水相依的古村落风貌。祠前古樟一株，树龄约四百年，枝繁叶茂，与古祠相映。近年来，庆元县文物部门对吴文简祠进行了全面修缮，加固了梁架，恢复了明代建筑风貌，并辟为“月山古村落文化展示馆”，免费向公众开放。游客可在此欣赏明代古祠风华，了解月山村历史与廊桥文化，感受“月山晚翠”的诗情画意。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                正堂木柱采用“包镶”工艺，内杉外楠，防潮防腐，体现了浙西南明代民居营造智慧。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                清代乾隆年间，吴氏后裔重修祠堂，添置匾额和神龛，现存神龛为乾隆时期木雕作品，工艺精湛。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                祠前古樟一株，树龄约四百年，枝干虬曲，为村民纳凉赏景之佳处。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，吴文简祠与月山村其他明清建筑、古廊桥一起，构成了“月山古村落”的核心景观，吸引着越来越多访古探幽的游客。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 明代宗祠 · 月山古村 · 乡贤文化 ·
+              庆元胜迹
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《庆元县志》《浙江宗祠》《丽水文物志》、庆元县文物局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

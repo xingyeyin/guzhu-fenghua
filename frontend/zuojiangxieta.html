@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>左江归龙斜塔 · 斜而不倒 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">左江归龙斜塔 · 世界八大斜塔</h1>
+      <img
+        src="images/placeholder.jpg"
+        alt="广西崇左左江归龙斜塔"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-tower-cell"></i>
+            <h3>江心孤岛 · 天下奇塔</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">左江归龙斜塔</span
+              >，又名左江斜塔、水宝塔、歪塔，位于广西壮族自治区崇左市江州区太平镇大村附近左江河道中的鳌头山岛上，矗立在左江90度急转弯处的激流漩涡之中[reference:0]。该塔始建于明代天启元年（1621年）至崇祯二年（1629年）间，初建三层，清康熙三十五年（1696年）加建二层，现存为五层八角形楼阁式砖塔[reference:1]。塔底直径3.44米，总高23.18米，塔身呈八角面体，塔顶八面飞檐，各层均设窗户，塔内有螺旋形阶梯可盘旋登顶[reference:2][reference:3]。因与苏州虎丘塔、意大利比萨斜塔等并列，被誉为<span
+                class="highlight-person"
+                >“世界八大斜塔”</span
+              >之一，亦是中国五大古斜塔之一、广西最美的十大古建筑之一[reference:4][reference:5]。
+            </p>
+            <p>
+              左江归龙斜塔最令人称奇之处，在于它是<span class="highlight-person"
+                >世界上唯一一座有意设计倾斜的古塔</span
+              >。不同于其他斜塔因地基下沉或自然灾害后天致斜，左江斜塔从规划之初即为人为倾斜，凝聚了古代劳动人民在建筑工艺上的高明智慧和超前力学思想[reference:6][reference:7]。古塔坐落于江中鳌头山岛上，四周江水湍急，漩涡翻卷，宝塔孤悬江心，呈歪斜欲倒之势，数百年来虽屡遭严重洪水侵袭，始终岿然不动，堪称建筑史上一大奇迹[reference:8]。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">明天启元年</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">400+</span> 年历史
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">世界八大斜塔</span> 之一
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                2019年10月，左江归龙斜塔被国务院公布为<span
+                  class="highlight-person"
+                  >第八批全国重点文物保护单位</span
+                >，编号8-0415-3-218[reference:9]。
+              </li>
+              <li>
+                <i class="fas fa-water"></i>
+                双筒式塔腔结构、橄榄形塔基、故意倾斜的设计四位一体，构成了完美的防御体系，大大增强了抵御洪水的结构强度[reference:10]。
+              </li>
+              <li>
+                <i class="fas fa-map-marker-alt"></i>
+                2017年，左江归龙斜塔被评为国家4A级旅游景区，2019年升格为全国重点文保单位[reference:11]。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “黄文辉建七级宝塔于东廓十里外，功坚料实，至今巍然耸峙上霄汉，可以想其志趣。”
+              —— 清·光绪《迁江县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 世界八大斜塔 ·
+              4A级旅游景区
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-flask"></i>
+            <h3>匠心倾斜 · 科学抗洪</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              根据考古研究人员的详细测绘，左江归龙斜塔塔身向来水方向（西南方向）故意倾斜，水平偏位1.41米，倾角为4°24′46″，塔身倾斜方位角南偏西52°16′30″[reference:12][reference:13]。建塔过程中，工匠在一层砌砖时东面砌砖45块、西面砌砖43块，两者相差约12厘米；东南面第一层塔柱高2.6米，西南面第一层塔柱高2.44米，两侧高度相差16厘米，使整个一层的侧剖面呈直角梯形——重心落在西南面，正好迎击西南来水的冲击方向，宛如人在迎风行走时身体自然前倾，以重心抵御外力[reference:14]。
+            </p>
+            <p>
+              除了刻意倾斜的塔身，左江归龙斜塔还运用了<span
+                class="highlight-person"
+                >双筒式结构设计</span
+              >——塔腔为八角形，在砖塔壁内砌砖踏步沿塔腔由一层盘旋折上五层，内外塔腔之间的台阶盘旋设计，大大增强了塔的整体结构强度[reference:15]。此外，塔基呈橄榄形，尖的一端面向来水方向，可以有效劈分来水、卸掉大部分洪水冲击力，而塔基背面是坚固的岩石，形成天然的支撑屏障，防止洪水将塔基冲走[reference:16]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-church"></i>
+                塔身八面体的设计使得无论从东南西北哪个方向观看，斜塔总是呈现歪斜之势，给人以四面皆斜的观感[reference:17]。
+              </li>
+              <li>
+                <i class="fas fa-ship"></i>
+                历史上，这座斜塔还起过江上航标的作用——船只行至左江90度急转弯处视野受限，远望此塔即知前方有礁石与急弯，需要减速避让[reference:18]。
+              </li>
+              <li>
+                <i class="fas fa-bolt"></i>
+                2022年底，文物部门完成了斜塔的避雷设施更换工程，铺设铜线总长度超过120米，确保古塔在雷雨季节的安全[reference:19]。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              400多年间，左江归龙斜塔经受了无数次洪水泥石流的考验，多次被洪水没过塔基，却始终屹立不倒。2008年台风“黑格比”造成塔基开裂，文物部门及时抢修。2024年9月，台风“摩羯”引发左江流域特大洪水，塔基被完全淹没，仅塔身裸露水面，但古塔仍纹丝不动，再次印证了其精湛的古代防洪设计[reference:20][reference:21]。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 斜而不倒的工程奇迹 · 4A景区 ·
+              免费开放接受预约
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《崇左市文物志》《广西古塔》《左江历史文化》、崇左市文物局档案及百度百科
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

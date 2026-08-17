@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>禾溪三仙公 · 清代宫观 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 统一模板样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">禾溪三仙公</h1>
+      <img
+        src="images/hexisanxiangong.jpg"
+        alt="禾溪三仙公"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-place-of-worship"></i>
+            <h3>禾溪古庙 · 三仙信仰</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              禾溪三仙公位于福建省南平市延平区巨口乡禾溪村，始建于清代，是闽北乡村祭祀“三仙公”（即徐、吴、陈三位仙家）的道教宫观。建筑坐北朝南，为一进合院式，正殿面阔三间，进深二间，单檐硬山顶，前廊设卷棚轩，梁架简洁。殿内供奉三仙公塑像，神龛雕刻精美。三仙公信仰在闽北及闽东地区流行，相传三位仙家能保佑风调雨顺、祛病除灾，香火鼎盛。
+            </p>
+            <p>
+              据《南平县志》及禾溪村民间传说，三仙公庙建于清嘉庆年间，历经重修。宫观保存有清代壁画、彩绘及碑刻，其中“三仙公灵应碑”记录了善男信女捐资修庙及神灵显应事迹。每年农历八月十五举行盛大庙会，香客云集，演闽剧酬神，十分热闹。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">清嘉庆</span> 年间建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">硬山顶</span> 三开间
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">闽北民间</span> 信仰
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                三仙公是闽北地区较有代表性的道教地方神祇，禾溪三仙公庙保存完好，是民俗学研究的宝贵实物。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                清末诗人叶肇曾游此庙，题诗：“禾溪古庙依山麓，三仙灵应护田畴。秋社豚蹄千家集，社鼓咚咚乐未休。”
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                庙内保存有清代大铁钟一口，铸于光绪年间，铭文清晰，为镇庙之宝，现为延平区文物保护单位。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “禾溪三仙公庙，清嘉庆建，祀徐吴陈三仙，乡人祷之辄应。”——民国《南平县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 延平区文物保护单位 · 清代宫观 ·
+              闽北民间信仰
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-palette"></i>
+            <h3>壁画彩绘 · 庙会民俗</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              禾溪三仙公庙正殿内尚存清代壁画，内容为“三仙公出游图”和“八仙过海”，线条流畅，色彩沉稳。梁枋上彩绘缠枝莲、福寿纹。神龛木雕工艺精细，采用透雕、浮雕技法，表现“双龙戏珠”“双凤朝阳”。庙前有石阶、石狮、旗杆石。庙旁古樟一株，树龄约两百年。
+            </p>
+            <p>
+              近年来，延平区文物部门对三仙公庙进行了修缮，恢复古貌。每年农历八月十五的庙会，村民抬着三仙公神像巡游，表演传统傩舞和闽剧，热闹非凡。游客可在庙会期间体验闽北乡村民俗，感受原汁原味的乡土文化。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                庙内石碑记载了清末民初当地祈雨灵验和修缮事宜，为研究闽北民间信仰提供资料。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                1930年代，红军曾在此庙召开群众大会，现仍有革命标语遗迹。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                庙前古樟一株，树龄约两百年，枝繁叶茂，树下常聚老人闲聊。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，禾溪三仙公庙已成为延平区乡村旅游的一项重要内容，吸引民俗爱好者和摄影者前来。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 清代壁画 · 民间信仰 · 庙会传承 ·
+              免费参观
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《南平县志》《福建古建筑》《延平文物志》、延平区文物局资料
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

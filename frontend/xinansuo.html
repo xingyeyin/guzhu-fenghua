@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>新安所古建筑群 · 千年军屯古镇 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">新安所古建筑群 · 千年军屯古镇</h1>
+      <img
+        src="images/xinansuo.jpg"
+        alt="云南蒙自新安所古建筑群"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：千年军屯 · 卫所活化石 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-fort-awesome"></i>
+            <h3>千年军屯 · 卫所活化石</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">新安所古建筑群</span>位于云南省红河州蒙自市新安所镇（2021年撤镇设街道），是一个传承千年的军屯文化古镇。新安所地理位置险要，自古为兵家必争之地——南扼屏边、通达东南亚，东经文山直抵广西。西汉<span class="highlight-person">元封二年（公元前109年）</span>在此建立<span class="highlight-person">贲古县</span>，设制于新安所一带。明<span class="highlight-person">正德三年（公元1508年）</span>设立<span class="highlight-person">守御千户所</span>，驻扎军人屯田戍边，“新安所”之名沿用至今。明<span class="highlight-person">正德十二年（1517年）</span>建新安所古城，清<span class="highlight-person">康熙二十六年（1687年）</span>裁所归蒙自县。[reference:0]
+            </p>
+            <p>
+              新安所自明代设所以来，500余年间虽历经政权更迭，但城址及其屯兵功能从未改变[reference:1]。设立守御千户所的军事移民成为蒙自最早的汉族移民，将中原先进的种植技术和手工技艺带到了边疆[reference:2]。这里孕育了丰厚灿烂的文化遗产，现存明清历史街道<span class="highlight-number">5条</span>、军事遗址<span class="highlight-number">3处</span>、土寺庙<span class="highlight-number">9座</span>、古民居<span class="highlight-number">120余座</span>、古墓葬<span class="highlight-number">800多座</span>、古石碑<span class="highlight-number">23通</span>，以及古戏台、古商铺、古驿道等众多物质文化遗产。[reference:3]2010年7月，新安所成功申报<span class="highlight-person">中国历史文化名镇</span>。[reference:4]
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">2100+</span> 年建治史
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">500+</span> 年设所史
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">中国历史文化名镇</span> 2010年
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                2019年10月7日，新安所古建筑群被国务院公布为<span class="highlight-person">第八批全国重点文物保护单位</span>，编号8-0442-3-245[reference:5]。同年，蒙自一中“新安所古建筑群（诸天寺/文昌宫）保护修缮项目”入选国家文物局文物建筑保护利用典型案例[reference:6]。
+              </li>
+              <li>
+                <i class="fas fa-leaf"></i>
+                新安所属亚热带季风气候，掩映在数万亩连片石榴园之中，田园风光秀丽，是一个汉、彝、苗、壮等多民族聚居地[reference:7]。“新安所石榴”相传由明代军官从中原引进，经过数百年种植，如今已成为当地支柱产业和云南高原特色农产品的一大亮点。[reference:8]
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                古镇至今保留着妆会、洞经、雕刻、刺绣、诗词和刘洙、肖崇业等历史名人遗迹，是明清军事政治、经济贸易、文化教育、社会发展的实物见证。[reference:9]
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “新安所占地面积不大，却是南扼屏边、通达东南亚、东经文山直抵广西的交通要道，历来为兵家必争之地和屯兵戍边之重镇。”—— 新安所街道文化事务中心主任 梁外芬 [reference:10]
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 中国历史文化名镇 · 第八批国保
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：六大国保 · 古建精品荟萃 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>六大国保 · 古建精品</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              新安所古建筑群包含<span class="highlight-number">处全国重点文物保护单位</span>，是滇南地区古建筑精品最为集中的区域之一。
+            </p>
+            <p>
+              <strong>城隍庙：</strong>始建于<span class="highlight-person">明正德十二年（1517年）</span>，是蒙自市现存最早的古建筑，迄今已有500余年历史。建筑占地166平方米，保留山门、戏楼、两庑、大殿等建筑。山门及戏楼为二层重檐歇山顶，抬梁与穿斗式结合木构架；大殿为单檐歇山顶，整座建筑由18根柱子支撑，南北两边山墙由10根圆柱直通屋顶，内外檐柱和通柱为8根方柱，无雕花彩绘，透出一种朴素之美。大殿纯用木柱承重、无雕花彩饰的风格，是明代早期建筑的重要特征。[reference:11][reference:12]
+            </p>
+            <p>
+              <strong>文昌宫：</strong>始建于<span class="highlight-person">明万历四年（1576年）</span>，清康熙二十四年和乾隆八年经历两次重修。现存魁星阁、文昌殿及戏台等建筑，其中魁星阁为重檐攒尖顶，为全部木结构建筑，气势雄伟。抗战时期曾改建为中山纪念堂。[reference:13][reference:14]</span>
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-dragon"></i>
+                <strong>诸天寺：</strong>位于南屯街西北隅，建筑雄伟高大。山门与后殿为清代建筑，中殿风格古朴、用材粗大，斗拱起承重作用，为宋式做法。寺内藏有一口铜钟，为国家三级文物。[reference:15]
+              </li>
+              <li>
+                <i class="fas fa-pray"></i>
+                <strong>观音寺：</strong>位于扎下街49号，在城北门外。前大门供弥勒古佛，中为观音殿，左右文殊普贤，后为重因阁。系康熙年间所人公建。[reference:16]
+              </li>
+              <li>
+                <i class="fas fa-tower-cell"></i>
+                <strong>关圣庙：</strong>始建于<span class="highlight-person">明嘉靖二十四年（1545年）</span>，康熙四十六年（1707年）重修。前殿已被拆除，中殿、后殿和两厢保存完好，气势雄伟，风貌古朴，具有明末清初的建筑风格。[reference:17]
+              </li>
+              <li>
+                <i class="fas fa-crown"></i>
+                <strong>玉皇庙：</strong>位于城北门外扎下街，山门为灵官殿（已毁），中殿为三官殿保存完好。寺内原存明嘉靖四十二年（1563年）铜钟，通高1.20米，由临安卫指挥李逢亨等人铸造。[reference:18]
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “新安所古镇最有名、建筑最精致的就是文昌宫——重檐攒尖顶，全部为木结构建筑，气势雄伟。”——《云南红河景点文明古镇新安所》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-id-card"></i> 六大国保单位 · 明正德城隍庙 · 明万历文昌宫 · 嘉靖关圣庙
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片三：一颗印 · 一条枪 · 独特建筑文化 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-home"></i>
+            <h3>一颗印 · 一条枪 · 独特兵民建筑</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              新安所民居采用云南传统<span class="highlight-person">“一颗印”式四合院</span>建筑形式，平面和外观方方正正如一枚印章，正房、厢房、倒座围合成紧凑院落，天井居中，既节约用地又兼具安全防御功能，与明代军屯的营建理念一脉相承。[reference:19][reference:20]”
+            </p>
+            <p>
+              更为独特的是，新安所保留着将传统民居与军事功能完美结合的建筑形式——<span class="highlight-person">“一条枪”式建筑</span>。此类建筑布局互相衔接，立体紧凑，既利于隐蔽，又便于组织管理。跨入大门即来到过厅，这既是连接正屋的过道，也是会客待友的场所，狭窄且相对封闭，易守难攻。[reference:21]
+            </p>
+            <p>
+              新安所至今保留着<span class="highlight-person">“新安卫所兵一条枪兵房通道”</span>等军事遗址，是研究明代卫所制度下军民两用居住形态的珍贵实物。[reference:22]兵民一体的建筑规制全国罕见，堪称<span class="highlight-person">“明代卫所建筑的活态样本”</span>。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-dove"></i>
+                新安所仍有大量明清时期的古商铺、古驿道遗存，完整记录了明清时期滇南地区军屯、商贸相互促进的历史面貌。
+              </li>
+              <li>
+                <i class="fas fa-shield-alt"></i>
+                “一颗印”与“一条枪”并存是中国明代卫所制度下独特建筑形态的实证，国内同类遗存已十分罕见。
+              </li>
+              <li>
+                <i class="fas fa-user-graduate"></i>
+                红河州近年来实施“拯救老屋行动”，已修缮保护了20余栋具有代表性的一颗印式民居，并面向公众开放展示。[reference:23]
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “所谓‘一条枪’，是指建筑布局互相衔接，既利于隐蔽，又利于组织管理。”—— 新安所街道文化事务中心主任 梁外芬 [reference:24]
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 一颗印四合院 · 一条枪兵民建筑 · 明代卫所活态样本
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片四：保护修缮 · 文脉传承 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>科学修缮 · 文脉永续</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              新安所古建筑群成功入选国保以来，蒙自市积极争取上级文物保护资金逾<span class="highlight-number">5000余万元</span>，对文昌宫、诸天寺、玉皇阁、武庙等国保单位进行了抢救修缮和消防设施建设。[reference:25][reference:26]2023年，争取到新安所古建筑群消防工程专项资金<span class="highlight-number">517.03万元</span>，2024年城隍庙修缮获得中央专项资金<span class="highlight-number">308万元</span>。[reference:27]</span>
+            </p>
+            <p>
+              2024年，文昌宫抢救修缮及消防设施建设工程全面竣工，红河州依托修缮成果将其纳入全州<span class="highlight-person">“文昌文化文物主题游径”</span>建设体系，串联起州内相关文保单位与传统文化点位，通过开辟研学路线、展示古代科举与文昌文化、开展“重文修身”社会教育活动，推动文化遗产活化利用。</span>[reference:28]</span>
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                新安所推进文化遗产活化利用的实践，作为云南文物建筑保护典型案例，入选国家文物局《文物建筑保护利用典型案例》，经验向全国推广。
+              </li>
+              <li>
+                <i class="fas fa-calendar-alt"></i>
+                新安所每年举办“文昌文化大典”等民俗活动，弘扬“重文修身”的文化内涵，让文物焕发时代光彩。
+              </li>
+              <li>
+                <i class="fas fa-water"></i>
+                新安所古建筑“老屋新用”计划已初显成效，部分修缮完好的民居被用作非遗工坊、公益书屋和文创空间，带动古镇文旅经济发展与民众文化认同。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “开展抢救修缮、消防设施建设及周边环境整治……弘扬‘重文修身’的文化内涵，其修缮成果已纳入文昌文化文物主题游径建设体系。”—— 百度百科·文昌宫词条 
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 5000余万元修缮资金 · 文昌文化主题游径 · 文物活化利用典范
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：蒙自市人民政府官网、《金色时光》报刊、百度百科·文昌宫词条、丝绸之路世界遗产网、新安所文史资料、红河州文物局档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

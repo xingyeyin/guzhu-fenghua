@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>南京城墙 · 世界最长城垣 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .main-content {
+        max-width: 1200px;
+        margin: 100px auto 40px;
+        padding: 0 2rem;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 20px;
+        padding: 6px 12px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 30px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-title {
+        font-size: 2.4rem;
+        font-family: "Ma Shan Zheng", cursive;
+        border-left: 6px solid #bc7a3a;
+        padding-left: 1.2rem;
+        margin-bottom: 1rem;
+        color: #2c1a0c;
+      }
+      .hero-image-wrapper {
+        position: relative;
+        margin-bottom: 40px;
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.16);
+        background-color: #f3ede5;
+      }
+      .hero-image {
+        width: 100%;
+        display: block;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+      }
+      .hero-image:hover {
+        transform: scale(1.01);
+      }
+      .favorite-btn {
+        position: absolute;
+        top: 18px;
+        left: 18px;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(8px);
+        border: none;
+        border-radius: 44px;
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        z-index: 20;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      }
+      .favorite-btn i {
+        font-size: 26px;
+        color: #ff6b6b;
+        transition: transform 0.2s ease;
+        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+      }
+      .favorite-btn:hover {
+        transform: scale(1.06);
+        background: rgba(0, 0, 0, 0.7);
+      }
+      .favorite-btn:hover i {
+        transform: scale(1.1);
+      }
+      .favorite-btn.favorited i {
+        color: #ff4757;
+        text-shadow: 0 0 8px rgba(255, 71, 87, 0.5);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+        margin-top: 20px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 245, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 28px;
+        padding: 28px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-6px);
+        background: rgba(255, 255, 245, 0.68);
+        box-shadow: 0 24px 36px rgba(0, 0, 0, 0.12);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        border-bottom: 2px dashed #dbbf94;
+        padding-bottom: 12px;
+      }
+      .card-header i {
+        color: #b87c4f;
+        font-size: 26px;
+      }
+      .card-header h3 {
+        font-size: 1.6rem;
+        font-family: "Ma Shan Zheng", cursive;
+        color: #2c1a0c;
+        margin: 0;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 1rem;
+        line-height: 1.75;
+        color: #2c1a0c;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 14px;
+        font-size: 0.95rem;
+        line-height: 1.65;
+      }
+      .feature-list li i {
+        color: #b87c4f;
+        margin-top: 4px;
+        width: 22px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 10px;
+        margin: 20px 0;
+        flex-wrap: wrap;
+      }
+      .stat-item {
+        background: rgba(255, 245, 235, 0.7);
+        padding: 6px 14px;
+        border-radius: 40px;
+        font-size: 0.85rem;
+        color: #5a3a22;
+      }
+      .stat-number {
+        font-weight: 700;
+        color: #b87c4f;
+      }
+      .quote-touch {
+        border-left: 4px solid #b87c4f;
+        padding: 12px 0 12px 20px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #5a3a22;
+        background: rgba(255, 245, 235, 0.3);
+        border-radius: 0 16px 16px 0;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(184, 124, 79, 0.15);
+        color: #8b5a2e;
+        padding: 6px 16px;
+        border-radius: 40px;
+        font-size: 0.8rem;
+        margin-top: 16px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #e2cfb0;
+        margin: 20px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 0.85rem;
+        color: #5a3a22;
+        border-top: 1px solid rgba(210, 180, 140, 0.3);
+        margin-top: 40px;
+      }
+      .toast-msg {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #2c241a;
+        color: #f3deba;
+        padding: 8px 24px;
+        border-radius: 40px;
+        font-size: 0.9rem;
+        z-index: 1001;
+        display: none;
+        white-space: nowrap;
+        font-family: "Noto Serif SC", serif;
+      }
+      @media (max-width: 768px) {
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+        .cards-grid {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .detail-title {
+          font-size: 1.8rem;
+        }
+        .favorite-btn {
+          width: 40px;
+          height: 40px;
+          top: 12px;
+          left: 12px;
+        }
+        .favorite-btn i {
+          font-size: 22px;
+        }
+        .toast-msg {
+          white-space: normal;
+          font-size: 0.8rem;
+          width: 90%;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="nav-link active">建筑分布</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="zonghexingjianzhu.html" class="back-link">
+        <i class="fas fa-arrow-left"></i> 返回综合性建筑
+      </a>
+      <h1 class="detail-title">南京城墙 · 世界最长城垣</h1>
+
+      <div class="hero-image-wrapper">
+        <img
+          class="hero-image"
+          src="images/nanjingchengqiang.jpg"
+          alt="南京城墙"
+          onerror="
+            this.onerror = null;
+            this.src = 'images/nanjingchengqiang.jpg';
+          "
+        />
+        <button id="favHeartBtn" class="favorite-btn" title="点击收藏">
+          <i class="far fa-heart"></i>
+        </button>
+      </div>
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-fort-awesome"></i>
+            <h3>依山傍水 · 旷世城垣</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <strong>南京城墙</strong
+              >，又称“明南京城垣”，是明朝定都南京（应天府）后修建的都城城墙，始建于元至正二十六年（1366年），完成于明洪武十九年（1386年），历时21年。城墙由宫城、皇城、京城、外郭四重城垣构成，其中京城城墙全长35.267公里（现存25.091公里），是中国规模最大、长度最长的城墙，也是世界第一大城垣。2012年，南京城墙作为“明清城墙”联合申遗项目列入中国世界文化遗产预备名单。
+            </p>
+            <p>
+              南京城墙一改历代都城方正格局，充分利用南京山水地形，东倚钟山、北临玄武湖、南绕秦淮河、西接石头城，形成“得山川之利，控江湖之势”的独特形制。墙高14～26米，底宽约14米，顶部宽4～9米，墙体以花岗岩、石灰岩条石为基，上砌青砖，中间夯土或填以碎石，异常坚固。城砖由长江中下游5省（江苏、江西、安徽、湖南、湖北）各府县烧制，砖侧多印有府县、监造官、窑匠姓名，成为珍贵的“铭文城砖”。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">1366年</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">35.27km</span> 总长
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">13座</span> 城门
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-shield-alt"></i>
+                城墙设垛口13616个，窝铺200座，是中国古代军事防御的巅峰之作。
+              </li>
+              <li>
+                <i class="fas fa-dragon"></i>
+                中华门（聚宝门）是中国现存规模最大的城门，设有三道瓮城、四道券门，藏兵洞可屯兵三千。
+              </li>
+              <li>
+                <i class="fas fa-landmark"></i>
+                城墙砖文涵盖洪武年间到万历年间，是研究明代官吏制度、书法艺术的宝库。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “高筑墙，广积粮，缓称王。” —— 朱升献策明太祖
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 ·
+              中国世界文化遗产预备名录 · 国家5A级景区（部分）
+            </div>
+          </div>
+        </div>
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>聚宝瓮城 · 砖铭史诗</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              南京城墙现存主要城门有中华门、玄武门、解放门、中山门、汉西门、清凉门等。其中中华门（原名聚宝门）最负盛名，建有藏兵洞27个，可藏兵三千、储粮万担，瓮城设计使敌军一旦进入便会受到四面围攻，被称为“天下第一瓮城”。1980年代起，南京对城墙进行了系统修缮与保护，清除了依附城墙的棚户，建成环城墙风光带，包括台城、九华山段、石头城段等。
+            </p>
+            <p>
+              南京城墙博物馆（位于中华门东侧）集中展示城墙历史、城砖铭文、筑城技术与保护成果。馆藏“洪武十年（1377年）砖”“应天府提调官砖”等铭文砖数万块。城墙也成为市民步道、游客打卡胜地，“漫步明城墙，俯瞰金陵城”是最受欢迎的旅游线路之一。每年举办的“南京明城墙国际徒步大会”“城墙灯会”“城墙光影秀”等活动，让古老的城墙持续焕发活力。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-ruler-combined"></i>
+                城墙砖规格统一：长40～44cm，宽20～22cm，厚10～12cm，重约20公斤。
+              </li>
+              <li>
+                <i class="fas fa-crown"></i>
+                2014年，南京城墙首次实现全线开放（现存段落），总长度25公里。
+              </li>
+              <li>
+                <i class="fas fa-map-marked-alt"></i>
+                神策门、太平门、前湖段等保留明代原貌，可看到原始城砖和排水系统。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              近年来，南京城墙大力推进数字化保护，利用BIM、GIS、物联网技术建立城墙健康监测系统，对裂缝、沉降、渗水等实时监控。同时，“城墙云博物馆”上线，实现线上虚拟漫游，并推动“中国明清城墙”联合申遗工作。城墙已成为南京城市文化的精神象征，“城墙上走一走”是每个南京人心中最亲切的乡愁。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 南京明城墙研究会 ·
+              中国明清城墙联合申遗牵头单位 · 江苏省爱国主义教育基地
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 0.85rem;
+          color: #6b4c2c;
+          text-align: right;
+          border-top: 1px solid #eeddcc;
+          padding-top: 20px;
+        "
+      >
+        <i class="fas fa-scroll"></i>
+        参考资料：《洪武京城图志》《南京城墙志》《南京明城墙保护规划》《中国城墙》
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <div id="toastMsg" class="toast-msg"></div>
+
+    <script>
+      // 认证与收藏模块（与个人中心完全兼容）
+      const USERS_KEY = "gujian_users";
+      const CURRENT_USER_KEY = "gujian_current_user";
+      const FAV_PREFIX = "gujian_fav_";
+
+      function showToast(msg) {
+        const toast = document.getElementById("toastMsg");
+        toast.textContent = msg;
+        toast.style.display = "block";
+        setTimeout(() => {
+          toast.style.display = "none";
+        }, 2200);
+      }
+
+      function getCurrentUser() {
+        const s = localStorage.getItem(CURRENT_USER_KEY);
+        return s ? JSON.parse(s) : null;
+      }
+
+      function getFavorites(userId) {
+        if (!userId) return [];
+        const key = FAV_PREFIX + userId;
+        const stored = localStorage.getItem(key);
+        return stored ? JSON.parse(stored) : [];
+      }
+
+      function addFavorite(userId, item) {
+        if (!userId) return false;
+        const list = getFavorites(userId);
+        if (list.some((i) => i.id === item.id)) return false;
+        list.push({
+          id: item.id,
+          name: item.name,
+          type: item.type || "综合性建筑",
+          date: new Date().toLocaleString(),
+        });
+        localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(list));
+        return true;
+      }
+
+      function removeFavorite(userId, id) {
+        if (!userId) return false;
+        let list = getFavorites(userId);
+        const newList = list.filter((i) => i.id !== id);
+        if (newList.length === list.length) return false;
+        localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(newList));
+        return true;
+      }
+
+      function isFavorited(userId, id) {
+        return getFavorites(userId).some((i) => i.id === id);
+      }
+
+      const building = {
+        id: "nanjingchengqiang",
+        name: "南京城墙",
+        type: "综合性建筑",
+      };
+      const favBtn = document.getElementById("favHeartBtn");
+      const heartIcon = favBtn?.querySelector("i");
+
+      function updateFavUI() {
+        if (!favBtn || !heartIcon) return;
+        const user = getCurrentUser();
+        if (user && isFavorited(user.id, building.id)) {
+          heartIcon.classList.remove("far");
+          heartIcon.classList.add("fas");
+          favBtn.classList.add("favorited");
+        } else {
+          heartIcon.classList.remove("fas");
+          heartIcon.classList.add("far");
+          favBtn.classList.remove("favorited");
+        }
+      }
+
+      function toggleFav(e) {
+        e.stopPropagation();
+        const user = getCurrentUser();
+        if (!user) {
+          if (
+            confirm(
+              "您尚未登录，请先登录个人中心后再收藏。\n点击“确定”前往登录页面。",
+            )
+          ) {
+            window.location.href = "gerenzhongxin.html";
+          }
+          return;
+        }
+        if (isFavorited(user.id, building.id)) {
+          if (removeFavorite(user.id, building.id)) {
+            showToast("已取消收藏");
+            updateFavUI();
+            if (favBtn) {
+              favBtn.style.transform = "scale(0.95)";
+              setTimeout(() => {
+                if (favBtn) favBtn.style.transform = "";
+              }, 150);
+            }
+          } else {
+            showToast("取消收藏失败");
+          }
+        } else {
+          if (addFavorite(user.id, building)) {
+            showToast("收藏成功！可在个人中心查看");
+            updateFavUI();
+            if (favBtn) {
+              favBtn.style.transform = "scale(1.1)";
+              setTimeout(() => {
+                if (favBtn) favBtn.style.transform = "";
+              }, 150);
+            }
+          } else {
+            showToast("收藏失败");
+          }
+        }
+      }
+
+      if (favBtn) {
+        favBtn.addEventListener("click", toggleFav);
+        updateFavUI();
+        window.addEventListener("storage", () => updateFavUI());
+      }
+
+      // 移动端菜单
+      (function () {
+        const toggleBtn = document.getElementById("mobileToggle");
+        const navMenu = document.getElementById("navMenu");
+        if (toggleBtn && navMenu) {
+          toggleBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            navMenu.classList.toggle("active");
+            const icon = toggleBtn.querySelector("i");
+            if (icon) {
+              icon.classList.toggle("fa-bars");
+              icon.classList.toggle("fa-times");
+            }
+          });
+          const links = navMenu.querySelectorAll("a");
+          links.forEach((link) => {
+            link.addEventListener("click", () => {
+              if (
+                window.innerWidth <= 768 &&
+                navMenu.classList.contains("active")
+              ) {
+                navMenu.classList.remove("active");
+                const icon = toggleBtn?.querySelector("i");
+                if (icon) {
+                  icon.classList.remove("fa-times");
+                  icon.classList.add("fa-bars");
+                }
+              }
+            });
+          });
+          window.addEventListener("resize", function () {
+            if (
+              window.innerWidth > 768 &&
+              navMenu.classList.contains("active")
+            ) {
+              navMenu.classList.remove("active");
+              const icon = toggleBtn?.querySelector("i");
+              if (icon) {
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+              }
+            }
+          });
+        }
+      })();
+    </script>
+    <!-- 图片命名：nanjingchengqiang.jpg，放置于 images/ 文件夹，建议16:9比例 -->
+  </body>
+</html>

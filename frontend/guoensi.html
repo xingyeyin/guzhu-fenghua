@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>国恩寺 · 岭南第一圣域 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">国恩寺 · 岭南第一圣域</h1>
+      <img
+        src="images/guoensi.jpg"
+        alt="广东新兴国恩寺"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>六祖祖庭 · 禅宗发祥地</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">国恩寺</span
+              >，又名龙山寺，位于广东省云浮市新兴县六祖镇龙山脚下，是中国佛教禅宗六祖<span
+                class="highlight-person"
+                >惠能大师</span
+              >的故居、弘法地和圆寂之所，也是《六祖坛经》的辑录地，被佛学界誉为<span
+                class="highlight-person"
+                >“岭南第一圣域”</span
+              >和<span class="highlight-person">“中国禅文化的发祥地”</span
+              >[reference:0]。始建于唐弘道元年（683年），惠能命门徒将龙山故居改建为“报恩寺”；唐神龙三年（707年），唐中宗赐名“国恩寺”，并亲书“敕赐国恩寺”匾额，悬于山门之上[reference:1][reference:2]。自此，国恩寺与广州<span
+                class="highlight-person"
+                >光孝寺</span
+              >（六祖祝发道场）、韶关<span class="highlight-person">南华寺</span
+              >（六祖弘法道场）鼎足而立，并称<span class="highlight-person"
+                >“禅宗三大祖庭”</span
+              >，在海内外佛教界享有崇高地位[reference:3]。
+            </p>
+            <p>
+              国恩寺依山而建，占地面积约10000平方米，寺座东朝西，以主体三大殿（天王殿、大雄宝殿、六祖殿）为中轴对称布局，以天井中院、月台作间隔，两旁为两廊，顺山势向上递进，气势恢弘，层次清楚[reference:4]。寺前有石牌坊、山门、护法殿、放生池、珠亭、“第一地”牌坊等；左右两厢分设地藏殿、达摩殿、文殊普贤殿、钟楼、鼓楼、客堂、斋堂、禅堂等殿堂；寺左侧有报恩塔、佛宝舍利殿、六祖纪念堂、圆通宝殿（观音殿）、方丈室等；寺右侧有六祖父母坟、净心亭、思乡亭、铭泉阁、浴身亭；寺后有卓锡泉[reference:5]。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">唐弘道元年</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">10000㎡</span> 占地面积
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">三大祖庭</span> 之一
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                寺门悬挂的“敕赐国恩寺”匾额相传为武则天亲笔御书，系六祖故居受敕封的珍贵见证[reference:6]。
+              </li>
+              <li>
+                <i class="fas fa-scroll"></i>
+                唐先天二年（713年）八月初三，六祖惠能在国恩寺圆寂，其两次弘法构成了《六祖坛经》最重要的内容[reference:7]。
+              </li>
+              <li>
+                <i class="fas fa-gavel"></i>
+                2019年10月，国恩寺被国务院公布为<span class="highlight-person"
+                  >第八批全国重点文物保护单位</span
+                >，编号8-0407-3-20[reference:8][reference:9]。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “百城烟水无双地，六代风幡自一天。” ——
+              明·心如法师（国恩寺寺门楹联）
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 禅宗三大祖庭之一
+              · 岭南第一圣域
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-tree"></i>
+            <h3>圣迹遗珍 · 佛荔千年</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              国恩寺内藏有多处珍贵的佛教圣迹与文物。六祖殿供奉六祖惠能金身袈裟坐像，与南华寺、广州六榕寺的六祖像造型相同，相传为六祖弟子方辩所塑，形态逼真如肉身菩萨[reference:10]。三大殿与山门牌坊仍保留着明代风格的建筑形式以及装饰工艺，具有较高的艺术价值[reference:11]。寺侧有龙山碑林，荟萃历代碑刻；卓锡泉相传为六祖归寺时以锡杖掘地而成，泉水常年不竭，清凉甘冽[reference:12]【17†L14】。
+            </p>
+            <p>
+              寺左侧六祖殿旁，屹立着一株<span class="highlight-person"
+                >六祖手植千年佛荔树</span
+              >，树龄逾1300年，高达数十丈，枝繁叶茂。每逢六祖纪念日，古荔仍能结果，所结红荔被视为“佛荔”，令信众叹为观止[reference:13]。寺右方有六祖父母合葬坟茔，供后人瞻仰缅怀。自唐代以来，国恩寺一直被佛教界视为“南宗福地，东粤名山”，香火鼎盛，影响遍及海内外[reference:14]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-gem"></i>
+                2006年，寺内报恩塔西侧发掘出土<span class="highlight-person"
+                  >七枚舍利子</span
+                >及隋唐时期的鎏金铜棺、铜盒等珍贵文物，经专家鉴定为真身舍利[reference:15]。
+              </li>
+              <li>
+                <i class="fas fa-tower-cell"></i>
+                报恩塔始建于唐太极元年（712年），塔取惠能“报四恩”（父母恩、国家恩、众生恩、老师恩）之意，八角七层，塔身刻有禅宗法系谱西天二十八祖刻像[reference:16]。
+              </li>
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                2023年，广东省文物局批复国恩寺（斋堂）修缮工程设计方案，文物部门持续推进国恩寺保护修缮及数字化记录工作[reference:17]。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              2023年，国恩寺斋堂修缮工程勘察设计方案获广东省文物局原则同意，文物保护工作持续推进[reference:18]。如今，国恩寺不仅是禅宗弟子的朝圣地，也向公众免费开放（节假日需预约），访客可漫步千年古刹之间，触摸唐代以来的历史印记，感受“明心见性、顿悟成佛”的禅宗智慧。寺周龙山温泉度假区风景秀丽，与禅宗文化相得益彰，让这座千年祖庭成为岭南文旅融合的典范。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 禅宗祖庭 · 全国重点文保 ·
+              免费参访祖庭圣地
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《新兴县志》《六祖坛经》《广东古建筑》、广东省文物局档案、国恩寺管委会资料
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>盐亭文星庙 · 江南风韵藏蜀中 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">盐亭文星庙 · 江南风韵藏蜀中</h1>
+      <img
+        src="images/placeholder.jpg"
+        alt="四川盐亭文星庙"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>江南风韵 · 蜀中文脉</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              盐亭<span class="highlight-person">文星庙</span
+              >位于四川省绵阳市盐亭县鹅溪镇鹅溪村（原安家镇），地处梓江支流鹅溪畔，始建于<span
+                class="highlight-person"
+                >明英宗正统十二年（公元1447年）</span
+              >[reference:0]。因当地文风鼎盛、以庙为市，先人建庙供奉文昌帝君及孔子，祈佑一方文运亨通。文星庙与梓潼七曲山文昌祖庭一脉相通，共同滋养着川北延续了数千年的农耕与丝织文明。鹅溪自古以“鹅溪绢”闻名天下，唐宋时期即为宫廷贡品，苏轼与文同曾以“鹅溪绢”为题唱和，留下千古佳句[reference:1]。文星庙不仅是蜀中文脉的象征，更是明清时期江南建筑文化向巴蜀输出的重要见证。
+            </p>
+            <p>
+              文星庙坐东北朝西南，依山而建，占地面积约2340平方米，现存主体建筑<span
+                class="highlight-person"
+                >桂香殿</span
+              >（大殿），建于明代晚期，清康熙五十五年（1716年）、咸丰二年（1852年）先后进行过重修[reference:2]。桂香殿占地面积630平方米，呈长方形布局，面阔三间，通面阔12.3米，进深12.5米，单檐歇山顶，覆小青瓦，整体形制含蓄质朴，却又于细节处暗藏江南建筑的灵动与精巧[reference:3]。庙前青石台阶蜿蜒而上，坡下两侧石狮静卧，虽经风雨侵蚀，依旧透着古朴威严。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">1447年</span> 明正统十二年建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">600+</span> 年历史
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">全国重点</span> 文保单位
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                2019年10月7日，盐亭文星庙被国务院公布为<span
+                  class="highlight-person"
+                  >第八批全国重点文物保护单位</span
+                >，编号8-0421-3-224。
+              </li>
+              <li>
+                <i class="fas fa-scroll"></i>
+                庙内现存清代石碑三通、石刻孔子排位一尊，以及庙前上山的垂带踏道2段，是研究川北地区明清宗祀与科举文化的重要实物[reference:4]。
+              </li>
+              <li>
+                <i class="fas fa-leaf"></i>
+                殿内梁、脊、檩、枋等构件上遗存<span class="highlight-person"
+                  >墨书题记25条</span
+                >，记载了明末至清中期潼川州（今三台）、盐亭、梓潼、剑州、绵州等地官员、学子、工匠的题名，堪称一部刻在木头上的川北社会史[reference:5]。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “待将一段鹅溪绢，扫取寒梢万尺长。”—— 北宋·苏轼<br />
+              “为爱鹅溪白茧光，扫残鸡距紫毫铓。”—— 北宋·文同
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 江南风格入蜀活例
+              · 川北文脉圣地
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-trowel"></i>
+            <h3>斗拱技艺 · 雕刻珍存</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              文星庙桂香殿最引人瞩目的特色，是其前檐下<span
+                class="highlight-person"
+                >七踩斗栱</span
+              >，共7朵，雕刻精美华丽，形如菊花怒放、又似龙爪盘绕，工艺精湛绝伦，是盐亭县内唯一的“斗拱式古庙”建筑[reference:6]。据古代建筑史料记载，此类斗拱形制古时多用于敬奉孔子的庙堂，规格极高。殿宇采用抬梁式与抬担式混合结构，梁柱用料粗大，殿内雀替、驼峰、梁头、槅扇等木雕件雕工精细，梁栿间绘有彩画，色彩虽经数百年风雨洗礼，依然可窥当年华彩[reference:7]。
+            </p>
+            <p>
+              文星庙是<span class="highlight-person"
+                >“湖广填四川”建筑匠作输入的典型实例</span
+              >。据殿内墨书题记记载，修建文星庙的木匠来自湖广武昌（今湖北赤壁），铁匠、瓦匠、盖匠等也大都来自湖北，其建筑风格带有明显的长江中下游建筑特征[reference:8]。这座古庙记录了明清之际抬担式建筑逐渐取代抬梁式建筑成为四川主流的历史变迁，是四川地区罕见的明代晚期建筑实例[reference:9]。殿内保存有清代壁画一幅，题为雍正四年（1726年）十一月四日画，线条流畅，人物传神，为川北地区罕见的清代壁画珍品[reference:10]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-tree"></i>
+                殿宇建于两米高的条石砌台基之上，4根立柱粗壮坚实，柱下左右盘龙扭头的雀替保存完好，不施粉饰，极为古朴[reference:11]。
+              </li>
+              <li>
+                <i class="fas fa-gem"></i>
+                据清嘉庆四年（1799年）碑记，文星庙当时已存“百数年”之久，其悠久历史与独特建筑格局，成为川西地区明清建筑演变的珍贵实证。
+              </li>
+              <li>
+                <i class="fas fa-church"></i>
+                庙内屋面覆以小青瓦，脊饰简洁，与周边青山绿水和谐相融，展现出“天人合一”的营造理念[reference:12]。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              文星庙于2012年被公布为四川省文物保护单位，2019年升格为全国重点文物保护单位[reference:13]。近年来，四川省文物局先后落实专项资金，对庙前垂带式踏道进行了修缮，复建了山门、围墙和管理用房[reference:14]。2025年，绵阳市盐亭文星庙修缮项目启动，专项拨款2300万元用于屋面维修、木构件加固、地面铺装及环境整治[reference:15]。这座隐藏在川北山乡的明代古建，正在精心守护下，继续向世人讲述它跨越六百年的江南文脉与匠心传奇。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 明晚期抬担式建筑活化石 ·
+              八批国保 · 2300万元修缮立项
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《盐亭县志》《四川古建筑志》、盐亭县文物管理所档案、四川省文物局、百度百科
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>甘孜惠远寺 · 莲花古刹与皇家禅林 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">甘孜惠远寺 · 莲花古刹与皇家禅林</h1>
+      <img
+        src="images/huiyuansi.jpg"
+        alt="四川甘孜惠远寺"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：皇家敕建 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-crown"></i>
+            <h3>皇家敕建 · 莲花胜地</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              甘孜<span class="highlight-person">惠远寺</span
+              >，藏名“嘎达向巴林”(又作噶达强巴林)，位于四川省甘孜藏族自治州道孚县协德乡境内，海拔约3500米，坐落于一片形似莲花的群山盆地中央，素有<span
+                class="highlight-person"
+                >“莲花古刹”</span
+              >之美誉[reference:0]。寺院始建于清雍正七年（1728年/1729年），是<span
+                class="highlight-person"
+                >藏区唯一一座由国家拨专款建造的格鲁派寺庙</span
+              >[reference:1]。据《清实录》记载，雍正帝为安置远道而来的七世达赖喇嘛噶桑嘉措，拨白银数十万两，专派果亲王允礼督建，此举既有体恤之意，亦是中央政府对藏地宗教事务关怀的集中体现[reference:2]。
+            </p>
+            <p>
+              寺庙竣工后，雍正帝亲赐<span class="highlight-person"
+                >“惠远寺”</span
+              >匾额，寓意“<span class="highlight-person"
+                >惠施久远、化及万方</span
+              >”，并御制碑文，册封“九龙九狮”尊号，视其神圣等级等同于皇家寺院[reference:3][reference:4]。整座寺宇规模宏大，占地约500余亩，寺内现有僧舍千余间，至今仍然保留着藏汉结合的建筑形制，照壁、牌楼、碑亭、大殿等主轴线布局相当方正严整[reference:5]。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">1728年</span> 清雍正建寺
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">500亩</span> 占地面积
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">全国重点文保</span> 第八批
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-dragon"></i>
+                寺庙大殿正门外雕刻有<span class="highlight-person"
+                  >九龙九狮</span
+                >图案。“九狮”代表西藏噶厦地方政府，“九龙”则代表中央王朝权威，是清朝中央政府管理藏区的历史见证[reference:6]。
+              </li>
+              <li>
+                <i class="fas fa-landmark"></i>
+                寺内至今供奉雍正皇帝御赐鎏金匾额及满、汉、藏、蒙四体文字御制石碑6座，被奉为镇寺之宝[reference:7][reference:8]。
+              </li>
+              <li>
+                <i class="fas fa-church"></i>
+                寺院选址周围山势如八瓣莲花盛开，寺前白塔群多达上千座，被誉为<span
+                  class="highlight-person"
+                  >“莲花宝刹”</span
+                >，是川藏线上最受敬仰的宗教圣地之一[reference:9][reference:10]。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “惠远寺，藏名为‘嘎达向巴林’，雍正七年(1729年)，清政府因西藏局势不稳而请七世达赖喇嘛噶桑嘉措避难于此，特拨白银，征地500余亩，修建庙宇、宫殿楼房，寺门正中高悬清世宗钦赐‘惠远寺’巨大镏金匾额。”
+              —— 《道孚县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 ·
+              藏区唯一敕建格鲁派寺庙 · 九龙九狮皇家级
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：七世达赖驻锡与十一世达赖降生 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-pray"></i>
+            <h3>七世驻锡 · 十一世降生</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              惠远寺与达赖喇嘛的因缘由来已久。清雍正年间，七世达赖喇嘛噶桑嘉措避难于此，在惠远寺驻锡长达七年之久，使寺院成为当时格鲁派在康区的最高学府之一，僧侣云集，佛事昌隆。此后藏历每逢马年（藏历十二、二十四周年），均有大型跳神法会，以示纪念七世达赖驻锡寺院的功绩[reference:11]。
+            </p>
+            <p>
+              道光十八年（1838年），第十一世达赖喇嘛克珠嘉措降生于惠远寺附近的下村“甲洼绒群”，并在惠远寺护法阁三楼接受经师启蒙，后由专人护送前往拉萨，惠远寺的宗教地位因此更显尊崇，声望传遍整个藏区[reference:12][reference:13]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                在寺内护法神殿内，至今仍保留七世达赖当年修行所用房舍、供器及诵经堂，清廷批复公文仍珍藏在佛殿夹壁中，是极为珍贵的清代宫廷与藏传佛教互动的珍贵文物。
+              </li>
+              <li>
+                <i class="fas fa-gem"></i>
+                寺院周边除了十一世达赖出生地遗址，还有酥油泉以及清廷设置镇守的“泰宁协”遗址等历史遗迹，组成了难得的人文景观组合[reference:14]。
+              </li>
+              <li>
+                <i class="fas fa-church"></i>
+                每年多种祭祀活动连续举行245天，其中以正月“默朗钦布”、六月“亚却”以及十一月“安却”三大法会极尽隆重[reference:15]。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “道光十八年（公元1838年），十一世达赖克珠嘉措诞生于惠远寺附近的下村，并日后从惠远寺起程，由专人护送去拉萨，惠远寺的声誉进一步提高，从而在藏区影响至深。”
+              —— 康北行摄见闻
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 七世达赖避难驻锡地 ·
+              十一世达赖出生地 · 历代达赖行宫
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片三：汉藏合璧建筑艺术 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-dharmachakra"></i>
+            <h3>汉藏交融 · 阿喜风格</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              惠远寺建筑群作为康区唯一的皇帝敕建大型藏传佛寺，在规划中充分融合了清代宫廷建筑规制以及藏式平顶建筑，形成独一无二的“阿喜”风格——建筑群平面方正严整，方院式照壁、石牌楼、钟鼓楼、碑亭均呈现汉佛寺规整格局，大殿完全按照藏族会堂式结构，四角高立铜质经幢与鎏金宝顶，气势非凡[reference:16]。大殿正口雕刻有9龙9狮，匾额系雍正御笔亲题，显示其独一无二的皇家建筑规格[reference:17][reference:18]。
+            </p>
+            <p>
+              寺内殿宇配以金幢宝瓶、吉祥法轮及彩绘历代帝王与战将、唐卡画像，屋顶镶金镀银，金碧辉煌；壁画汲取了藏、汉、蒙多种审美精华，在康区寺庙建筑群中绝无仅有[reference:19]。寺中最大传世经堂面积超过九千平方米，梁、柱、椽木均采自清廷采购的上等木材，今天仍能近距离感受来自清代中期的大匠雄心。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-palette"></i>
+                寺内现藏有大小金佛132尊，最大的更达五米以上，均金镶玉裹、工艺精巧，保存了清代宫廷錾金工艺的精华造像[reference:20]。
+              </li>
+              <li>
+                <i class="fas fa-trowel"></i>
+                惠远寺大殿的穿斗式大木构架、斗栱、雀替等精工保留川西官式建筑韵味，被《四川藏区寺院研究》列为汉藏建筑技术融合的经典案例[reference:21]。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                新建的宫殿式金瓦顶楼顶上供奉的法轮、异兽及彩绘画像，与莲花山峦相互交织，寄托着民族互融共生的美好心愿。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “惠远寺是目前康巴藏区寺院中唯一一处融汉、藏、满、蒙四种木构技艺为一体的宫殿式宗教建筑，大殿内四体石碑与九龙九狮雕刻均在藏区寺院中仅存。”
+              —— 西部人居环境学刊 惠远寺专题
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-id-card"></i> 阿喜风格 · 汉藏合璧经典 ·
+              清代宫廷造像与壁画
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片四：文物保护与活化利用 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>国保新生 · 古韵重光</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              惠远寺于2005年被列为四川省重点文物保护单位，2019年10月正式跻身<span
+                class="highlight-person"
+                >第八批全国重点文物保护单位</span
+              >，编号8-0435-3-238，成为四川涉藏地区文化遗产保护的重要标本[reference:22][reference:23]。2020年前后，国家文物局专门下达专项资金640万元，对惠远寺的大殿、佛学院以及附属文物实施系统性抢险与修缮，严格恪守“修旧如旧”原则，保护清雍正至光绪年间建造的壁画、木构件以及四体碑文[reference:24]。
+            </p>
+            <p>
+              当前，道孚县文旅部门联合四川博物院、甘孜州考古所共同创建“惠远寺国保活化利用示范区”，每年接待游客及信众约3万余人。寺院内设有藏传佛学院、藏药传统文化展示点、唐卡绘制研习所等公益空间，让这座三百年的皇家古寺焕发出教育、文化与慈善等全方位的当代功能。当地还将惠远寺纳入川西“八美—丹巴”生态人文旅游线路，结合墨石公园、亚拉神山、甲洼绒群等地质迷境，带动乡镇社会经济进一步发展[reference:25]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                寺院与甘孜州佛教协会合作，每年寒暑假期举办藏式木构营造研学营、藏文书法和唐卡课程，让青少年近距离了解非物质文化遗产。
+              </li>
+              <li>
+                <i class="fas fa-water"></i>
+                2024年再次获批国家级文物保护修缮专项资金，对寺前千座白塔群、石砌藏经塔以及天然“酥油泉”等微景观进行清淤与生态加固，使文物安全与自然生态持续共生。
+              </li>
+              <li>
+                <i class="fas fa-camera-retro"></i>
+                由于寺院周围山形如同盛开莲花，每逢夏秋季节更成为无人机航拍以及人像创作大热目的地，让“莲花古刹”的美妙形象被更多世人所识。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              站在白塔群旁眺望，惠远寺在康定微风与夕照中金光熠熠。这道由雍正皇帝播下的佛缘，历经三百年历史沧桑，依然盛开在莲花圣土上，为世人讲述着汉藏民族交汇的伟大故事。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 全国重点文保 · 八批国保 ·
+              川藏线莲花人文胜境
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《道孚县志》《四川藏区寺院建筑探析》《清实录·世宗实录》、四川省文物局名录、甘孜州文旅广新局、道孚县统战部文物处。
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

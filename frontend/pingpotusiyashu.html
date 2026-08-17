@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>平坡土司衙署 · 茶马古道上的民族交融印记 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">平坡土司衙署 · 茶马古道上的民族交融印记</h1>
+      <img
+        src="images/pingpotusiyashu.jpg"
+        alt="云南漾濞平坡土司衙署"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：历史沿革——古博南道上的土司印记 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-history"></i>
+            <h3>博南古道 · 土司印记</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">平坡土司衙署</span
+              >位于云南省大理白族自治州漾濞彝族自治县平坡镇平坡村，坐落在苍山之西、漾濞江东岸的咽喉要道上。平坡镇古称“平坡街”，因地处博南古道的必经之地而得名——路面常年被马帮踏磨出深深蹄印，地势随山势起伏呈缓坡状“平铺”开来，是为“平坡”的由来。<span
+                class="highlight-person"
+              ></span
+              >这里是西南丝绸之路（博南古道）和茶马古道交汇的重要节点，起自平坡四十里桥，沿西洱河、漾濞江蜿蜒而行的古道至今保存完好，漾濞县境内较为完好的五段茶马古道遗存中，有两段位于平坡境内[reference:0][reference:1]。
+            </p>
+            <p>
+              平坡土司衙署为漾濞杨氏土司府衙，是漾濞地区历史上土司制度的重要实物遗存。漾濞自唐代南诏时期即为彝族部落聚居地，至元明清三代推行土司制度，杨氏等土司家族世袭治理本地长达数百年。土司衙署是当时地方土司处理政务、管理属民、主持司法的中心，也是茶马古道上商贾往来的重要节点。民国以后，土司制度逐步废止，衙署建筑逐渐废弃。如今，这座古老的衙署是漾濞乃至滇西地区极少数保存较为完好的土司建筑遗存之一，在云南的土司遗址当中尤为珍贵[reference:2]。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">元至民国</span> 土司世袭
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">博南古道</span> 咽喉要冲
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">漾濞仅存</span> 土司建筑
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                平坡是“西南丝绸之路”与茶马古道的重要十字交叉点，古道在马帮数百年的碾磨下，石板路上至今留有深深的马蹄印痕，见证了滇西商贸文明的繁盛与流变[reference:3]【13†L5-L7】。
+              </li>
+              <li>
+                <i class="fas fa-users"></i>
+                漾濞地区彝族主要由熊、罗、蒙、杨、茶等姓氏组成，杨氏在当地影响深远。漾濞彝族支系为南诏王族后裔，属腊罗支系，是漾濞江西岸的世居民族之一[reference:4]。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                向阳村自古就是交通要道，历史上著名的“西南丝绸之路”、茶马古道栈道途经向阳村，至今遗迹尚存，土司衙署便坐落在这条千年古道的重要节点上[reference:5]。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 漾濞县文物保护单位 · 茶马古道文化节点 ·
+              杨氏土司治所
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：白族建筑格局与多民族文化交融 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>白族风格 · 衙院合一</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              平坡土司衙署整体建筑为土木/砖木结构，山墙用青砖砌筑，梁柱均采用本地优质木材，屋架采用白族传统<span
+                class="highlight-person"
+                >穿斗安榫接合</span
+              >技法，营造出既坚固又具有美感的梁柱体系[reference:6]。主体建筑为典型的一进两院式白族民居合院格局，院与院层层递进，主次分明，体现了土司署所特有的“衙院合一”的规划智慧。
+            </p>
+            <p>
+              平坡镇白族居民较多，留下了许多白族文化民风民俗[reference:7]。作为承载白族建筑传统和民族工艺的重要载体，平坡土司衙署的白族建筑风格在现存的土司建筑中极为罕见——梁柱、额枋、斗拱等大木作均保留着白族经典营造法，木雕花板、格子门及槅扇窗既追求汉式官署秩序，又融入了本地白族对自然生活的向往[reference:8]。在云南诸多土司建筑群中，大多呈现彝族“土掌房”或傣族“干栏式”风格，平坡土司衙署凭借独特的白族民居特色，成为大理地区民族文化融合的珍贵实物标本。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-gem"></i>
+                门窗雕刻工艺精湛，木雕技法在白族木匠手中“巧夺天工”，经久不圮。土司衙署处处透出白族建筑的独特风格，在钢铁林立的现代城市中，难得见到如此古色古香、充满艺术气息的建筑群体[reference:9]。
+              </li>
+              <li>
+                <i class="fas fa-trowel"></i>
+                山墙硬脊飞檐，正脊中部雕刻福、禄、寿图案，翘角饰有龙头鳌身和“吉祥如意”卷草，对称布局融合了中原官式建筑与滇西白族传统装饰手法[reference:10]。
+              </li>
+              <li>
+                <i class="fas fa-water"></i>
+                柱础雕刻鹿、鹤等吉祥瑞兽，梁柱均为珍材制作，屋架以穿斗安榫结合，山墙青砖砌筑，充分体现了土司家族的社会地位和雄厚的经济实力[reference:11]。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 白族四合五天井 · 穿斗安榫 ·
+              汉彝白多民族交融
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片三：木雕石刻 · 衙署里的薪火乡愁 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-palette"></i>
+            <h3>雕梁画栋 · 木石精华</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              平坡土司衙署汇集了滇西白族建筑装饰艺术之精华。木雕、石雕、砖雕、泥塑、彩绘“多绝”俱全，是研究清代晚期滇西官式建筑装饰和民间匠作体系不可多得的实物教材。格扇门窗精雕细琢，屋脊、瓦当、花窗和照壁等处遍布瑞兽、卷草、吉祥纹饰，图案舒展流畅、繁而不乱。
+            </p>
+            <p>
+              在衙署之内，上至屋脊，下至柱础，内至屏风，外至照壁，大至花窗，小至瓦当，或石刻，或木雕，或泥塑，或彩画，处处彰显土司“土皇帝”的富足和权威[reference:12]。无处不在的五彩装饰，更喻示着一种“本支百世”的强烈愿望，体现了土司家族对家族千秋万代的祈愿和精神寄托[reference:13]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                梁柱彩画内容涵盖狮子滚绣球、凤穿牡丹、梅兰竹菊等传统祥瑞题材，显露出土司世家对中华文化的深度认同与融合心态。
+              </li>
+              <li>
+                <i class="fas fa-dragon"></i>
+                照壁浮雕常见龙、凤、麒麟等神兽题材，配合鳌鱼、卷草纹的悬鱼造型，远观庄重大气，近察细腻繁复，给人以生动有序之感。
+              </li>
+              <li>
+                <i class="fas fa-scroll"></i>
+                门窗隔扇保留渔樵耕读、八仙过海、四季花卉等浮雕图案，刀法圆熟，构图疏朗，为滇西白族木雕艺术典型面貌。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “在衙署之内，上至屋脊，下至柱础，内至屏风，外至照壁，大至花窗，小至瓦当；或石刻，或木雕，或泥塑，或彩画，几……”——
+              土司衙署建筑特色
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-id-card"></i> 滇西白族木雕精品 · 梁枋彩画 ·
+              柱础瑞兽石刻
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片四：红色古道·活化新章 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>古道新生 · 茶乡传奇</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              茶马古道作为全国重点文物保护单位，漾濞段 60余千米的古道是这一线性文化遗产的重要组成部分[reference:14]。平坡土司衙署与大合江街心路段、栗子园至上坝田路段等古道遗存同属漾濞县重要文物节点，衙署是古道边仅存的土司建筑遗珍，向世人述说着茶马互市与边疆治理的漫漫往事。
+            </p>
+            <p>
+              近年来，漾濞被核定为云南省级历史文名城，平坡镇作为古博南道上的关键节点，所辖向阳村“阿尼么”已蝶变为农文旅融合示范村[reference:15]。土司衙署已成为漾濞古道文旅环线的一扇窗口——游客既可重走青石古道、触摸历史的蹄印，也可探访土司衙署的木构风华和政治嬗变。同时，衙署保护被纳入漾濞县历史文化名城保护体系[reference:16]，定期开展文物巡查监测与周边环境整治，减缓自然侵蚀，保留一座山野间的白族土司署建筑原真风貌。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-water"></i>
+                平坡土司衙署距离大理市区仅18公里，地处大保高速出口旁，区位优势突出[reference:17]。衙署可与云龙桥、平坡老街、四十里桥等古道节点串珠成链，共同组成漾濞历史文化游的精华段落。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                平坡镇属低热河谷地带，气候温暖湿润，依山傍水，环境优美；衙署周边古树掩映，土司文化与古道风情相得益彰[reference:18]。
+              </li>
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                当地正积极推进衙署古建筑的测绘调研和文旅解读，有望将平坡土司衙署纳入大理古道研学线路和爱国主义实践活动基地。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “土司制度是中国历代王朝在西南边疆地区治理的一项重要政治制度，平坡土司衙署作为这一制度在漾濞的活态标本，见证了中央王朝维系边疆稳定、促进民族交往交流交融的漫漫历程。”
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 漾濞县不可移动文物 · 古道明珠 ·
+              民族团结进步教育基地
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《漾濞县志》《漾濞彝族自治县历史文化名城保护管理条例》、漾濞县文物管理所档案、茶马古道沿线文物调查记录
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

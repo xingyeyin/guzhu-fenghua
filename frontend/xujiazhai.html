@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>徐家寨古建筑群 · 滇西传统村落瑰宝 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">徐家寨古建筑群 · 滇西传统村落瑰宝</h1>
+      <img
+        src="images/xujiazhai.jpg"
+        alt="云南保山昌宁徐家寨古建筑群"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：历史源流与徐氏家族 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-history"></i>
+            <h3>徐氏迁徒 · 三百余年古村</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              徐家寨古建筑群位于云南省保山市昌宁县漭水镇明华村委会徐家寨村，地处漭水以东、澜沧江西岸的子孙山麓，掩映在青山绿树之中，是云南保山昌宁最具原生态乡土人文色彩的古村落。<sup
+                class="gaoAtO"
+                >[reference:0]</sup
+              >清初1654年前后，徐氏家族从江西抚州府临川郡春风楼辗转迁徒至今天的漭水镇明华村徐家寨，在此繁衍生息至今已三百六十余年。<sup
+                class="gaoAtO"
+                >[reference:1]</sup
+              >
+            </p>
+            <p>
+              徐氏祖先来自文人荟萃的江西抚州，虽因戍边拓土辗转至滇西深山，但依然保持着耕读传家的淳朴民风，文风鼎盛、人才辈出。<sup
+                class="gaoAtO"
+              ></sup
+              >村落的建筑格局与他处不同，这些建筑户连户、屋连屋，鳞次栉比，灰瓦叠叠，白墙片片，黑白相间，布局紧凑而典雅。<sup
+                class="gaoAtO"
+                >[reference:3]</sup
+              >2014年，徐家寨村被列入具有重要保护价值的第三批中国传统村落名录。<sup
+                class="gaoAtO"
+                >[reference:4]</sup
+              >
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">300+</span> 年历史
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">1654年</span> 徐氏迁徒
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">中国传统村落</span> 2014年
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-scroll"></i>
+                徐氏始祖明末清初自江西临川入滇，在此繁衍生息逾360年，至今仍保存完整的家族谱系。
+              </li>
+              <li>
+                <i class="fas fa-star-of-life"></i>
+                村落景致秀美，与周围的群山组成一幅绝妙的山水画，居民享受“门前听水响，窗外闻鸟啼”的世外桃源般生活。<sup
+                  class="gaoAtO"
+                ></sup>
+              </li>
+              <li>
+                <i class="fas fa-leaf"></i>
+                徐氏祖籍江西临川（今抚州），自古为人文荟萃之地，“临川文化”的耕读传统在深山边寨中代代相传。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “清初1654年前后，徐氏家族从江西抚州府临川郡春风楼辗转迁徒至今天的昌宁县漭水镇明华村徐家寨，在这300多年的历史长河中，徐家寨经历沧桑巨变。”——徐家寨村史
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 中国传统村落 · 第三批 ·
+              滇西原生态文化瑰宝
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：依山就势的村落格局 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-map-pin"></i>
+            <h3>依山就势 · 错落有致</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              徐家寨古村落依山而建，房屋沿山坡依次向上排列，错落有致。一条做工粗糙的石头路从村中穿过，富有特色的民居随地形起伏。<sup
+                class="gaoAtO"
+                >[reference:6]</sup
+              >村内户连户、屋连屋，鳞次栉比，布局紧凑而典雅。徐家寨核心建筑包括“花大门”“柳树洼”“三台楼”等标志性古建。
+            </p>
+            <p>
+              花房子为典型代表：建筑一般有两道大门，门与门之间是一个小天井，有照壁或牲畜圈，多有两台以上的出厦，历史上有功名、有地位的人家才有资格建造出厦房屋<sup
+                class="gaoAtO"
+              ></sup
+              >。最里边的院子才是人住，大都是独具特色的“山地四合院”，房屋相互连通，多为雕花刻草的格子门和窗户，没有面墙，外侧围墙上一般用石灰粉刷过，屋头都有蓝色花纹图案，以龙凤者居多。<sup
+                class="gaoAtO"
+              ></sup
+              >爬满青藤的粉墙，长着青苔和杂草的黛瓦，飞檐斗角的精巧雕刻，剥落的雕梁画栋和门楣，记载着徐氏家族三百六十年的沧桑。<sup
+                class="gaoAtO"
+              ></sup>
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-archway"></i>
+                “花大门”是徐家寨最具代表性的建筑，因门楼雕花精美而得名，展现了清代滇西官宦民居的建筑规格。
+              </li>
+              <li>
+                <i class="fas fa-mountain"></i>
+                自然村落建于海拔1750米的山区，国土面积6.13平方千米，适宜种植粮食等农作物。<sup
+                  class="gaoAtO"
+                  >[reference:10]</sup
+                >
+              </li>
+              <li>
+                <i class="fas fa-water"></i>
+                一条清澈的小溪顺着石头路，几百年来不知疲倦地叮咚流淌，溪水滋润着代代村民，也见证了村落的沧桑变迁。<sup
+                  class="gaoAtO"
+                ></sup>
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-university"></i>
+              依山就势·鳞次栉比·花大门·山地四合院·三台楼
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片三：滇式台楼与江西文风的交融 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-people-arrows"></i>
+            <h3>台楼特色 · 雕花刻草</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              徐家寨古建筑除具有明清时期的建筑特点外，还融入了其独特的“台楼”特色。在滇西地区，普通百姓家盖的房子不能出厦，只能盖一般的“土抬梁走间房”。只有有功名、有一定地位的人家，才有资格盖出厦的房子。这种房屋每台都出厦，而且厦子不止一个，多为两个以上，厦后有走间。“花大门”便是这种建筑的典型代表。<sup
+                class="gaoAtO"
+              ></sup>
+            </p>
+            <p>
+              村里的古建筑多为土基墙、瓦屋面的土木结构，外围墙上一般用石灰粉刷，屋头有蓝色花纹图案，以龙凤纹居多。<sup
+                class="gaoAtO"
+              ></sup
+              >房内多为雕花刻草的格子门和窗户，雕刻精美、线条流畅，许多门额、楣板和室内字画仍保留完好，部分古居堂上至今还悬有“名齐六逸”等历代匾额，俯仰之间皆显文脉馨香。徐家寨主要居民是徐氏家族，生发于抚州临川，“临川文化”催生文章满腹，即使背井离乡迁至深山，依然民风淳朴、耕读蔚然成风，文风鼎盛、人才辈出。<sup
+                class="gaoAtO"
+              ></sup>
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-palette"></i>
+                “花大门”因门楼雕花精美而得名，门楣斗拱飞檐、梁枋刻满花卉鸟兽等吉祥图案，是滇西工匠雕刻技艺的杰出代表。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                “三台楼”是徐家寨另一标志性建筑，由下而上逐层抬升，层层出厦，气势恢宏，是“台楼”建筑形式的集大成者。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                村里许多门匾、室内的字画、条幅上，依然可体会昔日鼎盛的文风，似出土的古鼎般散发出诱人的古文明韵味。<sup
+                  class="gaoAtO"
+                ></sup>
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-id-card"></i> 格扇门雕花窗 · 三台楼花大门 ·
+              “台楼”遗构 · 六逸名扁
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片四：沧桑老街 · 古村守护 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>古韵新声 · 传统村落复兴</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              2014年，徐家寨村被列入具有重要保护价值的第三批中国传统村落名录。<sup
+                class="gaoAtO"
+                >[reference:16]</sup
+              >2016年漭水镇明华村徐家寨传统村落保护项目启动，重点修缮花大门、徐家老宅等核心建筑，恢复古石板路等村落格局。<sup
+                class="gaoAtO"
+                >[reference:17]</sup
+              >徐家寨古村落面积6.13平方公里，海拔1750米，年平均气温15℃，年降水量1300毫米。<sup
+                class="gaoAtO"
+                >[reference:18]</sup
+              >
+            </p>
+            <p>
+              村里的徐家老宅被列为文物保护名录。<sup class="gaoAtO"
+                >[reference:19]</sup
+              >名列漭水镇不可移动文物保护名录。<sup class="gaoAtO"
+                >[reference:20]</sup
+              >走在这条粗糙的石头路上，看着两边古色古香的房屋，仿佛穿越时空隧道向历史的更深处追溯。<sup
+                class="gaoAtO"
+              ></sup
+              >昔日连绵起伏的群山阻隔了古村落与外界的联系，但却造就了他们世外桃源般的景色。聚落深处，无论是两台楼还是三台楼，尽管已是斑驳破旧，然而一砖一瓦依然让我们感受到历史的厚重。<sup
+                class="gaoAtO"
+              ></sup>
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                2016年，徐家寨传统村落保护项目启动，获“一事一议”财政奖补资金，重点修缮花大门、徐家老宅等核心建筑。
+              </li>
+              <li>
+                <i class="fas fa-bus"></i>
+                徐家寨是保山昌宁最具有乡土人文色彩的古村落，闪亮在漭水以东、澜沧江西岸的子孙山麓，吸引众多访古研学爱好者。<sup
+                  class="gaoAtO"
+                ></sup>
+              </li>
+              <li>
+                <i class="fas fa-crown"></i>
+                徐家寨古建筑群是滇西传统村落保护的示范项目，兼有民居遗存、民间工艺与家族文脉三重价值。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “徐家寨似出土的古鼎，时时散发出一股诱人的古文明韵味。”——传统村落档案
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 中国传统村落 · 文物保护名录 ·
+              原生态乡土人文典范
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：昌宁县人民政府、传统村落名录、保山文旅、《故事保山·漭水徐家寨》、徐家寨志等
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

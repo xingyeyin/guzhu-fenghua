@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>板梁村古建筑群 · 湘南第一村 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">板梁村古建筑群 · 湘南第一村</h1>
+      <img
+        src="images/banliangcun.jpg"
+        alt="湖南郴州板梁村古建筑群"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-tree"></i>
+            <h3>湘南第一 · 古韵板梁</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">板梁村古建筑群</span
+              >位于湖南省郴州市永兴县高亭乡，始建于宋末元初，鼎盛于明清，距今已有600多年历史。板梁村是原金陵县（后撤县并入永兴）的重要集镇，也是明清时期湘南通往广东商道上的重要驿站。全村保存了元、明、清各代古建筑360余栋，总面积约3万平方米，是湖南省迄今发现的规模最大、保存最完整的古民居村落之一，被誉为“湘南第一村”。
+            </p>
+            <p>
+              板梁村依山而建，三面环山，一面临水（板溪），村内古建筑以“三纵三横”的街巷格局分布，巷道青石铺砌，排水系统完善。代表性建筑有：<span
+                class="highlight-person"
+                >刘氏宗祠</span
+              >（始建于明万历年间）、<span class="highlight-person">接龙桥</span
+              >（单拱石桥）、<span class="highlight-person">望夫楼</span>、<span
+                class="highlight-person"
+                >钱庄</span
+              >、<span class="highlight-person">当铺</span>、<span
+                class="highlight-person"
+                >古戏台</span
+              >以及数十栋保存完好的民居。建筑风格以徽派与湘南本土建筑融合为特色——马头墙高耸、青砖黛瓦、木雕石刻精美。村内原有私塾四所、祠堂四座（刘、邝、邓、罗四姓），现存刘氏宗祠最为宏大，三进两天井，占地面积达600平方米。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">宋末元初</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">360+</span> 栋古建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">3万㎡</span> 古建面积
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-code-branch"></i>
+                村内“三纵三横”石板巷道完整保留了明清时期的空间肌理，是研究湘南村落规划与交通史的活态标本。
+              </li>
+              <li>
+                <i class="fas fa-mask"></i>
+                民居门楣、窗棂、柱础上的石雕木刻题材丰富，包括“福禄寿喜”“八仙过海”“二十四孝”等，雕刻技艺精湛。
+              </li>
+              <li>
+                <i class="fas fa-train"></i>
+                板梁村是“金陵古驿道”的重要节点，现存古商铺、客栈、码头遗址，见证了明清湘粤贸易繁荣。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “板梁之胜，不在山水，而在人居。五百年烟火相传，至今犹闻鸡犬之声。”
+              —— 清·同治《永兴县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 中国历史文化名村 · 中国传统村落 ·
+              全国重点文物保护单位（板梁村古建筑群）
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-hand-sparkles"></i>
+            <h3>活态传承 · 民俗之乡</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              板梁村至今保留着浓厚的湘南民俗，每年正月十五“舞龙灯”、二月二“祭桥神”、三月三“地菜煮鸡蛋”、端午“赛龙舟”、中秋“烧塔”等活动代代相传。村中“板梁花灯”被列入湖南省非物质文化遗产名录。村内古戏台每年上演祁剧、花鼓戏，吸引十里八乡村民。刘氏宗祠每年冬至举行祭祖大典，数百族人按古礼行三献礼，场面庄重。
+            </p>
+            <p>
+              2009年，板梁村被公布为“中国历史文化名村”，2012年列入第一批“中国传统村落”名录。随后政府投入专项资金，对古建筑进行了整体修缮，恢复了接龙桥、望夫楼、古商道等节点，并建立了“板梁村古民居博物馆”。村内原住民仍按传统方式生活——酿米酒、做米豆腐、打糍粑、榨茶油，游客可体验“乡村十八坊”。近年来，板梁村成为《爸爸去哪儿》《舌尖上的中国》等节目的取景地，知名度大幅提升。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                板梁村研学基地开设“匠人课堂”，学员可学习传统木作、石雕拓印、古建测绘等课程。
+              </li>
+              <li>
+                <i class="fas fa-store"></i>
+                村中复原“金陵商号”，售卖当地手工制品、土特产，再现明清市井风貌。
+              </li>
+              <li>
+                <i class="fas fa-hiking"></i>
+                村后游道可登高俯瞰古村全貌，晨雾袅袅时如入水墨画境，是摄影爱好者的天堂。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              2022年，板梁村完成数字化保护工程，上线“云游板梁”VR系统，游客可在线漫游古巷、宗祠，听虚拟讲解员讲述板梁故事。未来，板梁村将继续以“活态保护、合理利用”为原则，打造湘南传统村落保护与乡村振兴的样板。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 中国历史文化名村 ·
+              湘南古村活化石 · 研学与影视基地
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《永兴县志》《板梁村志》《湖南传统村落调查》、永兴县文物局档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

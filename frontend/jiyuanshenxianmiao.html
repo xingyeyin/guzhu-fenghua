@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>济源二仙庙 · 明清道教宫观 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">济源二仙庙</h1>
+      <img
+        src="images/placeholder.jpg"
+        alt="济源二仙庙"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-dharmachakra"></i>
+            <h3>王屋仙踪 · 女冠丛林</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              济源二仙庙位于河南省济源市王屋镇，坐落在王屋山脚下，是祭祀道教女神<span
+                class="highlight-person"
+                >“紫虚元君”魏华存</span
+              >的庙宇。魏华存为晋代著名女道教学者，被尊为道教上清派祖师。庙宇始建于唐代，宋、元、明、清历代重修，现存主体建筑为明清遗构，包括<strong>山门、拜殿、正殿、东西配殿、梳妆楼</strong>等，占地约3000平方米。正殿面阔三间，进深两间，单檐悬山顶，梁架简朴，是豫西北地区保存最为完整的女道宫观之一。2019年被公布为第八批全国重点文物保护单位。
+            </p>
+            <p>
+              王屋山是道教“天下第一洞天”，二仙庙因魏华存及其弟子在此修道而得名。庙内现存明清碑刻十余通，记载了历代修缮及道教活动。梳妆楼为二层木构建筑，传为魏华存梳妆处，楼上有明代壁画《朝元仙仗图》残迹，线条飘逸。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">唐·始建</span> 清·格局
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">上清派</span> 祖庭之一
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">王屋山</span> 道教圣迹
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                正殿内塑魏华存及二侍女像，为清代彩塑，神态慈祥，衣纹流畅，是豫北地区彩塑代表作。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                梳妆楼二层木雕槅扇门透雕八宝纹，楼前石阶两侧有明代石狮一对，雌雄相对。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                清《济源县志》载：“二仙庙在王屋山麓，唐建，祀魏夫人，历代有修，香火极盛。”
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “王屋仙踪何处寻，二仙庙宇柏森森。魏姑得道留遗像，千载犹闻环佩音。”
+              —— 清·段志昌
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 道教上清派祖庭 ·
+              王屋山文化地标
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>山环水抱 · 宫观一体</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              二仙庙选址讲究，背靠王屋山，前临溪流，环境清幽。建筑布局依山就势，中轴线明显。正殿梁架采用抬梁式，四椽栿对前乳栿，用材粗犷，保留明代风格。檐下斗栱为三踩单昂，形制简练。殿内存有清代壁画《魏夫人传经图》，描绘魏华存传授《黄庭经》的场景，为研究道教绘画艺术的重要实物。
+            </p>
+            <p>
+              2008—2011年，济源市文物部门对二仙庙进行了全面维修，翻修了屋面，加固了梁架，清理并修复了梳妆楼壁画。2018年实施了周边环境整治，恢复了古庙与王屋山道教圣地的整体风貌。如今，二仙庙作为王屋山道教文化的重要节点，吸引海内外信众与游客前来朝圣。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-puzzle-piece"></i>
+                庙内保存有元代《重修二仙庙记》碑一通，碑文记述了元至正年间道士李志和募资修庙的经过。
+              </li>
+              <li>
+                <i class="fas fa-mountain"></i>
+                庙后有一株千年古柏，胸围约4米，树干苍劲，传为唐代道士所植，当地人称“仙柏”。
+              </li>
+              <li>
+                <i class="fas fa-book-open"></i>
+                2020年完成了二仙庙数字化保护工程，建立了三维模型及碑刻数据库。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              每年农历三月初三，济源及周边地区的道教信众会在二仙庙举办“魏夫人诞辰”法会，诵经祈福，延续着千年道教传统。古庙静穆，仙乐悠扬，是王屋山道教文化的生动写照。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 明清宫观建筑 · 道教女性崇拜 ·
+              国家文物保护利用示范区
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《济源县志》《王屋山志》《河南道教宫观》、济源市文物局、国家文物局第八批国保档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+        const toggleBtn = document.getElementById("mobileToggle"),
+          navMenu = document.getElementById("navMenu");
+        if (toggleBtn && navMenu && !window._menuHooked) {
+          toggleBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            navMenu.classList.toggle("active");
+            const icon = toggleBtn.querySelector("i");
+            if (icon)
+              icon.classList = navMenu.classList.contains("active")
+                ? "fas fa-times"
+                : "fas fa-bars";
+          });
+          window._menuHooked = true;
+        }
+        document.querySelectorAll(".nav-menu a").forEach((link) => {
+          if (link.getAttribute("href") === "ditu.html")
+            link.classList.add("active");
+        });
+      })();
+    </script>
+  </body>
+</html>

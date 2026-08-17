@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>弥渡五台大寺 · 三教合流 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">弥渡五台大寺 · 三教合流</h1>
+      <img
+        src="images/wutadasi.jpg"
+        alt="云南大理弥渡五台大寺"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：历史源流与国家文保 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-history"></i>
+            <h3>深山古寺 · 国保荣光</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">弥渡五台大寺</span
+              >位于云南省大理白族自治州弥渡县苴力镇五台村，地处海拔2325米的五台山腰[reference:0]。寺庙始建于明代初期（约1368—1398年），距今已有六百多年历史。最初由僧人照正创建大雄宝殿，后经历代扩建修缮，清雍正年间增修中殿及老君殿，道光、光绪年间再次重修，民国年间扩建为“三阁五殿”格局[reference:1]。
+            </p>
+            <p>
+              五台大寺是大理州境内现存规模最大、保存最完整的古建筑群[reference:2]。2019年10月，五台大寺被国务院公布为<span
+                class="highlight-person"
+                >第八批全国重点文物保护单位</span
+              >，编号8-0445-3-248[reference:3]。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">明初</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">600+</span> 年历史
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">全国重点</span> 文保单位
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>2019年10月7日，被国务院列入<span
+                  class="highlight-person"
+                  >第八批全国重点文物保护单位</span
+                >。[reference:4]
+              </li>
+              <li>
+                <i class="fas fa-leaf"></i
+                >五台大寺三年内实现从县级文保单位到国家级文保单位的飞跃，可见其文物价值之珍贵。[reference:5]
+              </li>
+              <li>
+                <i class="fas fa-dove"></i
+                >五台大寺是弥渡县乃至大理州境内现存规模最大、保存最完整的古建筑群。[reference:6]
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 第八批国保 ·
+              大理规模最大古建群
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：建筑格局与空间艺术 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>四方印形 · 五殿三阁</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              五台大寺坐东朝西，整座建筑群占地面积约<span
+                class="highlight-number"
+                >4364平方米</span
+              >，建筑面积约<span class="highlight-number">1831平方米</span
+              >。整体设计呈<span class="highlight-person">四方印形</span
+              >，布局井然有序，前后三进皆依山顺势、逐级增高[reference:7][reference:8]。
+            </p>
+            <p>
+              寺内主体为“五殿三阁”格局——<span class="highlight-person"
+                >中央为玉皇阁，左侧为老君殿，右侧为孔子殿</span
+              >，形成“一阁两殿”的中轴结构。此外还包含大雄宝殿、观音阁、王母阁、弥勒殿以及南北两厢等建筑[reference:9][reference:10]。寺庙占地面积约4364.72平方米，古建由观音阁及两耳房、王母阁、玉皇阁、弥勒殿、老君殿及耳房、南北殿、孔子殿和大雄宝殿组成[reference:11]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-church"></i
+                >玉皇阁位于寺院核心位置，老君殿和孔子殿左右拱立，象征着道教与儒教同尊。“五台山”因前看有五台，后数有五台而得名，山形如金字塔，殿阁错落如天宫悬壁。[reference:12]
+              </li>
+              <li>
+                <i class="fas fa-water"></i
+                >寺内空间处理利用地势变化，建筑向三面靠拢，通过筑高台基、置青石台阶、翼角翘起等手法，增加寺院的气势与进深感。
+              </li>
+              <li>
+                <i class="fas fa-trowel"></i
+                >整座寺宇背靠五台翠屏，前瞻太极群峦，三面皆古木苍天，青松掩映。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 四方印形布局 · 五殿三阁 ·
+              依山顺势逐级增高
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片三：三教合一与民族文化融合 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>三教同流 · 民族融合</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              五台大寺是西南地区儒、释、道<span class="highlight-person"
+                >三教合一</span
+              >的典型代表[reference:13]。寺院中既有佛教的大雄宝殿、观音阁，又有道教的老君殿、王母阁，还有儒教的孔圣殿，多种宗教在同一座寺院内和谐共处，共沐香火。
+            </p>
+            <p>
+              这种佛、道、儒三教合一的宗教信仰形式在西南地区比较特别，对研究西南少数民族的历史、社会文化、宗教民俗的融合发展具有重要的学术价值[reference:14]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-dove"></i
+                >三教合一的现象折射出云南边疆地区多民族文化相互包容、彼此渗透的历史轨迹。
+              </li>
+              <li>
+                <i class="fas fa-leaf"></i
+                >五台大寺见证了“三教同流”的历史过程，在明代中央王朝经略西南、巩固统一多民族国家的进程中扮演了特殊角色。
+              </li>
+              <li>
+                <i class="fas fa-crown"></i
+                >弥渡五台大寺与南诏铁柱等文物共同串联起云南历史文化的脉络，成为研究边疆文化融合的重要实体。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-id-card"></i> 儒释道三教合一 ·
+              西南少数民族宗教融合 · 多民族文化见证
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片四：红色革命遗址与非遗歌会 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-fist-raised"></i>
+            <h3>红色印记 · 彝韵歌会</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              五台大寺不仅是一座古老的宗教建筑群，也是一处<span
+                class="highlight-person"
+                >红色革命历史遗址</span
+              >。1949年，在革命先进思潮影响下，先锋人物普华在五台山组织发动革命活动[reference:15]。如今，五台大寺被列为省级革命历史遗址，承载着珍贵的红色记忆[reference:16]。
+            </p>
+            <p>
+              每年农历二月十五日，天峰山歌会和五台山歌会相继举行，数万彝汉同胞前往五台大寺周围载歌载舞，庆祝一年一度的“五台山歌会”[reference:17]。2008年，弥渡民歌被列入国家级非物质文化遗产名录，“五台山歌会”连续多年作为弥渡文旅重点推介的非遗项目，成为活态传承传统文化的重要平台。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-chalkboard-user"></i>五台大寺被列为<span
+                  class="highlight-person"
+                  >省级革命历史遗址</span
+                >，集红色文化与古建筑文化于一体。[reference:18]
+              </li>
+              <li>
+                <i class="fas fa-drumstick-bite"></i
+                >每年农历二月十五“五台山歌会”，四方彝汉同胞云集一起，现场载歌载舞，成为弥渡县非物质文化遗产项目的重要载体。
+              </li>
+              <li>
+                <i class="fas fa-people-arrows"></i
+                >五台村委会是弥渡县民族团结进步创建的重要基地，依托五台大寺，进一步增强了各民族对中华文化的认同感。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 省级革命遗址 · 五台山歌会 ·
+              民族团结进步基地
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《弥渡文物志》、弥渡县人民政府官网、百度百科、第八批全国重点文物保护单位名录、丝绸之路世界遗产网站
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

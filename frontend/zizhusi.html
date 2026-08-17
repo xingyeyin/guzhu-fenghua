@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>孜珠寺 · 雍仲苯教千年圣寺｜古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">孜珠寺 · 雍仲苯教千年圣寺</h1>
+      <img
+        src="images/placeholder.jpg"
+        alt="西藏昌都孜珠寺"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：千年古刹与苯教圣山 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-mountain"></i>
+            <h3>千年古刹 · 苯教圣山</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">孜珠寺</span>（Zizhu
+              Temple）位于西藏自治区昌都市丁青县沙贡乡境内的神山——<span
+                class="highlight-person"
+                >孜珠山</span
+              >上，海拔约<span class="highlight-number">4800米</span
+              >，是西藏海拔最高的寺院之一，也是<span class="highlight-person"
+                >雍仲苯教</span
+              >最古老、最重要的寺庙[reference:0][reference:1]。“孜珠”意为“六座山峰”，六座山峰象征观音菩萨用慈悲和智慧度化所有六道众生，代表布施、持戒、忍辱、精进、禅定、般若六度万行，以及对众生贪婪、愚痴、嗔怒、傲慢、嫉妒、邪见的对治之道[reference:2][reference:3][reference:4]。
+            </p>
+            <p>
+              孜珠寺的历史可追溯至<span class="highlight-number"
+                >约3000年前</span
+              >，据史料记载，由第二代藏王<span class="highlight-person"
+                >穆赤赞布</span
+              >倡导，苯教大成就者第一世<span class="highlight-person"
+                >穆邦萨东大师</span
+              >创建，至今已传至第四十三世，住持喇嘛被尊称为“孜珠活佛”[reference:5][reference:6]。历史上，孜珠山是苯教四大神山之一（与阿里的岗底斯山、林芝的本日神山、德钦的梅里雪山齐名）[reference:7]，也是古象雄时代的“下方之门”[reference:8]。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">3000+</span> 年历史
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">4800</span> 米海拔
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">苯教四大神山</span> 之一
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i> 2019年10月，孜珠寺被国务院列入<span
+                  class="highlight-person"
+                  >第八批全国重点文物保护单位</span
+                >，编号8-0458-3-261[reference:9]。
+              </li>
+              <li>
+                <i class="fas fa-hiking"></i>
+                是康区规模最大、教徒最多、苯教仪轨保存最完整的寺庙，苯教禅院可系统地传授包括古老苯教无上瑜珈在内的各种修习方法[reference:10]。
+              </li>
+              <li>
+                <i class="fas fa-leaf"></i>
+                苯教是西藏最古老的宗教，孜珠寺在藏传佛教史上具有不可替代的地位[reference:11]。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 雍仲苯教祖庭 ·
+              西藏海拔最高寺院之一
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：悬空绝壁的建筑奇观 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>悬空绝壁 · 六峰禅境</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              孜珠寺的庙宇、佛堂、僧舍散落在<span class="highlight-person"
+                >六座挺拔险峻的山峰</span
+              >之巅，建筑群规模宏大，与峭壁融为一体[reference:12]。许多建筑悬空而建，部分僧舍垂直90°伸出崖壁，形成壮观的“悬空寺”奇观，被誉为<span
+                class="highlight-person"
+                >“天空之城”</span
+              >[reference:13][reference:14]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-archway"></i>
+                <strong>天然天门</strong
+                >：第三峰天然形成的巨大石拱门，传说为大鹏鸟穿山而过或格萨尔王神箭所开，上方建有占巴南喀大师修行的小屋[reference:15][reference:16]。
+              </li>
+              <li>
+                <i class="fas fa-temple"></i>
+                <strong>四大修行学院</strong
+                >：内明学院、辨明学院、扎仓学院（辩经）、禅修学院经学体系完备，藏传佛教史无出其右[reference:17]。
+              </li>
+              <li>
+                <i class="fas fa-puzzle-piece"></i>
+                建筑融合藏式传统建筑精髓与苯教文化特色，红墙白窗、金顶经幡，在云雾中更显神圣庄重[reference:18]。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “孜珠寺是离人间最远、离天上最近的地方。”—— 民间赞誉
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 悬空崖寺 · 六峰殿阁 · “天空之城”
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片三：苯教信仰·神舞大会 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-drumstick-bite"></i>
+            <h3>苯教信仰 · 神舞圣会</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              孜珠寺每<span class="highlight-number">12年</span
+              >举行一次最为隆重的<span class="highlight-person">神舞法会</span
+              >，上演神舞剧<span class="highlight-person">“极乐与地狱”</span
+              >，观礼者可达十万人，是苯教文化最盛大的展演[reference:19][reference:20]。其<span
+                class="highlight-person"
+                >苯教裸体跳神</span
+              >在全西藏能恢复的只有孜珠寺[reference:21]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-dove"></i>
+                孜珠寺苯教“裸体跳神”形式为全西藏唯一恢复该仪式的寺庙，体现了苯教仪轨原真性的传承[reference:22]。
+              </li>
+              <li>
+                <i class="fas fa-book-open"></i>
+                是康区苯教禅院体系最完备的寺庙，系统传授《古象雄大藏经》等经典[reference:23]。
+              </li>
+              <li>
+                <i class="fas fa-water"></i>
+                山顶有代表轮回的绕山道，虔诚信众不远千里至此绕山朝拜[reference:24]。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-id-card"></i> 32年神舞法会 · 唯一裸体跳神 ·
+              苯教禅院完备体系
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片四：稀世文物与镇寺之宝 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-gem"></i>
+            <h3>镇寺三宝 · 稀世文物</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              孜珠寺保存着无数珍贵文物，其中<span class="highlight-person"
+                >无量光佛镏金佛像、左旋白法螺、具格贤者</span
+              >被誉为“镇寺三宝”，与辛绕佛祖预言相关联——当这三宝汇聚孜珠山之际，便是佛法的火种大放光芒、照亮世界的预言实现之时[reference:25][reference:26]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                <strong>无量光佛镏金佛像</strong
+                >：约3000年前来到孜珠山，由辛绕如来亲自开光，为孜珠寺主要镇寺之宝[reference:27][reference:28]。
+              </li>
+              <li>
+                <i class="fas fa-scroll"></i>
+                <strong>左旋白法螺</strong
+                >：辛绕如来以自己牙齿所化的苯教至宝，传说能发出无比纯净的法音，感化众生[reference:29]。
+              </li>
+              <li>
+                <i class="fas fa-crown"></i>
+                <strong>御赐珍宝</strong
+                >：明朝宣德皇帝御赐大钹、康熙帝赐给桑吉林巴大师的谕旨书文等[reference:30][reference:31]。
+              </li>
+              <li>
+                <i class="fas fa-palette"></i>
+                殿内壁画色彩纷呈，并藏有大量明代、清代珍稀唐卡及佛教经典[reference:32][reference:33]。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-id-card"></i> 无量寿佛 · 宣德御钹 · 康熙谕旨
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片五：守护圣迹与佛缘传承 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>守护圣迹 · 佛缘传承</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              历史上众多大成就者曾在此修行，留下珍贵遗迹——辛美祖普、东炯大师、占巴南喀大师、罗丹宁布活佛等，并在石壁上留下了手印和脚印[reference:34]。公元14世纪，苯教大师<span
+                class="highlight-person"
+                >罗丹宁布活佛</span
+              >复兴孜珠寺，留下了大量“耳传”经卷[reference:35]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-fist-raised"></i>
+                罗丹宁布活佛（约14世纪）复兴苯教，留下《祖师辛饶十二功绩》及大批“耳传”经卷[reference:36]。
+              </li>
+              <li>
+                <i class="fas fa-water"></i>
+                <strong>龙王运法器</strong
+                >传说：桑杰林巴大师不忍驴背被磨破，请龙界将法器从江中“运”回孜珠山泉眼[reference:37]。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                极偏远的环境使孜珠寺三千年来保持纯净修法氛围，苯教佛法的经典、仪轨在这里得到完整保存和继承[reference:38]。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 占巴南喀大师修行洞 ·
+              历代大成就者足迹 · 耳传经卷保存
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片六：朝圣之路与活化传承 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-chalkboard-user"></i>
+            <h3>朝圣之路 · 秘境新生</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">1982年</span
+              >以来，格旺南杰活佛、仁钦江参活佛组织信众在原址上逐步恢复寺院建筑，文革期间被保护下来的珍贵圣物也陆续回归[reference:39]。由于海拔极高交通不便，修缮工程面临极大困难——全年仅<span
+                class="highlight-number"
+                >约三个月</span
+              >可施工，其余时间大雪封山[reference:40]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-map-marker-alt"></i>
+                从丁青县城出发约37公里蜿蜒盘山路，需费时两小时以上才能抵达山顶，被誉为<span
+                  class="highlight-person"
+                  >“中国最难抵达的古寺庙之一”</span
+                >[reference:41][reference:42]。
+              </li>
+              <li>
+                <i class="fas fa-crown"></i>
+                <span class="highlight-person">“孜珠活佛”</span
+                >世系已有43世传承，现任住持为<span class="highlight-person"
+                  >丁真祖普俄色活佛</span
+                >，孜珠山佛法的火种照亮着越来越多众生。[reference:43][reference:44]
+              </li>
+              <li>
+                <i class="fas fa-camera"></i>
+                被评为中国国家地理摄影基地，为户外摄影、探险朝圣爱好者心中的终极秘境之一[reference:45]。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “当后世无量光佛像、左旋白法螺与具格的贤者在孜珠山汇聚之时，孜珠山的佛法火种将大放光芒，照亮世界。”——
+              辛绕佛祖预言
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 中国最难抵达古寺 ·
+              中国国家地理摄影基地 · 纪录片取景地
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《西藏苯教寺院建筑》、丁青县文物志、中国国家地理、第八批全国重点文物保护单位名录等多方史料。
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

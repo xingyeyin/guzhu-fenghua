@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>普救寺塔 · 明代砖塔 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 统一模板样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">普救寺塔</h1>
+      <img
+        src="images/placeholder.jpg"
+        alt="普救寺塔"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-place-of-worship"></i>
+            <h3>莺莺塔影 · 明代奇构</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              普救寺塔位于山西省永济市蒲州镇普救寺内，因《西厢记》中崔莺莺的故事而闻名天下，俗称“莺莺塔”。塔为方形十三级密檐式砖塔，高约50米，始建于隋唐，现存为明代嘉靖年间重修遗构。塔身挺拔秀丽，与寺内古建相映成趣，是晋南地区标志性古塔之一。
+            </p>
+            <p>
+              据明嘉靖《蒲州府志》载：“普救寺，在州东五里，唐建。寺内有塔，高十三级，嘉靖乙卯地震圮，三十四年重修。”
+              塔身底层南面辟门，内设楼梯可登临。二层以上逐层收分，每层檐下施仿木构砖雕斗拱、栏杆，檐角悬风铎，微风过处，铃声悠扬。最为奇特的是，塔前击石或拍手，能听到类似蛙鸣的回声，被称为“普救蟾声”，为永济八景之一。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">明嘉靖</span> 重修
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">十三级</span> 密檐
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">50米</span> 高
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                塔以《西厢记》故事闻名，明代以来文人墨客多来此寻访，王实甫、关汉卿等均曾赋诗题咏。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                “普救蟾声”回声奇观，与北京天坛回音壁、河南宝轮寺塔、四川潼南大佛寺石琴并称我国四大回音建筑。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                1920年地震塔身微倾，1985年全面落架大修，恢复了明代原貌，现为全国重点文物保护单位。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “蒲东普救寺，唐建，有塔十三级，高插云表。每击石于地，声若蛙鸣，土人谓之普救蟾声。”——明《蒲州府志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 西厢记故事地 ·
+              四大回音建筑之一
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-frog"></i>
+            <h3>回音奇景 · 砖雕精华</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              普救寺塔的回声原理极为复杂，与塔身结构、周围环境密切相关。经现代声学测定，在塔前15米处击石，能听到清晰蛙鸣声，强度可达50-60分贝，余音绵长。这一奇观吸引了众多建筑学家和声学家前来研究，成为古代建筑声学智慧的杰出代表。
+            </p>
+            <p>
+              塔身砖雕精美，各层檐下斗拱、阑额、普拍枋等仿木构件形制严谨，底层须弥座浮雕花卉、瑞兽，刀法圆润。塔内楼梯可登至九层，凭栏远眺，黄河如带，华山如屏，蒲州古城遗址尽收眼底。塔周碑廊存有明清碑刻十余通，记载了历代修缮史实及文人题诗。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                塔身采用特殊砖石砌筑，内部结构形成独特声波反射通道，是古代声学建筑瑰宝。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                1924年日本学者常盘大定、关野贞曾来此考察，并收录于《支那文化史迹》，赞誉有加。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                寺内古槐一株，树龄约400年，传为明代僧人所植，与古塔相映，为景区增添古意。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，普救寺塔成为永济市文化旅游名片，每年吸引大量游客前来寻访《西厢记》爱情圣地，体验“普救蟾声”奇妙回音。景区设有《西厢记》文化展览馆，展示历代版本和戏曲文物，古塔与戏剧文化交相辉映。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 明代砖塔 · 声学奇迹 · 爱情圣地 ·
+              永济地标
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《蒲州府志》《永济县志》《山西古塔》、永济市文物局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

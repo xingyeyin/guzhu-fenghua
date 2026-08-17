@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>寒山寺 · 夜半钟声 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .main-content {
+        max-width: 1200px;
+        margin: 100px auto 40px;
+        padding: 0 2rem;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 20px;
+        padding: 6px 12px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 30px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-title {
+        font-size: 2.4rem;
+        font-family: "Ma Shan Zheng", cursive;
+        border-left: 6px solid #bc7a3a;
+        padding-left: 1.2rem;
+        margin-bottom: 1rem;
+        color: #2c1a0c;
+      }
+      .hero-image-wrapper {
+        position: relative;
+        margin-bottom: 40px;
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.16);
+        background-color: #f3ede5;
+      }
+      .hero-image {
+        width: 100%;
+        display: block;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+      }
+      .hero-image:hover {
+        transform: scale(1.01);
+      }
+      .favorite-btn {
+        position: absolute;
+        top: 18px;
+        left: 18px;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(8px);
+        border: none;
+        border-radius: 44px;
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        z-index: 20;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      }
+      .favorite-btn i {
+        font-size: 26px;
+        color: #ff6b6b;
+        transition: transform 0.2s ease;
+        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+      }
+      .favorite-btn:hover {
+        transform: scale(1.06);
+        background: rgba(0, 0, 0, 0.7);
+      }
+      .favorite-btn:hover i {
+        transform: scale(1.1);
+      }
+      .favorite-btn.favorited i {
+        color: #ff4757;
+        text-shadow: 0 0 8px rgba(255, 71, 87, 0.5);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+        margin-top: 20px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 245, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 28px;
+        padding: 28px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-6px);
+        background: rgba(255, 255, 245, 0.68);
+        box-shadow: 0 24px 36px rgba(0, 0, 0, 0.12);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        border-bottom: 2px dashed #dbbf94;
+        padding-bottom: 12px;
+      }
+      .card-header i {
+        color: #b87c4f;
+        font-size: 26px;
+      }
+      .card-header h3 {
+        font-size: 1.6rem;
+        font-family: "Ma Shan Zheng", cursive;
+        color: #2c1a0c;
+        margin: 0;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 1rem;
+        line-height: 1.75;
+        color: #2c1a0c;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 14px;
+        font-size: 0.95rem;
+        line-height: 1.65;
+      }
+      .feature-list li i {
+        color: #b87c4f;
+        margin-top: 4px;
+        width: 22px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 10px;
+        margin: 20px 0;
+        flex-wrap: wrap;
+      }
+      .stat-item {
+        background: rgba(255, 245, 235, 0.7);
+        padding: 6px 14px;
+        border-radius: 40px;
+        font-size: 0.85rem;
+        color: #5a3a22;
+      }
+      .stat-number {
+        font-weight: 700;
+        color: #b87c4f;
+      }
+      .quote-touch {
+        border-left: 4px solid #b87c4f;
+        padding: 12px 0 12px 20px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #5a3a22;
+        background: rgba(255, 245, 235, 0.3);
+        border-radius: 0 16px 16px 0;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(184, 124, 79, 0.15);
+        color: #8b5a2e;
+        padding: 6px 16px;
+        border-radius: 40px;
+        font-size: 0.8rem;
+        margin-top: 16px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #e2cfb0;
+        margin: 20px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 0.85rem;
+        color: #5a3a22;
+        border-top: 1px solid rgba(210, 180, 140, 0.3);
+        margin-top: 40px;
+      }
+      .toast-msg {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #2c241a;
+        color: #f3deba;
+        padding: 8px 24px;
+        border-radius: 40px;
+        font-size: 0.9rem;
+        z-index: 1001;
+        display: none;
+        white-space: nowrap;
+        font-family: "Noto Serif SC", serif;
+      }
+      @media (max-width: 768px) {
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+        .cards-grid {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .detail-title {
+          font-size: 1.8rem;
+        }
+        .favorite-btn {
+          width: 40px;
+          height: 40px;
+          top: 12px;
+          left: 12px;
+        }
+        .favorite-btn i {
+          font-size: 22px;
+        }
+        .toast-msg {
+          white-space: normal;
+          font-size: 0.8rem;
+          width: 90%;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="nav-link active">建筑分布</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="siquantadong.html" class="back-link">
+        <i class="fas fa-arrow-left"></i> 返回寺观塔幢
+      </a>
+      <h1 class="detail-title">寒山寺 · 夜半钟声</h1>
+
+      <div class="hero-image-wrapper">
+        <img
+          class="hero-image"
+          src="images/hanshansi.jpg"
+          alt="寒山寺"
+          onerror="
+            this.onerror = null;
+            this.src = 'images/hanshansi.jpg';
+          "
+        />
+        <button id="favHeartBtn" class="favorite-btn" title="点击收藏">
+          <i class="far fa-heart"></i>
+        </button>
+      </div>
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-pray"></i>
+            <h3>枫桥夜泊 · 千古钟声</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <strong>寒山寺</strong
+              >，位于江苏省苏州市姑苏区枫桥路，始建于南朝梁天监年间（502—519年），初名“妙利普明塔院”。唐代贞观年间，高僧寒山、希迁来此住持，改名“寒山寺”。寒山寺因唐代诗人张继《枫桥夜泊》“月落乌啼霜满天，江枫渔火对愁眠。姑苏城外寒山寺，夜半钟声到客船”而名扬天下。历史上寒山寺多次毁于战火，现存建筑为清光绪二十二年（1896年）至宣统三年（1911年）重建。1982年，寒山寺被列为江苏省文物保护单位，2013年作为“大运河”遗产点列入《世界遗产名录》。
+            </p>
+            <p>
+              寒山寺坐东朝西，主要建筑有山门、大雄宝殿、藏经楼、钟楼、碑廊、枫江楼、霜钟阁等。大雄宝殿内供奉释迦牟尼佛、迦叶、阿难及寒山、拾得二圣像。钟楼内悬挂清代大铁钟，重约5吨，钟声宏亮。寺内碑廊刻有历代文人墨客题咏《枫桥夜泊》诗碑，其中俞樾书张继诗碑最为著名。寒山寺素以“夜半钟声”闻名，每年除夕夜，寺僧敲钟108下，寓意消除108种烦恼，苏州也因此形成“除夕听钟声”传统民俗。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">502年</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">世界遗产</span> 2013年
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">听钟声民俗</span> 国家级非遗
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                寒山寺藏经楼珍藏有唐人写经、宋刻《碛砂藏》等珍贵佛经。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                寺内古银杏树龄数百年，秋日金黄落叶铺地。
+              </li>
+              <li>
+                <i class="fas fa-flag-checkered"></i>
+                寒山、拾得被奉为“和合二仙”，象征婚姻和谐、家庭美满。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “姑苏城外寒山寺，夜半钟声到客船。” —— 张继《枫桥夜泊》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 江苏省文物保护单位 · 世界文化遗产 ·
+              国家4A级景区
+            </div>
+          </div>
+        </div>
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>和合祖庭 · 寒拾遗风</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              寒山寺因寒山、拾得两位高僧而成为中国佛教“和合文化”的发源地。民间传说寒山、拾得是文殊、普贤化身，二人相交甚笃，后世奉为“和合二圣”，婚礼常悬挂其画像。寺内建有“寒拾殿”，供奉寒山、拾得金身像。每年除夕“寒山寺听钟声活动”已连续举办40余届，是苏州最负盛名的跨年民俗，2008年入选国家级非物质文化遗产。活动期间，日本、东南亚等地信众专程前来，钟声通过电视、网络全球直播。
+            </p>
+            <p>
+              寺内设有“枫桥夜泊诗碑博物馆”，陈列历代《枫桥夜泊》诗碑拓片及名人书画。景区还包括普明塔院（塔高42米，登塔可俯瞰枫桥古镇）、枫桥风景名胜区（江村桥、枫桥、铁铃关）、古运河游船等。游客可穿汉服在枫桥边留影，参加“夜泊枫桥”沉浸式灯会。文创产品有寒山钟U盘、和合二仙香囊、诗碑拓片折扇等。年接待游客超400万人次，为苏州最热门景点之一。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                寺内日本友人赠送的“寒山寺钟”为中日友好的象征。
+              </li>
+              <li>
+                <i class="fas fa-water"></i>
+                枫桥景区内有“漕运展示馆”，展示大运河苏州段漕运历史。
+              </li>
+              <li>
+                <i class="fas fa-map-marked-alt"></i>
+                寒山寺与虎丘、山塘街、留园等组成苏州古城西线游。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              寒山寺致力于数字化保护，对古建、碑刻进行三维扫描，建立档案库。智慧导览系统提供中日韩英四种语言讲解，方便国际游客。每年举办“寒山寺文化论坛”，弘扬和合文化，推动海峡两岸及国际佛教交流。千年古刹，钟声依旧，寒山寺已然成为中华诗禅文化的活态传承地。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 江苏省爱国主义教育基地 ·
+              国家级非遗“苏州除夕听钟声” · 大运河文化地标
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 0.85rem;
+          color: #6b4c2c;
+          text-align: right;
+          border-top: 1px solid #eeddcc;
+          padding-top: 20px;
+        "
+      >
+        <i class="fas fa-scroll"></i>
+        参考资料：《寒山寺志》《苏州府志》《枫桥夜泊诗碑研究》《大运河遗产保护规划》
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <div id="toastMsg" class="toast-msg"></div>
+
+    <script>
+      // 认证与收藏模块
+      const USERS_KEY = "gujian_users";
+      const CURRENT_USER_KEY = "gujian_current_user";
+      const FAV_PREFIX = "gujian_fav_";
+
+      function showToast(msg) {
+        const toast = document.getElementById("toastMsg");
+        toast.textContent = msg;
+        toast.style.display = "block";
+        setTimeout(() => {
+          toast.style.display = "none";
+        }, 2200);
+      }
+
+      function getCurrentUser() {
+        const s = localStorage.getItem(CURRENT_USER_KEY);
+        return s ? JSON.parse(s) : null;
+      }
+
+      function getFavorites(userId) {
+        if (!userId) return [];
+        const key = FAV_PREFIX + userId;
+        const stored = localStorage.getItem(key);
+        return stored ? JSON.parse(stored) : [];
+      }
+
+      function addFavorite(userId, item) {
+        if (!userId) return false;
+        const list = getFavorites(userId);
+        if (list.some((i) => i.id === item.id)) return false;
+        list.push({
+          id: item.id,
+          name: item.name,
+          type: item.type || "寺观塔幢",
+          date: new Date().toLocaleString(),
+        });
+        localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(list));
+        return true;
+      }
+
+      function removeFavorite(userId, id) {
+        if (!userId) return false;
+        let list = getFavorites(userId);
+        const newList = list.filter((i) => i.id !== id);
+        if (newList.length === list.length) return false;
+        localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(newList));
+        return true;
+      }
+
+      function isFavorited(userId, id) {
+        return getFavorites(userId).some((i) => i.id === id);
+      }
+
+      const building = {
+        id: "hanshansi",
+        name: "寒山寺",
+        type: "寺观塔幢",
+      };
+      const favBtn = document.getElementById("favHeartBtn");
+      const heartIcon = favBtn?.querySelector("i");
+
+      function updateFavUI() {
+        if (!favBtn || !heartIcon) return;
+        const user = getCurrentUser();
+        if (user && isFavorited(user.id, building.id)) {
+          heartIcon.classList.remove("far");
+          heartIcon.classList.add("fas");
+          favBtn.classList.add("favorited");
+        } else {
+          heartIcon.classList.remove("fas");
+          heartIcon.classList.add("far");
+          favBtn.classList.remove("favorited");
+        }
+      }
+
+      function toggleFav(e) {
+        e.stopPropagation();
+        const user = getCurrentUser();
+        if (!user) {
+          if (
+            confirm(
+              "您尚未登录，请先登录个人中心后再收藏。\n点击“确定”前往登录页面。",
+            )
+          ) {
+            window.location.href = "gerenzhongxin.html";
+          }
+          return;
+        }
+        if (isFavorited(user.id, building.id)) {
+          if (removeFavorite(user.id, building.id)) {
+            showToast("已取消收藏");
+            updateFavUI();
+            if (favBtn) {
+              favBtn.style.transform = "scale(0.95)";
+              setTimeout(() => {
+                if (favBtn) favBtn.style.transform = "";
+              }, 150);
+            }
+          } else {
+            showToast("取消收藏失败");
+          }
+        } else {
+          if (addFavorite(user.id, building)) {
+            showToast("收藏成功！可在个人中心查看");
+            updateFavUI();
+            if (favBtn) {
+              favBtn.style.transform = "scale(1.1)";
+              setTimeout(() => {
+                if (favBtn) favBtn.style.transform = "";
+              }, 150);
+            }
+          } else {
+            showToast("收藏失败");
+          }
+        }
+      }
+
+      if (favBtn) {
+        favBtn.addEventListener("click", toggleFav);
+        updateFavUI();
+        window.addEventListener("storage", () => updateFavUI());
+      }
+
+      // 移动端菜单
+      (function () {
+        const toggleBtn = document.getElementById("mobileToggle");
+        const navMenu = document.getElementById("navMenu");
+        if (toggleBtn && navMenu) {
+          toggleBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            navMenu.classList.toggle("active");
+            const icon = toggleBtn.querySelector("i");
+            if (icon) {
+              icon.classList.toggle("fa-bars");
+              icon.classList.toggle("fa-times");
+            }
+          });
+          const links = navMenu.querySelectorAll("a");
+          links.forEach((link) => {
+            link.addEventListener("click", () => {
+              if (
+                window.innerWidth <= 768 &&
+                navMenu.classList.contains("active")
+              ) {
+                navMenu.classList.remove("active");
+                const icon = toggleBtn?.querySelector("i");
+                if (icon) {
+                  icon.classList.remove("fa-times");
+                  icon.classList.add("fa-bars");
+                }
+              }
+            });
+          });
+          window.addEventListener("resize", function () {
+            if (
+              window.innerWidth > 768 &&
+              navMenu.classList.contains("active")
+            ) {
+              navMenu.classList.remove("active");
+              const icon = toggleBtn?.querySelector("i");
+              if (icon) {
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+              }
+            }
+          });
+        }
+      })();
+    </script>
+    <!-- 图片命名：hanshansi.jpg，放置于 images/ 文件夹，建议16:9比例，可选用钟楼或枫桥全景 -->
+  </body>
+</html>

@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>山海关 · 天下第一关 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .main-content {
+        max-width: 1200px;
+        margin: 100px auto 40px;
+        padding: 0 2rem;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 20px;
+        padding: 6px 12px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 30px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-title {
+        font-size: 2.4rem;
+        font-family: "Ma Shan Zheng", cursive;
+        border-left: 6px solid #bc7a3a;
+        padding-left: 1.2rem;
+        margin-bottom: 1rem;
+        color: #2c1a0c;
+      }
+      .media-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+      .media-left img {
+        width: 100%;
+        height: auto;
+        border-radius: 24px;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        transition: transform 0.3s ease;
+        object-fit: cover;
+        aspect-ratio: 16/9;
+      }
+      .media-left img:hover {
+        transform: scale(1.01);
+      }
+      .video-wrapper {
+        position: relative;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        background-color: #000;
+      }
+      .video-wrapper video {
+        width: 100%;
+        aspect-ratio: 16/9;
+        display: block;
+      }
+      .favorite-btn {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(6px);
+        border: none;
+        border-radius: 40px;
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        z-index: 10;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+      .favorite-btn i {
+        font-size: 24px;
+        color: #ff6b6b;
+        transition: transform 0.2s ease;
+        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+      }
+      .favorite-btn:hover {
+        transform: scale(1.05);
+        background: rgba(0, 0, 0, 0.7);
+      }
+      .favorite-btn:hover i {
+        transform: scale(1.1);
+      }
+      .favorite-btn.favorited i {
+        color: #ff4757;
+        text-shadow: 0 0 6px rgba(255, 71, 87, 0.4);
+      }
+      .sound-hint {
+        margin-top: 8px;
+        text-align: center;
+        font-size: 0.85rem;
+        color: #b87c4f;
+        cursor: pointer;
+        background: rgba(255, 245, 235, 0.8);
+        display: inline-block;
+        width: auto;
+        padding: 4px 12px;
+        border-radius: 30px;
+        transition: opacity 0.3s;
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+        margin-top: 20px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 245, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 28px;
+        padding: 28px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-6px);
+        background: rgba(255, 255, 245, 0.6);
+        box-shadow: 0 24px 36px rgba(0, 0, 0, 0.12);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        border-bottom: 2px dashed #dbbf94;
+        padding-bottom: 12px;
+      }
+      .card-header i {
+        color: #b87c4f;
+        font-size: 24px;
+      }
+      .card-header h3 {
+        font-size: 1.6rem;
+        font-family: "Ma Shan Zheng", cursive;
+        color: #2c1a0c;
+        margin: 0;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 1rem;
+        line-height: 1.75;
+        color: #2c1a0c;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 14px;
+        font-size: 0.95rem;
+        line-height: 1.65;
+      }
+      .feature-list li i {
+        color: #b87c4f;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 10px;
+        margin: 20px 0;
+        flex-wrap: wrap;
+      }
+      .stat-item {
+        background: rgba(255, 245, 235, 0.7);
+        padding: 6px 14px;
+        border-radius: 40px;
+        font-size: 0.85rem;
+        color: #5a3a22;
+      }
+      .stat-number {
+        font-weight: 700;
+        color: #b87c4f;
+      }
+      .quote-touch {
+        border-left: 4px solid #b87c4f;
+        padding: 12px 0 12px 20px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #5a3a22;
+        background: rgba(255, 245, 235, 0.3);
+        border-radius: 0 16px 16px 0;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(184, 124, 79, 0.15);
+        color: #8b5a2e;
+        padding: 6px 16px;
+        border-radius: 40px;
+        font-size: 0.8rem;
+        margin-top: 16px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #e2cfb0;
+        margin: 20px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 0.85rem;
+        color: #5a3a22;
+        border-top: 1px solid rgba(210, 180, 140, 0.3);
+        margin-top: 40px;
+      }
+      .toast-msg {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #2c241a;
+        color: #f3deba;
+        padding: 8px 20px;
+        border-radius: 40px;
+        font-size: 0.9rem;
+        z-index: 1001;
+        display: none;
+        white-space: nowrap;
+      }
+      @media (max-width: 768px) {
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+        .media-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .cards-grid {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .detail-title {
+          font-size: 1.8rem;
+        }
+        .favorite-btn {
+          width: 36px;
+          height: 36px;
+          top: 8px;
+          left: 8px;
+        }
+        .favorite-btn i {
+          font-size: 20px;
+        }
+        .toast-msg {
+          white-space: normal;
+          font-size: 0.8rem;
+          width: 90%;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="nav-link ">建筑分布</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="chengyuanchenglou.html" class="back-link" id="backLink"
+        ><i class="fas fa-arrow-left"></i> 返回城垣城楼</a
+      >
+      <h1 class="detail-title">山海关 · 天下第一关</h1>
+
+      <div class="media-grid">
+        <div class="media-left">
+          <img
+            src="images/shanhaiguan.jpg"
+            alt="山海关全景"
+            onerror="
+              this.onerror = null;
+              this.src = 'images/shanhaiguan.jpg';
+            "
+          />
+        </div>
+        <div class="media-right">
+          <div class="video-wrapper">
+            <video
+              id="shanhaiVideo"
+              controls
+              autoplay
+              muted
+              playsinline
+              poster="images/shanhaiguan_poster.jpg"
+            >
+              <source src="videos/shanhaiguan.mp4" type="video/mp4" />
+              您的浏览器不支持 video 标签。
+            </video>
+            <button id="favHeartBtn" class="favorite-btn" title="点击收藏">
+              <i class="far fa-heart"></i>
+            </button>
+          </div>
+          <div id="soundHint" class="sound-hint">
+            <i class="fas fa-volume-mute"></i> 点击此处开启声音
+          </div>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-fort-awesome"></i>
+            <h3>雄关漫道 · 两京锁钥</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <strong>山海关</strong
+              >，位于河北省秦皇岛市，是明长城唯一与大海相交的关隘，素有“边郡之咽喉，京师之保障”之称。明朝洪武十四年（1381年），大将军徐达在此筑城设卫，因北倚燕山，南连渤海，故名“山海关”，与万里之外的嘉峪关遥相呼应，号称“天下第一关”。
+            </p>
+            <p>
+              明朝中后期，山海关成为抵御后金（清）的核心防线。崇祯十七年（1644年），李自成攻占北京，镇守山海关的吴三桂引清兵入关，山海关从此成为明清更替的见证者。清朝入关后，山海关依然是连接东北与华北的咽喉要道，康熙、乾隆等帝王东巡时均曾登临赋诗。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">1381年</span> 徐达建关
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">600+</span> 年历史
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">26米</span> 关城高度
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-shield-alt"></i>
+                山海关关城周长约4千米，设镇东、迎恩、望洋、威远四座城门，东门即“天下第一关”箭楼所在地。
+              </li>
+              <li>
+                <i class="fas fa-water"></i>
+                关城与长城、角山、渤海相连，形成“主体两翼，左辅右弼”的完整防御体系，易守难攻。
+              </li>
+              <li>
+                <i class="fas fa-landmark"></i>
+                明代长城砖刻“山海关”字迹、古战场炮台遗迹至今犹存，为研究古代军事建筑提供实物。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “天下第一关”巨匾长5.8米，宽1.55米，传为明代进士萧显所书，笔力沉雄，与雄伟城楼相得益彰。
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 国家5A级景区 · 世界文化遗产 ·
+              明长城东部起点
+            </div>
+          </div>
+        </div>
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>飞檐斗拱 · 烽火传奇</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              山海关城楼为两层重檐歇山顶，面阔五间，进深三间，高约14米，四周设有箭窗及瞭望口。楼内陈设明代兵器、盔甲及关隘沙盘，再现当年戍卫场景。关城保存完整的明代城墙、瓮城、罗城及靖边楼、临闾楼等附属建筑，展现了明代军事筑城的巅峰技艺。
+            </p>
+            <p>
+              民间传说中，孟姜女哭长城的故事便发生在山海关附近。相传孟姜女千里寻夫，哭倒长城八百里，至今关外有“孟姜女庙”，庙中望夫石、振衣亭等古迹与山海关相辉映，成为凄美爱情的见证。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-ruler-combined"></i>
+                城台基础采用花岗岩条石，墙体以青砖包砌，白灰浆灌缝，历经六百年风雨仍坚不可摧。
+              </li>
+              <li>
+                <i class="fas fa-dragon"></i>
+                城楼脊兽、瓦当、滴水等构件保留明代原物，彩绘龙凤纹样凸显皇家威仪。
+              </li>
+              <li>
+                <i class="fas fa-map-marked-alt"></i>
+                1933年榆关抗战中，中国守军曾在此阻击日军，城墙弹痕尤存，是中华民族不屈的象征。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              自清代起，“山海关”便成为文人墨客登临怀古之地。纳兰性德《山海关》诗云：“山一程，水一程，身向榆关那畔行，夜深千帐灯。”
+              近代以来，山海关更成为爱国主义教育基地。每年举办的“长城文化节”吸引数百万游客前来领略“两京锁钥无双地，万里长城第一关”的雄浑气魄。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 明代长城精华 · 燕赵文化地标 ·
+              摄影写生胜地
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 0.85rem;
+          color: #6b4c2c;
+          text-align: right;
+          border-top: 1px solid #eeddcc;
+          padding-top: 20px;
+        "
+      >
+        <i class="fas fa-scroll"></i>
+        参考资料：《山海关志》《明长城考实》《秦皇岛文史资料》、山海关长城博物馆馆藏档案
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <div id="toastMsg" class="toast-msg"></div>
+
+    <script>
+      // ======================= 内嵌认证与收藏模块（与个人中心完全兼容） =======================
+      const USERS_KEY = "gujian_users";
+      const CURRENT_USER_KEY = "gujian_current_user";
+      const FAV_PREFIX = "gujian_fav_";
+
+      function showToast(msg) {
+        const toast = document.getElementById("toastMsg");
+        toast.textContent = msg;
+        toast.style.display = "block";
+        setTimeout(() => {
+          toast.style.display = "none";
+        }, 2000);
+      }
+
+      function getCurrentUser() {
+        const s = localStorage.getItem(CURRENT_USER_KEY);
+        return s ? JSON.parse(s) : null;
+      }
+
+      function getFavorites(userId) {
+        if (!userId) return [];
+        const key = FAV_PREFIX + userId;
+        const stored = localStorage.getItem(key);
+        return stored ? JSON.parse(stored) : [];
+      }
+
+      function addFavorite(userId, item) {
+        if (!userId) return false;
+        const list = getFavorites(userId);
+        if (list.some((i) => i.id === item.id)) return false;
+        list.push({
+          id: item.id,
+          name: item.name,
+          type: item.type || "城垣城楼",
+          date: new Date().toLocaleString(),
+        });
+        localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(list));
+        return true;
+      }
+
+      function removeFavorite(userId, id) {
+        if (!userId) return false;
+        let list = getFavorites(userId);
+        const newList = list.filter((i) => i.id !== id);
+        if (newList.length === list.length) return false;
+        localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(newList));
+        return true;
+      }
+
+      function isFavorited(userId, id) {
+        return getFavorites(userId).some((i) => i.id === id);
+      }
+
+      // 当前用户快捷方法
+      function addCurrentUserFavorite(item) {
+        const user = getCurrentUser();
+        if (!user) return false;
+        return addFavorite(user.id, item);
+      }
+      function removeCurrentUserFavorite(id) {
+        const user = getCurrentUser();
+        if (!user) return false;
+        return removeFavorite(user.id, id);
+      }
+      function isCurrentUserFavorited(id) {
+        const user = getCurrentUser();
+        return user ? isFavorited(user.id, id) : false;
+      }
+
+      // ======================= 页面收藏交互 =======================
+      const building = { id: "shanhaiguan", name: "山海关", type: "城垣城楼" };
+      const favBtn = document.getElementById("favHeartBtn");
+      const heartIcon = favBtn?.querySelector("i");
+
+      function updateFavUI() {
+        if (!favBtn || !heartIcon) return;
+        const user = getCurrentUser();
+        if (user && isFavorited(user.id, building.id)) {
+          heartIcon.classList.remove("far");
+          heartIcon.classList.add("fas");
+          favBtn.classList.add("favorited");
+        } else {
+          heartIcon.classList.remove("fas");
+          heartIcon.classList.add("far");
+          favBtn.classList.remove("favorited");
+        }
+      }
+
+      function toggleFav(e) {
+        e.stopPropagation();
+        const user = getCurrentUser();
+        if (!user) {
+          if (
+            confirm(
+              "您尚未登录，请先登录个人中心后再收藏。\n点击“确定”前往登录页面。",
+            )
+          ) {
+            window.location.href = "gerenzhongxin.html";
+          }
+          return;
+        }
+        if (isFavorited(user.id, building.id)) {
+          if (removeFavorite(user.id, building.id)) {
+            showToast("已取消收藏");
+            updateFavUI();
+            if (favBtn) {
+              favBtn.style.transform = "scale(0.95)";
+              setTimeout(() => {
+                if (favBtn) favBtn.style.transform = "";
+              }, 150);
+            }
+          } else {
+            showToast("取消收藏失败");
+          }
+        } else {
+          if (addFavorite(user.id, building)) {
+            showToast("收藏成功！可在个人中心查看");
+            updateFavUI();
+            if (favBtn) {
+              favBtn.style.transform = "scale(1.1)";
+              setTimeout(() => {
+                if (favBtn) favBtn.style.transform = "";
+              }, 150);
+            }
+          } else {
+            showToast("收藏失败，可能已经收藏过");
+          }
+        }
+      }
+
+      if (favBtn) {
+        favBtn.addEventListener("click", toggleFav);
+        updateFavUI();
+        window.addEventListener("storage", (e) => {
+          if (e.key === CURRENT_USER_KEY || e.key?.startsWith(FAV_PREFIX)) {
+            updateFavUI();
+          }
+        });
+      }
+
+      // 移动端菜单 + 视频声音解锁（保留原有功能）
+      (function () {
+        const toggleBtn = document.getElementById("mobileToggle");
+        const navMenu = document.getElementById("navMenu");
+        if (toggleBtn && navMenu) {
+          toggleBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            navMenu.classList.toggle("active");
+            const icon = toggleBtn.querySelector("i");
+            if (icon) {
+              icon.classList.toggle("fa-bars");
+              icon.classList.toggle("fa-times");
+            }
+          });
+          const links = navMenu.querySelectorAll("a");
+          links.forEach((link) => {
+            link.addEventListener("click", () => {
+              if (
+                window.innerWidth <= 768 &&
+                navMenu.classList.contains("active")
+              ) {
+                navMenu.classList.remove("active");
+                const icon = toggleBtn?.querySelector("i");
+                if (icon) {
+                  icon.classList.remove("fa-times");
+                  icon.classList.add("fa-bars");
+                }
+              }
+            });
+          });
+        }
+        const video = document.getElementById("shanhaiVideo");
+        const hint = document.getElementById("soundHint");
+        if (video && hint) {
+          let soundUnlocked = false;
+          hint.addEventListener("click", () => {
+            if (video.muted) {
+              video.muted = false;
+              soundUnlocked = true;
+              hint.innerHTML = '<i class="fas fa-volume-up"></i> 声音已开启';
+              setTimeout(() => {
+                hint.style.opacity = "0.5";
+              }, 2000);
+            }
+          });
+          const unlockAudio = () => {
+            if (!soundUnlocked && video.muted) {
+              video.muted = false;
+              soundUnlocked = true;
+              hint.innerHTML = '<i class="fas fa-volume-up"></i> 声音已开启';
+              setTimeout(() => {
+                hint.style.opacity = "0.5";
+              }, 2000);
+              document.removeEventListener("click", unlockAudio);
+            }
+          };
+          document.addEventListener("click", unlockAudio);
+        }
+      })();
+    </script>
+  </body>
+</html>

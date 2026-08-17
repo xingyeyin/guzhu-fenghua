@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>陈白沙祠 · 岭南心学祖庭 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">陈白沙祠 · 岭南心学祖庭</h1>
+      <img
+        src="images/chenbaishaci.jpg"
+        alt="广东江门陈白沙祠"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>岭学儒宗 · 白沙茅龙</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">陈白沙祠</span
+              >位于广东省江门市蓬江区白沙街道仁贤坊（陈白沙故居旧址），是为纪念明代著名理学家、教育家、书法家、诗人<span
+                class="highlight-person"
+                >陈献章</span
+              >（1428—1500年，世称“白沙先生”）而建的祠堂。陈白沙是明代心学的奠基者，他开创的“江门学派”打破了程朱理学一统天下的局面，提出“自得”“自然”“主静”的为学宗旨，被誉为“岭南一人”“圣代真儒”。明万历二年（1574年），朝廷下诏建祠，万历十二年（1584年）诏准从祀孔庙，成为岭南地区唯一获此殊荣的儒者。
+            </p>
+            <p>
+              陈白沙祠坐北朝南，占地面积约3000平方米，建筑面积约1500平方米，主体建筑沿中轴线依次为<span
+                class="highlight-person"
+                >贞节牌坊</span
+              >、春晖堂、贞节堂、崇正堂、碧玉楼，两侧为东西庑廊。贞节牌坊为四柱三间五楼式石牌坊，明万历二年建造，正面刻“贞节”二字，背面刻“母节子贤”，旌表陈白沙母林氏节孝及白沙先生贤德。春晖堂为祭祀主厅，面阔五间，抬梁式梁架，悬山顶，绿琉璃瓦剪边。堂内悬挂“圣代真儒”“岭南一人”匾额，正中立陈白沙汉白玉坐像。碧玉楼为藏书楼，楼下设“白沙先生事迹陈列馆”，展示陈白沙著作、墨迹及“茅龙笔”书写的书法精品。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">明万历二年</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">3000㎡</span> 占地面积
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">全国重点文保</span> 2019年
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-pen-fancy"></i>
+                陈白沙独创“茅龙笔”，用圭峰山茅草制成，所书书法刚劲飘逸，现为广东省非物质文化遗产。
+              </li>
+              <li>
+                <i class="fas fa-crown"></i>
+                祠内保存明清碑刻20余通，包括万历皇帝谕祭碑、清代广东巡抚题“圣代真儒”碑等。
+              </li>
+              <li>
+                <i class="fas fa-leaf"></i>
+                碧玉楼前古榕三株，树龄超四百年，浓荫蔽日，与古祠相映成趣。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “学宗自然，道法天地；白沙先生，岭学儒宗。” —— 明·湛若水
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 岭南心学发源地 ·
+              广东首批爱国主义教育基地
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-graduation-cap"></i>
+            <h3>白沙文化 · 活态传承</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              陈白沙祠自明代以来一直是岭南士人朝圣和研习心学的重要场所。清康熙年间朝廷赐“道契真儒”匾额，乾隆年间列为官祭祠堂。20世纪80年代，江门市人民政府拨款重修陈白沙祠，恢复牌坊、殿堂、碧玉楼原貌，并辟为“陈白沙纪念馆”。1997年被列为广东省文物保护单位，2019年10月升格为<span
+                class="highlight-person"
+                >全国重点文物保护单位</span
+              >。
+            </p>
+            <p>
+              纪念馆常年举办“白沙文化节”“茅龙书法体验”“儒家礼仪研学”等活动。馆内设有“白沙思想展”，系统介绍陈白沙“学宗自然”“贵疑自得”的教育理念及其对岭南文化的深远影响。每年清明节，江门各界在祠前举行“白沙先生公祭典礼”，诵读《白沙训》，传承尊师重道之风。2021年完成数字化保护工程，游客可通过AR扫描牌坊、殿堂，观看明代祭祀场景复原。如今，陈白沙祠免费向公众开放，与白沙公园、陈白沙墓连为一体，是江门历史文化游的核心地标。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                研学基地开设“茅龙笔制作体验”“白沙家训讲堂”“明代祭礼演练”等课程。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                碧玉楼定期举办“茅龙书法雅集”，邀请书法家现场挥毫，市民可免费参与。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                祠后白沙公园古木参天，立有陈白沙诗碑长廊，是市民休闲晨练的“文化氧吧”。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              2024年，江门市启动“白沙文化传承工程”，计划修缮陈白沙祠周边历史街区，复原明代“白沙讲学”场景，并结合华侨华人文化打造岭南心学国际研学营地，让白沙思想继续泽被后世。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 全国重点文保 · 茅龙笔非遗体验地
+              · 免费开放岭南儒学圣地
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《新会县志》《陈白沙年谱》《广东古建筑》、江门市博物馆档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>昆都仑召 · 清代藏传佛寺 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 统一模板样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">昆都仑召</h1>
+      <img
+        src="images/kundulunzhao.jpg"
+        alt="昆都仑召"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-place-of-worship"></i>
+            <h3>草原古刹 · 清代名召</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              昆都仑召位于内蒙古自治区包头市昆都仑区，始建于清代，是内蒙古西部地区保存较为完整的藏传佛教格鲁派寺院。“昆都仑”蒙古语意为“横亘”，因位于昆都仑河畔而得名。寺庙坐北朝南，整体布局依地势而建，现存大雄宝殿、天王殿、钟鼓楼、东西配殿及喇嘛住房等建筑，是研究清代蒙古地区藏传佛教建筑的重要实例。
+            </p>
+            <p>
+              据《包头市志》及寺庙碑文记载，昆都仑召始建于清康熙年间，乾隆、嘉庆、光绪历代重修，鼎盛时期有喇嘛三百余人，土地数千亩，是乌拉特西公旗的重要寺庙之一。大雄宝殿为藏汉结合式建筑，面阔五间，进深五间，二层单檐歇山顶，殿顶铺琉璃瓦，正脊饰法轮、宝幢。殿内供奉释迦牟尼佛、宗喀巴大师及绿度母等铜铸鎏金佛像，四壁绘有精美的藏传佛教壁画，保存完好。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">清康熙</span> 年间始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">藏汉结合</span> 式
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">乌拉特</span> 重要寺庙
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                昆都仑召是清代乌拉特西公旗的旗庙，兼具政治、宗教、文化中心功能，地位尊崇。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                乾隆帝曾巡幸此召，御赐“广化寺”匾额及满、蒙、藏、汉四体文字圣旨，今存于寺内。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                抗日战争时期，昆都仑召僧人积极支持抗日，为八路军提供情报和物资，受到表彰。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “昆都仑召，康熙间建，殿宇宏丽，为漠南名刹。”——《包头市志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 内蒙古自治区文物保护单位 · 藏传佛教 ·
+              藏汉建筑艺术
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-palette"></i>
+            <h3>藏汉合璧 · 壁画唐卡</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              昆都仑召建筑风格融合藏、汉、蒙多种元素，大雄宝殿为汉式歇山顶，殿内却采用藏式柱网、高窗，体现了藏汉建筑技艺的完美结合。殿内壁画面积约200平方米，内容为佛本生故事、曼荼罗、护法神等，采用天然矿物颜料绘成，色彩艳丽，线条流畅，是清代内蒙古地区藏传佛教壁画的精品。寺内珍藏唐卡数十幅，多为清代作品，其中一幅宗喀巴大师传记唐卡长10米，描绘了大师一生事迹，极为珍贵。
+            </p>
+            <p>
+              召庙周围原有白塔八座，现仅存一座，高约15米，为覆钵式喇嘛塔，塔身白色，塔刹铜质鎏金，在阳光下熠熠生辉。寺内现存清代碑刻5通，记载了寺庙修建、供养、法会等历史。近年来，包头市对昆都仑召进行了全面修缮，恢复了殿宇彩绘，维修了壁画，加固了白塔，并新建了召庙广场。每年农历六月十五，召庙举办传统“嘛呢法会”，诵经跳查玛舞，信众云集。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                殿内采用藏式“噶当觉顿”式柱头，雕刻卷草、莲瓣，彩绘沥粉，具有浓郁的藏式风格。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                文革期间，昆都仑召被占作粮库，建筑主体得以保存，1985年落实政策后恢复宗教活动。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                寺内古榆数株，树龄约三百年，枝繁叶茂，为寺院增添古朴氛围。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，昆都仑召不仅是包头市重要的宗教活动场所，也是了解清代蒙古地区藏传佛教文化的窗口。召庙对公众免费开放，游客可欣赏藏汉合璧的建筑艺术，品味精美的壁画唐卡，感受草原佛教文化的独特魅力。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 藏汉合璧 · 壁画唐卡 · 嘛呢法会 ·
+              包头文化地标
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《包头市志》《内蒙古寺庙》《包头文物志》、包头市文物局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>杉木桥胡家大院 · 湘西民居精粹 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">杉木桥胡家大院 · 湘西民居精粹</h1>
+      <img
+        src="images/shanmuqiaohujiayuan.jpg"
+        alt="湖南慈利杉木桥胡家大院"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-home"></i>
+            <h3>澧水世族 · 胡氏庄园</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">杉木桥胡家大院</span
+              >位于湖南省张家界市慈利县杉木桥镇，坐落在澧水支流之滨，始建于清道光年间（约1830年），由本地望族胡氏家族历经三代扩建而成，是湘西地区现存规模最大、保存最完整的清代地主庄园之一。胡氏家族自明末从江西吉安迁入，历代以农耕起家，兼营桐油、木材贸易，至清中期成为澧水中游首富，遂于杉木桥择地建此大院，以显门庭。
+            </p>
+            <p>
+              胡家大院占地约5000平方米，建筑面积约2500平方米，整体呈“两进两天井”三合院加东西跨院格局，由正院、花厅、厢房、杂院、粮仓、碉楼（防匪）等组成。建筑为穿斗与抬梁混合式木构架，青瓦硬山顶，封火墙高耸，具有鲜明的湘西民居防御特征。正院门楼为四柱三间牌坊式，石雕匾额“积厚流光”为晚清慈利知县所题；正厅面阔五间，明间悬挂“文魁”“武魁”匾额多块，记录胡氏子弟科举功名。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">清道光</span> 年间建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">2500㎡</span> 建筑面积
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">湘西庄园</span> 防御典范
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-gun"></i>
+                院墙四角设碉楼三座，留有射击孔，是湘西匪患时期民间自卫防御的实物见证。
+              </li>
+              <li>
+                <i class="fas fa-trophy"></i>
+                胡氏家族在清同治、光绪年间曾出文武秀才、贡生十余人，大院存有旗杆石、练武石等遗迹。
+              </li>
+              <li>
+                <i class="fas fa-code-branch"></i>
+                院内木雕以“渔樵耕读”“福禄寿喜”为主题，窗棂满雕万字纹、梅花纹，尤以花厅隔扇门“四季花卉”透雕最为精致。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “杉木桥胡氏，澧水望族，其宅院规制宏整，雕刻精丽，为慈利首屈一指。”
+              —— 民国《慈利县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 湖南省文物保护单位 · 湘西庄园活化石 ·
+              清代民居民俗馆
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-hand-sparkles"></i>
+            <h3>活态传承 · 乡土记忆</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              胡家大院自创建至今，一直由胡氏后裔居住管理，保留了原汁原味的生活气息。院内摆设有清代至民国的家具、农具、纺车、石磨、花轿等民俗物件，火塘间常年炊烟袅袅。每年春节、清明、中秋，家族会举行祭祖、舞龙灯、打糍粑等活动。2008年，胡家大院被列为慈利县文物保护单位；2015年升格为湖南省文物保护单位，并对正厅、门楼、碉楼进行了抢险加固。
+            </p>
+            <p>
+              如今，胡家大院作为“湘西传统民居博物馆”有限开放，游客可预约参观，体验土家织锦、磨豆腐、打草鞋等非遗项目。院内设“胡氏家风馆”，展出胡氏家训、科举文物、老账本等。大院前的晒谷场改建为“乡村记忆广场”，定期上演慈利汉戏、渔鼓说唱。2021年，胡家大院纳入“张家界乡村旅游精品线路”，成为游客了解湘西庄园文化的重要窗口。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                研学基地推出“老房子里的家”课程，涵盖古建测绘、木雕拓印、传统礼仪等。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                院后古枫香、银杏树龄超两百年，深秋叶红如霞，与青瓦灰墙相映成画。
+              </li>
+              <li>
+                <i class="fas fa-utensils"></i>
+                大院内复原“胡家厨房”，游客可品尝柴火灶做的腊肉、合渣、葛根粉等土家美食。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              2023年，完成了胡家大院数字化保护工程，建立VR全景漫游系统，观众可在线穿行于三进院落，细赏木雕石刻。未来将结合澧水风光带建设，打造集观光、研学、民宿于一体的湘西传统村落示范地。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 省级文物保护单位 ·
+              传统民居活态传承 · 免预约开放景区
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《慈利县志》《湖南传统民居》《张家界古建筑调查》、慈利县文物局档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

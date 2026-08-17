@@ -1,0 +1,7 @@
+# 古建筑3D模型全自动化流水线 Python 依赖
+# 安装命令: pip install -r requirements_pipeline.txt
+
+requests>=2.28.0
+openpyxl>=3.1.0
+qrcode[pil]>=7.4.0
+Pillow>=9.0.0

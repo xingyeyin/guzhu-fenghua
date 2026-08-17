@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>故宫九龙壁 · 龙腾盛世 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 完全沿用山海关页面的媒体网格布局 */
+      .main-content {
+        max-width: 1200px;
+        margin: 100px auto 40px;
+        padding: 0 2rem;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 20px;
+        padding: 6px 12px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 30px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-title {
+        font-size: 2.4rem;
+        font-family: "Ma Shan Zheng", cursive;
+        border-left: 6px solid #bc7a3a;
+        padding-left: 1.2rem;
+        margin-bottom: 1rem;
+        color: #2c1a0c;
+      }
+      .media-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+      .media-left img {
+        width: 100%;
+        height: auto;
+        border-radius: 24px;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        transition: transform 0.3s ease;
+        object-fit: cover;
+        aspect-ratio: 16/9;
+      }
+      .media-left img:hover {
+        transform: scale(1.01);
+      }
+      .video-wrapper {
+        position: relative;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        background-color: #000;
+      }
+      .video-wrapper video {
+        width: 100%;
+        aspect-ratio: 16/9;
+        display: block;
+      }
+      .favorite-btn {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(6px);
+        border: none;
+        border-radius: 40px;
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        z-index: 10;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+      .favorite-btn i {
+        font-size: 24px;
+        color: #ff6b6b;
+        transition: transform 0.2s ease;
+        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+      }
+      .favorite-btn:hover {
+        transform: scale(1.05);
+        background: rgba(0, 0, 0, 0.7);
+      }
+      .favorite-btn:hover i {
+        transform: scale(1.1);
+      }
+      .favorite-btn.favorited i {
+        color: #ff4757;
+        text-shadow: 0 0 6px rgba(255, 71, 87, 0.4);
+      }
+      .sound-hint {
+        margin-top: 8px;
+        text-align: center;
+        font-size: 0.85rem;
+        color: #b87c4f;
+        cursor: pointer;
+        background: rgba(255, 245, 235, 0.8);
+        display: inline-block;
+        width: auto;
+        padding: 4px 12px;
+        border-radius: 30px;
+        transition: opacity 0.3s;
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+        margin-top: 20px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 245, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 28px;
+        padding: 28px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-6px);
+        background: rgba(255, 255, 245, 0.6);
+        box-shadow: 0 24px 36px rgba(0, 0, 0, 0.12);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        border-bottom: 2px dashed #dbbf94;
+        padding-bottom: 12px;
+      }
+      .card-header i {
+        color: #b87c4f;
+        font-size: 24px;
+      }
+      .card-header h3 {
+        font-size: 1.6rem;
+        font-family: "Ma Shan Zheng", cursive;
+        color: #2c1a0c;
+        margin: 0;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 1rem;
+        line-height: 1.75;
+        color: #2c1a0c;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 14px;
+        font-size: 0.95rem;
+        line-height: 1.65;
+      }
+      .feature-list li i {
+        color: #b87c4f;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 10px;
+        margin: 20px 0;
+        flex-wrap: wrap;
+      }
+      .stat-item {
+        background: rgba(255, 245, 235, 0.7);
+        padding: 6px 14px;
+        border-radius: 40px;
+        font-size: 0.85rem;
+        color: #5a3a22;
+      }
+      .stat-number {
+        font-weight: 700;
+        color: #b87c4f;
+      }
+      .quote-touch {
+        border-left: 4px solid #b87c4f;
+        padding: 12px 0 12px 20px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #5a3a22;
+        background: rgba(255, 245, 235, 0.3);
+        border-radius: 0 16px 16px 0;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(184, 124, 79, 0.15);
+        color: #8b5a2e;
+        padding: 6px 16px;
+        border-radius: 40px;
+        font-size: 0.8rem;
+        margin-top: 16px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #e2cfb0;
+        margin: 20px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 0.85rem;
+        color: #5a3a22;
+        border-top: 1px solid rgba(210, 180, 140, 0.3);
+        margin-top: 40px;
+      }
+      .toast-msg {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #2c241a;
+        color: #f3deba;
+        padding: 8px 20px;
+        border-radius: 40px;
+        font-size: 0.9rem;
+        z-index: 1001;
+        display: none;
+        white-space: nowrap;
+      }
+      @media (max-width: 768px) {
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+        .media-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .cards-grid {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .detail-title {
+          font-size: 1.8rem;
+        }
+        .favorite-btn {
+          width: 36px;
+          height: 36px;
+          top: 8px;
+          left: 8px;
+        }
+        .favorite-btn i {
+          font-size: 20px;
+        }
+        .toast-msg {
+          white-space: normal;
+          font-size: 0.8rem;
+          width: 90%;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="nav-link active">建筑分布</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="beifangyingbi.html" class="back-link" id="backLink">
+        <i class="fas fa-arrow-left"></i> 返回牌坊影壁
+      </a>
+      <h1 class="detail-title">故宫九龙壁 · 龙腾盛世</h1>
+
+      <div class="media-grid">
+        <div class="media-left">
+          <img
+            src="images/gugongjiulongbi.jpg"
+            alt="故宫九龙壁"
+            onerror="
+              this.onerror = null;
+              this.src = 'images/gugongjiulongbi.jpg';
+            "
+          />
+        </div>
+        <div class="media-right">
+          <div class="video-wrapper">
+            <video
+              id="longbiVideo"
+              controls
+              autoplay
+              muted
+              playsinline
+              poster="images/gugongjiulongbi_poster.jpg"
+            >
+              <source src="videos/gugongjiulongbi.mp4" type="video/mp4" />
+              您的浏览器不支持 video 标签。
+            </video>
+            <button id="favHeartBtn" class="favorite-btn" title="点击收藏">
+              <i class="far fa-heart"></i>
+            </button>
+          </div>
+          <div id="soundHint" class="sound-hint">
+            <i class="fas fa-volume-mute"></i> 点击此处开启声音
+          </div>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-fort-awesome"></i>
+            <h3>九龙照壁 · 琉璃神韵</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <strong>故宫九龙壁</strong
+              >，位于北京市故宫皇极门前，是中国现存三座九龙壁中等级最高、保存最完好的一座（另两座在山西大同和北京北海公园）。建于乾隆三十七年（1772年），是宁寿宫区的照壁，长29.4米，高3.5米，厚0.45米，壁面以彩色琉璃砖拼成九条巨龙，腾飞于海涛云崖之间，寓意“九五至尊”、“龙腾盛世”。九龙壁是清代皇家琉璃建筑艺术的巅峰之作，1961年与故宫一并被列为全国重点文物保护单位。
+            </p>
+            <p>
+              九龙壁以黄、蓝、白、紫、绿等色琉璃砖镶嵌，九条巨龙姿态各异，正中黄龙为正龙，两侧依次为升龙与降龙，分别象征“四正”“四隅”与中央。龙爪、鳞片、火焰宝珠等细节生动逼真，壁顶为庑殿式，覆盖琉璃瓦，壁底为汉白玉须弥座，雕刻莲花、卷草纹。整幅壁画气势磅礴，色彩绚丽，历经二百五十余年风雨仍光彩夺目。传说匠人曾在施工中摔碎一块琉璃砖，后用楠木雕刻并上漆补上，至今肉眼难辨，成为传奇。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">1772年</span> 建造
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">9条</span> 琉璃龙
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">中国三座九龙壁之首</span>
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-shield-alt"></i>
+                九龙壁的琉璃采用“孔雀蓝”、“翡翠绿”等宫廷秘釉，经高温烧制，色泽千年不退。
+              </li>
+              <li>
+                <i class="fas fa-dragon"></i>
+                九条龙的姿态分别为：升龙、降龙、行龙，象征皇权至高无上、四海升平。
+              </li>
+              <li>
+                <i class="fas fa-landmark"></i>
+                壁前设有石栏保护，游客可近距离欣赏龙纹细节与琉璃拼接工艺。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “故宫九龙壁是中国古代琉璃艺术的巅峰，代表了皇家园囿建筑的最高装饰技艺。”
+              —— 故宫博物院
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位（故宫部分） ·
+              世界文化遗产 · 故宫宁寿宫区核心景观
+            </div>
+          </div>
+        </div>
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>皇极门前 · 乾隆寿典</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              九龙壁位于宁寿宫区皇极门前，宁寿宫是乾隆皇帝为自己归政后养老修建的太上皇宫殿，九龙壁作为照壁，既有风水屏障作用，又彰显帝王威严。每逢重大庆典（如乾隆八旬万寿节），九龙壁前会举行仪仗、陈设等礼仪活动。光绪年间慈禧太后也曾在此驻足。如今，九龙壁是故宫“珍宝馆”区域的重要景点，游客在参观九龙壁后，可进入宁寿宫、乐寿堂、乾隆花园等，欣赏清代宫廷园林与珍宝。
+            </p>
+            <p>
+              故宫博物院致力于九龙壁的保护与数字化，采用三维扫描和高清摄影记录琉璃细节，并定期进行防风化处理。2020年故宫六百年展期间，九龙壁成为打卡热点。故宫还推出了九龙壁文创产品，如琉璃摆件、丝巾、邮票等。每年春节，九龙壁前举办“紫禁城里过大年”活动，通过光影秀让“九龙”在夜间“活”起来。游客可参与“寻找木龙”趣味活动，探索传说中那块木雕补配的龙腹构件。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-ruler-combined"></i>
+                九龙壁高3.5米，长达29.4米，由270块琉璃构件拼接而成，误差不超过毫米。
+              </li>
+              <li>
+                <i class="fas fa-crown"></i>
+                壁心正龙龙头突出，双眼圆睁，龙须飞扬，具有强烈的立体感。
+              </li>
+              <li>
+                <i class="fas fa-map-marked-alt"></i>
+                周边有皇极殿、宁寿宫、珍宝馆、石鼓馆、乾隆花园、神武门。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              故宫九龙壁不仅是一件精美的建筑构件，更是中国古代琉璃工艺、皇家等级制度、龙文化的集中体现，吸引着中外游客驻足惊叹。它静立在红墙黄瓦之间，默默守护着紫禁城的秘密与荣光。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 故宫热门打卡地 ·
+              全国中小学生研学基地 · 中国龙文化代表景观
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 0.85rem;
+          color: #6b4c2c;
+          text-align: right;
+          border-top: 1px solid #eeddcc;
+          padding-top: 20px;
+        "
+      >
+        <i class="fas fa-scroll"></i>
+        参考资料：《故宫志》《宁寿宫区研究》《清代琉璃艺术》《中国九龙壁》
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <div id="toastMsg" class="toast-msg"></div>
+
+    <script>
+      // ======================= 内嵌认证与收藏模块（与个人中心完全兼容） =======================
+      const USERS_KEY = "gujian_users";
+      const CURRENT_USER_KEY = "gujian_current_user";
+      const FAV_PREFIX = "gujian_fav_";
+
+      function showToast(msg) {
+        const toast = document.getElementById("toastMsg");
+        toast.textContent = msg;
+        toast.style.display = "block";
+        setTimeout(() => {
+          toast.style.display = "none";
+        }, 2000);
+      }
+
+      function getCurrentUser() {
+        const s = localStorage.getItem(CURRENT_USER_KEY);
+        return s ? JSON.parse(s) : null;
+      }
+
+      function getFavorites(userId) {
+        if (!userId) return [];
+        const key = FAV_PREFIX + userId;
+        const stored = localStorage.getItem(key);
+        return stored ? JSON.parse(stored) : [];
+      }
+
+      function addFavorite(userId, item) {
+        if (!userId) return false;
+        const list = getFavorites(userId);
+        if (list.some((i) => i.id === item.id)) return false;
+        list.push({
+          id: item.id,
+          name: item.name,
+          type: item.type || "牌坊影壁",
+          date: new Date().toLocaleString(),
+        });
+        localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(list));
+        return true;
+      }
+
+      function removeFavorite(userId, id) {
+        if (!userId) return false;
+        let list = getFavorites(userId);
+        const newList = list.filter((i) => i.id !== id);
+        if (newList.length === list.length) return false;
+        localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(newList));
+        return true;
+      }
+
+      function isFavorited(userId, id) {
+        return getFavorites(userId).some((i) => i.id === id);
+      }
+
+      const building = {
+        id: "gugongjiulongbi",
+        name: "故宫九龙壁",
+        type: "牌坊影壁",
+      };
+      const favBtn = document.getElementById("favHeartBtn");
+      const heartIcon = favBtn?.querySelector("i");
+
+      function updateFavUI() {
+        if (!favBtn || !heartIcon) return;
+        const user = getCurrentUser();
+        if (user && isFavorited(user.id, building.id)) {
+          heartIcon.classList.remove("far");
+          heartIcon.classList.add("fas");
+          favBtn.classList.add("favorited");
+        } else {
+          heartIcon.classList.remove("fas");
+          heartIcon.classList.add("far");
+          favBtn.classList.remove("favorited");
+        }
+      }
+
+      function toggleFav(e) {
+        e.stopPropagation();
+        const user = getCurrentUser();
+        if (!user) {
+          if (
+            confirm(
+              "您尚未登录，请先登录个人中心后再收藏。\n点击“确定”前往登录页面。",
+            )
+          ) {
+            window.location.href = "gerenzhongxin.html";
+          }
+          return;
+        }
+        if (isFavorited(user.id, building.id)) {
+          if (removeFavorite(user.id, building.id)) {
+            showToast("已取消收藏");
+            updateFavUI();
+            if (favBtn) {
+              favBtn.style.transform = "scale(0.95)";
+              setTimeout(() => {
+                if (favBtn) favBtn.style.transform = "";
+              }, 150);
+            }
+          } else {
+            showToast("取消收藏失败");
+          }
+        } else {
+          if (addFavorite(user.id, building)) {
+            showToast("收藏成功！可在个人中心查看");
+            updateFavUI();
+            if (favBtn) {
+              favBtn.style.transform = "scale(1.1)";
+              setTimeout(() => {
+                if (favBtn) favBtn.style.transform = "";
+              }, 150);
+            }
+          } else {
+            showToast("收藏失败，可能已经收藏过");
+          }
+        }
+      }
+
+      if (favBtn) {
+        favBtn.addEventListener("click", toggleFav);
+        updateFavUI();
+        window.addEventListener("storage", (e) => {
+          if (e.key === CURRENT_USER_KEY || e.key?.startsWith(FAV_PREFIX)) {
+            updateFavUI();
+          }
+        });
+      }
+
+      // 视频声音解锁
+      (function () {
+        const video = document.getElementById("longbiVideo");
+        const hint = document.getElementById("soundHint");
+        if (video && hint) {
+          let soundUnlocked = false;
+          hint.addEventListener("click", () => {
+            if (video.muted) {
+              video.muted = false;
+              soundUnlocked = true;
+              hint.innerHTML = '<i class="fas fa-volume-up"></i> 声音已开启';
+              setTimeout(() => {
+                hint.style.opacity = "0.5";
+              }, 2000);
+            }
+          });
+          const unlockAudio = () => {
+            if (!soundUnlocked && video.muted) {
+              video.muted = false;
+              soundUnlocked = true;
+              hint.innerHTML = '<i class="fas fa-volume-up"></i> 声音已开启';
+              setTimeout(() => {
+                hint.style.opacity = "0.5";
+              }, 2000);
+              document.removeEventListener("click", unlockAudio);
+            }
+          };
+          document.addEventListener("click", unlockAudio);
+        }
+      })();
+
+      // 移动端菜单
+      (function () {
+        const toggleBtn = document.getElementById("mobileToggle");
+        const navMenu = document.getElementById("navMenu");
+        if (toggleBtn && navMenu) {
+          toggleBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            navMenu.classList.toggle("active");
+            const icon = toggleBtn.querySelector("i");
+            if (icon) {
+              icon.classList.toggle("fa-bars");
+              icon.classList.toggle("fa-times");
+            }
+          });
+          const links = navMenu.querySelectorAll("a");
+          links.forEach((link) => {
+            link.addEventListener("click", () => {
+              if (
+                window.innerWidth <= 768 &&
+                navMenu.classList.contains("active")
+              ) {
+                navMenu.classList.remove("active");
+                const icon = toggleBtn?.querySelector("i");
+                if (icon) {
+                  icon.classList.remove("fa-times");
+                  icon.classList.add("fa-bars");
+                }
+              }
+            });
+          });
+          window.addEventListener("resize", function () {
+            if (
+              window.innerWidth > 768 &&
+              navMenu.classList.contains("active")
+            ) {
+              navMenu.classList.remove("active");
+              const icon = toggleBtn?.querySelector("i");
+              if (icon) {
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+              }
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>涞水龙严寺塔 · 辽代密檐古塔 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">涞水龙严寺塔</h1>
+      <img
+        src="images/longyansi-ta.jpg"
+        alt="涞水龙严寺塔"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-place-of-worship"></i>
+            <h3>辽代砖塔 · 龙严胜迹</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              龙严寺塔位于河北省保定市涞水县石亭镇龙严寺遗址内，建于辽代（约11世纪），为八角十三级密檐式实心砖塔。塔高约15米，造型秀美，是涞水地区现存最完整的辽代古塔。龙严寺始建于唐代，辽代鼎盛时规模宏大，惜寺院早毁，唯塔独存，故俗称“龙严寺塔”。
+            </p>
+            <p>
+              塔身南面设佛龛，内原供石雕佛像（已失）。各层檐下施仿木砖雕斗拱，檐角微翘。塔刹为铁制，由覆钵、相轮、宝珠组成，整体比例和谐，体现了辽代密檐塔的典型特征。据《涞水县志》记载，龙严寺“古塔凌云，为邑中胜景”，明清文人多有题咏。
+            </p>
+
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">辽代</span> 中期建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">15</span> 米高
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">十三级</span> 密檐
+              </div>
+            </div>
+
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                辽代佛教盛行，龙严寺为京畿名刹，此塔为高僧墓塔或寺院标志塔，建筑风格与蓟县白塔、易县圣塔院塔相近。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                明代《涞水县志》载“龙严寺，在县西，古刹也，有塔十三级，高耸入云”，清康熙年间重修碑记尚存于遗址。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                1982年涞水县人民政府公布为县级文物保护单位，2008年升为河北省文物保护单位，2018年完成抢险加固。
+              </li>
+            </ul>
+
+            <div class="quote-touch">
+              “龙严寺古塔，创自辽代，砖雕精丽，风雨摧剥而形制犹存，为涞阳第一名胜。”——《涞水县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 河北省文物保护单位 · 辽代密檐塔范例 ·
+              涞水地标
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-paintbrush"></i>
+            <h3>砖雕遗珍 · 古朴神韵</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              龙严寺塔虽体量不大，但建筑工艺精湛。塔身底层较高，南面辟券门，内为方形小室，可容一人。二层以上收分显著，檐下砖雕斗拱、阑额、普拍枋一应俱全，其中角科、补间铺作形制朴拙，带有辽代早期特征。檐枋间砖雕花卉纹、几何纹饰，刀法简约有力。
+            </p>
+            <p>
+              塔身西北面嵌有清代重修碑铭，记载了乾隆年间“塔基酥碱，纠工补葺”之事。近年文物勘察发现，塔心实为夯土结构，外表包砖，这种“土心砖表”的做法在辽代民间塔中偶见。
+            </p>
+
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                塔身的砖雕仿木构件保存较好，其中一斗三升、令栱、散斗等做法可作为研究辽代地方建筑技术的标本。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                2018年文物保护工程清除了塔顶灌木，补配了残损檐砖，安装了避雷设施，科学保护了古塔安全。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                龙严寺遗址周边环境清幽，古塔与远山、良田相映，是摄影爱好者和古塔寻访者的打卡地。
+              </li>
+            </ul>
+
+            <hr class="card-divider" />
+            <p>
+              目前，涞水县已规划龙严寺遗址公园，今后将结合古塔保护和乡村旅游，让千年古塔以更开放的姿态迎接游客。
+            </p>
+
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 辽代建筑标本 · 太行山前古韵 ·
+              免费参观文物点
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《涞水县志》《中国文物地图集·河北卷》
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        ) {
+          backLink.setAttribute("href", "ditu.html");
+        }
+      })();
+    </script>
+  </body>
+</html>

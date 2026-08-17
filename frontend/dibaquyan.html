@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes"
+    />
+    <title>古筑风华 · 堤坝渠堰 | 水利千秋 泽被苍生</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ========== 终极压制 彻底消除导航下拉 ========== */
+      .nav-menu {
+        position: static !important;
+        max-height: none !important;
+        overflow: visible !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+      }
+      .nav-menu ul {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+      }
+      @media (max-width: 9999px) {
+        .nav-menu {
+          position: static !important;
+          max-height: none !important;
+          overflow: visible !important;
+        }
+        .nav-menu ul {
+          flex-direction: row !important;
+        }
+      }
+
+      /* ===== 页面布局 ===== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-image: url("images/home-bg.jpg");
+        background-size: cover;
+        background-position: center center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        font-family: "Noto Serif SC", "Times New Roman", serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .city-wall-layout {
+        display: flex;
+        align-items: flex-start;
+        min-height: 100vh;
+        padding-top: 100px;
+        padding-left: 0px;
+        padding-right: 20px;
+        background: transparent !important;
+        flex-wrap: wrap;
+      }
+
+      .left-section {
+        position: relative;
+        width: 500px;
+        height: auto;
+        min-height: 85vh;
+        flex-shrink: 0;
+        background: transparent !important;
+      }
+
+      /* 主圆 */
+      .main-circle-14 {
+        position: absolute;
+        left: -10px;
+        bottom: -10px;
+        width: 850px;
+        height: 830px;
+        cursor: pointer;
+        background: transparent !important;
+        transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        will-change: transform;
+      }
+      .main-circle-14:hover {
+        transform: translateY(-5px);
+      }
+      .main-circle-14 img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      /* 六个小细节圆 */
+      .small-circle-14-1,
+      .small-circle-14-2,
+      .small-circle-14-3,
+      .small-circle-14-4,
+      .small-circle-14-5,
+      .small-circle-14-6 {
+        position: absolute;
+        border-radius: 50%;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        will-change: transform;
+      }
+      .small-circle-14-1:hover,
+      .small-circle-14-2:hover,
+      .small-circle-14-3:hover,
+      .small-circle-14-4:hover,
+      .small-circle-14-5:hover,
+      .small-circle-14-6:hover {
+        transform: translateY(-5px);
+      }
+      .small-circle-14-1 {
+        width: 200px;
+        height: 210px;
+        top: -38px;
+        left: 10px;
+      }
+      .small-circle-14-2 {
+        width: 200px;
+        height: 210px;
+        top: -30px;
+        left: 170px;
+      }
+      .small-circle-14-3 {
+        width: 200px;
+        height: 210px;
+        top: 45px;
+        left: 330px;
+      }
+      .small-circle-14-4 {
+        width: 200px;
+        height: 220px;
+        top: 160px;
+        left: 438px;
+      }
+      .small-circle-14-5 {
+        width: 200px;
+        height: 225px;
+        top: 320px;
+        left: 465px;
+      }
+      .small-circle-14-6 {
+        width: 215px;
+        height: 235px;
+        top: 477px;
+        left: 430px;
+      }
+      .small-circle-14-1 img,
+      .small-circle-14-2 img,
+      .small-circle-14-3 img,
+      .small-circle-14-4 img,
+      .small-circle-14-5 img,
+      .small-circle-14-6 img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .right-section {
+        flex: 1;
+        padding-top: 10px;
+        background: transparent !important;
+        margin-bottom: 40px;
+        position: relative;
+        left: 60px;
+        top: -40px;
+      }
+
+      .section-title {
+        font-size: 40px;
+        font-family: "Ma Shan Zheng", cursive;
+        border-left: 5px solid #bc7a3a;
+        padding-left: 12px;
+        margin: 0 20px 8px 0;
+        color: #2c1a0c;
+        margin-left: -200px;
+        margin-top: -40px;
+      }
+
+      .section-desc {
+        font-size: 26px;
+        line-height: 1.5;
+        margin: 0 20px 20px 0;
+        color: #956c42;
+        max-width: 90%;
+        margin-left: -100px;
+      }
+
+      .pyramid-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0px;
+      }
+      .pyramid-row {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      /* 卡片样式 */
+      .card-14-1,
+      .card-14-2,
+      .card-14-3,
+      .card-14-4,
+      .card-14-5,
+      .card-14-6,
+      .card-14-7,
+      .card-14-8,
+      .card-14-9,
+      .card-14-10 {
+        width: 150px;
+        text-align: center;
+        cursor: pointer;
+        background: transparent;
+        transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        border-radius: 16px;
+        padding: 6px 4px;
+        will-change: transform;
+      }
+      .card-14-1:hover,
+      .card-14-2:hover,
+      .card-14-3:hover,
+      .card-14-4:hover,
+      .card-14-5:hover,
+      .card-14-6:hover,
+      .card-14-7:hover,
+      .card-14-8:hover,
+      .card-14-9:hover,
+      .card-14-10:hover {
+        transform: translateY(-5px);
+      }
+      .card-14-1 img,
+      .card-14-2 img,
+      .card-14-3 img,
+      .card-14-4 img,
+      .card-14-5 img,
+      .card-14-6 img,
+      .card-14-7 img,
+      .card-14-8 img,
+      .card-14-9 img,
+      .card-14-10 img {
+        width: 100%;
+        height: 90px;
+        object-fit: contain;
+        pointer-events: none;
+      }
+      .card-name {
+        font-size: 18px;
+        font-weight: bold;
+        margin-top: 5px;
+        color: #65452e;
+        line-height: 1.3;
+      }
+      .card-subtitle {
+        font-size: 15px;
+        color: #74563b;
+        margin-top: 2px;
+      }
+
+      /* ========= 堤坝渠堰浮窗：青灰土黄自然色 ========= */
+      .weir-tooltip {
+        position: fixed;
+        z-index: 10000;
+        max-width: 340px;
+        min-width: 260px;
+        background: rgba(60, 70, 55, 0.94);
+        backdrop-filter: blur(12px);
+        border-radius: 24px;
+        padding: 14px 18px;
+        box-shadow:
+          0 8px 20px rgba(0, 0, 0, 0.25),
+          0 0 0 1px rgba(140, 160, 110, 0.4);
+        border-left: 4px solid #9cbb7a;
+        color: #f2efe0;
+        font-family: "Noto Serif SC", serif;
+        transition:
+          opacity 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1),
+          visibility 0s linear 0.22s;
+        pointer-events: none;
+        visibility: hidden;
+        opacity: 0;
+        will-change: opacity, visibility;
+      }
+      .weir-tooltip.visible {
+        visibility: visible;
+        opacity: 1;
+        transition:
+          opacity 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1),
+          visibility 0s linear 0s;
+      }
+      .weir-tooltip .tooltip-title {
+        font-family: "Ma Shan Zheng", cursive;
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+        border-bottom: 2px dashed #b8cf9a;
+        display: inline-block;
+        padding-right: 12px;
+        letter-spacing: 1px;
+        color: #eaffc4;
+      }
+      .weir-tooltip .tooltip-list {
+        list-style: none;
+        margin: 8px 0 0 0;
+        padding-left: 0;
+      }
+      .weir-tooltip .tooltip-list li {
+        margin-bottom: 8px;
+        font-size: 0.85rem;
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        color: #e8efd8;
+      }
+      .weir-tooltip .tooltip-list li i {
+        margin-top: 3px;
+        font-size: 0.8rem;
+        color: #cfe6af;
+        width: 20px;
+        text-align: center;
+      }
+      .weir-tooltip .sub-detail {
+        margin: 6px 0 0 20px;
+        font-size: 0.8rem;
+        border-left: 2px solid #b8cf9a;
+        padding-left: 10px;
+        color: #e0efc4;
+      }
+
+      @media (max-width: 780px) {
+        .weir-tooltip {
+          max-width: 270px;
+          padding: 10px 14px;
+        }
+        .tooltip-list li {
+          font-size: 0.75rem;
+        }
+      }
+
+      /* 响应式布局 */
+      @media (max-width: 1100px) {
+        .city-wall-layout {
+          flex-direction: column;
+          padding-left: 15px;
+          padding-right: 15px;
+        }
+        .left-section {
+          width: 100%;
+          min-height: 580px;
+          margin-bottom: 20px;
+        }
+        .main-circle-14 {
+          width: 650px;
+          height: 650px;
+          left: -30px;
+          bottom: -20px;
+        }
+        .small-circle-14-1,
+        .small-circle-14-2,
+        .small-circle-14-3,
+        .small-circle-14-4,
+        .small-circle-14-5,
+        .small-circle-14-6 {
+          transform: scale(0.85);
+          transform-origin: top left;
+        }
+        .right-section {
+          padding-top: 20px;
+          width: 100%;
+          left: 0;
+          top: 0;
+        }
+        .section-title,
+        .section-desc {
+          margin-left: 0;
+          margin-right: 10px;
+        }
+      }
+      @media (max-width: 780px) {
+        .main-circle-14 {
+          width: 550px;
+          height: 550px;
+          left: -20px;
+        }
+        .small-circle-14-1 {
+          width: 150px;
+          height: 150px;
+          top: 20px;
+          left: 10px;
+        }
+        .small-circle-14-2 {
+          width: 150px;
+          height: 150px;
+          top: 100px;
+          left: 130px;
+        }
+        .small-circle-14-3 {
+          width: 150px;
+          height: 150px;
+          top: 150px;
+          left: 250px;
+        }
+        .small-circle-14-4 {
+          width: 150px;
+          height: 150px;
+          top: 250px;
+          left: 330px;
+        }
+        .small-circle-14-5 {
+          width: 150px;
+          height: 150px;
+          top: 370px;
+          left: 380px;
+        }
+        .small-circle-14-6 {
+          width: 160px;
+          height: 160px;
+          top: 490px;
+          left: 370px;
+        }
+        .card-14-1,
+        .card-14-2,
+        .card-14-3,
+        .card-14-4,
+        .card-14-5,
+        .card-14-6,
+        .card-14-7,
+        .card-14-8,
+        .card-14-9,
+        .card-14-10 {
+          width: 105px;
+        }
+        .card-14-1 img,
+        .card-14-2 img,
+        .card-14-3 img,
+        .card-14-4 img,
+        .card-14-5 img,
+        .card-14-6 img,
+        .card-14-7 img,
+        .card-14-8 img,
+        .card-14-9 img,
+        .card-14-10 img {
+          height: 75px;
+        }
+        .pyramid-row {
+          gap: 8px;
+        }
+        .right-section {
+          left: 0;
+          top: 0;
+        }
+      }
+      @media (max-width: 580px) {
+        .main-circle-14 {
+          width: 440px;
+          height: 440px;
+        }
+        .small-circle-14-1 {
+          width: 110px;
+          height: 110px;
+        }
+        .small-circle-14-2 {
+          width: 110px;
+          height: 110px;
+          top: 70px;
+          left: 100px;
+        }
+        .small-circle-14-3 {
+          width: 110px;
+          height: 110px;
+          top: 110px;
+          left: 185px;
+        }
+        .small-circle-14-4 {
+          width: 110px;
+          height: 110px;
+          top: 180px;
+          left: 245px;
+        }
+        .small-circle-14-5 {
+          width: 110px;
+          height: 110px;
+          top: 270px;
+          left: 285px;
+        }
+        .small-circle-14-6 {
+          width: 120px;
+          height: 120px;
+          top: 370px;
+          left: 275px;
+        }
+        .section-title {
+          font-size: 22px;
+        }
+        .section-desc {
+          font-size: 12px;
+        }
+        .card-14-1,
+        .card-14-2,
+        .card-14-3,
+        .card-14-4,
+        .card-14-5,
+        .card-14-6,
+        .card-14-7,
+        .card-14-8,
+        .card-14-9,
+        .card-14-10 {
+          width: 88px;
+        }
+        .card-14-1 img,
+        .card-14-2 img,
+        .card-14-3 img,
+        .card-14-4 img,
+        .card-14-5 img,
+        .card-14-6 img,
+        .card-14-7 img,
+        .card-14-8 img,
+        .card-14-9 img,
+        .card-14-10 img {
+          height: 65px;
+        }
+        .card-name {
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="nav-link active">建筑分布</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <div class="city-wall-layout">
+      <div class="left-section">
+        <!-- 主圆：都江堰意象 -->
+        <div class="main-circle-14" data-name="都江堰">
+          <img
+            src="images/main-circle-14.png"
+            alt="堤坝渠堰主图"
+            onerror="
+              this.onerror = null;
+              this.src = 'https://picsum.photos/id/104/800/600';
+            "
+          />
+        </div>
+        <!-- 六个细节圆 -->
+        <div class="small-circle-14-1" data-name="鱼嘴分水堤">
+          <img
+            src="images/small-circle-14-1.png"
+            alt="鱼嘴分水堤"
+            onerror="this.src = 'https://picsum.photos/id/290/200/200'"
+          />
+        </div>
+        <div class="small-circle-14-2" data-name="飞沙堰溢洪道">
+          <img
+            src="images/small-circle-14-2.png"
+            alt="飞沙堰"
+            onerror="this.src = 'https://picsum.photos/id/291/200/200'"
+          />
+        </div>
+        <div class="small-circle-14-3" data-name="宝瓶口进水口">
+          <img
+            src="images/small-circle-14-3.png"
+            alt="宝瓶口"
+            onerror="this.src = 'https://picsum.photos/id/292/200/200'"
+          />
+        </div>
+        <div class="small-circle-14-4" data-name="离堆崖石">
+          <img
+            src="images/small-circle-14-4.png"
+            alt="离堆"
+            onerror="this.src = 'https://picsum.photos/id/293/200/200'"
+          />
+        </div>
+        <div class="small-circle-14-5" data-name="竹笼码槎护岸">
+          <img
+            src="images/small-circle-14-5.png"
+            alt="竹笼码槎"
+            onerror="this.src = 'https://picsum.photos/id/294/200/200'"
+          />
+        </div>
+        <div class="small-circle-14-6" data-name="都江堰专属治水细节">
+          <img
+            src="images/small-circle-14-6.png"
+            alt="治水细节"
+            onerror="this.src = 'https://picsum.photos/id/295/200/200'"
+          />
+        </div>
+      </div>
+
+      <div class="right-section">
+        <h2 class="section-title">堤坝渠堰</h2>
+        <p class="section-desc">
+          堤坝渠堰，水利千秋。千年巧思，功在万代。轻触探寻。
+        </p>
+        <div class="pyramid-container">
+          <!-- 第一行 -->
+          <div class="pyramid-row">
+            <div class="card-14-1" data-name="都江堰">
+              <img
+                src="images/building-14-01.png"
+                alt="都江堰"
+                onerror="this.src = 'https://picsum.photos/id/240/150/90'"
+              />
+              <div class="card-name">都江堰</div>
+              <div class="card-subtitle">天府之源</div>
+            </div>
+          </div>
+          <!-- 第二行 -->
+          <div class="pyramid-row">
+            <div class="card-14-2" data-name="灵渠">
+              <img
+                src="images/building-14-02.png"
+                alt="灵渠"
+                onerror="this.src = 'https://picsum.photos/id/241/150/90'"
+              />
+              <div class="card-name">灵渠</div>
+              <div class="card-subtitle">秦凿渠</div>
+            </div>
+            <div class="card-14-3" data-name="郑国渠首遗址">
+              <img
+                src="images/building-14-03.png"
+                alt="郑国渠"
+                onerror="this.src = 'https://picsum.photos/id/242/150/90'"
+              />
+              <div class="card-name">郑国渠首遗址</div>
+              <div class="card-subtitle">关中首渠</div>
+            </div>
+          </div>
+          <!-- 第三行 -->
+          <div class="pyramid-row">
+            <div class="card-14-4" data-name="它山堰">
+              <img
+                src="images/building-14-04.png"
+                alt="它山堰"
+                onerror="this.src = 'https://picsum.photos/id/243/150/90'"
+              />
+              <div class="card-name">它山堰</div>
+              <div class="card-subtitle">浙东引水</div>
+            </div>
+            <div class="card-14-5" data-name="木兰陂">
+              <img
+                src="images/building-14-05.png"
+                alt="木兰陂"
+                onerror="this.src = 'https://picsum.photos/id/244/150/90'"
+              />
+              <div class="card-name">木兰陂</div>
+              <div class="card-subtitle">莆田古堰</div>
+            </div>
+            <div class="card-14-6" data-name="芍陂（安丰塘）">
+              <img
+                src="images/building-14-06.png"
+                alt="芍陂"
+                onerror="this.src = 'https://picsum.photos/id/245/150/90'"
+              />
+              <div class="card-name">芍陂</div>
+              <div class="card-subtitle">安丰塘</div>
+            </div>
+          </div>
+          <!-- 第四行 -->
+          <div class="pyramid-row">
+            <div class="card-14-7" data-name="京杭大运河">
+              <img
+                src="images/building-14-07.png"
+                alt="京杭大运河"
+                onerror="this.src = 'https://picsum.photos/id/246/150/90'"
+              />
+              <div class="card-name">京杭大运河</div>
+              <div class="card-subtitle">南北通衢</div>
+            </div>
+            <div class="card-14-8" data-name="洪泽湖大堤">
+              <img
+                src="images/building-14-08.png"
+                alt="洪泽湖大堤"
+                onerror="this.src = 'https://picsum.photos/id/247/150/90'"
+              />
+              <div class="card-name">洪泽湖大堤</div>
+              <div class="card-subtitle">水上长城</div>
+            </div>
+            <div class="card-14-9" data-name="通济堰">
+              <img
+                src="images/building-14-09.png"
+                alt="通济堰"
+                onerror="this.src = 'https://picsum.photos/id/248/150/90'"
+              />
+              <div class="card-name">通济堰</div>
+              <div class="card-subtitle">丽水古渠</div>
+            </div>
+            <div class="card-14-10" data-name="新疆坎儿井">
+              <img
+                src="images/building-14-10.png"
+                alt="坎儿井"
+                onerror="this.src = 'https://picsum.photos/id/249/150/90'"
+              />
+              <div class="card-name">新疆坎儿井</div>
+              <div class="card-subtitle">地下运河</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ========= 都江堰手绘细节标注清单 =========
+      const weirDetails = [
+        {
+          // 1. 鱼嘴分水堤部分
+          title: "🐟 鱼嘴分水堤部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-cube"></i> <strong>主体材质</strong>：大块青石砌筑堤身，石质青灰厚重，表面经江水冲刷温润光滑</li>
+                    <li><i class="fas fa-archway"></i> <strong>构造形态</strong>：弧形鱼嘴状分水尖，顺势劈分岷江，堤线流畅柔和，与江水浑然一体</li>
+                    <li><i class="fas fa-water"></i> <strong>风化纹理</strong>：石面泛浅灰水蚀包浆，边角圆润磨损，缝隙间附着浅绿水草青苔</li>
+                    <li><i class="fas fa-puzzle-piece"></i> <strong>特殊细节</strong>：堤石交错咬合砌筑，无水泥黏合，历经千年水流冲击依旧稳固</li>
+                </ul>
+            `,
+        },
+        {
+          // 2. 飞沙堰溢洪道部分
+          title: "🌊 飞沙堰溢洪道部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-mountain"></i> <strong>堤身材质</strong>：卵石与青石混筑，整体低矮平缓，石质粗糙带自然肌理</li>
+                    <li><i class="fas fa-chart-line"></i> <strong>构造细节</strong>：弧形弯道溢洪设计，利用离心力自动排沙泄洪，线条简约流畅</li>
+                    <li><i class="fas fa-water"></i> <strong>水文痕迹</strong>：石面常年湿润带浅黑水渍，堤身低矮贴水，兼具泄洪与排沙功能</li>
+                </ul>
+            `,
+        },
+        {
+          // 3. 宝瓶口进水口部分
+          title: "🏺 宝瓶口进水口部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-mountain"></i> <strong>岩壁材质</strong>：天然红砂岩崖壁开凿而成，岩面赭红厚重，纹理粗犷自然</li>
+                    <li><i class="fas fa-hammer"></i> <strong>开凿痕迹</strong>：人工凿痕清晰可见，岩壁凹凸错落，瓶口收窄规整，水流通道狭长</li>
+                    <li><i class="fas fa-water"></i> <strong>水文特点</strong>：江水经瓶口束流，岩壁常年水浸泛深褐水痕，边缘青苔密布</li>
+                </ul>
+            `,
+        },
+        {
+          // 4. 离堆崖石部分
+          title: "⛰️ 离堆崖石部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-cube"></i> <strong>岩体材质</strong>：整块红砂岩独立山体，石质坚硬粗犷，表面带天然层理纹路</li>
+                    <li><i class="fas fa-chart-line"></i> <strong>形态特征</strong>：顶部平整开阔，崖壁陡峭直立，边角经风雨冲刷略显圆润</li>
+                    <li><i class="fas fa-water"></i> <strong>风化肌理</strong>：岩面泛浅褐风化层，缝隙长有杂草青苔，尽显千年古堰沧桑感</li>
+                </ul>
+            `,
+        },
+        {
+          // 5. 竹笼码槎护岸部分
+          title: "🎋 竹笼码槎护岸部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-leaf"></i> <strong>主体材质</strong>：竹篾编织笼筐，内填卵石，竹色浅黄古朴，卵石青灰圆润</li>
+                    <li><i class="fas fa-puzzle-piece"></i> <strong>构造细节</strong>：层层堆叠护岸，竹笼交错紧实，柔韧抗压，适配江水涨落</li>
+                    <li><i class="fas fa-clock"></i> <strong>岁月质感</strong>：竹面泛浅棕陈旧色，卵石光滑温润，竹石相间尽显古法水利智慧</li>
+                </ul>
+            `,
+        },
+        {
+          // 6. 都江堰专属治水细节
+          title: "🏞️ 都江堰专属治水细节",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-leaf"></i> <strong>治水理念</strong>：因势利导、无坝引水，整体顺应水势，无强行阻断江河痕迹</li>
+                    <li><i class="fas fa-road"></i> <strong>步道堤岸</strong>：青石板铺筑堤顶步道，石板光滑带踩踏痕迹，栏边草木葱郁</li>
+                    <li><i class="fas fa-palette"></i> <strong>配色特点</strong>：青灰石堤、赭红崖壁、浅黄竹笼、碧绿江水，色调自然质朴，尽显千年水利工程的灵动与厚重</li>
+                </ul>
+                <div class="sub-detail"><i class="fas fa-water"></i> 都江堰：千年守望，泽被天府</div>
+            `,
+        },
+      ];
+
+      // 创建浮窗元素
+      const tooltipDiv = document.createElement("div");
+      tooltipDiv.className = "weir-tooltip";
+      tooltipDiv.id = "weirDetailTooltip";
+      document.body.appendChild(tooltipDiv);
+
+      // 获取六个细节圆
+      const weirSmallCircles = [
+        document.querySelector(".small-circle-14-1"),
+        document.querySelector(".small-circle-14-2"),
+        document.querySelector(".small-circle-14-3"),
+        document.querySelector(".small-circle-14-4"),
+        document.querySelector(".small-circle-14-5"),
+        document.querySelector(".small-circle-14-6"),
+      ].filter((el) => el !== null);
+
+      let activeIndex = -1;
+      let hideTimeout = null;
+
+      function showTooltip(event, index) {
+        if (activeIndex === index && tooltipDiv.classList.contains("visible"))
+          return;
+        const info = weirDetails[index];
+        if (!info) return;
+        tooltipDiv.innerHTML = `
+            <div class="tooltip-title"><i class="fas fa-tint"></i> ${info.title}</div>
+            ${info.content}
+            <div style="margin-top:8px; font-size:0.7rem; text-align:right; opacity:0.8;"><i class="fas fa-feather-alt"></i> 堤坝渠堰 · 泽被苍生</div>
+        `;
+        let left = event.clientX + 20;
+        let top = event.clientY + 15;
+        const rect = tooltipDiv.getBoundingClientRect();
+        const winWidth = window.innerWidth;
+        const winHeight = window.innerHeight;
+        if (left + rect.width > winWidth - 10)
+          left = event.clientX - rect.width - 10;
+        if (top + rect.height > winHeight - 10)
+          top = event.clientY - rect.height - 10;
+        if (left < 5) left = 8;
+        if (top < 5) top = 8;
+        tooltipDiv.style.left = left + "px";
+        tooltipDiv.style.top = top + "px";
+        tooltipDiv.classList.add("visible");
+        activeIndex = index;
+      }
+
+      function hideTooltip() {
+        tooltipDiv.classList.remove("visible");
+        activeIndex = -1;
+      }
+
+      weirSmallCircles.forEach((circle, idx) => {
+        if (!circle) return;
+        circle.addEventListener("mouseenter", (e) => {
+          if (hideTimeout) clearTimeout(hideTimeout);
+          showTooltip(e, idx);
+        });
+        circle.addEventListener("mousemove", (e) => {
+          if (tooltipDiv.classList.contains("visible") && activeIndex === idx) {
+            let left = e.clientX + 20;
+            let top = e.clientY + 15;
+            const rect = tooltipDiv.getBoundingClientRect();
+            const winWidth = window.innerWidth,
+              winHeight = window.innerHeight;
+            if (left + rect.width > winWidth - 10)
+              left = e.clientX - rect.width - 10;
+            if (top + rect.height > winHeight - 10)
+              top = e.clientY - rect.height - 10;
+            if (left < 5) left = 8;
+            if (top < 5) top = 8;
+            requestAnimationFrame(() => {
+              tooltipDiv.style.left = left + "px";
+              tooltipDiv.style.top = top + "px";
+            });
+          }
+        });
+        circle.addEventListener("mouseleave", () => {
+          hideTimeout = setTimeout(() => hideTooltip(), 150);
+        });
+        circle.addEventListener("touchstart", (e) => {
+          e.preventDefault();
+          if (hideTimeout) clearTimeout(hideTimeout);
+          showTooltip(e, idx);
+          setTimeout(() => hideTooltip(), 3000);
+        });
+      });
+
+      // 建筑跳转映射
+      const nameToFileWeir = {
+        都江堰: "dujiangyan",
+        灵渠: "lingqu",
+        郑国渠首遗址: "zhengguoqu",
+        它山堰: "tashanyan",
+        木兰陂: "mulanbei",
+        "芍陂（安丰塘）": "shaobei",
+        京杭大运河: "jinghangdayunhe",
+        洪泽湖大堤: "hongzehudadi",
+        通济堰: "tongjiyan",
+        新疆坎儿井: "kanerjing",
+      };
+
+      function navigateToBuilding(name) {
+        if (name && nameToFileWeir[name]) {
+          window.location.href = `${nameToFileWeir[name]}.html`;
+        } else if (name) {
+          alert(`「${name}」详情页正在江畔筹备，敬请期待。`);
+        }
+      }
+
+      const clickableElements = document.querySelectorAll(
+        ".main-circle-14, .small-circle-14-1, .small-circle-14-2, .small-circle-14-3, .small-circle-14-4, .small-circle-14-5, .small-circle-14-6, .card-14-1, .card-14-2, .card-14-3, .card-14-4, .card-14-5, .card-14-6, .card-14-7, .card-14-8, .card-14-9, .card-14-10",
+      );
+      clickableElements.forEach((el) => {
+        if (el.hasClickListener) return;
+        el.hasClickListener = true;
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          let name = el.getAttribute("data-name");
+          if (!name) {
+            const nameDiv = el.querySelector(".card-name");
+            if (nameDiv) name = nameDiv.innerText.trim();
+          }
+          if (name) navigateToBuilding(name);
+        });
+      });
+      const mainWeir = document.querySelector(".main-circle-14");
+      if (mainWeir && !mainWeir.hasAttribute("data-name"))
+        mainWeir.setAttribute("data-name", "都江堰");
+    </script>
+  </body>
+</html>

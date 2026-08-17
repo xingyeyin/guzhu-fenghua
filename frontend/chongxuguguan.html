@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>罗浮山冲虚古观 · 岭南道教祖庭 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">冲虚古观 · 岭南道教祖庭</h1>
+      <img
+        src="images/chongxuguguan.jpg"
+        alt="广东罗浮山冲虚古观"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-yin-yang"></i>
+            <h3>洞天福地 · 葛洪始建</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">冲虚古观</span
+              >坐落于国家级风景名胜区罗浮山朱明洞景区，是全国重点文物保护单位、岭南道教重要发源地，被称为<span
+                class="highlight-person"
+                >“岭南道教祖庭”</span
+              >。古观位于麻姑峰之下、白莲湖畔，总建筑面积逾4400平方米，始建于东晋咸和二年（公元327年），距今已逾1690年[reference:0][reference:1]。
+            </p>
+            <p>
+              古观原址为葛洪所建四庵之一的南庵，初名“都虚”，后经多次扩建更名。晋安帝义熙元年（405年）建葛洪祠祭祀，唐天宝年间扩为“葛仙祠”，宋哲宗元祐二年（1087年）赐额“冲虚观”，便流传至今，成为华南道教规模最宏敞的十方丛林[reference:2][reference:3]。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">327年</span> 葛洪始创
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">4400㎡</span> 建筑面积
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">全国重点</span> 文保单位
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-leaf"></i>
+                观内庭院有树龄约760年的九里香古树，花香满院，已入选国家级“国保单位·古树名木”首批协同保护名录[reference:4]。
+              </li>
+              <li>
+                <i class="fas fa-church"></i>
+                观内殿宇五重，灵官殿、三清殿、黄大仙殿、吕祖殿、葛仙殿皆保存完整，仍与百余间寮房组成规模宏整的全真道十方丛林[reference:5][reference:6]。
+              </li>
+              <li>
+                <i class="fas fa-water"></i>
+                古观前有长生井，相传为葛洪炼丹水源，四季不竭，滋养着千年道脉[reference:7]。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “妙景空不空，四百峰峦朝紫府；尊躬上不上，五千道德启玄门。”——
+              冲虚古观大门石柱楹联
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 道教第七大洞天 ·
+              岭南道教祖庭
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-fist-raised"></i>
+            <h3>红色抗战中枢 · 东江纵队司令部</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              冲虚古观既承载着葛洪炼丹著书的道教文脉，又在中华民族危亡时刻担负起特殊的抗战使命。1945年春夏，东江纵队领导机关（司令部、政治部）迁入冲虚古观，使其成为华南敌后抗日游击战争的指挥中枢[reference:8][reference:9]。同年7月，中共广东省临委在冲虚古观召开具有重大历史意义的“罗浮山会议”，统筹五岭战略根据地，使华北、华中与华南三大敌后战场南北呼应，为打败日本侵略者奠定了基础[reference:10][reference:11]。
+            </p>
+            <p>
+              为传承革命传统，2003年在冲虚古观旁建成东江纵队纪念馆，展陈面积近1500平方米，陈列180余张珍贵历史照片与110件套革命文物。该馆自开放以来累计接待参观者近1500万人次，被誉为广东人民解放的旗帜[reference:12][reference:13][reference:14]。冲虚古观（东江纵队司令部旧址）先后被列为省级重点文物保护单位、全国重点文物保护单位及省级不可移动革命文物[reference:15]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-gem"></i>
+                冲虚古观先后于1979年列入省级重点文物保护单位、2019年与鹤湖围一同入选第八批全国重点文物保护单位，实现了惠州文保事业的历史性突破[reference:16][reference:17]。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                古观所在地罗浮山是“全国中医药文化宣传教育基地”和国家级风景名胜区，兼具自然养生与红色旅游价值[reference:18]。
+              </li>
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                结合葛洪文化中医药特色和东纵红色史迹，冲虚古观与东江纵队纪念馆、稚川丹灶、洗药池、葛洪博物馆等组成研学旅游线路，推动“国保单位·古树名木＋旅游＋研学”融合发展[reference:19][reference:20]。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今冲虚古观已成为中外游客感悟道家养生智慧、缅怀抗日烽火、接受爱国主义教育的珍贵地标。访客可瞻仰葛洪遗迹，也可步入东江纵队纪念馆重温华南抗战峥嵘岁月，感受这座千年古观所承载的厚重文脉与不屈精神。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 省级不可移动革命文物 ·
+              爱国主义教育基地 · 岭南人文研学第一站
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《博罗县志》《广东省文物保护单位档案》、惠州市文化广电旅游体育局、东江纵队纪念馆、中国新闻网专稿
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

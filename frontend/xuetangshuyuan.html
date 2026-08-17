@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes"
+    />
+    <title>古筑风华 · 学堂书院 | 千年文脉 书香传世</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ========== 终极压制 彻底消除导航下拉 ========== */
+      .nav-menu {
+        position: static !important;
+        max-height: none !important;
+        overflow: visible !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+      }
+      .nav-menu ul {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+      }
+      @media (max-width: 9999px) {
+        .nav-menu {
+          position: static !important;
+          max-height: none !important;
+          overflow: visible !important;
+        }
+        .nav-menu ul {
+          flex-direction: row !important;
+        }
+      }
+
+      /* ===== 页面布局 ===== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-image: url("images/home-bg.jpg");
+        background-size: cover;
+        background-position: center center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        font-family: "Noto Serif SC", "Times New Roman", serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .city-wall-layout {
+        display: flex;
+        align-items: flex-start;
+        min-height: 100vh;
+        padding-top: 100px;
+        padding-left: 0px;
+        padding-right: 20px;
+        background: transparent !important;
+        flex-wrap: wrap;
+      }
+
+      .left-section {
+        position: relative;
+        width: 500px;
+        height: auto;
+        min-height: 85vh;
+        flex-shrink: 0;
+        background: transparent !important;
+      }
+
+      /* 主圆 */
+      .main-circle-6 {
+        position: absolute;
+        left: -10px;
+        bottom: -10px;
+        width: 850px;
+        height: 830px;
+        cursor: pointer;
+        background: transparent !important;
+        transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        will-change: transform;
+      }
+      .main-circle-6:hover {
+        transform: translateY(-5px);
+      }
+      .main-circle-6 img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      /* 六个小细节圆 */
+      .small-circle-6-1,
+      .small-circle-6-2,
+      .small-circle-6-3,
+      .small-circle-6-4,
+      .small-circle-6-5,
+      .small-circle-6-6 {
+        position: absolute;
+        border-radius: 50%;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        will-change: transform;
+      }
+      .small-circle-6-1:hover,
+      .small-circle-6-2:hover,
+      .small-circle-6-3:hover,
+      .small-circle-6-4:hover,
+      .small-circle-6-5:hover,
+      .small-circle-6-6:hover {
+        transform: translateY(-5px);
+      }
+      .small-circle-6-1 {
+        width: 200px;
+        height: 210px;
+        top: -38px;
+        left: 10px;
+      }
+      .small-circle-6-2 {
+        width: 200px;
+        height: 210px;
+        top: -30px;
+        left: 170px;
+      }
+      .small-circle-6-3 {
+        width: 200px;
+        height: 210px;
+        top: 45px;
+        left: 330px;
+      }
+      .small-circle-6-4 {
+        width: 200px;
+        height: 220px;
+        top: 160px;
+        left: 438px;
+      }
+      .small-circle-6-5 {
+        width: 200px;
+        height: 225px;
+        top: 320px;
+        left: 465px;
+      }
+      .small-circle-6-6 {
+        width: 215px;
+        height: 235px;
+        top: 477px;
+        left: 430px;
+      }
+      .small-circle-6-1 img,
+      .small-circle-6-2 img,
+      .small-circle-6-3 img,
+      .small-circle-6-4 img,
+      .small-circle-6-5 img,
+      .small-circle-6-6 img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .right-section {
+        flex: 1;
+        padding-top: 10px;
+        background: transparent !important;
+        margin-bottom: 40px;
+        position: relative;
+        left: 60px;
+        top: -40px;
+      }
+
+      .section-title {
+        font-size: 40px;
+        font-family: "Ma Shan Zheng", cursive;
+        border-left: 5px solid #bc7a3a;
+        padding-left: 12px;
+        margin: 0 20px 8px 0;
+        color: #2c1a0c;
+        margin-left: -200px;
+        margin-top: -40px;
+      }
+
+      .section-desc {
+        font-size: 26px;
+        line-height: 1.5;
+        margin: 0 20px 20px 0;
+        color: #956c42;
+        max-width: 90%;
+        margin-left: -100px;
+      }
+
+      .pyramid-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0px;
+      }
+      .pyramid-row {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      /* 卡片样式 */
+      .card-6-1,
+      .card-6-2,
+      .card-6-3,
+      .card-6-4,
+      .card-6-5,
+      .card-6-6,
+      .card-6-7,
+      .card-6-8,
+      .card-6-9,
+      .card-6-10 {
+        width: 150px;
+        text-align: center;
+        cursor: pointer;
+        background: transparent;
+        transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        border-radius: 16px;
+        padding: 6px 4px;
+        will-change: transform;
+      }
+      .card-6-1:hover,
+      .card-6-2:hover,
+      .card-6-3:hover,
+      .card-6-4:hover,
+      .card-6-5:hover,
+      .card-6-6:hover,
+      .card-6-7:hover,
+      .card-6-8:hover,
+      .card-6-9:hover,
+      .card-6-10:hover {
+        transform: translateY(-5px);
+      }
+      .card-6-1 img,
+      .card-6-2 img,
+      .card-6-3 img,
+      .card-6-4 img,
+      .card-6-5 img,
+      .card-6-6 img,
+      .card-6-7 img,
+      .card-6-8 img,
+      .card-6-9 img,
+      .card-6-10 img {
+        width: 100%;
+        height: 90px;
+        object-fit: contain;
+        pointer-events: none;
+      }
+      .card-name {
+        font-size: 18px;
+        font-weight: bold;
+        margin-top: 5px;
+        color: #65452e;
+        line-height: 1.3;
+      }
+      .card-subtitle {
+        font-size: 15px;
+        color: #74563b;
+        margin-top: 2px;
+      }
+
+      /* ========= 书院浮窗：米白宣纸色调，温润文雅 ========= */
+      .academy-tooltip {
+        position: fixed;
+        z-index: 10000;
+        max-width: 340px;
+        min-width: 260px;
+        background: rgba(245, 240, 230, 0.94);
+        backdrop-filter: blur(10px);
+        border-radius: 24px;
+        padding: 14px 18px;
+        box-shadow:
+          0 8px 20px rgba(0, 0, 0, 0.1),
+          0 0 0 1px rgba(200, 180, 140, 0.3);
+        border-left: 4px solid #b07d4b;
+        color: #3e2a1c;
+        font-family: "Noto Serif SC", serif;
+        transition:
+          opacity 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1),
+          visibility 0s linear 0.22s;
+        pointer-events: none;
+        visibility: hidden;
+        opacity: 0;
+        will-change: opacity, visibility;
+      }
+      .academy-tooltip.visible {
+        visibility: visible;
+        opacity: 1;
+        transition:
+          opacity 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1),
+          visibility 0s linear 0s;
+      }
+      .academy-tooltip .tooltip-title {
+        font-family: "Ma Shan Zheng", cursive;
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+        border-bottom: 2px dashed #c9a87b;
+        display: inline-block;
+        padding-right: 12px;
+        letter-spacing: 1px;
+        color: #5a3a22;
+      }
+      .academy-tooltip .tooltip-list {
+        list-style: none;
+        margin: 8px 0 0 0;
+        padding-left: 0;
+      }
+      .academy-tooltip .tooltip-list li {
+        margin-bottom: 8px;
+        font-size: 0.85rem;
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        color: #4a3420;
+      }
+      .academy-tooltip .tooltip-list li i {
+        margin-top: 3px;
+        font-size: 0.8rem;
+        color: #b07d4b;
+        width: 20px;
+        text-align: center;
+      }
+      .academy-tooltip .sub-detail {
+        margin: 6px 0 0 20px;
+        font-size: 0.8rem;
+        border-left: 2px solid #c9a87b;
+        padding-left: 10px;
+        color: #6b4c2c;
+      }
+
+      @media (max-width: 780px) {
+        .academy-tooltip {
+          max-width: 270px;
+          padding: 10px 14px;
+        }
+        .tooltip-list li {
+          font-size: 0.75rem;
+        }
+      }
+
+      /* 响应式布局 */
+      @media (max-width: 1100px) {
+        .city-wall-layout {
+          flex-direction: column;
+          padding-left: 15px;
+          padding-right: 15px;
+        }
+        .left-section {
+          width: 100%;
+          min-height: 580px;
+          margin-bottom: 20px;
+        }
+        .main-circle-6 {
+          width: 650px;
+          height: 650px;
+          left: -30px;
+          bottom: -20px;
+        }
+        .small-circle-6-1,
+        .small-circle-6-2,
+        .small-circle-6-3,
+        .small-circle-6-4,
+        .small-circle-6-5,
+        .small-circle-6-6 {
+          transform: scale(0.85);
+          transform-origin: top left;
+        }
+        .right-section {
+          padding-top: 20px;
+          width: 100%;
+          left: 0;
+          top: 0;
+        }
+        .section-title,
+        .section-desc {
+          margin-left: 0;
+          margin-right: 10px;
+        }
+      }
+      @media (max-width: 780px) {
+        .main-circle-6 {
+          width: 550px;
+          height: 550px;
+          left: -20px;
+        }
+        .small-circle-6-1 {
+          width: 150px;
+          height: 150px;
+          top: 20px;
+          left: 10px;
+        }
+        .small-circle-6-2 {
+          width: 150px;
+          height: 150px;
+          top: 100px;
+          left: 130px;
+        }
+        .small-circle-6-3 {
+          width: 150px;
+          height: 150px;
+          top: 150px;
+          left: 250px;
+        }
+        .small-circle-6-4 {
+          width: 150px;
+          height: 150px;
+          top: 250px;
+          left: 330px;
+        }
+        .small-circle-6-5 {
+          width: 150px;
+          height: 150px;
+          top: 370px;
+          left: 380px;
+        }
+        .small-circle-6-6 {
+          width: 160px;
+          height: 160px;
+          top: 490px;
+          left: 370px;
+        }
+        .card-6-1,
+        .card-6-2,
+        .card-6-3,
+        .card-6-4,
+        .card-6-5,
+        .card-6-6,
+        .card-6-7,
+        .card-6-8,
+        .card-6-9,
+        .card-6-10 {
+          width: 105px;
+        }
+        .card-6-1 img,
+        .card-6-2 img,
+        .card-6-3 img,
+        .card-6-4 img,
+        .card-6-5 img,
+        .card-6-6 img,
+        .card-6-7 img,
+        .card-6-8 img,
+        .card-6-9 img,
+        .card-6-10 img {
+          height: 75px;
+        }
+        .pyramid-row {
+          gap: 8px;
+        }
+        .right-section {
+          left: 0;
+          top: 0;
+        }
+      }
+      @media (max-width: 580px) {
+        .main-circle-6 {
+          width: 440px;
+          height: 440px;
+        }
+        .small-circle-6-1 {
+          width: 110px;
+          height: 110px;
+        }
+        .small-circle-6-2 {
+          width: 110px;
+          height: 110px;
+          top: 70px;
+          left: 100px;
+        }
+        .small-circle-6-3 {
+          width: 110px;
+          height: 110px;
+          top: 110px;
+          left: 185px;
+        }
+        .small-circle-6-4 {
+          width: 110px;
+          height: 110px;
+          top: 180px;
+          left: 245px;
+        }
+        .small-circle-6-5 {
+          width: 110px;
+          height: 110px;
+          top: 270px;
+          left: 285px;
+        }
+        .small-circle-6-6 {
+          width: 120px;
+          height: 120px;
+          top: 370px;
+          left: 275px;
+        }
+        .section-title {
+          font-size: 22px;
+        }
+        .section-desc {
+          font-size: 12px;
+        }
+        .card-6-1,
+        .card-6-2,
+        .card-6-3,
+        .card-6-4,
+        .card-6-5,
+        .card-6-6,
+        .card-6-7,
+        .card-6-8,
+        .card-6-9,
+        .card-6-10 {
+          width: 88px;
+        }
+        .card-6-1 img,
+        .card-6-2 img,
+        .card-6-3 img,
+        .card-6-4 img,
+        .card-6-5 img,
+        .card-6-6 img,
+        .card-6-7 img,
+        .card-6-8 img,
+        .card-6-9 img,
+        .card-6-10 img {
+          height: 65px;
+        }
+        .card-name {
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="nav-link active">建筑分布</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <div class="city-wall-layout">
+      <div class="left-section">
+        <!-- 主圆：岳麓书院意象 -->
+        <div class="main-circle-6" data-name="岳麓书院">
+          <img
+            src="images/main-circle-6.png"
+            alt="学堂书院主图"
+            onerror="
+              this.onerror = null;
+              this.src = 'https://picsum.photos/id/104/800/600';
+            "
+          />
+        </div>
+        <!-- 六个细节圆 -->
+        <div class="small-circle-6-1" data-name="院墙围墙">
+          <img
+            src="images/small-circle-6-1.png"
+            alt="院墙围墙"
+            onerror="this.src = 'https://picsum.photos/id/210/200/200'"
+          />
+        </div>
+        <div class="small-circle-6-2" data-name="石阶台基">
+          <img
+            src="images/small-circle-6-2.png"
+            alt="石阶台基"
+            onerror="this.src = 'https://picsum.photos/id/211/200/200'"
+          />
+        </div>
+        <div class="small-circle-6-3" data-name="书院木构门楼">
+          <img
+            src="images/small-circle-6-3.png"
+            alt="书院木构门楼"
+            onerror="this.src = 'https://picsum.photos/id/212/200/200'"
+          />
+        </div>
+        <div class="small-circle-6-4" data-name="屋顶黛瓦">
+          <img
+            src="images/small-circle-6-4.png"
+            alt="屋顶黛瓦"
+            onerror="this.src = 'https://picsum.photos/id/213/200/200'"
+          />
+        </div>
+        <div class="small-circle-6-5" data-name="书院整体规制">
+          <img
+            src="images/small-circle-6-5.png"
+            alt="书院整体规制"
+            onerror="this.src = 'https://picsum.photos/id/214/200/200'"
+          />
+        </div>
+        <div class="small-circle-6-6" data-name="岳麓书院专属细节">
+          <img
+            src="images/small-circle-6-6.png"
+            alt="岳麓书院专属"
+            onerror="this.src = 'https://picsum.photos/id/215/200/200'"
+          />
+        </div>
+      </div>
+
+      <div class="right-section">
+        <h2 class="section-title">学堂书院</h2>
+        <p class="section-desc">
+          学堂书院，千年文脉。汇聚书香传世典范。轻触建筑，探寻儒风雅韵。
+        </p>
+        <div class="pyramid-container">
+          <!-- 第一行 -->
+          <div class="pyramid-row">
+            <div class="card-6-1" data-name="岳麓书院">
+              <img
+                src="images/building-6-01.png"
+                alt="岳麓书院"
+                onerror="this.src = 'https://picsum.photos/id/160/150/90'"
+              />
+              <div class="card-name">岳麓书院</div>
+              <div class="card-subtitle">千年学府</div>
+            </div>
+          </div>
+          <!-- 第二行 -->
+          <div class="pyramid-row">
+            <div class="card-6-2" data-name="白鹿洞书院">
+              <img
+                src="images/building-6-02.png"
+                alt="白鹿洞书院"
+                onerror="this.src = 'https://picsum.photos/id/161/150/90'"
+              />
+              <div class="card-name">白鹿洞书院</div>
+              <div class="card-subtitle">海内第一书院</div>
+            </div>
+            <div class="card-6-3" data-name="嵩阳书院">
+              <img
+                src="images/building-6-03.png"
+                alt="嵩阳书院"
+                onerror="this.src = 'https://picsum.photos/id/162/150/90'"
+              />
+              <div class="card-name">嵩阳书院</div>
+              <div class="card-subtitle">理学圣地</div>
+            </div>
+          </div>
+          <!-- 第三行 -->
+          <div class="pyramid-row">
+            <div class="card-6-4" data-name="应天书院">
+              <img
+                src="images/building-6-04.png"
+                alt="应天书院"
+                onerror="this.src = 'https://picsum.photos/id/163/150/90'"
+              />
+              <div class="card-name">应天书院</div>
+              <div class="card-subtitle">北宋四大书院之首</div>
+            </div>
+            <div class="card-6-5" data-name="石鼓书院">
+              <img
+                src="images/building-6-05.png"
+                alt="石鼓书院"
+                onerror="this.src = 'https://picsum.photos/id/164/150/90'"
+              />
+              <div class="card-name">石鼓书院</div>
+              <div class="card-subtitle">三湘荟萃</div>
+            </div>
+            <div class="card-6-6" data-name="东林书院">
+              <img
+                src="images/building-6-06.png"
+                alt="东林书院"
+                onerror="this.src = 'https://picsum.photos/id/165/150/90'"
+              />
+              <div class="card-name">东林书院</div>
+              <div class="card-subtitle">天下言政</div>
+            </div>
+          </div>
+          <!-- 第四行 -->
+          <div class="pyramid-row">
+            <div class="card-6-7" data-name="鹅湖书院">
+              <img
+                src="images/building-6-07.png"
+                alt="鹅湖书院"
+                onerror="this.src = 'https://picsum.photos/id/166/150/90'"
+              />
+              <div class="card-name">鹅湖书院</div>
+              <div class="card-subtitle">鹅湖之会</div>
+            </div>
+            <div class="card-6-8" data-name="白鹭洲书院">
+              <img
+                src="images/building-6-08.png"
+                alt="白鹭洲书院"
+                onerror="this.src = 'https://picsum.photos/id/167/150/90'"
+              />
+              <div class="card-name">白鹭洲书院</div>
+              <div class="card-subtitle">江西宗师</div>
+            </div>
+            <div class="card-6-9" data-name="国子监">
+              <img
+                src="images/building-6-09.png"
+                alt="国子监"
+                onerror="this.src = 'https://picsum.photos/id/168/150/90'"
+              />
+              <div class="card-name">国子监</div>
+              <div class="card-subtitle">最高学府</div>
+            </div>
+            <div class="card-6-10" data-name="万松书院">
+              <img
+                src="images/building-6-10.png"
+                alt="万松书院"
+                onerror="this.src = 'https://picsum.photos/id/169/150/90'"
+              />
+              <div class="card-name">万松书院</div>
+              <div class="card-subtitle">梁祝缘起</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ========= 岳麓书院手绘细节标注清单 =========
+      const academyDetails = [
+        {
+          // 1. 院墙围墙部分
+          title: "📖 院墙围墙部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-cube"></i> <strong>主体材质</strong>：江南夯土白粉院墙，墙面温润干净，底色柔和雅致</li>
+                    <li><i class="fas fa-border-all"></i> <strong>墙缝肌理</strong>：砖石基层牢固，墙面历经岁月略带浅黄旧痕，质感细腻耐看</li>
+                    <li><i class="fas fa-water"></i> <strong>风化纹理</strong>：墙角略带自然潮渍与草木印记，整体素雅干净，古朴不陈旧</li>
+                    <li><i class="fas fa-school"></i> <strong>特殊细节</strong>：院墙方正简约，中式围合形制，内敛大气，尽显书香静谧氛围</li>
+                </ul>
+            `,
+        },
+        {
+          // 2. 石阶台基部分
+          title: "⛰️ 石阶台基部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-mountain"></i> <strong>材质</strong>：浅米黄天然青石台阶台基，石质细腻温润，触感厚重柔和</li>
+                    <li><i class="fas fa-hand-peace"></i> <strong>纹理</strong>：阶梯常年踩踏光滑发亮，石面带有天然石纹，层次柔和</li>
+                    <li><i class="fas fa-puzzle-piece"></i> <strong>构造细节</strong>：多级对称青石台阶整齐排布，边角圆润，制式端庄规整，沉稳大气</li>
+                </ul>
+            `,
+        },
+        {
+          // 3. 书院木构门楼部分
+          title: "🏛️ 书院木构门楼部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-tree"></i> <strong>梁柱</strong>：正红传统硬质楠木立柱，朱红漆面鲜亮雅致，木色肌理清晰耐看</li>
+                    <li><i class="fas fa-layer-group"></i> <strong>斗拱檐角</strong>：中式精巧飞檐翘角，叠层小巧斗拱，局部青绿金边雅致彩画，纹样清雅书卷气浓</li>
+                    <li><i class="fas fa-window-maximize"></i> <strong>门窗牌匾</strong>：精工传统中式牌匾门框，字体端庄大气，对联竖向排布对称工整，木作精致细腻</li>
+                </ul>
+            `,
+        },
+        {
+          // 4. 屋顶黛瓦部分
+          title: "🏯 屋顶黛瓦部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-church"></i> <strong>材质</strong>：深青黑色古法筒板小青瓦，成片整齐铺设，典型湘楚江南古建用料</li>
+                    <li><i class="fas fa-charging-station"></i> <strong>纹理</strong>：瓦垄疏密均匀，瓦面哑光沉静，雨淋形成自然深浅层次，古朴耐看</li>
+                    <li><i class="fas fa-dragon"></i> <strong>屋脊造型</strong>：灵动上扬翘角飞檐，脊饰简约秀气，无夸张神兽雕刻，文雅飘逸</li>
+                </ul>
+            `,
+        },
+        {
+          // 5. 书院整体规制结构
+          title: "⚖️ 书院整体规制结构",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-road"></i> <strong>仪门正门</strong>：山门居中而立，中轴线严谨对称，开门见礼，礼制十足</li>
+                    <li><i class="fas fa-archway"></i> <strong>廊庑配屋</strong>：两侧建筑对称相伴，飞檐呼应，布局紧凑工整</li>
+                    <li><i class="fas fa-chart-line"></i> <strong>庭院格局</strong>：依山而建、高低错落，亭台花木相伴，藏于山林之间，曲静清幽</li>
+                </ul>
+            `,
+        },
+        {
+          // 6. 岳麓书院专属细节
+          title: "🎋 岳麓书院专属细节",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-landmark"></i> <strong>格局特点</strong>：四大书院之首，山林藏院、礼制严谨，儒脉千年传承，依山临江得天独厚</li>
+                    <li><i class="fas fa-palette"></i> <strong>配色特点</strong>：朱红木构、纯白粉墙、青黑黛瓦、青石台基，配色清新典雅，温婉大气</li>
+                    <li><i class="fas fa-feather-alt"></i> <strong>气质特点</strong>：文韵厚重、清幽沉静，兼具楚地灵动风骨与儒家端庄礼制，千年学府独有的文雅肃穆气场</li>
+                </ul>
+                <div class="sub-detail"><i class="fas fa-quote-left"></i> 惟楚有材，于斯为盛</div>
+            `,
+        },
+      ];
+
+      // 创建浮窗元素
+      const tooltipDiv = document.createElement("div");
+      tooltipDiv.className = "academy-tooltip";
+      tooltipDiv.id = "academyDetailTooltip";
+      document.body.appendChild(tooltipDiv);
+
+      // 获取六个细节圆
+      const academySmallCircles = [
+        document.querySelector(".small-circle-6-1"),
+        document.querySelector(".small-circle-6-2"),
+        document.querySelector(".small-circle-6-3"),
+        document.querySelector(".small-circle-6-4"),
+        document.querySelector(".small-circle-6-5"),
+        document.querySelector(".small-circle-6-6"),
+      ].filter((el) => el !== null);
+
+      let activeIndex = -1;
+      let hideTimeout = null;
+
+      function showTooltip(event, index) {
+        if (activeIndex === index && tooltipDiv.classList.contains("visible"))
+          return;
+        const info = academyDetails[index];
+        if (!info) return;
+        tooltipDiv.innerHTML = `
+            <div class="tooltip-title"><i class="fas fa-book-open"></i> ${info.title}</div>
+            ${info.content}
+            <div style="margin-top:8px; font-size:0.7rem; text-align:right; opacity:0.7;"><i class="fas fa-feather-alt"></i> 书院细作 · 书香致远</div>
+        `;
+        // 定位
+        let left = event.clientX + 20;
+        let top = event.clientY + 15;
+        const rect = tooltipDiv.getBoundingClientRect();
+        const winWidth = window.innerWidth;
+        const winHeight = window.innerHeight;
+        if (left + rect.width > winWidth - 10)
+          left = event.clientX - rect.width - 10;
+        if (top + rect.height > winHeight - 10)
+          top = event.clientY - rect.height - 10;
+        if (left < 5) left = 8;
+        if (top < 5) top = 8;
+        tooltipDiv.style.left = left + "px";
+        tooltipDiv.style.top = top + "px";
+        tooltipDiv.classList.add("visible");
+        activeIndex = index;
+      }
+
+      function hideTooltip() {
+        tooltipDiv.classList.remove("visible");
+        activeIndex = -1;
+      }
+
+      // 绑定交互事件
+      academySmallCircles.forEach((circle, idx) => {
+        if (!circle) return;
+        circle.addEventListener("mouseenter", (e) => {
+          if (hideTimeout) clearTimeout(hideTimeout);
+          showTooltip(e, idx);
+        });
+        circle.addEventListener("mousemove", (e) => {
+          if (tooltipDiv.classList.contains("visible") && activeIndex === idx) {
+            let left = e.clientX + 20;
+            let top = e.clientY + 15;
+            const rect = tooltipDiv.getBoundingClientRect();
+            const winWidth = window.innerWidth,
+              winHeight = window.innerHeight;
+            if (left + rect.width > winWidth - 10)
+              left = e.clientX - rect.width - 10;
+            if (top + rect.height > winHeight - 10)
+              top = e.clientY - rect.height - 10;
+            if (left < 5) left = 8;
+            if (top < 5) top = 8;
+            requestAnimationFrame(() => {
+              tooltipDiv.style.left = left + "px";
+              tooltipDiv.style.top = top + "px";
+            });
+          }
+        });
+        circle.addEventListener("mouseleave", () => {
+          hideTimeout = setTimeout(() => hideTooltip(), 150);
+        });
+        // 移动端触摸
+        circle.addEventListener("touchstart", (e) => {
+          e.preventDefault();
+          if (hideTimeout) clearTimeout(hideTimeout);
+          showTooltip(e, idx);
+          setTimeout(() => hideTooltip(), 3000);
+        });
+      });
+
+      // 建筑跳转映射
+      const nameToFileAcademy = {
+        岳麓书院: "yuelushuyuan",
+        白鹿洞书院: "bailudongshuyuan",
+        嵩阳书院: "songyangshuyuan",
+        应天书院: "yingtianshuyuan",
+        石鼓书院: "shigushuyuan",
+        东林书院: "donglinshuyuan",
+        鹅湖书院: "ehushuyuan",
+        白鹭洲书院: "bailuzhoushuyuan",
+        国子监: "guozijian",
+        万松书院: "wansongshuyuan",
+      };
+
+      function navigateToBuilding(name) {
+        if (name && nameToFileAcademy[name]) {
+          window.location.href = `${nameToFileAcademy[name]}.html`;
+        } else if (name) {
+          alert(`「${name}」详情页正在书卷墨香中筹备，敬请期待。`);
+        }
+      }
+
+      // 绑定所有可点击元素
+      const clickableElements = document.querySelectorAll(
+        ".main-circle-6, .small-circle-6-1, .small-circle-6-2, .small-circle-6-3, .small-circle-6-4, .small-circle-6-5, .small-circle-6-6, .card-6-1, .card-6-2, .card-6-3, .card-6-4, .card-6-5, .card-6-6, .card-6-7, .card-6-8, .card-6-9, .card-6-10",
+      );
+      clickableElements.forEach((el) => {
+        if (el.hasClickListener) return;
+        el.hasClickListener = true;
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          let name = el.getAttribute("data-name");
+          if (!name) {
+            const nameDiv = el.querySelector(".card-name");
+            if (nameDiv) name = nameDiv.innerText.trim();
+          }
+          if (name) navigateToBuilding(name);
+        });
+      });
+      const mainAcademy = document.querySelector(".main-circle-6");
+      if (mainAcademy && !mainAcademy.hasAttribute("data-name"))
+        mainAcademy.setAttribute("data-name", "岳麓书院");
+    </script>
+  </body>
+</html>

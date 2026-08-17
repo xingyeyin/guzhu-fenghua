@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>芷溪宗祠建筑 · 清代客家宗祠 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 同上模板样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">芷溪宗祠建筑</h1>
+      <img
+        src="images/zhixizongcijianzhu.jpg"
+        alt="芷溪宗祠建筑"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>客家宗祠 · 芷溪古村</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              芷溪宗祠建筑位于福建省龙岩市连城县庙前镇芷溪村，是闽西客家地区保存较为完整的明清宗祠建筑群。芷溪村以黄、杨、邱、华四大姓为主，村中现存大小宗祠数十座，其中“澄川公祠”“翠岩公祠”“务本堂”“崇德堂”等极具代表性，多为清代建筑，布局严谨，木雕、石雕、彩绘精美，被誉为“客家宗祠博物馆”。芷溪古村历史悠久，自宋代起即为客家聚居地，明清时期商业繁荣，宗祠林立，体现了客家人“敬祖睦宗”的传统。
+            </p>
+            <p>
+              据《连城县志》及芷溪各姓族谱记载，芷溪村始建于南宋，明清时期因造纸、纺织、商业而盛，四大姓子弟科甲绵延，遂大兴土木修建宗祠。各宗祠多采用“两进三开间”或“三进五开间”布局，砖木结构，硬山顶，门楼砖雕精美，厅堂梁架粗壮。其中澄川公祠为黄氏宗祠，正堂悬挂“澄川公祠”匾额，堂内木雕以“渔樵耕读”“二十四孝”为题材，人物栩栩如生。各宗祠前多有石狮、石鼓、旗杆石，显示家族荣耀。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">明清</span> 时期建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">数十座</span> 宗祠
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">客家聚居</span> 古村
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                芷溪古村被评为“中国历史文化名村”，宗祠建筑群是客家宗族制度的活化石，对研究客家社会史、建筑史具有重要价值。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                清代著名学者、连城人李世熊曾赞芷溪“宗祠林立，人文蔚起，为汀东巨镇”。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                抗日战争时期，芷溪宗祠曾作为厦门大学内迁时的临时校舍，为战时教育做出了贡献，现为福建省文物保护单位。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “芷溪村，黄杨邱华四姓聚族而居，宗祠林立，雕梁画栋，为连城巨镇。”——民国《连城县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 福建省文物保护单位 · 明清宗祠群 ·
+              中国历史文化名村
+            </div>
+          </div>
+        </div>
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-palette"></i>
+            <h3>三雕彩绘 · 客家遗韵</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              芷溪宗祠建筑装饰融合闽西客家与江南徽派风格，砖雕、木雕、石雕精美绝伦。门楼砖雕以“双狮滚球”“凤穿牡丹”“八仙过海”为多，采用透雕、深浮雕技法，层次丰富，人物须眉毕现。厅堂梁架为“抬梁穿斗混合式”，月梁、雀替、花板通施木雕，题材有“郭子仪拜寿”“文王访贤”“渔樵耕读”等。正厅神龛雕龙刻凤，贴金箔，富丽堂皇。石柱础雕饰覆莲、麒麟、如意纹。部分宗祠还保留有清代彩绘壁画，内容为神话故事、山水花鸟，色彩沉稳。
+            </p>
+            <p>
+              各宗祠内存有历代碑刻、牌匾、楹联等，其中“澄川公祠”内悬挂“诰封”“进士”等匾额，显示黄氏科举功名。近年来，连城县文物部门对芷溪宗祠建筑群进行了保护性修缮，恢复了历史风貌。村中青石巷道纵横，溪水环绕，古祠、古桥、古井、古榕相映成趣。游客穿行于芷溪古村，可欣赏客家建筑的精致工艺，感受“崇宗敬祖、慎终追远”的客家文化精髓。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                澄川公祠正厅的“龙凤雀替”采用圆雕与透雕结合，龙鳞凤羽细腻入微，为闽西木雕精品。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                清代咸丰年间，太平军过境，村中部分宗祠被焚，后由四姓族人募资重建，现存建筑多为同治、光绪年遗构。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                村口古榕一株，树龄约五百年，枝干虬曲，浓荫覆地，为村民纳凉闲谈之所。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，芷溪古村依托宗祠建筑群发展乡村旅游，每年举办“芷溪宗祠文化节”，展示客家民俗、美食、庙会，吸引大量游客前来探访“客家大宅门”的独特魅力。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 明清宗祠 · 三雕艺术 · 客家文化 ·
+              中国历史文化名村
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《连城县志》《福建宗祠》《龙岩文物志》、连城县文物局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

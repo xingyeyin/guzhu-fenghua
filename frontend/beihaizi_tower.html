@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>永昌北海子塔 · 河西走廊明代佛塔 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">永昌北海子塔 · 河西走廊明代佛塔</h1>
+      <img
+        src="images/beihaizi_tower.jpg"
+        alt="甘肃永昌北海子塔"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：千年古塔 · 河西遗珠 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-tower-cell"></i>
+            <h3>千年古塔 · 河西遗珠</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">永昌北海子塔</span>，又名<span
+                class="highlight-person"
+                >金川寺塔</span
+              >、<span class="highlight-person">观河楼塔</span>，
+              矗立于甘肃省金昌市永昌县城北的北海子公园内，南临金川河，是古时北海子建筑群的标志，被誉为
+              <span class="highlight-person">“河西走廊佛教建筑的活化石”</span>。
+              北海子塔原为唐代敕建的金川寺所属建筑，寺、塔均毁于战乱。明永乐十二年（1414年），复建金川寺时，
+              在原塔旧址复建现塔，距今已有<span class="highlight-number"
+                >600余年</span
+              >历史[reference:0]。
+              让今人称奇的是，即使仅凭明代重建的塔身，它也经受住了历史的考验，在多次强震中巍然不倒，如
+              1954年山丹7.25级地震、1986年青海门源地震等，凡此种种，足以证其建筑结构之优越，是研究
+              河西走廊古建筑抗震技术的宝贵标本[reference:1]。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">明永乐十二年（1414年）</span> 原址复建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">33米</span> 通高
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">八批国保</span> 2019年
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i> 2019年10月7日，北海子塔入选<span
+                  class="highlight-person"
+                  >第八批全国重点文物保护单位</span
+                >，编号8-0474-3-277[reference:2]。
+              </li>
+              <li>
+                <i class="fas fa-scroll"></i> 1993年被公布为<span
+                  class="highlight-person"
+                  >甘肃省省级文物保护单位</span
+                >，历经多次保护升级，2019年正式晋升为“国保”[reference:3]。
+              </li>
+              <li>
+                <i class="fas fa-mountain"></i>
+                塔基夯筑中曾发现了“其大如瓮，小如拳”的护塔石，以及长达1.3米的铁铸箭形构件，证明了此塔兼具军事瞭望功能的历史猜测。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “金川寺俗称大寺，初建于唐代，为永第一禅林” ——
+              清乾隆《永昌县志》[reference:4]
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 第八批全国重点文物保护单位 ·
+              河西走廊古建瑰宝
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：精绝营造 · 八面玲珑 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-archway"></i>
+            <h3>精绝营造 · 八面玲珑</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              北海子塔形制为<span class="highlight-person"
+                >七级八角实心砖塔</span
+              >，宝瓶状塔刹，精巧庄严。 通高<span class="highlight-number"
+                >33米</span
+              >，由塔基、塔身与塔刹三部分组成。塔基为长方形覆斗形， 占地约<span
+                class="highlight-number"
+                >375平方米</span
+              >，内部黄土夯筑，外包青砖，兼有稳定与美观的功用。
+              塔身八面棱柱状，每层檐砖均以叠涩手法挑出，弧度优美，飞檐上翘，各角悬挂风铃，
+              这座明代古塔在细节处的营造也极其讲究。除一至三级交错的佛龛之外，
+              塔基东西两面，过去还镶嵌有著名的砖雕阳刻匾额——<span
+                class="highlight-person"
+                >“光东阙”与“定西戎”</span
+              >，
+              这便是研究河西走廊丝路文化及边塞军事不可或缺的实物依据[reference:5]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-palette"></i>
+                <strong>琉璃兽头饰飞檐</strong
+                >：塔身每层的飞檐翘角，均由精美的琉璃兽头装饰，在阳光映衬下流光溢彩，尽显明代官式建筑气韵。
+              </li>
+              <li>
+                <i class="fas fa-gem"></i>
+                <strong>龙首鳌鱼悬铃</strong
+                >：各层檐角下悬挂有铁制风铃，微风吹拂，数十枚风铃随风和鸣，成为塔下一个无法替代的听觉记忆。[reference:6]
+              </li>
+              <li>
+                <i class="fas fa-church"></i>
+                <strong>视觉奇迹</strong
+                >：当你从塔下仰望，每层八角飞檐斜指云天，塔体具有“收分强烈、轮廓稳健”的结构特征，是明代密檐式砖塔在河西走廊区域化改造后的杰出成就。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              历经600余年的风雨侵蚀，北海子塔的塔身曾出现裂隙、檐部残损等问题。
+              2025年，中国文物保护团队按照“最小干预”原则，用分段换填法和低压注浆技术对其进行了全面保护修缮，
+              并构建了“技防+人防”的立体监测网络，让这座河西古塔的历史神韵得以完美保留。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 八面棱柱状实心 · 七级飞檐 ·
+              明代琉璃兽头 · 铸军事瞭望塔基遗址
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：甘肃省文物局、《永昌县志》、金昌市人民政府、甘肃日报、永昌县融媒体中心等。
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>泉港土坑村古建筑群 · 明清闽南民居 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">泉港土坑村古建筑群</h1>
+      <img
+        src="images/quangangtukengcun.jpg"
+        alt="泉港土坑村古建筑群"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-home"></i>
+            <h3>闽南古厝 · 海商聚落</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              土坑村古建筑群位于福建省泉州市泉港区后龙镇，是闽南地区保存较为完整的明清海商聚落。村中现存古建筑数十座，包括刘氏宗祠、百万大厝、旗杆厝等，多为清代闽南红砖大厝，布局规整，雕饰精美，展现了海上丝绸之路起点之一的泉港地区海商家族的生活图景。土坑村因历史上刘氏家族从事海贸致富，故建筑规模宏大，装饰华丽，被誉为“闽南民居的典范”。
+            </p>
+            <p>
+              据《刘氏宗谱》及清嘉庆《惠安县志》记载，土坑刘氏于明初迁居此地，清代康熙开海后，刘氏族人刘端弘、刘端瑜等从事海上贸易，商船远至东南亚，致富后回乡大兴土木，形成今日规模。建筑群以“四马拖车”式布局，中轴对称，由大厝、祠堂、书斋、当铺等组成，青石墙基，红砖墙面，燕尾脊高翘。宗祠内悬“进士”“文魁”等匾额，记录了家族科举与商业并举的辉煌。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">清康熙</span> 以降
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">红砖大厝</span> 风格
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">海商聚落</span> 典范
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                土坑村是泉州“海丝”文化的重要组成部分，2018年入选“福建省历史文化名村”，2019年入列全国重点文物保护单位。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                清代文人林尔嘉曾有诗：“土坑大厝海中金，刘氏商船万里行。燕尾飞檐犹在目，当年繁盛说闽南。”
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                抗日战争时期，土坑村青年踊跃从军，古厝曾作为抗日宣传基地，现为泉港区爱国主义教育基地。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “土坑刘氏，海商巨族，宅第连云，为惠北甲观。”——清嘉庆《惠安县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 闽南红砖大厝 ·
+              海丝遗珍
+            </div>
+          </div>
+        </div>
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-palette"></i>
+            <h3>红砖雕饰 · 海丝印记</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              土坑村古建筑群最具特色的是闽南红砖雕刻和石雕装饰。红砖墙面采用“出砖入石”砌法，砖雕题材为“双狮戏球”“鹿鹤同春”等，刀法圆润。门楼石雕以青石为材，浮雕“八仙过海”“郭子仪拜寿”等人物故事，层次丰富。正厅梁架木雕繁复，有“狮子滚绣球”“凤凰牡丹”等，彩绘贴金。厝前石埕开阔，旗杆石林立，显示了家族科举功名。
+            </p>
+            <p>
+              厝内保留有清代航海图、罗盘、账本等文物（复制品），反映海商生活。村中水塘、榕树、古井、石桥与古厝相映。2020年，泉港区政府对土坑古建筑群进行了全面修缮，免费向公众开放。游客可沿青石巷道穿行，欣赏红砖燕尾脊建筑，感受闽南海商家族的兴衰与泉州“海丝”文化的深厚底蕴。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                百万大厝门楼青石浮雕“海商行船图”，刻画帆船、海浪、商贾，是国内罕见的表现海丝贸易的雕刻实物。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                清代咸丰年间，土坑刘氏曾捐资重建峰尾姑妈宫，碑刻尚存，记录了海商与民间信仰的关系。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                村中古榕一株，树龄约三百年，根须垂地，浓荫覆地，与古厝相伴。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，土坑村古建筑群已成为泉港区文化旅游的核心景点，吸引着众多海内外游客前来寻访海丝遗韵，品味闽南红砖建筑之美。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 国保单位 · 红砖雕艺 · 海商文化 ·
+              免费参观
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《惠安县志》《福建古村落》《泉州文物志》、泉港区文物局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

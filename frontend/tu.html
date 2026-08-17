@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>古筑风华 · 建筑学家与古籍 · 交互统计图表</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background-image: url("images/home-bg.jpg");
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      font-family: "Noto Serif SC", serif;
+      padding-top: 80px;
+      padding-bottom: 40px;
+    }
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: transparent;
+      z-index: 1000;
+    }
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 1rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .logo .calligraphy {
+      font-family: "Ma Shan Zheng", "华文行书", "Xingkai SC", cursive;
+      font-size: 2.8rem;
+      font-weight: 400;
+      color: #000000;
+      text-decoration: none;
+      letter-spacing: 6px;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
+      display: inline-block;
+      transform: rotate(-0.8deg);
+    }
+    .logo .calligraphy:hover { opacity: 0.85; }
+    .nav-menu ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-menu li a {
+      font-family: "Noto Serif SC", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #000000;
+      text-decoration: none;
+      padding: 0.5rem 0;
+      transition: all 0.2s ease;
+    }
+    .nav-menu li a i { margin-right: 6px; color: #000000; }
+    .nav-menu li a:hover { opacity: 0.7; border-bottom: 2px solid #000000; padding-bottom: 0.3rem; }
+    .nav-menu li a.active { border-bottom: 2px solid #000000; font-weight: 600; }
+    .menu-toggle { display: none; font-size: 1.8rem; color: #000000; cursor: pointer; }
+    @media screen and (max-width: 768px) {
+      .nav-container { padding: 0.8rem 1.5rem; }
+      .logo .calligraphy { font-size: 2rem; }
+      .menu-toggle { display: block; }
+      .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        border-radius: 0 0 12px 12px;
+      }
+      .nav-menu.active { max-height: 320px; }
+      .nav-menu ul { flex-direction: column; padding: 1rem 0; gap: 1rem; }
+    }
+    .dashboard {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .section {
+      margin-bottom: 3rem;
+    }
+    .section-title {
+      font-size: 1.8rem;
+      color: #2c2418;
+      border-left: 6px solid #c8a87c;
+      padding-left: 1rem;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+    .chart-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      gap: 1.5rem;
+    }
+    .chart-card {
+      background: rgba(250, 245, 235, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 28px;
+      padding: 1.2rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      border: 1px solid rgba(200, 170, 110, 0.5);
+      transition: transform 0.2s;
+    }
+    .chart-card:hover { transform: translateY(-4px); }
+    .chart-card h3 {
+      text-align: center;
+      font-size: 1.2rem;
+      color: #5a3e2b;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      border-bottom: 1px dashed #c8a87c;
+      display: inline-block;
+      width: auto;
+      padding-bottom: 0.3rem;
+    }
+    .chart-box {
+      width: 100%;
+      height: 380px;
+    }
+    .data-note {
+      font-size: 0.7rem;
+      color: #8b6946;
+      text-align: center;
+      margin-top: 8px;
+      border-top: 1px solid rgba(200,170,110,0.3);
+      padding-top: 6px;
+    }
+    @media (max-width: 700px) {
+      .dashboard { padding: 0 1rem; }
+      .chart-grid { grid-template-columns: 1fr; }
+      .chart-box { height: 300px; }
+    }
+    .footer {
+      text-align: center;
+      margin-top: 2rem;
+      padding: 1rem;
+      color: #3e2a1f;
+      font-size: 0.75rem;
+      background: rgba(245,240,225,0.5);
+      backdrop-filter: blur(4px);
+      border-radius: 40px;
+      width: fit-content;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* 居中浮窗样式 */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.7);
+      z-index: 10001;
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: #fffaf2;
+      border-radius: 28px;
+      max-width: 600px;
+      width: 90%;
+      max-height: 80%;
+      overflow-y: auto;
+      padding: 0;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      border: 1px solid #c8a87c;
+      position: relative;
+      animation: fadeInUp 0.2s ease-out;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 2px solid #e2c9a9;
+      background: #fef5e8;
+      border-radius: 28px 28px 0 0;
+    }
+    .modal-header h3 {
+      color: #5a3e2b;
+      font-size: 1.4rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: #8b6946;
+      transition: 0.2s;
+    }
+    .modal-close:hover { color: #b8860b; transform: scale(1.1); }
+    .modal-body {
+      padding: 20px;
+      color: #3e2a1f;
+      line-height: 1.6;
+    }
+    .modal-body .stat-badge {
+      background: #e7d5be;
+      border-radius: 30px;
+      padding: 6px 16px;
+      display: inline-block;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      font-weight: bold;
+    }
+    .modal-body h4 {
+      font-size: 1rem;
+      margin: 12px 0 8px;
+      color: #a56731;
+      border-left: 3px solid #c8a87c;
+      padding-left: 10px;
+    }
+    .modal-body p {
+      margin-bottom: 12px;
+    }
+    .modal-body ul {
+      padding-left: 20px;
+      margin: 8px 0;
+    }
+    .modal-body li {
+      margin: 6px 0;
+    }
+    .modal-body .desc-text {
+      background: rgba(200,170,120,0.15);
+      padding: 10px 14px;
+      border-radius: 16px;
+      margin: 12px 0;
+    }
+  </style>
+</head>
+<body>
+<header class="navbar transparent">
+  <div class="nav-container">
+    <div class="logo"><a href="index.html" class="calligraphy">古筑风华</a></div>
+    <nav class="nav-menu" id="navMenu">
+      <ul>
+        <li><a href="index.html">首页</a></li>
+        <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+        <li><a href="guji.html">古籍</a></li>
+        <li><a href="ditu.html">建筑分布</a></li>
+        <li><a href="gerenzhongxin.html"><i class="far fa-user-circle"></i> 个人中心</a></li>
+      </ul>
+    </nav>
+    <div class="menu-toggle" id="mobileToggle"><i class="fas fa-bars"></i></div>
+  </div>
+</header>
+
+<div class="dashboard">
+  <!-- 建筑学家部分 -->
+  <div class="section">
+    <div class="section-title"><i class="fas fa-user-graduate"></i> 建筑学家 · 时空与领域分布</div>
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>📅 活跃朝代分布</h3>
+        <div id="scholarDynasty" class="chart-box"></div>
+        <div class="data-note">点击柱子查看该朝代建筑学家名单及背景。</div>
+      </div>
+      <div class="chart-card">
+        <h3>🔧 专业领域分布</h3>
+        <div id="scholarField" class="chart-box"></div>
+        <div class="data-note">点击扇形查看该领域的建筑学家及其贡献。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 古籍部分 -->
+  <div class="section">
+    <div class="section-title"><i class="fas fa-book-open"></i> 古籍 · 年代与类型</div>
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>📜 成书朝代分布</h3>
+        <div id="bookDynasty" class="chart-box"></div>
+        <div class="data-note">点击扇形查看该朝代的古籍清单。</div>
+      </div>
+      <div class="chart-card">
+        <h3>📚 古籍类型旭日图</h3>
+        <div id="bookType" class="chart-box"></div>
+        <div class="data-note">点击色块查看该类型的古籍列表。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 交叉对比 -->
+  <div class="section">
+    <div class="section-title"><i class="fas fa-chart-line"></i> 交叉对比 · 建筑学家与古籍</div>
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>📈 建筑学家人数 vs 古籍成书数量（按朝代）</h3>
+        <div id="trendLine" class="chart-box"></div>
+        <div class="data-note">点击折线上的点查看该朝代的详细数据。</div>
+      </div>
+      <div class="chart-card">
+        <h3>🔗 古籍名称关键词共现网络</h3>
+        <div id="keywordNetwork" class="chart-box"></div>
+        <div class="data-note">点击节点查看包含该关键词的古籍。</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <i class="fas fa-chart-simple"></i> 数据来源：权威建筑史文献与古籍目录 · 点击图表元素获取详细信息
+  </div>
+</div>
+
+<!-- 居中浮窗 -->
+<div id="infoModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3><i class="fas fa-landmark"></i> <span id="modalTitle">详细信息</span></h3>
+      <button class="modal-close" id="modalCloseBtn">&times;</button>
+    </div>
+    <div class="modal-body" id="modalBody">
+      加载中...
+    </div>
+  </div>
+</div>
+
+<script>
+  // ==================== 1. 建筑学家数据 ====================
+  const scholarsData = [
+    { name: "李冲", dynasty: "北魏", province: "甘肃", field: "规划" },
+    { name: "谢道韫", dynasty: "东晋", province: "河南", field: "文人" },  // 文人，不计入科学统计
+    { name: "宇文恺", dynasty: "隋", province: "陕西", field: "规划" },
+    { name: "李春", dynasty: "隋", province: "河北", field: "桥梁" },
+    { name: "阎立德", dynasty: "唐", province: "陕西", field: "皇家建筑" },
+    { name: "喻皓", dynasty: "北宋", province: "浙江", field: "木作" },
+    { name: "刘秉忠", dynasty: "元", province: "河北", field: "规划" },
+    { name: "也黑迭儿丁", dynasty: "元", province: "西域", field: "规划" },
+    { name: "蔡信", dynasty: "明", province: "江苏", field: "皇家建筑" },
+    { name: "蒯义", dynasty: "明", province: "江苏", field: "皇家建筑" },
+    { name: "蒯祥", dynasty: "明", province: "江苏", field: "皇家建筑" },
+    { name: "徐杲", dynasty: "明", province: "江苏", field: "皇家建筑" },
+    { name: "贺盛瑞", dynasty: "明", province: "河南", field: "工程管理" },
+    { name: "梁九", dynasty: "清", province: "北京", field: "皇家建筑" },
+    { name: "雷思齐", dynasty: "元", province: "江西", field: "理论" }
+  ];
+  const realScholars = scholarsData.filter(s => s.field !== "文人");
+
+  // 朝代柱状图
+  const dynastyCount = new Map();
+  realScholars.forEach(s => dynastyCount.set(s.dynasty, (dynastyCount.get(s.dynasty) || 0) + 1));
+  const dynastyData = Array.from(dynastyCount.entries()).sort((a,b) => {
+    const order = ["北魏","东晋","隋","唐","北宋","元","明","清"];
+    return order.indexOf(a[0]) - order.indexOf(b[0]);
+  }).map(([dynasty, count]) => ({ dynasty, count }));
+
+  const scholarDynastyChart = echarts.init(document.getElementById("scholarDynasty"));
+  scholarDynastyChart.setOption({
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    grid: { left: '8%', right: '5%', top: 20, bottom: 20 },
+    xAxis: { type: 'category', data: dynastyData.map(d => d.dynasty), name: '朝代' },
+    yAxis: { type: 'value', name: '人数' },
+    series: [{
+      type: 'bar', data: dynastyData.map(d => d.count),
+      itemStyle: { borderRadius: [4,4,0,0], color: new echarts.graphic.LinearGradient(0,0,0,1, [
+        { offset: 0, color: '#d49a6a' }, { offset: 1, color: '#e8bc8e' }]) },
+      label: { show: true, position: 'top' }
+    }]
+  });
+  scholarDynastyChart.on('click', function(params) {
+    if (params.componentType === 'series') {
+      const dynasty = params.name;
+      const scholars = realScholars.filter(s => s.dynasty === dynasty).map(s => s.name);
+      const desc = getDynastyDesc(dynasty);
+      showModal(`${dynasty}朝建筑学家`, `
+        <div class="stat-badge">👥 共 ${scholars.length} 位</div>
+        <div class="desc-text"><strong>📖 历史背景</strong><br>${desc}</div>
+        <h4>🏛️ 代表人物</h4>
+        <ul>${scholars.map(s => `<li>${s}</li>`).join('')}</ul>
+        ${scholars.length === 0 ? '<p>暂无记录</p>' : ''}
+      `);
+    }
+  });
+
+  // 专业领域饼图
+  const fieldCount = new Map();
+  realScholars.forEach(s => fieldCount.set(s.field, (fieldCount.get(s.field) || 0) + 1));
+  const fieldData = Array.from(fieldCount.entries()).map(([name, value]) => ({ name, value }));
+  const fieldChart = echarts.init(document.getElementById("scholarField"));
+  fieldChart.setOption({
+    tooltip: { trigger: 'item' },
+    series: [{
+      type: 'pie', radius: '55%', data: fieldData,
+      label: { show: true, formatter: '{b}: {d}%' },
+      itemStyle: { borderRadius: 8, borderColor: '#fff', borderWidth: 2,
+        color: params => ['#d49a6a','#e8bc8e','#c28b5c','#b57a48','#a56e3e','#956234'][params.dataIndex % 6] }
+    }]
+  });
+  fieldChart.on('click', function(params) {
+    if (params.componentType === 'series' && params.data) {
+      const field = params.data.name;
+      const scholars = realScholars.filter(s => s.field === field).map(s => s.name);
+      const fieldDesc = getFieldDesc(field);
+      showModal(`「${field}」领域建筑学家`, `
+        <div class="stat-badge">👥 共 ${scholars.length} 位</div>
+        <div class="desc-text"><strong>🏛️ 领域释义</strong><br>${fieldDesc}</div>
+        <h4>👨‍🎓 代表人物</h4>
+        <ul>${scholars.map(s => `<li>${s}</li>`).join('')}</ul>
+      `);
+    }
+  });
+
+  // 古籍数据
+  const booksData = [
+    { name: "尚书·洛诺", dynasty: "西周", type: "官修制度" },
+    { name: "汉书·地理志", dynasty: "东汉", type: "历史地理" },
+    { name: "汉宫典职", dynasty: "东汉", type: "制度记载" },
+    { name: "南村辍耕录", dynasty: "元", type: "笔记杂录" },
+    { name: "西京杂记", dynasty: "东晋", type: "笔记小说" },
+    { name: "宫室考", dynasty: "明", type: "考证" },
+    { name: "木经", dynasty: "北宋", type: "工程技术" },
+    { name: "唐六典", dynasty: "唐", type: "官修制度" },
+    { name: "大金集礼", dynasty: "金", type: "官修制度" },
+    { name: "东京梦华录", dynasty: "宋", type: "笔记杂录" },
+    { name: "营缮令", dynasty: "唐", type: "官修制度" },
+    { name: "长物志", dynasty: "明", type: "园林艺术" },
+    { name: "园冶", dynasty: "明", type: "园林艺术" },
+    { name: "工程做法则例", dynasty: "清", type: "官修制度" },
+    { name: "扬州画舫录", dynasty: "清", type: "笔记杂录" },
+    { name: "营造法原", dynasty: "民国", type: "工程技术" },
+    { name: "葬书", dynasty: "东晋", type: "风水理论" },
+    { name: "洛阳记", dynasty: "晋", type: "历史地理" },
+    { name: "三辅黄图", dynasty: "汉", type: "历史地理" },
+    { name: "中山王陵兆域图", dynasty: "战国", type: "规划图纸" },
+    { name: "读史方舆纪要", dynasty: "清", type: "历史地理" },
+    { name: "洛阳伽蓝记", dynasty: "北魏", type: "笔记杂录" },
+    { name: "建康实录", dynasty: "唐", type: "历史地理" },
+    { name: "水经注", dynasty: "北魏", type: "历史地理" },
+    { name: "梓人遗制", dynasty: "元", type: "工程技术" },
+    { name: "历代帝王宅京记", dynasty: "清", type: "历史地理" },
+    { name: "吴兴园林记", dynasty: "宋", type: "笔记杂录" },
+    { name: "河防通议", dynasty: "元", type: "工程技术" },
+    { name: "鲁班营造正式", dynasty: "明", type: "工程技术" },
+    { name: "帝京景物略", dynasty: "明", type: "笔记杂录" },
+    { name: "工段营造路", dynasty: "清", type: "官修制度" },
+    { name: "闲情偶寄", dynasty: "清", type: "生活美学" },
+    { name: "履园丛话", dynasty: "清", type: "笔记杂录" }
+  ];
+
+  // 古籍朝代饼图
+  const bookDynastyMap = new Map();
+  booksData.forEach(b => bookDynastyMap.set(b.dynasty, (bookDynastyMap.get(b.dynasty) || 0) + 1));
+  const bookDynastyArray = Array.from(bookDynastyMap.entries()).sort((a,b) => {
+    const order = ["战国","汉","东汉","东晋","晋","北魏","唐","宋","北宋","金","元","明","清","民国"];
+    return order.indexOf(a[0]) - order.indexOf(b[0]);
+  }).map(([dynasty, count]) => ({ dynasty, count }));
+  const bookDynastyChart = echarts.init(document.getElementById("bookDynasty"));
+  bookDynastyChart.setOption({
+    tooltip: { trigger: 'item' },
+    series: [{
+      type: 'pie', radius: '55%', data: bookDynastyArray.map(d => ({ name: d.dynasty, value: d.count })),
+      label: { show: true, formatter: '{b}: {d}%' },
+      itemStyle: { borderRadius: 8, borderColor: '#fff', borderWidth: 2,
+        color: params => ['#d49a6a','#e8bc8e','#c28b5c','#b57a48','#a56e3e','#956234','#85562a','#754a20'][params.dataIndex%8] }
+    }]
+  });
+  bookDynastyChart.on('click', function(params) {
+    if (params.componentType === 'series' && params.data) {
+      const dynasty = params.data.name;
+      const books = booksData.filter(b => b.dynasty === dynasty).map(b => b.name);
+      showModal(`${dynasty}朝古籍`, `
+        <div class="stat-badge">📚 共 ${books.length} 部</div>
+        <h4>📖 古籍清单</h4>
+        <ul>${books.map(b => `<li>《${b}》</li>`).join('')}</ul>
+      `);
+    }
+  });
+
+  // 古籍类型旭日图
+  const typeMap = new Map();
+  booksData.forEach(b => typeMap.set(b.type, (typeMap.get(b.type) || 0) + 1));
+  const typeData = Array.from(typeMap.entries()).map(([name, value]) => ({ name, value }));
+  const bookTypeChart = echarts.init(document.getElementById("bookType"));
+  bookTypeChart.setOption({
+    tooltip: { trigger: 'item' },
+    series: [{
+      type: 'sunburst', data: typeData.map(t => ({ name: t.name, value: t.value })),
+      radius: [0, '90%'], center: ['50%', '50%'],
+      label: { rotate: 'radial', fontSize: 12 },
+      itemStyle: { borderRadius: 8, borderColor: '#fff', borderWidth: 2 }
+    }]
+  });
+  bookTypeChart.on('click', function(params) {
+    if (params.componentType === 'series' && params.data && params.data.name) {
+      const type = params.data.name;
+      const books = booksData.filter(b => b.type === type).map(b => b.name);
+      const typeDesc = getBookTypeDesc(type);
+      showModal(`「${type}」类古籍`, `
+        <div class="stat-badge">📚 共 ${books.length} 部</div>
+        <div class="desc-text"><strong>📖 分类说明</strong><br>${typeDesc}</div>
+        <h4>📜 古籍清单</h4>
+        <ul>${books.map(b => `<li>《${b}》</li>`).join('')}</ul>
+      `);
+    }
+  });
+
+  // 交叉对比折线图
+  const dynastiesSeq = ["北魏","东晋","隋","唐","北宋","元","明","清","民国"];
+  const scholarCountByDynasty = dynastyData.reduce((acc, cur) => { acc[cur.dynasty] = cur.count; return acc; }, {});
+  const bookCountByDynasty = {};
+  bookDynastyArray.forEach(d => { bookCountByDynasty[d.dynasty] = d.count; });
+  const lineData = dynastiesSeq.map(d => ({
+    dynasty: d,
+    scholar: scholarCountByDynasty[d] || 0,
+    book: bookCountByDynasty[d] || 0
+  }));
+  const trendChart = echarts.init(document.getElementById("trendLine"));
+  trendChart.setOption({
+    tooltip: { trigger: 'axis' },
+    legend: { data: ['建筑学家人数', '古籍成书数量'] },
+    xAxis: { type: 'category', data: lineData.map(d => d.dynasty), name: '朝代' },
+    yAxis: { type: 'value', name: '数量' },
+    series: [
+      { name: '建筑学家人数', type: 'line', data: lineData.map(d => d.scholar), smooth: false, lineStyle: { color: '#d49a6a', width: 3 }, symbol: 'circle', symbolSize: 8 },
+      { name: '古籍成书数量', type: 'line', data: lineData.map(d => d.book), smooth: false, lineStyle: { color: '#5a7d5a', width: 3 }, symbol: 'diamond', symbolSize: 8 }
+    ]
+  });
+  trendChart.on('click', function(params) {
+    if (params.componentType === 'series') {
+      const dynasty = params.name;
+      const scholars = realScholars.filter(s => s.dynasty === dynasty).map(s => s.name);
+      const books = booksData.filter(b => b.dynasty === dynasty).map(b => b.name);
+      const desc = getDynastyDesc(dynasty);
+      showModal(`${dynasty}朝综合数据`, `
+        <div class="stat-badge">📊 建筑学家 ${scholars.length} 位 · 古籍 ${books.length} 部</div>
+        <div class="desc-text"><strong>📖 历史背景</strong><br>${desc}</div>
+        <h4>👨‍🎓 建筑学家</h4>
+        <p>${scholars.length ? scholars.join('、') : '无'}</p>
+        <h4>📚 古籍</h4>
+        <p>${books.length ? books.map(b => `《${b}》`).join('、') : '无'}</p>
+      `);
+    }
+  });
+
+  // 关键词共现网络
+  const keywordsList = [
+    "尚书","汉书","汉宫","南村","西京","宫室","木经","唐六典","大金","东京","营缮","长物","园冶","工程","扬州","营造","葬书","洛阳","三辅","中山","读史","伽蓝","建康","水经","梓人","宅京","吴兴","河防","鲁班","帝京","工段","闲情","履园"
+  ];
+  const cooccur = new Map();
+  booksData.forEach(book => {
+    const present = keywordsList.filter(kw => book.name.includes(kw));
+    for (let i = 0; i < present.length; i++) {
+      for (let j = i+1; j < present.length; j++) {
+        const key = [present[i], present[j]].sort().join('|');
+        cooccur.set(key, (cooccur.get(key) || 0) + 1);
+      }
+    }
+  });
+  const nodes = keywordsList.map(k => ({ name: k, category: 0 }));
+  const links = Array.from(cooccur.entries()).map(([key, value]) => {
+    const [source, target] = key.split('|');
+    return { source, target, value };
+  }).filter(link => link.value >= 1);
+  const networkChart = echarts.init(document.getElementById("keywordNetwork"));
+  networkChart.setOption({
+    tooltip: { show: true },
+    series: [{
+      type: 'graph', layout: 'force', data: nodes, links: links,
+      roam: true, focusNodeAdjacency: false, edgeSymbol: ['none', 'arrow'],
+      edgeLabel: { show: false }, lineStyle: { color: '#c8a87c', width: 1, curveness: 0.3 },
+      label: { show: true, position: 'right', fontSize: 11 },
+      force: { repulsion: 500, edgeLength: 150, layoutAnimation: true },
+      itemStyle: { borderColor: '#fff', borderWidth: 1, color: '#d49a6a' }
+    }]
+  });
+  networkChart.on('click', function(params) {
+    if (params.componentType === 'series' && params.dataType === 'node') {
+      const keyword = params.data.name;
+      const books = booksData.filter(b => b.name.includes(keyword)).map(b => b.name);
+      showModal(`关键词「${keyword}」相关古籍`, `
+        <div class="stat-badge">📚 共 ${books.length} 部</div>
+        <h4>📖 涉及古籍</h4>
+        <ul>${books.map(b => `<li>《${b}》</li>`).join('')}</ul>
+      `);
+    }
+  });
+
+  // 辅助描述函数
+  function getDynastyDesc(dynasty) {
+    const map = {
+      "北魏": "南北朝时期，佛教盛行，云冈石窟、龙门石窟开凿，都城平城（大同）营建规模宏大。",
+      "东晋": "士族文化发达，建康（南京）都城建设注重礼制与自然山水结合。",
+      "隋": "结束分裂，大兴城（西安）和洛阳城规划严整，宇文恺主导设计。",
+      "唐": "国力鼎盛，长安城为世界之都，建筑风格雄浑，阎立德等主持宫室。",
+      "北宋": "城市经济繁荣，《木经》问世，喻皓等工匠推动技术发展。",
+      "元": "蒙古族入主，元大都（北京）规划影响后世，也黑迭儿丁参与设计。",
+      "明": "大规模营建北京城，故宫、天坛建成，香山帮蒯祥等名匠辈出。",
+      "清": "皇家园林和藏传佛教建筑兴盛，工部《工程做法则例》规范官式建筑。",
+      "民国": "西方建筑技术传入，传统营造法式与现代技术结合，姚承祖著《营造法原》。"
+    };
+    return map[dynasty] || "该朝代是中国古代建筑发展的重要时期。";
+  }
+  function getFieldDesc(field) {
+    const map = {
+      "规划": "负责都城、宫殿等大型工程的总体布局与设计，如宇文恺规划大兴城。",
+      "桥梁": "专注于桥梁设计与施工，李春建造的赵州桥是古代石拱桥的典范。",
+      "皇家建筑": "主持宫殿、坛庙、陵寝等皇家工程，如蒯祥参与北京故宫建设。",
+      "木作": "精通木构架技术，编写建筑专书，喻皓著《木经》。",
+      "工程管理": "负责工程组织、预算与施工管理，如贺盛瑞修缮乾清宫。",
+      "理论": "注重建筑理论与风水学说，雷思齐有《易图通变》等著作。"
+    };
+    return map[field] || "古代建筑领域的杰出贡献者。";
+  }
+  function getBookTypeDesc(type) {
+    const map = {
+      "官修制度": "官方颁布的建筑法规、官署职掌及工程标准，如《唐六典》《工程做法则例》。",
+      "历史地理": "记载历代都城、区域地理及建筑沿革，如《水经注》《读史方舆纪要》。",
+      "笔记杂录": "文人笔记中记录的建筑见闻、风俗与园林，如《东京梦华录》《扬州画舫录》。",
+      "工程技术": "专门讲述建筑工艺、材料与施工技术的著作，如《木经》《营造法原》。",
+      "园林艺术": "探讨园林设计、造景及审美理念，如《园冶》《长物志》。",
+      "风水理论": "涉及选址、布局与风水观念的典籍，如《葬书》。",
+      "规划图纸": "古代陵墓、都城的规划图样，如《中山王陵兆域图》。",
+      "生活美学": "文人生活闲情与居室装饰的著作，如《闲情偶寄》。",
+      "考证": "对古代宫室、名物的考据研究，如《宫室考》。",
+      "笔记小说": "带有文学性的杂记，如《西京杂记》。",
+      "制度记载": "专门记录某项典章制度的文献，如《汉宫典职》。"
+    };
+    return map[type] || "中国古代建筑文献的重要组成部分。";
+  }
+
+  // 模态框控制
+  const modal = document.getElementById('infoModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalBody = document.getElementById('modalBody');
+  const modalClose = document.getElementById('modalCloseBtn');
+  function showModal(title, contentHtml) {
+    modalTitle.innerText = title;
+    modalBody.innerHTML = contentHtml;
+    modal.style.display = 'flex';
+  }
+  function closeModal() {
+    modal.style.display = 'none';
+  }
+  modalClose.onclick = closeModal;
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  // 移动端菜单
+  const toggleBtn = document.getElementById("mobileToggle");
+  const navMenu = document.getElementById("navMenu");
+  if (toggleBtn && navMenu) {
+    toggleBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      navMenu.classList.toggle("active");
+      const icon = toggleBtn.querySelector("i");
+      if (icon) {
+        if (navMenu.classList.contains("active")) {
+          icon.classList.remove("fa-bars");
+          icon.classList.add("fa-times");
+        } else {
+          icon.classList.remove("fa-times");
+          icon.classList.add("fa-bars");
+        }
+      }
+    });
+    navMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        if (window.innerWidth <= 768 && navMenu.classList.contains("active")) {
+          navMenu.classList.remove("active");
+          const icon = toggleBtn.querySelector("i");
+          if (icon) {
+            icon.classList.remove("fa-times");
+            icon.classList.add("fa-bars");
+          }
+        }
+      });
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 768 && navMenu.classList.contains("active")) {
+        navMenu.classList.remove("active");
+        const icon = toggleBtn.querySelector("i");
+        if (icon) {
+          icon.classList.remove("fa-times");
+          icon.classList.add("fa-bars");
+        }
+      }
+    });
+  }
+
+  window.addEventListener('resize', () => {
+    scholarDynastyChart.resize();
+    fieldChart.resize();
+    bookDynastyChart.resize();
+    bookTypeChart.resize();
+    trendChart.resize();
+    networkChart.resize();
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=1.0">
+  <title>古建筑3D查看 - 古筑风华</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.0/examples/js/controls/OrbitControls.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.0/examples/js/loaders/GLTFLoader.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.0/examples/js/libs/draco/gltf/draco_decoder.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.0/examples/js/libs/draco/gltf/draco_wasm_wrapper.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.0/examples/js/loaders/DRACOLoader.min.js"></script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: "Noto Serif SC", serif;
+      background: #f5efe6;
+      color: #333;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 顶部导航 */
+    .top-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      height: 56px;
+      background: rgba(45, 95, 84, 0.95);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 1.2rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    }
+
+    .top-bar .logo {
+      font-family: "Ma Shan Zheng", cursive;
+      color: #fff; font-size: 22px; text-decoration: none;
+    }
+
+    .top-bar .nav-links { display: flex; gap: 1rem; }
+    .top-bar .nav-links a {
+      color: rgba(255,255,255,0.8); text-decoration: none; font-size: 14px;
+      transition: color 0.2s;
+    }
+    .top-bar .nav-links a:hover { color: #fff; }
+
+    /* 3D 查看区域 */
+    .viewer-section {
+      margin-top: 56px;
+      width: 100%; height: 65vh; min-height: 400px;
+      background: #f5efe6;
+      position: relative;
+    }
+
+    #viewer-container {
+      width: 100%; height: 100%;
+    }
+
+    #viewer-container canvas {
+      display: block;
+      touch-action: none;
+    }
+
+    /* 控制栏 */
+    .viewer-controls {
+      position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 12px; z-index: 20;
+    }
+
+    .ctrl-btn {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(45, 95, 84, 0.85);
+      backdrop-filter: blur(4px);
+      color: #fff; font-size: 16px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      transition: all 0.2s;
+    }
+    .ctrl-btn:hover { background: rgba(45, 95, 84, 1); transform: scale(1.08); }
+    .ctrl-btn.active { background: #bc8a4a; }
+
+    /* 提示文字 */
+    .gesture-hint {
+      position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+      background: rgba(0,0,0,0.5); color: #fff; padding: 6px 16px;
+      border-radius: 20px; font-size: 12px; z-index: 20;
+      opacity: 1; transition: opacity 0.5s;
+      pointer-events: none;
+    }
+    .gesture-hint.hidden { opacity: 0; }
+
+    /* 信息面板 */
+    .info-panel {
+      max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 3rem;
+    }
+
+    .building-name {
+      font-family: "Ma Shan Zheng", cursive;
+      font-size: 2rem; color: #5a3a1e;
+      border-left: 6px solid #2d5f54; padding-left: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .building-meta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      margin-bottom: 1.5rem; font-size: 14px; color: #8f6d48;
+    }
+
+    .building-meta span {
+      background: rgba(45,95,84,0.1); padding: 4px 12px; border-radius: 20px;
+    }
+
+    .building-desc {
+      font-size: 15px; line-height: 1.9; color: #2f241b;
+      text-align: justify;
+    }
+
+    .building-desc p { margin-bottom: 1rem; }
+
+    .back-home {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 2rem; padding: 10px 24px;
+      background: #2d5f54; color: #fff; border-radius: 30px;
+      text-decoration: none; font-size: 14px;
+      transition: all 0.2s;
+    }
+    .back-home:hover { background: #1f4a41; transform: translateX(-4px); }
+
+    /* 加载失败 */
+    .error-state {
+      display: flex; flex-direction: column; align-items: center;
+      justify-content: center; height: 100%; color: #999;
+    }
+    .error-state i { font-size: 48px; color: #2d5f54; margin-bottom: 16px; }
+    .error-state p { font-size: 15px; }
+    .error-state .hint { font-size: 12px; color: #bbb; margin-top: 8px; }
+
+    /* 手机适配 */
+    @media (max-width: 768px) {
+      .top-bar .nav-links { display: none; }
+      .viewer-section { height: 55vh; min-height: 300px; }
+      .info-panel { padding: 1.5rem 1rem 2rem; }
+      .building-name { font-size: 1.6rem; }
+      .viewer-controls { bottom: 12px; }
+      .ctrl-btn { width: 40px; height: 40px; font-size: 14px; }
+    }
+
+    @media (max-width: 480px) {
+      .viewer-section { height: 50vh; min-height: 260px; }
+      .top-bar { height: 48px; }
+      .viewer-section { margin-top: 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部导航 -->
+  <header class="top-bar">
+    <a href="index.html" class="logo">古筑风华</a>
+    <div class="nav-links">
+      <a href="index.html">首页</a>
+      <a href="ditu.html">建筑分布</a>
+      <a href="guji.html">古籍</a>
+      <a href="jianzhuxuejia.html">建筑学家</a>
+    </div>
+  </header>
+
+  <!-- 3D 查看器 -->
+  <section class="viewer-section">
+    <div id="viewer-container"></div>
+    <div class="gesture-hint" id="gestureHint">
+      <i class="fas fa-hand-pointer"></i> 拖拽旋转 | 双指缩放
+    </div>
+    <div class="viewer-controls">
+      <button class="ctrl-btn active" id="btnRotate" title="自动旋转">
+        <i class="fas fa-sync-alt"></i>
+      </button>
+      <button class="ctrl-btn" id="btnReset" title="重置视角">
+        <i class="fas fa-crosshairs"></i>
+      </button>
+      <button class="ctrl-btn" id="btnFullscreen" title="全屏">
+        <i class="fas fa-expand"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- 建筑信息面板 -->
+  <section class="info-panel">
+    <h1 class="building-name" id="buildingName">古建筑3D模型</h1>
+    <div class="building-meta" id="buildingMeta"></div>
+    <div class="building-desc" id="buildingDesc"></div>
+    <a href="index.html" class="back-home">
+      <i class="fas fa-arrow-left"></i> 返回首页
+    </a>
+  </section>
+
+  <script src="js/model_viewer.js"></script>
+  <script>
+    // ========== 从 URL 参数读取模型信息 ==========
+    const urlParams = new URLSearchParams(window.location.search);
+    const modelName = urlParams.get('model') || '';
+    const buildingFolder = modelName.replace(/^build/i, 'build').toLowerCase();
+
+    // 模型路径
+    const modelUrl = modelName ? `buildings/${modelName}.glb` : '';
+
+    // ========== 控制按钮逻辑 ==========
+    let viewer = null;
+    let autoRotate = true;
+
+    // 自动旋转
+    document.getElementById('btnRotate').addEventListener('click', function () {
+      autoRotate = !autoRotate;
+      this.classList.toggle('active', autoRotate);
+      if (viewer) viewer.setAutoRotate(autoRotate);
+    });
+
+    // 重置视角
+    document.getElementById('btnReset').addEventListener('click', function () {
+      if (viewer) viewer.resetCamera();
+    });
+
+    // 全屏
+    document.getElementById('btnFullscreen').addEventListener('click', function () {
+      const el = document.querySelector('.viewer-section');
+      if (!document.fullscreenElement) {
+        el.requestFullscreen && el.requestFullscreen();
+      } else {
+        document.exitFullscreen && document.exitFullscreen();
+      }
+    });
+
+    // 隐藏手势提示
+    let hintHidden = false;
+    function hideHint() {
+      if (!hintHidden) {
+        hintHidden = true;
+        document.getElementById('gestureHint').classList.add('hidden');
+      }
+    }
+    setTimeout(hideHint, 4000);
+    document.getElementById('viewer-container').addEventListener('pointerdown', hideHint);
+    document.getElementById('viewer-container').addEventListener('touchstart', hideHint);
+
+    // ========== 加载建筑描述数据 ==========
+    function loadBuildingInfo(folderName) {
+      fetch('data/building_desc.json')
+        .then(r => r.json())
+        .then(data => {
+          const info = data[folderName];
+          if (info) {
+            document.getElementById('buildingName').textContent = info.name || folderName;
+            document.title = (info.name || folderName) + ' · 3D查看 - 古筑风华';
+
+            // 元数据标签
+            const metaEl = document.getElementById('buildingMeta');
+            if (info.dynasty || info.location || info.level) {
+              const tags = [];
+              if (info.dynasty) tags.push(`<span><i class="fas fa-landmark"></i> ${info.dynasty}</span>`);
+              if (info.location) tags.push(`<span><i class="fas fa-map-marker-alt"></i> ${info.location}</span>`);
+              if (info.level) tags.push(`<span><i class="fas fa-award"></i> ${info.level}</span>`);
+              metaEl.innerHTML = tags.join('');
+            }
+
+            // 描述
+            const descEl = document.getElementById('buildingDesc');
+            if (info.description) {
+              const paragraphs = info.description.split('\n').filter(p => p.trim());
+              descEl.innerHTML = paragraphs.map(p => `<p>${p}</p>`).join('');
+            }
+          } else {
+            // 无描述数据，显示默认
+            document.getElementById('buildingName').textContent = folderName;
+            document.getElementById('buildingDesc').innerHTML =
+              '<p>暂无该建筑的详细描述信息。后续可通过 data/building_desc.json 添加。</p>';
+          }
+        })
+        .catch(() => {
+          // JSON 加载失败
+          document.getElementById('buildingName').textContent = modelName || '古建筑3D模型';
+          document.getElementById('buildingDesc').innerHTML =
+            '<p>描述信息加载失败。</p>';
+        });
+    }
+
+    // ========== 初始化查看器 ==========
+    if (modelUrl) {
+      loadBuildingInfo(buildingFolder);
+
+      viewer = ModelViewer.init('#viewer-container', {
+        modelUrl: modelUrl,
+        autoRotate: true,
+        rotateSpeed: 1.5,
+        bgColor: 0xf5efe6,
+        onError: function () {
+          document.getElementById('viewer-container').innerHTML = `
+            <div class="error-state">
+              <i class="fas fa-cube"></i>
+              <p>模型加载失败</p>
+              <div class="hint">请确认模型文件 buildings/${modelName}.glb 存在</div>
+            </div>
+          `;
+        }
+      });
+    } else {
+      // 没有指定模型参数
+      document.getElementById('viewer-container').innerHTML = `
+        <div class="error-state">
+          <i class="fas fa-cube"></i>
+          <p>未指定模型</p>
+          <div class="hint">请通过 ?model=build01 格式的 URL 访问</div>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>

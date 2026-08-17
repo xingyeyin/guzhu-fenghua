@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>武安舍利塔 · 宋代古塔凌云 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 同前略，保持与统一风格，只保留页面独有样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">武安舍利塔</h1>
+      <img
+        src="images/placeholder.jpg"
+        alt="武安舍利塔"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-place-of-worship"></i>
+            <h3>北宋遗构 · 古塔凌云</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              武安舍利塔位于河北省武安市城区，始建于北宋元祐六年（1091年），历经金、元、明、清多次修葺，是冀南地区保存最完好的宋代密檐式砖塔之一。塔身高38.7米，八角十三级，造型挺拔俊秀，被誉为“武安八景”之“塔影凌霄”。
+            </p>
+            <p>
+              舍利塔位于原妙觉寺内，寺已不存，唯塔巍然屹立。据《武安县志》记载，塔内原藏有高僧舍利子及宋代经卷，故称“舍利塔”。塔身南面辟门，内为筒状结构，可登临远眺。每层檐下施仿木构砖雕斗拱，檐角悬挂风铎，微风吹过，铃声悠扬，数里可闻。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">1091</span> 年始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">38.7</span> 米高度
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">十三级</span> 密檐
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i> 北宋元祐六年由高僧
+                <span class="highlight-person">绍宗</span>
+                募化修建，历时四年竣工，为当时武安最高建筑。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                明清文人墨客多登塔题咏，清代进士
+                <span class="highlight-person">张汝霖</span>
+                有诗“一塔撑天起，孤城傍水开”传世。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                1949年后塔身受自然侵蚀，1987年国家文物局拨款落架大修，恢复宋代原貌，现为全国重点文物保护单位。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “妙觉寺舍利塔，宋元祐六年建，高十三级，每层檐角悬铃，风起则鸣，声闻数里。”——《武安县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 冀南名塔 ·
+              武安八景
+            </div>
+          </div>
+        </div>
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-tower-broadcast"></i>
+            <h3>匠心筑塔 · 千年风铎</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              武安舍利塔建筑技艺精湛，充分体现了宋代砖塔的成熟风格。塔基为须弥座，浮雕花卉、瑞兽图案；塔身一层较高，南向辟门，以上各层收分明显，轮廓柔和。塔檐采用菱角牙子与叠涩出檐手法，檐下砖雕斗拱、阑额、普拍枋等仿木构件，形制严谨，是研究宋代建筑技术的重要实例。
+            </p>
+            <p>
+              塔内设佛龛，原供奉石雕佛像（已佚）。塔心室为八角形，穹隆顶，壁面上存有宋代墨书题记及游人留名，为历史研究提供了珍贵资料。1987年大修时，在塔顶发现宋代铜镜、钱币等文物，印证了建塔年代的准确性。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                塔身砖雕斗拱、耍头造型变化丰富，每层不尽相同，体现了宋代工匠极高的创造力。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                明代地震中塔身微倾但仍保持整体稳定，被誉为“冀南斜塔”，1987年修缮时纠偏扶正。
+              </li>
+              <li>
+                <i class="fas fa-book-open"></i>
+                塔周现存明清碑刻十余通，记载了历代维修史实及文人题记，是研究地方史志的宝贵材料。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，武安舍利塔辟为舍利塔文化公园，免费向公众开放。2019年，塔身完成数字化三维测绘，为将来预防性保护提供了科学依据。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 北宋砖塔典范 · 冀南地标 ·
+              免费开放文物景点
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i> 资料来源：《武安县志》《中国古塔》
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

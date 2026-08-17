@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>云南提督府旧址 · 清廷最高军事指挥机构 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">云南提督府旧址 · 清廷最高军事指挥机构</h1>
+      <img
+        src="images/yunnantidufu.jpg"
+        alt="云南提督府旧址"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：历史沿革 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-history"></i>
+            <h3>军政枢要 · 百年风云</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">云南提督府旧址</span
+              >位于云南省大理白族自治州大理市古城南门复兴路中段，始建于清康熙年间，是云南绿营兵最高军事长官——云南提督的府衙，为云南最高军事指挥机构。[reference:0]明万历年间，此处曾是重要军事机构分守金沧旧署；清康熙元年（1662年），提督、云南总兵<span
+                class="highlight-person"
+                >张勇</span
+              >驻镇大理之后，将这里设置为云南提督府[reference:1]。顺治十八年（1661年）清政府始设云南提督，官阶<strong
+                class="highlight-number"
+                >从一品</strong
+              >，全称“云南提督总兵官”，节制临沅、鹤丽、普洱、开化、昭通、腾越六镇总兵[reference:2]。康熙三十年（1691年）最终形成了云南提督统属下绿营兵三标、七镇、六协、七营的兵制格局。[reference:3]
+            </p>
+            <p>
+              清咸丰六年（1856年），回族起义首领<span class="highlight-person"
+                >杜文秀</span
+              >率军攻克大理城后，被推举为<span class="highlight-person"
+                >“总统兵马大元帅”</span
+              >，改提督府为元帅府，在此建立起义政权，年号大成[reference:4]。起义历时十六年，至清同治十一年（1872年）失败，帅府恢复为云南提督府衙门[reference:5]。民国时期，先后作为腾大、楚大及滇西师管区司令部驻地[reference:6]。1949年12月，边纵七支队进驻云南提督府，标志着大理和平解放[reference:7]。1986年，旧址移交地方政府，建立<span
+                class="highlight-person"
+                >大理市博物馆</span
+              >，1988年正式对外开放，2009年起面向社会永久免费开放[reference:8]。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">1662</span> 年始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">21510㎡</span> 占地面积
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">全国重点文保</span> 2019年
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>2019年10月7日，被国务院公布为<span
+                  class="highlight-person"
+                  >第八批全国重点文物保护单位</span
+                >，编号8-0446-3-249。[reference:9]
+              </li>
+              <li>
+                <i class="fas fa-users"></i>两百余年间，载于册的<span
+                  class="highlight-number"
+                  >五十四任</span
+                >云南提督在此办公，或驰骋疆场，或运筹帷幄，肩负着维护清政府在云南边疆统治的重要职责。[reference:10]
+              </li>
+              <li>
+                <i class="fas fa-flag-checkered"></i>指挥处理了<span
+                  class="highlight-person"
+                  >“抗法战争”“马嘉理事件”</span
+                >等云南近代史上的重要历史事件，是研究清史、云南民族史的重要实物资料。[reference:11]
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “250年间，先后有50多任提督在云南提督府旧址处理军务，居中驭外，运筹帷幄。”——
+              大理市博物馆馆长 段进明[reference:12]
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 第八批国保 ·
+              云南最高军事指挥机构
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：建筑格局与紫禁城轶事 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-fort-awesome"></i>
+            <h3>紫禁城垣 · 帅府格局</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              云南提督府旧址<span class="highlight-person">坐西向东</span
+              >，保有原来的四合院式建筑格局，保存有清康熙年间以来的建筑遗存，形制规整、布局精严。建筑群从东依次为<span
+                class="highlight-person"
+                >大门、牌坊（二门）、议事厅（大堂）、白虎堂</span
+              >，西南角建有杜文秀书房、宿舍和侍卫住房，白虎堂后建有花园[reference:13]。大门为<span
+                class="highlight-person"
+                >三开间硬山顶</span
+              >，宽13米，进深7米，门前有二层台阶15级；四合院正房为<span
+                class="highlight-person"
+                >五开间楼房</span
+              >，宽22米，进深13.5米；南北厢房各三间平房，四角有回栏转角，建筑群方方正正，四周建有坚固的围墙[reference:14]。
+            </p>
+            <p>
+              清咸丰年间杜文秀攻占大理城后，对元帅府进行空前扩建，一切按照皇城格局修筑。不仅设立了前殿、后殿两大院落，还设<span
+                class="highlight-person"
+                >午门</span
+              >，立<span class="highlight-person">丹墀</span>，筑<span
+                class="highlight-person"
+                >天子台</span
+              >，设有议事厅、军机处（白虎堂）、起居室、书房、侍卫室、储藏室等房舍，布局严谨，建筑精巧，气势恢宏[reference:15]。帅府四周仅高墙就有三百六十余米（今存南墙172米）、设有城垛，均由大理特有的砖石砌就，因格式仿皇城而俗称<span
+                class="highlight-person"
+                >“紫禁城”</span
+              >[reference:16]。大殿悬挂杜文秀所撰楹联：“<span
+                class="highlight-person"
+                >天生英雄扭转中原世界，地出豪杰戳破胡儿乾坤</span
+              >”，其雄心和豪气由此可见一斑[reference:17]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-church"></i
+                >大门三开间硬山顶，门前二层台阶15级。正房五开间楼房，宽22米，南北厢房三间平房。
+              </li>
+              <li>
+                <i class="fas fa-dragon"></i
+                >帅府建午门、天子台、立丹墀，设有议事厅、军机处、起居室等房舍，呈宫殿式格局。
+              </li>
+              <li>
+                <i class="fas fa-water"></i
+                >西南角三间房为杜文秀书房，宽10米、进深7米，为杜文秀当年运筹帷幄、制定战略之处。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “帅府四周筑有高墙，设城垛，皆砖石砌就，建筑格式仿皇城，故俗称‘紫禁城’。”——
+              第八批国保资料
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 座西向东四合院 · 午门天子台 ·
+              大理紫禁城
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片三：大理市博物馆与碑林 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-university"></i>
+            <h3>博物渊薮 · 石刻荟萃</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              1987年，在帅府内设立<span class="highlight-person"
+                >大理市博物馆</span
+              >，陈列厅面积达1404平方米，现藏文物2800多件，藏品涵盖大理地区从新石器时代到近现代的珍贵文物遗存一万余件，包括石器、陶器、青铜器、瓷器、玉器以及各种石雕、玉雕、木雕、字画等，设有《大理历史文物展厅》《明代陶俑馆》《佛教艺术馆》《古代书画艺术馆》《云南提督历史沿革展》五个固定展馆[reference:18][reference:19]。1990年，大理市博物馆部分藏品在瑞士、日本展出时，受到国际文物界极高赞誉。[reference:20]
+            </p>
+            <p>
+              园内建有西南地区体量最大、收藏元碑数量最多的<span
+                class="highlight-person"
+                >碑林</span
+              >。自1980年代起，大理市文物保护管理所共收集保护流散在境内宋、元、明、清各种碑刻265余方，现占地面积2650平方米，收藏有大理国至民国的675通碑刻[reference:21]。其中尤以大理国段氏、高氏时期的碑刻和元碑最为珍贵。碑林中的<span
+                class="highlight-person"
+                >“山花碑”</span
+              >堪称镇馆之宝，为大理石质，由二十首山花体组成，作者杨黼是大理白族著名学者，被誉为“桂楼先生”。山花碑自喜洲圣源寺移入，是白族文化最珍贵的文物遗存之一。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-scroll"></i
+                >现藏文物2800多件，涵盖石器、陶器、青铜器、瓷器、玉器以及各种石雕、玉雕、木雕、字画等。
+              </li>
+              <li>
+                <i class="fas fa-gem"></i
+                >碑林收藏675通碑刻，是西南地区规模最大、收藏元碑数量最多的碑林。
+              </li>
+              <li>
+                <i class="fas fa-crown"></i
+                >“山花碑”为大理白族著名学者杨黼所撰，由二十首山花体诗组成，具有极高的文献与艺术价值。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-id-card"></i> 西南最大碑林 · 山花碑镇馆 ·
+              元碑收藏之冠
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片四：保护传承与红色印记 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>国保新阶 · 文化根脉</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              云南提督府旧址于1985年公布为大理市文物保护单位，1990年公布为州级重点文物保护单位，2019年10月7日正式升格为<span
+                class="highlight-person"
+                >全国重点文物保护单位</span
+              >。这里是大理市博物馆所在地，作为省级爱国主义教育基地，长期开展文物展示、爱国主义教育及民族团结宣传活动。
+            </p>
+            <p>
+              2010年，大理市博物馆被评定为国家三级博物馆[reference:23]。1900余年以来，文物部门持续对古建筑本体进行科学修缮，坚持以最小干预原则保护珍贵历史遗存，并加大文物安全监测巡查力度[reference:24]。如今，云南提督府旧址与大理古城复兴路、文庙、五华楼等历史文化景点串联，共同构成贯穿古城南北的红色文化与历史文化精品游线[reference:25]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-dove"></i
+                >1986年移交地方政府后建为大理市博物馆，2009年起面向社会<span
+                  class="highlight-person"
+                  >永久免费开放</span
+                >。[reference:26]
+              </li>
+              <li>
+                <i class="fas fa-chalkboard-user"></i
+                >是省级爱国主义教育基地，2022年起被列入大理市红色旅游精品路线核心站点。
+              </li>
+              <li>
+                <i class="fas fa-water"></i
+                >《军门旧事——大理市博物馆馆址历史沿革展》系统展示了建筑演变、杜文秀起义、提督制度等主题展览。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              2025年，国家文物局调研组赴云南提督府旧址实地调研文物工作，强调要“坚持最小干预原则，加强文物资源价值挖掘阐释与展示利用，更好用文物实证中华民族多元一体格局”。如今，这座集清代提督府衙、杜文秀帅府、博物馆于一体的国立文物单位，正承载着云南三百年军政记忆，向海内外访客展示着文献名邦的厚重底蕴。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 省级爱国主义教育基地 ·
+              国家三级博物馆 · 永久免费开放
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《大理市志》、大理市博物馆档案、百度百科、第八批全国重点文物保护单位名录、腾讯新闻、搜狐新闻等
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

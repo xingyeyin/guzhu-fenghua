@@ -1,0 +1,31 @@
+{
+  "tripo3d": {
+    "api_key": "YOUR_TRIPO3D_API_KEY_HERE",
+    "base_url": "https://api.tripo3d.ai/v2/openapi",
+    "model_type": "image-to-model",
+    "output_format": "glb",
+    "poll_interval": 10,
+    "max_wait_seconds": 600
+  },
+  "blender": {
+    "blender_exe": "blender",
+    "decimate_ratio": 0.3,
+    "texture_size": 1024
+  },
+  "paths": {
+    "raw_photo": "../images/raw_photo",
+    "buildings": "../buildings",
+    "temp_model": "./temp_model",
+    "data": "../data",
+    "qrcode": "../images/qrcode",
+    "log": "./pipeline_logs"
+  },
+  "web": {
+    "base_url": "http://localhost:3000",
+    "view_page": "view_build.html"
+  },
+  "qrcode": {
+    "size": 1024,
+    "format": "png"
+  }
+}

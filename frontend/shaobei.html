@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>芍陂（安丰塘）· 天下第一塘 | 古筑风华</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ========== 媒体网格布局 & 视频模块 (与嘉峪关完全一致) ========== */
+    .main-content {
+      max-width: 1200px;
+      margin: 100px auto 40px;
+      padding: 0 2rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 6px 12px;
+      color: #2d5f54;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      background-color: transparent;
+      border-radius: 30px;
+    }
+    .back-link:hover {
+      transform: translateX(-4px);
+      color: #1f4a41;
+      background-color: rgba(45, 95, 84, 0.1);
+    }
+
+    .detail-title {
+      font-size: 2.4rem;
+      font-family: "Ma Shan Zheng", cursive;
+      border-left: 6px solid #bc7a3a;
+      padding-left: 1.2rem;
+      margin-bottom: 1rem;
+      color: #2c1a0c;
+    }
+
+    /* 图文网格容器 */
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    /* 左侧图片 */
+    .media-left img {
+      width: 100%;
+      height: auto;
+      border-radius: 24px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease;
+      object-fit: cover;
+      aspect-ratio: 16/9;
+    }
+    .media-left img:hover {
+      transform: scale(1.01);
+    }
+
+    /* 右侧视频容器 */
+    .video-wrapper {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+      background-color: #000;
+    }
+    .video-wrapper video {
+      width: 100%;
+      aspect-ratio: 16/9;
+      display: block;
+    }
+
+    /* 收藏按钮（位于视频左上角） */
+    .favorite-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+      border: none;
+      border-radius: 40px;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    .favorite-btn i {
+      font-size: 24px;
+      color: #ff6b6b;
+      transition: transform 0.2s ease;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+    }
+    .favorite-btn:hover {
+      transform: scale(1.05);
+      background: rgba(0, 0, 0, 0.7);
+    }
+    .favorite-btn:hover i {
+      transform: scale(1.1);
+    }
+    .favorite-btn.favorited i {
+      color: #ff4757;
+      text-shadow: 0 0 6px rgba(255, 71, 87, 0.4);
+    }
+
+    /* 声音提示 */
+    .sound-hint {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #b87c4f;
+      cursor: pointer;
+      background: rgba(255, 245, 235, 0.8);
+      display: inline-block;
+      width: auto;
+      padding: 4px 12px;
+      border-radius: 30px;
+      transition: opacity 0.3s;
+    }
+
+    /* 卡片样式 (与原芍陂内容完全一致) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      margin-top: 20px;
+    }
+    .heritage-card {
+      background: rgba(255, 255, 245, 0.4);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+      transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .heritage-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 245, 0.68);
+      box-shadow: 0 24px 36px rgba(0, 0, 0, 0.12);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      border-bottom: 2px dashed #dbbf94;
+      padding-bottom: 12px;
+    }
+    .card-header i {
+      color: #b87c4f;
+      font-size: 26px;
+    }
+    .card-header h3 {
+      font-size: 1.6rem;
+      font-family: "Ma Shan Zheng", cursive;
+      color: #2c1a0c;
+      margin: 0;
+    }
+    .card-body p {
+      margin-bottom: 18px;
+      text-align: justify;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: #2c1a0c;
+    }
+    .feature-list {
+      list-style: none;
+      margin: 20px 0;
+    }
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .feature-list li i {
+      color: #b87c4f;
+      margin-top: 4px;
+      width: 22px;
+      text-align: center;
+    }
+    .stat-row {
+      display: flex;
+      gap: 10px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      background: rgba(255, 245, 235, 0.7);
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      color: #5a3a22;
+    }
+    .stat-number {
+      font-weight: 700;
+      color: #b87c4f;
+    }
+    .quote-touch {
+      border-left: 4px solid #b87c4f;
+      padding: 12px 0 12px 20px;
+      margin: 24px 0;
+      font-style: italic;
+      color: #5a3a22;
+      background: rgba(255, 245, 235, 0.3);
+      border-radius: 0 16px 16px 0;
+    }
+    .badge-category {
+      display: inline-block;
+      background: rgba(184, 124, 79, 0.15);
+      color: #8b5a2e;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      margin-top: 16px;
+    }
+    hr.card-divider {
+      border: none;
+      height: 1px;
+      background: #e2cfb0;
+      margin: 20px 0;
+    }
+    .footer {
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.85rem;
+      color: #5a3a22;
+      border-top: 1px solid rgba(210, 180, 140, 0.3);
+      margin-top: 40px;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2c241a;
+      color: #f3deba;
+      padding: 8px 24px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      z-index: 1001;
+      display: none;
+      white-space: nowrap;
+      font-family: "Noto Serif SC", serif;
+    }
+
+    /* 响应式布局 */
+    @media (max-width: 768px) {
+      .main-content {
+        margin-top: 80px;
+        padding: 0 1rem;
+      }
+      .media-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .detail-title {
+        font-size: 1.8rem;
+      }
+      .favorite-btn {
+        width: 40px;
+        height: 40px;
+        top: 12px;
+        left: 12px;
+      }
+      .favorite-btn i {
+        font-size: 22px;
+      }
+      .toast-msg {
+        white-space: normal;
+        font-size: 0.8rem;
+        width: 90%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar transparent">
+    <div class="nav-container">
+      <div class="logo">
+        <a href="index.html" class="calligraphy">古筑风华</a>
+      </div>
+      <nav class="nav-menu" id="navMenu">
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+          <li><a href="guji.html">古籍</a></li>
+          <li><a href="ditu.html">建筑分布</a></li>
+          <li><a href="gerenzhongxin.html"><i class="far fa-user-circle"></i> 个人中心</a></li>
+        </ul>
+      </nav>
+      <div class="menu-toggle" id="mobileToggle">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <a href="dibaquyan.html" class="back-link">
+      <i class="fas fa-arrow-left"></i> 返回堤坝渠堰
+    </a>
+    <h1 class="detail-title">芍陂（安丰塘）· 天下第一塘</h1>
+
+    <!-- 媒体网格布局：左侧图片 + 右侧视频（与嘉峪关完全一致） -->
+    <div class="media-grid">
+      <div class="media-left">
+        <img src="images/shaobei.jpg" alt="芍陂（安丰塘）· 天下第一塘" 
+             onerror="this.onerror=null; this.src='images/shaobei.jpg';" />
+      </div>
+      <div class="media-right">
+        <div class="video-wrapper">
+          <video id="shaobeiVideo" controls autoplay muted playsinline poster="images/shaobei_poster.jpg">
+            <source src="videos/shaobei.mp4" type="video/mp4" />
+            您的浏览器不支持 video 标签。
+          </video>
+          <button id="favHeartBtn" class="favorite-btn" title="点击收藏">
+            <i class="far fa-heart"></i>
+          </button>
+        </div>
+        <div id="soundHint" class="sound-hint">
+          <i class="fas fa-volume-mute"></i> 点击此处开启声音
+        </div>
+      </div>
+    </div>
+
+    <!-- 文化卡片内容（与原芍陂内容完全一致，保留所有细节） -->
+    <div class="cards-grid">
+      <div class="heritage-card">
+        <div class="card-header">
+          <i class="fas fa-water"></i>
+          <h3>孙叔敖筑 · 千年古塘</h3>
+        </div>
+        <div class="card-body">
+          <p><strong>芍陂（què bēi）</strong>，又称“安丰塘”，位于安徽省淮南市寿县安丰塘镇，是中国历史上最古老的人工蓄水灌溉工程之一，被誉为“天下第一塘”。芍陂始建于春秋时期楚庄王十六年（公元前598年），由楚国令尹孙叔敖主持修建，距今已有2600多年历史。芍陂利用洼地筑堤蓄水，汇纳淠河、淝河水源，周长约60公里，水面面积约34平方公里，蓄水量近1亿立方米，灌溉寿县、霍邱、肥西等地农田67万亩。芍陂至今仍发挥灌溉、防洪、供水、生态等综合效益，被誉为“水利工程活化石”。1988年，芍陂被国务院公布为全国重点文物保护单位；2015年，芍陂成功入选世界灌溉工程遗产。</p>
+          <p>芍陂工程由堤坝、引水口、泄水闸、滚水坝等组成。堤坝为均质土坝，长6.5公里，顶宽约6米，高约5米。历代设有“五门”（引水闸）和“六门”（泄水闸），可灵活调节进水和泄洪。塘中建“岛”，用于分水导流。芍陂的设计理念和蓄灌技术领先世界，为后世陂塘水利提供了范本。</p>
+          <div class="stat-row">
+            <div class="stat-item"><span class="stat-number">前598年</span> 始建</div>
+            <div class="stat-item"><span class="stat-number">34km²</span> 水面</div>
+            <div class="stat-item"><span class="stat-number">世界灌溉工程遗产</span> 2015年</div>
+          </div>
+          <ul class="feature-list">
+            <li><i class="fas fa-trowel"></i> 芍陂是中国陂塘水利的鼻祖，孙叔敖也因此被尊为“水利始祖”。</li>
+            <li><i class="fas fa-tachometer-alt"></i> 堤坝采用“水门”技术，比西方类似技术早约两千年。</li>
+            <li><i class="fas fa-leaf"></i> 自古以来“芍陂稻粱”闻名，灌区粮食产量稳定，素有“江淮粮仓”。</li>
+          </ul>
+          <div class="quote-touch">
+            “孙叔敖决期思之水，而灌雩娄之野。” —— 《淮南子》
+          </div>
+          <div class="badge-category">
+            <i class="fas fa-tag"></i> 全国重点文物保护单位 · 世界灌溉工程遗产 · 国家水利风景区
+          </div>
+        </div>
+      </div>
+      <div class="heritage-card">
+        <div class="card-header">
+          <i class="fas fa-church"></i>
+          <h3>安丰胜境 · 孙公遗风</h3>
+        </div>
+        <div class="card-body">
+          <p>芍陂风光秀丽，堤畔垂柳依依，水天一色，为寿县八景之一“安丰塘影”。塘中盛产鱼虾、莲藕，周边为优质稻田。环塘建有“孙公祠”，供奉孙叔敖塑像，内有历代修塘碑刻数十通。每年农历三月十五日，当地举办“芍陂庙会”，百姓祭祀孙叔敖，祈求风调雨顺。塘东“安丰塘碑亭”立有现代书法家题写的“芍陂”石碑。</p>
+          <p>近年来，寿县实施安丰塘水生态修复工程，退塘还湿、植树造林，水质由Ⅴ类提升至Ⅲ类。建设环塘绿道和观景平台，成为市民休闲健身好去处。塘区建有水情教育馆，通过AR互动、模型展示，介绍芍陂千年治水智慧。2022年，芍陂入选“安徽省幸福河湖”，年接待游客超50万人次。安丰塘的“稻田+渔光互补”生态农业模式，也为现代绿色灌溉提供了示范。</p>
+          <ul class="feature-list">
+            <li><i class="fas fa-crown"></i> 北宋欧阳修、王安石等曾游芍陂，留下“安丰塘水接天流”诗句。</li>
+            <li><i class="fas fa-tree"></i> 塘中鸟岛栖息白鹭、苍鹭等水鸟，为省级湿地保护区。</li>
+            <li><i class="fas fa-map-marked-alt"></i> 紧邻寿县古城墙、八公山、淮南王墓等景点，构成“一塘一城一山”旅游线。</li>
+          </ul>
+          <hr class="card-divider" />
+          <p>芍陂历代维修不绝，现仍由安丰塘管理处负责运行维护。2016年，当地启动“引江济淮”工程，通过淠河补水安丰塘，增强蓄水能力。芍陂还积极申报“世界级文化遗产”，推动灌区绿色发展与水资源可持续利用。千年古塘，碧波依旧，继续滋养着江淮大地。</p>
+          <div class="badge-category">
+            <i class="fas fa-university"></i> 安徽省爱国主义教育基地 · 国家水情教育基地 · 寿县十大文化名片
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px; font-size: 0.85rem; color: #6b4c2c; text-align: right; border-top: 1px solid #eeddcc; padding-top: 20px;">
+      <i class="fas fa-scroll"></i> 参考资料：《水经注·芍陂》《寿州志》《安徽水利志》《中国古代著名水利工程》
+    </div>
+  </div>
+
+  <div class="footer">
+    © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+  </div>
+  <div id="toastMsg" class="toast-msg"></div>
+
+  <script>
+    // ======================= 认证与收藏模块（与嘉峪关/个人中心完全兼容） =======================
+    const USERS_KEY = "gujian_users";
+    const CURRENT_USER_KEY = "gujian_current_user";
+    const FAV_PREFIX = "gujian_fav_";
+
+    function showToast(msg) {
+      const toast = document.getElementById("toastMsg");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.style.display = "block";
+      setTimeout(() => {
+        toast.style.display = "none";
+      }, 2200);
+    }
+
+    function getCurrentUser() {
+      const s = localStorage.getItem(CURRENT_USER_KEY);
+      return s ? JSON.parse(s) : null;
+    }
+
+    function getFavorites(userId) {
+      if (!userId) return [];
+      const key = FAV_PREFIX + userId;
+      const stored = localStorage.getItem(key);
+      return stored ? JSON.parse(stored) : [];
+    }
+
+    function addFavorite(userId, item) {
+      if (!userId) return false;
+      const list = getFavorites(userId);
+      if (list.some(i => i.id === item.id)) return false;
+      list.push({
+        id: item.id,
+        name: item.name,
+        type: item.type || "堤坝渠堰",
+        date: new Date().toLocaleString(),
+      });
+      localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(list));
+      return true;
+    }
+
+    function removeFavorite(userId, id) {
+      if (!userId) return false;
+      let list = getFavorites(userId);
+      const newList = list.filter(i => i.id !== id);
+      if (newList.length === list.length) return false;
+      localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(newList));
+      return true;
+    }
+
+    function isFavorited(userId, id) {
+      return getFavorites(userId).some(i => i.id === id);
+    }
+
+    const building = { id: "shaobei", name: "芍陂（安丰塘）", type: "堤坝渠堰" };
+    const favBtn = document.getElementById("favHeartBtn");
+    const heartIcon = favBtn?.querySelector("i");
+
+    function updateFavUI() {
+      if (!favBtn || !heartIcon) return;
+      const user = getCurrentUser();
+      if (user && isFavorited(user.id, building.id)) {
+        heartIcon.classList.remove("far");
+        heartIcon.classList.add("fas");
+        favBtn.classList.add("favorited");
+      } else {
+        heartIcon.classList.remove("fas");
+        heartIcon.classList.add("far");
+        favBtn.classList.remove("favorited");
+      }
+    }
+
+    function toggleFav(e) {
+      e.stopPropagation();
+      const user = getCurrentUser();
+      if (!user) {
+        if (confirm("您尚未登录，请先登录个人中心后再收藏。\n点击“确定”前往登录页面。")) {
+          window.location.href = "gerenzhongxin.html";
+        }
+        return;
+      }
+      if (isFavorited(user.id, building.id)) {
+        if (removeFavorite(user.id, building.id)) {
+          showToast("已取消收藏");
+          updateFavUI();
+          if (favBtn) {
+            favBtn.style.transform = "scale(0.95)";
+            setTimeout(() => { if (favBtn) favBtn.style.transform = ""; }, 150);
+          }
+        } else {
+          showToast("取消收藏失败");
+        }
+      } else {
+        if (addFavorite(user.id, building)) {
+          showToast("收藏成功！可在个人中心查看");
+          updateFavUI();
+          if (favBtn) {
+            favBtn.style.transform = "scale(1.1)";
+            setTimeout(() => { if (favBtn) favBtn.style.transform = ""; }, 150);
+          }
+        } else {
+          showToast("收藏失败");
+        }
+      }
+    }
+
+    if (favBtn) {
+      favBtn.addEventListener("click", toggleFav);
+      updateFavUI();
+      window.addEventListener("storage", (e) => {
+        if (e.key === CURRENT_USER_KEY || e.key?.startsWith(FAV_PREFIX)) {
+          updateFavUI();
+        }
+      });
+    }
+
+    // ======================= 视频声音解锁逻辑（与嘉峪关完全一致） =======================
+    (function() {
+      const video = document.getElementById("shaobeiVideo");
+      const hint = document.getElementById("soundHint");
+      if (video && hint) {
+        let soundUnlocked = false;
+        // 手动点击提示开启声音
+        hint.addEventListener("click", () => {
+          if (video.muted) {
+            video.muted = false;
+            soundUnlocked = true;
+            hint.innerHTML = '<i class="fas fa-volume-up"></i> 声音已开启';
+            setTimeout(() => {
+              hint.style.opacity = "0.5";
+            }, 2000);
+          }
+        });
+        // 额外全局点击解锁（保证首次交互自动有声）
+        const unlockAudio = () => {
+          if (!soundUnlocked && video.muted) {
+            video.muted = false;
+            soundUnlocked = true;
+            hint.innerHTML = '<i class="fas fa-volume-up"></i> 声音已开启';
+            setTimeout(() => {
+              hint.style.opacity = "0.5";
+            }, 2000);
+            document.removeEventListener("click", unlockAudio);
+          }
+        };
+        document.addEventListener("click", unlockAudio);
+      }
+    })();
+
+    // ======================= 移动端导航菜单交互（与嘉峪关及全局保持一致） =======================
+    (function () {
+      const toggleBtn = document.getElementById("mobileToggle");
+      const navMenu = document.getElementById("navMenu");
+      if (toggleBtn && navMenu) {
+        toggleBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          navMenu.classList.toggle("active");
+          const icon = toggleBtn.querySelector("i");
+          if (icon) {
+            icon.classList.toggle("fa-bars");
+            icon.classList.toggle("fa-times");
+          }
+        });
+        const links = navMenu.querySelectorAll("a");
+        links.forEach((link) => {
+          link.addEventListener("click", () => {
+            if (window.innerWidth <= 768 && navMenu.classList.contains("active")) {
+              navMenu.classList.remove("active");
+              const icon = toggleBtn?.querySelector("i");
+              if (icon) {
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+              }
+            }
+          });
+        });
+        window.addEventListener("resize", function () {
+          if (window.innerWidth > 768 && navMenu.classList.contains("active")) {
+            navMenu.classList.remove("active");
+            const icon = toggleBtn?.querySelector("i");
+            if (icon) {
+              icon.classList.remove("fa-times");
+              icon.classList.add("fa-bars");
+            }
+          }
+        });
+      }
+    })();
+
+    // 图片后备容错处理
+    const mainImg = document.querySelector('.media-left img');
+    if (mainImg && mainImg.complete && mainImg.naturalWidth === 0) {
+      mainImg.onerror = function() {
+        if (!this.dataset.fallback) {
+          this.dataset.fallback = 'true';
+          this.src = 'images/shaobei.jpg';
+        }
+      };
+    }
+  </script>
+
+  <!-- 
+    =========================  视频文件命名及放置说明（与嘉峪关规范一致） =========================
+    1. 视频文件路径：   videos/shaobei.mp4          （请准备芍陂的相关视频，H.264编码，16:9）
+    2. 视频封面图路径： images/shaobei_poster.jpg   （用于视频未播放时的预览图，推荐1280x720）
+    3. 左侧主图沿用：   images/shaobei.jpg          （静态建筑图片，保持不变）
+    
+    若暂时没有视频文件，浏览器会在video区域显示“不支持或无法加载”，但仍会保留控件区域，布局完整。
+    声音交互逻辑：默认自动静音播放，用户点击“开启声音”按钮或任意点击页面后自动开启有声播放。
+  -->
+</body>
+</html>

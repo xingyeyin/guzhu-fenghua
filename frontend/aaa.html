@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover"
+  />
+  <title>一览古建风华</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* ---------- 背景视频（全屏） ---------- */
+    .video-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      overflow: hidden;
+    }
+    .video-background video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      /* 使用 CSS 滤镜提高亮度（1.2 为增加 20%，可根据需要调整） */
+      filter: brightness(1.15);
+    }
+
+    /* 遮罩改为完全透明（或极浅色），让视频原本色彩完全呈现 */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0);  /* 完全透明，不再压暗视频 */
+      z-index: -1;
+    }
+
+    /* ========== 可控制位置和大小的组件（透明背景） ========== */
+    .jump-component {
+      /* 位置控制（当前为右上角偏移） */
+      position: fixed;
+      top: 20px;
+      right: 380px;
+
+      /* 大小控制 */
+      width: 250px;
+      height: 250px;
+
+      /* 透明背景样式 */
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      backdrop-filter: none;
+
+      /* 文本样式 */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 10;
+      font-family: system-ui, sans-serif;
+      font-weight: bold;
+      font-size: 1.3rem;
+      color: white;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+
+    /* 悬停反馈 */
+    .jump-component:hover {
+      transform: scale(1.02);
+    }
+    .jump-component:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+<body>
+  <!-- 背景视频（静音自动播放，不循环） -->
+  <div class="video-background">
+    <video id="bgVideo" autoplay muted playsinline preload="auto">
+      <source src="videos/aaa.mp4" type="video/mp4" />
+      您的浏览器不支持 HTML5 视频。
+    </video>
+  </div>
+
+  <div class="overlay"></div>
+
+  <!-- 可控制位置和大小的跳转组件（透明） -->
+  <a href="index.html" class="jump-component" id="jumpBtn"></a>
+
+  <script>
+    // ---------- 视频控制：仅播放一次，结束后暂停并保持最后一帧 ----------
+    const video = document.getElementById("bgVideo");
+    let soundEnabled = false;
+
+    // 禁用循环播放
+    video.loop = false;
+
+    // 监听视频结束事件，执行暂停并停在最后一帧
+    video.addEventListener("ended", function() {
+      video.pause();      // 播放结束后暂停，保持最后一帧
+    });
+
+    // ---------- 视频声音激活（单击页面任意位置后自动取消静音） ----------
+    function enableSound() {
+      if (!soundEnabled && video.muted) {
+        video.muted = false;
+        soundEnabled = true;
+      }
+      // 移除全局点击监听（只需激活一次）
+      document.body.removeEventListener("click", enableSound);
+    }
+
+    // 用户点击页面任意位置时，开启声音
+    document.body.addEventListener("click", function (e) {
+      if (!soundEnabled && video.muted) {
+        enableSound();
+      }
+    });
+
+    // 如果视频自动播放被浏览器阻止，尝试手动播放（保持静音）
+    video.play().catch((e) => {
+      console.log("自动播放被阻止，等待用户点击激活声音和播放");
+      const tempEnable = function () {
+        video
+          .play()
+          .then(() => {
+            video.muted = false;
+            soundEnabled = true;
+          })
+          .catch((e) => console.log);
+        document.body.removeEventListener("click", tempEnable);
+      };
+      document.body.addEventListener("click", tempEnable);
+    });
+  </script>
+</body>
+</html>

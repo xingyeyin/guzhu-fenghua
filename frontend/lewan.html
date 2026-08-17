@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>乐湾村古建筑群 · 桂北民间故宫 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">乐湾村古建筑群 · 桂北民间故宫</h1>
+      <img
+        src="images/lewan.jpg"
+        alt="广西恭城乐湾村古建筑群"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-fort-awesome"></i>
+            <h3>闽客南迁 · 民居瑰宝</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">乐湾村古建筑群</span
+              >位于广西壮族自治区桂林市恭城瑶族自治县恭城镇乐湾村，地处茶江下游河谷平地，依山傍水，风景秀丽。清嘉庆四年（1799年），福建漳州诏安县二都东埔村的陈尚光、陈炳文、陈健忠、陈庭茂等兄弟四人率家族移居恭城，于道光初年始建陈家大屋，历时19年建成，成为乐湾村古建筑群的核心[reference:0]。随着家族发展，清道光十二年（1832年）、光绪二十二年（1896年）、光绪二十八年（1902年）先后修建陈氏宗祠、陈五福宗祠等，形成清至民国时期的古建筑群遗存[reference:2]。
+            </p>
+            <p>
+              乐湾村古建筑群以乡村聚落建筑的形式，见证了陈氏家族一百多年来的存续及当地历史发展和演变的进程，并历经时代更迭而保存至今，成为探寻和还原桂北地区历史原貌不可多得的实物资料[reference:3]。该古建筑群规模约3万多平方米，保存完整，极具浓郁的岭南民居特色[reference:4]。2014年，乐湾村获“中国传统村落”殊荣[reference:5]；2019年10月7日，被国务院公布为第八批全国重点文物保护单位，编号8-0417-3-220[reference:6]。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">208年</span> 古村史
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">3万m²</span> 古建规模
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">全国重点文保</span> 第八批
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-users"></i>
+                村中主要有陈、罗、钟、詹、江、黄等几姓，其中陈氏人口最多，占全村70%以上，至今已有10代人200多年[reference:7]。
+              </li>
+              <li>
+                <i class="fas fa-archway"></i>
+                古建筑遗存主要有陈家大屋、陈氏宗祠、陈五福宗祠及其周边民居建筑群，既有“住祠合一”的传统形式，也有宗祠独立而建的“住祠分离”模式[reference:8]。
+              </li>
+              <li>
+                <i class="fas fa-gavel"></i>
+                陈氏宗祠地处乐湾村中心，是乐湾陈氏整个家族的象征，见证了陈氏家族当年富甲一方的盛况与百年宗族变迁[reference:9]。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “乐湾村古建筑群以乡村聚落建筑的形式，见证了陈氏家族一百多年来的存续及当地历史发展和演变的进程。”
+              —— 广西文物志
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 中国传统村落 ·
+              第八批国保
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-home"></i>
+            <h3>陈家大屋 · 城堡围楼</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              陈家大屋真名<span class="highlight-person">“显巍公祠”</span
+              >，为坐西朝东的双层砖木结构土楼，总体呈正方形，周围外墙高8米余，内宽44米，深51米，占地2244平方米[reference:10]。内有三堂屋二天井四十八间房，包括磨房、石碓房、关牛马的牲畜房及水井，盛时常居200多人。其构造继承福建方形“土楼”精髓，外墙底部为5层青石条，上面有一米多高的三合土，再上面砌以青砖，墙厚从底层1.5米向上逐渐缩小至顶层1米，整个“城堡”只有前后两个门，为0.9米厚的花岗石砌成，易守难攻，俨然是一座坚固的城堡[reference:13]。
+            </p>
+            <p>
+              大屋内部结构为经典的<span class="highlight-person">“三堂制”</span
+              >：从大门进去是“倒厅”，两边有房间居室，再进去是天井，天井周围有青石砌成的排水沟。天井进去是中堂，再进去是第二个天井，然后到供奉祖先香火的后堂，后堂大门上挂有“显巍公祠”横匾。门前立有两根8米多高的花岗岩石柱，叫“内撑门柱”，从广东水运而来。堂屋和房间有花窗和雕刻精美的门扇，山墙和檐角飞翘上天，兼具客家防御与岭南园林审美，被誉为<span
+                class="highlight-person"
+                >“精装版的福建土楼”</span
+              >[reference:15]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-shield-alt"></i>
+                大屋背靠险峻的老虎山，东南和北面有如护城河的几口水塘环绕，大门一关，易守难攻，是典型的客家城堡式防卫建筑[reference:16]。
+              </li>
+              <li>
+                <i class="fas fa-water"></i>
+                天井周围青石排水沟与环绕大屋的小巷构成完整排水体系，历经近两百年仍通畅无阻。
+              </li>
+              <li>
+                <i class="fas fa-crown"></i>
+                大屋内现存“家规碑誌”石碑及2003年立“陈显巍公祠重修碑记”，记载了这座大屋的建设背景与家族故事[reference:17]。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              2003年陈家大屋重修碑记记载，该屋从道光初年备料动工，到道光中期竣工，历时19年。建筑材料多为青石和青砖大瓦，屋檐飞翘、镂花壁画等细节彰显岭南精工，是研究客家迁徙和桂北清至民国时期民居建筑演进不可多得的实物遗存。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 城堡式方形围楼 · 客家迁徙活化石
+              · 岭南民居精粹
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《恭城文物志》《陈氏族谱》、恭城瑶族自治县文物管理所档案、乐湾村古建筑群文物保护资料
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

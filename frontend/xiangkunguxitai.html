@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>桂阳湘昆古戏台 · 百戏之祖映湘南 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">湘昆古戏台 · 百戏之祖映湘南</h1>
+      <img
+        src="images/xiangkunguxitai.jpg"
+        alt="桂阳湘昆古戏台"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-mask"></i>
+            <h3>百戏之祖 · 湘昆摇篮</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">湘昆古戏台</span
+              >位于湖南省郴州市桂阳县，并非一座独立戏台，而是散布于桂阳城乡的明清古戏台群落之统称。桂阳是<span
+                class="highlight-person"
+                >世界非物质文化遗产——湘昆</span
+              >的发祥地。明代昆曲传入湖南，在桂阳这座以矿冶闻名、商贾云集的“八宝之地”扎根流变，与本土文化碰撞融合，最终形成“湘味浓郁、风格独特”的湘昆[reference:0]。1956年，梅兰芳在湖南省戏曲艺术座谈会上亲自“命名”湘昆，称“在桂阳县发现了湘昆，拥有许多失传的老戏，是很宝贵的”；1961年田汉更誉之为“山窝里飞出个金凤凰”[reference:1]。
+            </p>
+            <p>
+              2019年10月7日，湘昆古戏台被国务院公布为<span
+                class="highlight-person"
+                >第八批全国重点文物保护单位</span
+              >（编号8-0389-3-192），入选“古建筑”类[reference:2]。因桂阳古戏台数量之丰、价值之高，以“湘昆古戏台”整体列入国保，涵盖了骆氏宗祠、魏家宗祠、下阳欧阳氏宗祠等核心群落[reference:3]。时至今日，桂阳县境内保存完整的古戏台尚有310余座，其中尚在使用者超过200座，数量居全国县级前列，堪称中国戏曲史上一部活着的史诗[reference:4]。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">310</span> 余座保存完整
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">28</span> 个明清昆班
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">湘昆发祥地</span> 世界非遗
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-drum"></i>
+                桂阳古戏台迄今仍在使用，每年“百座戏台千场戏”演出130余场，惠及50多万群众，是真正活着的文化遗产[reference:5]。
+              </li>
+              <li>
+                <i class="fas fa-crown"></i>
+                湘昆是当今昆曲艺术除华东苏浙地区和明清两代京都地区以外，全国唯一既保留昆曲血脉、又独具地方特色的昆曲支派[reference:6]。
+              </li>
+              <li>
+                <i class="fas fa-ship"></i>
+                戏曲史上传为美谈：“一出戏救活了一个剧种”——1956年湘昆发掘后，全国文艺界掀起昆曲复兴浪潮[reference:7]。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “湖南山区的桂阳、嘉禾，发掘了湘昆这个古老的剧种，真是山窝里飞出个金凤凰。”——
+              田汉，1961年
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 ·
+              世界非遗湘昆发祥地 · 中国古戏台之乡
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>宗祠与台 · 雕梁画栋</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              桂阳古戏台多为<span class="highlight-person">宗祠戏台</span
+              >，即戏台依附于宗祠，与宗祠完美融合为一个不可分割的整体。宗祠戏台通常在祭祀活动时以演戏“娱神”，继而演变为宗族庆典、节令酬神的重要场所，成为旧时乡村社会公共文化生活的核心[reference:8]。桂阳古戏台可分宗祠戏台、墟场戏台、庵庙戏台、草坪戏台、临时戏台和会馆戏台六种形式，以宗祠戏台数量最多、保存最精[reference:9]。
+            </p>
+            <p>
+              古戏台的设计堪称一绝——后有厢房依托为演员后台，前有立柱支撑抬梁式屋架，斗檐飞拱如展翅鲲鹏，极具张力与动感[reference:10]。封檐板的木雕、柱基的石雕、墙上的壁画异彩纷呈，题材涵盖戏曲故事、八仙过海、二十四孝、福禄寿喜等，刀笔细致，栩栩如生[reference:11]。演区上方多置八角覆斗或圆形藻井起拢音扩音之效，牛腿施以精湛透雕，满堂华彩。流峰镇松市墟场戏台的“壁题”显示，光绪十六年十一月桂阳昆班新文秀班曾在此连演八天、24场昆曲大戏，足见当年民间对昆曲的痴迷[reference:12]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-tower-cell"></i>
+                1989年调查，城关镇城隍庙戏台建于明洪武二年（1369年），是桂阳已知最早的古戏台遗存[reference:13]。
+              </li>
+              <li>
+                <i class="fas fa-landmark"></i>
+                敖泉、欧阳海、樟市等乡镇戏台最为集中，每个乡镇达二十余座，形成了独特的戏台群落格局[reference:14]。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                戏台后台装板或墙壁上保存大量清代昆班题名与剧目“壁题”（现场节目单），是戏曲史上的宝贵文献[reference:15]。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              目前，桂阳已修复明清古戏台300余座，其中100余座承担起乡村课堂研学功能[reference:16]。文物保护部门对湘昆古戏台核心群落——骆氏宗祠、魏家宗祠、下阳欧阳氏宗祠等陆续实施了系统性修缮与消防安防工程[reference:17]。桂阳县正依托古戏台资源，推动传统古村落从“单纯观光”向“复合型文旅”转型，让三百座古戏台在新时代继续唱出湘昆的传奇[reference:18]。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 中国古戏台之乡 ·
+              宗祠戏曲建筑典范 · 研学与非遗体验基地
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《桂阳县志》《湘昆艺术志》《湖南传统村落调查》、桂阳县文物局档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

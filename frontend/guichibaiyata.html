@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>贵池百牙塔 · 明代砖塔 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 统一模板样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">贵池百牙塔</h1>
+      <img
+        src="images/guichibaiyata.jpg"
+        alt="贵池百牙塔"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-tower-cell"></i>
+            <h3>明代宝塔 · 百牙巍峨</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              百牙塔位于安徽省池州市贵池区百牙山（今池州城区），始建于明代，是池州古城保存较为完好的明代砖塔。塔为六面七级楼阁式砖塔，通高约33米，造型挺拔秀美。塔身底层较高，南面辟门，内设楼梯可登临。二层以上逐层收分，每层檐下施仿木构砖雕斗拱、菱角牙子，檐角微翘，整体比例和谐。百牙塔是池州古城的风水塔，取“百牙”之名，寓意文运昌盛、人才辈出，与附近的清溪塔、妙因塔并称为“池州三塔”。
+            </p>
+            <p>
+              据清光绪《贵池县志》载：“百牙塔，在城东南百牙山，明嘉靖年间建。七级浮屠，高十丈，为邑中胜景。”
+              塔身各面镶嵌砖雕佛龛，内雕坐佛。塔身二层以上每面设柱头、补间铺作，砖雕斗拱一斗三升。塔基为石砌须弥座，雕饰覆莲、如意纹。塔顶铁制刹杆，上承覆钵、相轮、宝珠，历经数百年仍保存完好。塔北侧存有清代《重修百牙塔碑记》一通。登临塔顶，远眺长江如带，近瞰池城全景，风光无限。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">明嘉靖</span> 年间建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">七级</span> 楼阁式
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">33米</span> 高
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                百牙塔是明代池州古城的风水坐标，与池州府儒学、贵池文庙共同构成了古代池州崇文重教的文化格局。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                明代戏曲家汤显祖乘舟过池州，遥望百牙塔，吟诗一首：“百牙塔影落江流，秋浦清猿送客愁。欲问青莲居士事，烟波江上使人愁。”
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                抗日战争时期，塔身曾遭日军炮击，西南角檐角受损，1950年池州专署拨资抢修，现为安徽省文物保护单位。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “百牙塔，明嘉靖建，七级峥嵘，雄峙城东，为一郡文笔峰。”——清光绪《贵池县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 安徽省文物保护单位 · 明代砖塔 ·
+              池州地标
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-palette"></i>
+            <h3>砖雕精工 · 秋浦胜境</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              百牙塔塔身砖雕斗拱形制严谨，各层檐下施三踩斗拱，角科、柱头科、补间铺作一应俱全，栌斗、散斗、齐心斗等构件刻画细腻。斗拱之上为菱角牙子叠涩出檐，檐口微翘，轮廓优美。塔身各面镶嵌佛龛，内雕坐佛，佛像高浮雕，衣纹简洁，具有明代石刻的典型风格。须弥座束腰部分浮雕花卉、如意纹，刀法流畅。塔内楼梯为“壁内折上”式，可登临至顶层。
+            </p>
+            <p>
+              塔下原为百牙山，山脚有清溪河环绕，景色幽雅。古时池州八景之一的“百牙荷风”即在此处，每逢夏日，山下荷塘连绵，清风送爽，塔影入水，美不胜收。1998年，池州市文物部门对百牙塔进行了全面加固和防风化处理，清理了塔身植被，补配了残损的檐砖，安装了避雷设施，并修建了登山步道和观景平台。如今，百牙塔与百牙山公园融为一体，免费向公众开放。市民常在此晨练，游客登塔可俯瞰池州城景，遥望平天湖、齐山，品味“借问酒家何处有，牧童遥指杏花村”的诗意。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                塔身砖雕斗拱采用“单拱替木”做法，栌斗、散斗比例协调，为明代皖南砖塔典型特征。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                清代乾隆年间，池州知府曾主持大修，添置塔刹，增建围栏，至今保存乾隆年间的修缮碑记。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                塔周古樟数株，树龄约三百年，枝繁叶茂，树下常聚游人，石桌石凳供人休憩。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，百牙塔已成为池州市民不可或缺的文化地标，每日清晨或黄昏，登山观塔、凭栏远眺，已成为池城百姓的生活日常。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 明代砖雕 · 秋浦胜景 · 池州文脉 ·
+              免费参观
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《贵池县志》《安徽古塔》《池州文物志》、池州市文物局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

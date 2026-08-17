@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>新安洞真观 · 豫西道境 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">新安洞真观 · 豫西道境</h1>
+      <img
+        src="images/dongzhenguan.jpg"
+        alt="新安洞真观"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-mountain"></i>
+            <h3>玄门古观 · 敕建遗存</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">洞真观</span
+              >位于河南省洛阳市新安县城关镇，始建于元代至元年间（1264–1294年），是豫西地区著名的全真道宫观。相传丘处机弟子<span
+                class="highlight-person"
+                >张志谨</span
+              >云游至新安，见此地山环水抱、紫气盘桓，遂结茅修道，后得元世祖忽必烈敕建，赐额“洞真观”。明代嘉靖年间重修，清代康熙、乾隆时多次扩建，形成了以三清殿、玉皇殿、祖师殿为核心的三进院落，鼎盛时期有道士百余人，被誉为“中州名观”。
+            </p>
+            <p>
+              洞真观现存建筑以<span class="highlight-person">三清殿</span
+              >最为古老，为元代原构，面阔五间，进深三间，单檐歇山顶，斗拱硕大朴实，具有典型的元代粗犷风格。殿内梁架采用“减柱造”手法，空间开阔，原供元始、灵宝、道德三清巨型塑像。玉皇殿为明代建筑，前檐木雕龙首昂嘴栩栩如生。观内原有明清碑刻二十余通，记载了洞真观历代重修史实及全真教在豫西的传播情况，现有碑刻十四通移至碑廊保护。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">元代至元</span> 敕建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">700+</span> 年历史
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">全真道</span> 豫西祖庭
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-dragon"></i>
+                三清殿斗拱用材硕大，柱头铺作与补间铺作布局疏朗，是河南现存元代木构建筑的代表作之一。
+              </li>
+              <li>
+                <i class="fas fa-gavel"></i>
+                观内藏有元代《洞真观圣旨碑》，刻有蒙汉文合璧的护持宫观圣旨，为研究元代宗教政策的重要实物。
+              </li>
+              <li>
+                <i class="fas fa-feather"></i>
+                明代礼部尚书王铎曾游洞真观，留下“玄门深处白云封，古柏苍苍殿阁重”的诗碑。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “新安洞真观，创自元初，全真之遗教也。殿宇巍峨，松柏蓊郁，为中州胜迹。”
+              —— 清·乾隆《新安县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 河南省文物保护单位 · 元代木构精品 ·
+              全真道龙门派重要道场
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-tree"></i>
+            <h3>古观新韵 · 道脉传承</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              洞真观内古木参天，其中三清殿前两株古柏为建观时所植，树龄逾七百年，虬枝盘曲如苍龙探海，被称为“龙柏”“凤柏”。观东侧有“洞真泉”一口，泉水清冽，四季不涸，相传为张志谨炼丹取水之处。祖师殿内供奉全真七子塑像，墙上绘有《全真传教图》壁画，为清代画师所绘，线条流畅，保存相对完整。
+            </p>
+            <p>
+              每年农历二月十五（老子诞辰）和四月十四（吕祖诞辰），洞真观都会举行隆重的道教法会，信众云集，有道教音乐演奏、太极拳表演、义诊等活动。2017年启动的洞真观保护修缮工程，遵循“不改变原状”原则，对三清殿屋面、木构架进行了科学加固。2020年，数字化保护项目完成，游客可通过手持设备观看元代建筑信息的虚拟复原及壁画细节解析。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                洞真观与洛阳理工学院合作建立“豫西道教文化研究基地”，定期举办道教文化讲座和古籍修复体验活动。
+              </li>
+              <li>
+                <i class="fas fa-water"></i>
+                洞真泉水经检测为优质矿泉水，观内辟有“品茗轩”，游人可品尝以洞真泉冲泡的“新安云尖”茶。
+              </li>
+              <li>
+                <i class="fas fa-music"></i>
+                观内道乐团恢复的全真十方正韵已入选洛阳市非物质文化遗产名录，每逢初一、十五免费向游客展示。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              2022年，新安县将洞真观纳入“丝路·新安”文化旅游线路，与千唐志斋、汉函谷关串联，成为游客了解豫西历史与道教文化的重要节点。目前洞真观免费对外开放，并设有道教文化陈列室，展出法器、经书、道服等藏品百余件。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 豫西道教圣地 · 元代木构活化石 ·
+              免费开放文化地标
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《新安县志》《洛阳道教史》《河南元代木构建筑调查》、新安县文物局档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>大埔光德第 · 粤东圆形土楼遗珍 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">大埔光德乾泰楼 · 粤东圆形土楼遗珍</h1>
+      <img
+        src="images/guangdeyuan.jpg"
+        alt="大埔光德乾泰楼（客家圆形土楼）"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-adjust"></i>
+            <h3>圆形土楼 · 客家乡愁</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">乾泰楼</span>，当地习称<span
+                class="highlight-person"
+                >“光德第”</span
+              >，位于广东省梅州市大埔县南部的光德镇上漳村，地处闽粤交界的横屏山脚下。该楼由郭氏第六世祖奕欣公始建于清乾隆十五年（1750年），距今已逾270年，是梅州地区现存为数不多的圆形土楼之一，被誉为大埔<span
+                class="highlight-person"
+                >“最圆的土楼”</span
+              >。客家先民自中原辗转南迁至崇山峻岭之间，为团结互助、防御外患而集智筑造了这种连层城堡式建筑，将宗族血缘关系与居住需求完美融合，成为客家精神的重要堡垒。
+            </p>
+            <p>
+              乾泰楼坐西向东，为圆形围楼，占地面积1885平方米，建筑面积3936平方米。楼高三层，高10.8米，外墙下节用花岗岩石条砌筑至3.4米，上节用生土混合砂石、竹木筋骨层层夯筑而成，厚度超过1.5米。全楼呈三环布局，内设12个窄长扇形单元，共134间房间。楼外墙一、二层不设窗，仅开有三角形的枪眼，以防御外患。底层为厨房、储物间，二层、三层为卧室及仓库。楼中间为公用的宽阔天井，包括晾晒场与集会区，是楼内居民日常社交的核心场所，右侧设有一口公共水井，供全楼取用。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">清乾隆十五年</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">1885㎡</span> 占地面积
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">134间</span> 楼房
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-fort-awesome"></i>
+                乾泰楼是大埔县内七座土楼之一，也是光德镇最圆的一座圆形土楼，外墙一、二层仅开三角形枪眼，防御功能极强。
+              </li>
+              <li>
+                <i class="fas fa-adjust"></i>
+                每个扇形单元自成“小四合院”，门楼可另立名号，形成“大门楼里的小门楼”“大屋中的小屋”的独特布局，充分体现了客家人聚族而居、分户自治的营造智慧。
+              </li>
+              <li>
+                <i class="fas fa-trophy"></i>
+                2005年4月，乾泰楼被公布为县级文物保护单位；现存建筑纳入梅州市级文保单位保护范围，正在积极推进国家3A级旅游景区建设。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “乾元巩固山河壮，泰运宏开世界安。” —— 乾泰楼大门对联
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 梅州市文物保护单位 · 县级文保 ·
+              大埔最圆土楼
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-dove"></i>
+            <h3>革命游击基地 · 红色遗址活化</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              光德地区拥有悠久的历史文脉。据《大埔县志》记载，“光德”这一地名始自唐武德五年（622年），距今已逾1400年，远早于大埔建县。明清至民国时期，光德亦是广东西北的陶瓷之乡，窑火绵延数百年，至今在上漳村周边仍可见多处古瓷窑遗址。新中国成立前，乾泰楼因位于群山环抱、易于隐蔽的横屏山深处，被选为革命游击武装的后方基地之一，与闽粤赣边纵队的战斗史紧密相连。1949年1月，闽粤赣边纵队在光德上漳村成立，乾泰楼作为重要驻地之一，为配合大埔解放作出了积极贡献。
+            </p>
+            <p>
+              2016年，乾泰楼被列入梅州市文物保护单位，2025年获批511万元文物修缮专项资金，启动系统性保护工程，遵循“修旧如旧”原则恢复夯土墙体、木结构及排水系统。与此同时，光德镇将乾泰楼与上漳村启明寺、闽粤赣边区党委旧址等节点整合，规划红色教育示范点与乡村文旅环线。乾泰楼所在的第五批中国传统村落上漳村，还保留着传统客家民俗，每逢正月十五举办迎灯巡游等乡缘活动。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-archway"></i>
+                采用生土夯筑、石材基座与竹木筋骨的营造法式，墙体防风抗震，潮湿环境下依然坚固，代表着粤东客家土楼技艺的精髓。
+              </li>
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                乾泰楼作为“光德人”文史研究的重要目标，当前正依托客家土楼专题教材、红色研学课程，面向珠三角与梅州周边学校开展研学活动。
+              </li>
+              <li>
+                <i class="fas fa-leaf"></i>
+                楼前半月塘与溪流构成完整排水生态，与背靠大横屏山、脚踏圆型鹅卵石共同呈现“天人合一”的客家风水选址。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              截至目前，乾泰楼已基本完成数字化测绘与建筑档案整理，未来将在保持老宅传统居住功能的基础上，开辟客家大迁徙历史展览、陶瓷记忆展示、红色故事宣讲等区域，让这座承载着赤子之心与家国情怀的圆型土楼持续焕发文化光彩。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 闽粤赣边纵队旧址 ·
+              广东大埔圆型土楼 · 爱国主义教育基地
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《大埔县志》《光德人》《乾泰楼调查报告》、大埔县文物局档案、梅州市文化广电旅游局
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

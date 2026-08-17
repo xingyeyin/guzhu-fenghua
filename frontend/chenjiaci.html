@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>广州陈家祠 · 岭南建筑瑰宝 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .main-content {
+        max-width: 1200px;
+        margin: 100px auto 40px;
+        padding: 0 2rem;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 20px;
+        padding: 6px 12px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 30px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-title {
+        font-size: 2.4rem;
+        font-family: "Ma Shan Zheng", cursive;
+        border-left: 6px solid #bc7a3a;
+        padding-left: 1.2rem;
+        margin-bottom: 1rem;
+        color: #2c1a0c;
+      }
+      .hero-image-wrapper {
+        position: relative;
+        margin-bottom: 40px;
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.16);
+        background-color: #f3ede5;
+      }
+      .hero-image {
+        width: 100%;
+        display: block;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+      }
+      .hero-image:hover {
+        transform: scale(1.01);
+      }
+      .favorite-btn {
+        position: absolute;
+        top: 18px;
+        left: 18px;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(8px);
+        border: none;
+        border-radius: 44px;
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        z-index: 20;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      }
+      .favorite-btn i {
+        font-size: 26px;
+        color: #ff6b6b;
+        transition: transform 0.2s ease;
+        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+      }
+      .favorite-btn:hover {
+        transform: scale(1.06);
+        background: rgba(0, 0, 0, 0.7);
+      }
+      .favorite-btn:hover i {
+        transform: scale(1.1);
+      }
+      .favorite-btn.favorited i {
+        color: #ff4757;
+        text-shadow: 0 0 8px rgba(255, 71, 87, 0.5);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+        margin-top: 20px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 245, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 28px;
+        padding: 28px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-6px);
+        background: rgba(255, 255, 245, 0.68);
+        box-shadow: 0 24px 36px rgba(0, 0, 0, 0.12);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        border-bottom: 2px dashed #dbbf94;
+        padding-bottom: 12px;
+      }
+      .card-header i {
+        color: #b87c4f;
+        font-size: 26px;
+      }
+      .card-header h3 {
+        font-size: 1.6rem;
+        font-family: "Ma Shan Zheng", cursive;
+        color: #2c1a0c;
+        margin: 0;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 1rem;
+        line-height: 1.75;
+        color: #2c1a0c;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 14px;
+        font-size: 0.95rem;
+        line-height: 1.65;
+      }
+      .feature-list li i {
+        color: #b87c4f;
+        margin-top: 4px;
+        width: 22px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 10px;
+        margin: 20px 0;
+        flex-wrap: wrap;
+      }
+      .stat-item {
+        background: rgba(255, 245, 235, 0.7);
+        padding: 6px 14px;
+        border-radius: 40px;
+        font-size: 0.85rem;
+        color: #5a3a22;
+      }
+      .stat-number {
+        font-weight: 700;
+        color: #b87c4f;
+      }
+      .quote-touch {
+        border-left: 4px solid #b87c4f;
+        padding: 12px 0 12px 20px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #5a3a22;
+        background: rgba(255, 245, 235, 0.3);
+        border-radius: 0 16px 16px 0;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(184, 124, 79, 0.15);
+        color: #8b5a2e;
+        padding: 6px 16px;
+        border-radius: 40px;
+        font-size: 0.8rem;
+        margin-top: 16px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #e2cfb0;
+        margin: 20px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 0.85rem;
+        color: #5a3a22;
+        border-top: 1px solid rgba(210, 180, 140, 0.3);
+        margin-top: 40px;
+      }
+      .toast-msg {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #2c241a;
+        color: #f3deba;
+        padding: 8px 24px;
+        border-radius: 40px;
+        font-size: 0.9rem;
+        z-index: 1001;
+        display: none;
+        white-space: nowrap;
+        font-family: "Noto Serif SC", serif;
+      }
+      @media (max-width: 768px) {
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+        .cards-grid {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .detail-title {
+          font-size: 1.8rem;
+        }
+        .favorite-btn {
+          width: 40px;
+          height: 40px;
+          top: 12px;
+          left: 12px;
+        }
+        .favorite-btn i {
+          font-size: 22px;
+        }
+        .toast-msg {
+          white-space: normal;
+          font-size: 0.8rem;
+          width: 90%;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="nav-link active">建筑分布</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="tanmiaocitang.html" class="back-link">
+        <i class="fas fa-arrow-left"></i> 返回坛庙祠堂
+      </a>
+      <h1 class="detail-title">广州陈家祠 · 岭南建筑瑰宝</h1>
+
+      <div class="hero-image-wrapper">
+        <img
+          class="hero-image"
+          src="images/chenjiaci.jpg"
+          alt="广州陈家祠正门"
+          onerror="
+            this.onerror = null;
+            this.src = 'images/chenjiaci.jpg';
+          "
+        />
+        <button id="favHeartBtn" class="favorite-btn" title="点击收藏">
+          <i class="far fa-heart"></i>
+        </button>
+      </div>
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-fort-awesome"></i>
+            <h3>陈氏书院 · 岭南建筑明珠</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <strong>广州陈家祠</strong
+              >，又称陈氏书院，位于广州市荔湾区中山七路，是清代广东陈姓宗族集资合建的宗祠与书院，也是岭南地区最具代表性的祠堂建筑之一。始建于清光绪十四年（1888年），光绪二十年（1894年）落成，占地约1.5万平方米，建筑面积达6400平方米，由大小十九座建筑组成，以“三雕两塑一铸”（石雕、木雕、砖雕、陶塑、灰塑、铜铁铸）闻名中外。
+            </p>
+            <p>
+              陈家祠整体布局采用三进三路九堂两厢的格局，中轴线依次为头门、聚贤堂、后堂，两侧为厢房和庑廊。建筑以硬山顶、镬耳墙为特色，装饰极其繁复精美，被誉为“岭南建筑艺术的集大成者”。1959年辟为广东民间工艺博物馆，1988年被列为全国重点文物保护单位。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">1888年</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">1.5万㎡</span> 占地
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">三雕两塑一铸</span> 绝艺
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-shield-alt"></i>
+                头门石雕“梁山泊聚义”、木雕“王母祝寿”等为清代雕刻精品。
+              </li>
+              <li>
+                <i class="fas fa-dragon"></i>
+                屋脊陶塑长卷达250米，人物、瑞兽、花卉栩栩如生，为石湾陶塑杰作。
+              </li>
+              <li>
+                <i class="fas fa-landmark"></i>
+                铜铁铸件如大门铁拉手、铸铁通花栏杆，工艺精绝，国内罕见。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “陈家祠集岭南建筑装饰之大成，一砖一瓦皆有故事。” —— 中国古建专家
+              罗哲文
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 国家4A级景区 ·
+              广东民间工艺博物馆
+            </div>
+          </div>
+        </div>
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>民间工艺 · 海丝文化</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              陈家祠现为广东民间工艺博物馆，馆藏丰富多彩，包括石湾陶塑、潮州木雕、广彩瓷器、粤绣、剪纸、端砚等非遗精品。常设展览“岭南传统建筑装饰艺术”“广州象牙雕刻艺术”等，每年还举办粤港澳大湾区工艺美术联展。祠内设有手工艺体验区，游客可尝试广绣、陶艺、醒狮彩扎等。
+            </p>
+            <p>
+              陈家祠也是广州海上丝绸之路文化的重要节点，建筑装饰中常见菠萝、贝壳、番鬼等海外元素，反映了清代广州对外通商的繁荣。每年农历正月，祠堂举办“陈氏宗亲祭祖大典”，来自海内外的陈姓后裔齐聚一堂。元宵节前后还有“陈家祠元宵灯会”，广府庙会等非遗展演。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-ruler-combined"></i>
+                聚贤堂是当年族人议事、祭祖的地方，梁架木雕“竹林七贤”等为木雕精品。
+              </li>
+              <li>
+                <i class="fas fa-crown"></i>
+                陈家祠屋顶灰塑内容涵盖福禄寿、八仙、岭南佳果等，色彩斑斓。
+              </li>
+              <li>
+                <i class="fas fa-map-marked-alt"></i>
+                周边有永庆坊、沙面、上下九步行街、粤剧艺术博物馆，可一日漫游西关。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              陈家祠还凭借数字化保护工程被联合国教科文组织评为“亚太地区文化遗产保护优秀奖”。如今，它既是广东文化旅游名片，又是青少年非遗研学基地，每年吸引大量海内外游客，成为岭南文化的璀璨标志。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 广东省爱国主义教育基地 ·
+              粤港澳文化交流基地 · 中国华侨国际文化交流基地
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 0.85rem;
+          color: #6b4c2c;
+          text-align: right;
+          border-top: 1px solid #eeddcc;
+          padding-top: 20px;
+        "
+      >
+        <i class="fas fa-scroll"></i>
+        参考资料：《广州陈家祠》《岭南建筑装饰艺术》《广东民间工艺博物馆馆藏珍品》
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <div id="toastMsg" class="toast-msg"></div>
+
+    <script>
+      // 认证与收藏模块
+      const USERS_KEY = "gujian_users";
+      const CURRENT_USER_KEY = "gujian_current_user";
+      const FAV_PREFIX = "gujian_fav_";
+
+      function showToast(msg) {
+        const toast = document.getElementById("toastMsg");
+        toast.textContent = msg;
+        toast.style.display = "block";
+        setTimeout(() => {
+          toast.style.display = "none";
+        }, 2200);
+      }
+
+      function getCurrentUser() {
+        const s = localStorage.getItem(CURRENT_USER_KEY);
+        return s ? JSON.parse(s) : null;
+      }
+
+      function getFavorites(userId) {
+        if (!userId) return [];
+        const key = FAV_PREFIX + userId;
+        const stored = localStorage.getItem(key);
+        return stored ? JSON.parse(stored) : [];
+      }
+
+      function addFavorite(userId, item) {
+        if (!userId) return false;
+        const list = getFavorites(userId);
+        if (list.some((i) => i.id === item.id)) return false;
+        list.push({
+          id: item.id,
+          name: item.name,
+          type: item.type || "坛庙祠堂",
+          date: new Date().toLocaleString(),
+        });
+        localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(list));
+        return true;
+      }
+
+      function removeFavorite(userId, id) {
+        if (!userId) return false;
+        let list = getFavorites(userId);
+        const newList = list.filter((i) => i.id !== id);
+        if (newList.length === list.length) return false;
+        localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(newList));
+        return true;
+      }
+
+      function isFavorited(userId, id) {
+        return getFavorites(userId).some((i) => i.id === id);
+      }
+
+      const building = {
+        id: "chenjiaci",
+        name: "广州陈家祠",
+        type: "坛庙祠堂",
+      };
+      const favBtn = document.getElementById("favHeartBtn");
+      const heartIcon = favBtn?.querySelector("i");
+
+      function updateFavUI() {
+        if (!favBtn || !heartIcon) return;
+        const user = getCurrentUser();
+        if (user && isFavorited(user.id, building.id)) {
+          heartIcon.classList.remove("far");
+          heartIcon.classList.add("fas");
+          favBtn.classList.add("favorited");
+        } else {
+          heartIcon.classList.remove("fas");
+          heartIcon.classList.add("far");
+          favBtn.classList.remove("favorited");
+        }
+      }
+
+      function toggleFav(e) {
+        e.stopPropagation();
+        const user = getCurrentUser();
+        if (!user) {
+          if (
+            confirm(
+              "您尚未登录，请先登录个人中心后再收藏。\n点击“确定”前往登录页面。",
+            )
+          ) {
+            window.location.href = "gerenzhongxin.html";
+          }
+          return;
+        }
+        if (isFavorited(user.id, building.id)) {
+          if (removeFavorite(user.id, building.id)) {
+            showToast("已取消收藏");
+            updateFavUI();
+            if (favBtn) {
+              favBtn.style.transform = "scale(0.95)";
+              setTimeout(() => {
+                if (favBtn) favBtn.style.transform = "";
+              }, 150);
+            }
+          } else {
+            showToast("取消收藏失败");
+          }
+        } else {
+          if (addFavorite(user.id, building)) {
+            showToast("收藏成功！可在个人中心查看");
+            updateFavUI();
+            if (favBtn) {
+              favBtn.style.transform = "scale(1.1)";
+              setTimeout(() => {
+                if (favBtn) favBtn.style.transform = "";
+              }, 150);
+            }
+          } else {
+            showToast("收藏失败");
+          }
+        }
+      }
+
+      if (favBtn) {
+        favBtn.addEventListener("click", toggleFav);
+        updateFavUI();
+        window.addEventListener("storage", () => updateFavUI());
+      }
+
+      // 移动端菜单
+      (function () {
+        const toggleBtn = document.getElementById("mobileToggle");
+        const navMenu = document.getElementById("navMenu");
+        if (toggleBtn && navMenu) {
+          toggleBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            navMenu.classList.toggle("active");
+            const icon = toggleBtn.querySelector("i");
+            if (icon) {
+              icon.classList.toggle("fa-bars");
+              icon.classList.toggle("fa-times");
+            }
+          });
+          const links = navMenu.querySelectorAll("a");
+          links.forEach((link) => {
+            link.addEventListener("click", () => {
+              if (
+                window.innerWidth <= 768 &&
+                navMenu.classList.contains("active")
+              ) {
+                navMenu.classList.remove("active");
+                const icon = toggleBtn?.querySelector("i");
+                if (icon) {
+                  icon.classList.remove("fa-times");
+                  icon.classList.add("fa-bars");
+                }
+              }
+            });
+          });
+          window.addEventListener("resize", function () {
+            if (
+              window.innerWidth > 768 &&
+              navMenu.classList.contains("active")
+            ) {
+              navMenu.classList.remove("active");
+              const icon = toggleBtn?.querySelector("i");
+              if (icon) {
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+              }
+            }
+          });
+        }
+      })();
+    </script>
+    <!-- 图片命名：chenjiaci.jpg，放置于 images/ 文件夹，建议16:9比例 -->
+  </body>
+</html>

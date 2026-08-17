@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>芜湖广济寺塔 · 北宋砖塔 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 统一模板样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">芜湖广济寺塔</h1>
+      <img
+        src="images/placeholder.jpg"
+        alt="芜湖广济寺塔"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-place-of-worship"></i>
+            <h3>江城古塔 · 北宋遗构</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              广济寺塔位于安徽省芜湖市镜湖区广济寺内，始建于北宋，是皖南地区保存较为完好的宋代砖塔。塔为六面五级楼阁式砖塔，通高约22米，造型挺拔秀美。塔身底层较高，南面辟门，内设楼梯可登临。二层以上逐层收分，每层檐下施仿木构砖雕斗拱、菱角牙子，檐角微翘，整体比例和谐，体现了宋代砖塔的典型风格。广济寺始建于唐代，北宋时香火鼎盛，塔为寺中标志，明清两代多次修缮，今寺虽经改建，但古塔巍然独立，成为芜湖古城的重要历史地标。
+            </p>
+            <p>
+              据清嘉庆《芜湖县志》载：“广济寺塔，在县西北，北宋治平年间建，明嘉靖、清康熙重修。五级浮屠，高七丈，为郡中胜景。”
+              塔身各面镶嵌砖雕佛龛，内雕坐佛。塔身二层以上每面设柱头、补间铺作，砖雕斗拱一斗三升。塔基为石砌须弥座，雕饰覆莲。塔顶铁制刹杆，上承覆钵、相轮。塔北侧存有清代《重修广济寺塔碑记》一通。广济寺素有“小九华”之称，每年农历七月三十地藏诞辰，香客云集，登塔远眺，长江如带，赭山如屏。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">北宋治平</span> 年间建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">六面五级</span> 楼阁式
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">22米</span> 高
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                广济寺塔是芜湖现存最古老的砖塔，与中江塔、赭山塔并称“芜湖三塔”，是江城的历史文化象征。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                明代戏曲家汤显祖曾游广济寺，题诗：“古寺临江塔影斜，松声竹韵入禅茶。登临欲问前朝事，唯有啼鸦噪晚霞。”
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                抗日战争时期，塔身曾遭日军炮击，西南角檐角受损，1950年抢修，现为安徽省文物保护单位。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “广济寺塔，宋治平建，五级峥嵘，雄峙江城，为芜湖之巨观。”——清嘉庆《芜湖县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 安徽省文物保护单位 · 北宋砖塔 ·
+              江城地标
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-palette"></i>
+            <h3>砖雕斗拱 · 江城文脉</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              广济寺塔最具特色的是塔身表面保存的宋代砖雕斗拱和佛像。各层檐下砖雕斗拱形制严谨，每面补间铺作一朵，柱头铺作转角，斗、栱、昂、枋等仿木构件刻画细腻。斗拱之上为菱角牙子叠涩出檐，檐口微翘，轮廓优美。塔身各面镶嵌佛龛，内雕坐佛，佛像高浮雕，衣纹简洁，具有宋代石刻的典型风格。须弥座束腰部分浮雕花卉、如意纹，刀法流畅。
+            </p>
+            <p>
+              塔心为实心，可登临至顶层。底层佛龛内原供奉地藏菩萨像，为信众朝拜之所。塔内楼梯陡峭，登临塔顶，凭栏远眺，芜湖古城、长江、青弋江、赭山等尽收眼底。2000年，芜湖市文物部门对广济寺塔进行了全面加固和防风化处理，清理了塔身植被，补配了残损的檐砖，安装了避雷设施。塔周环境整治后，辟为广济寺文化广场，铺设步道，增设石凳、文化介绍牌。如今，广济寺塔不仅是佛教信众朝拜的圣地，也是市民休闲、游客观光的佳处。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                塔身砖雕斗拱中“单拱替木”做法具有北宋皖南地区典型特征，对研究《营造法式》在江南的传播具有实证意义。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                清代咸丰年间，太平军与清军在芜湖激战，广济寺大部分建筑被毁，唯塔幸免，成为战火中的幸存者。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                塔侧古银杏一株，树龄约三百年，秋日金黄璀璨，与古塔相映成趣。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，广济寺塔作为芜湖的文化名片，与周边的雨耕山、天主堂、滨江公园等共同构成了“十里江湾”景观带，吸引着越来越多的游客前来登塔怀古，品味江城千年历史。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 北宋砖雕 · 江城地标 · 芜湖胜迹 ·
+              免费参观
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《芜湖县志》《安徽古塔》《芜湖文物志》、芜湖市文物局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

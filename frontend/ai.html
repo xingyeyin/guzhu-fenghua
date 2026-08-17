@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>筑筑小能手 · 古建智友</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== 重置 & 全局 ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-image: url("../images/home-bg.jpg");
+      background-size: cover;
+      background-position: center center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      font-family: "Noto Serif SC", "Times New Roman", serif;
+      min-height: 100vh;
+      /* 移动端横向滚动支持，保留左右并排布局 */
+      overflow-x: auto;
+    }
+
+    /* ===== 透明导航栏（完全靠左，Logo 更大）===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: transparent;
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0.6rem 1rem 0.6rem 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* 行楷毛笔 Logo —— 字体放大至 3.2rem */
+    .logo .calligraphy {
+      font-family: "Ma Shan Zheng", "华文行书", "Xingkai SC", cursive;
+      font-size: 3.2rem;
+      font-weight: 400;
+      color: #000000;
+      text-decoration: none;
+      letter-spacing: 6px;
+      transition: opacity 0.2s;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
+      display: inline-block;
+      transform: rotate(-0.8deg);
+      white-space: nowrap;
+    }
+
+    .logo .calligraphy:hover {
+      opacity: 0.85;
+    }
+
+    /* 导航菜单 */
+    .nav-menu ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-menu li a {
+      font-family: "Noto Serif SC", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #000000;
+      text-decoration: none;
+      padding: 0.5rem 0;
+      transition: all 0.2s ease;
+    }
+
+    .nav-menu li a i {
+      margin-right: 6px;
+      color: #000000;
+    }
+
+    .nav-menu li a:hover {
+      opacity: 0.7;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 0.3rem;
+    }
+
+    .nav-menu li a.active {
+      border-bottom: 2px solid #000000;
+      font-weight: 600;
+    }
+
+    /* 移动端按钮 */
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      color: #000000;
+      cursor: pointer;
+    }
+
+    /* 响应式导航栏 (完全保持原有样式) */
+    @media screen and (max-width: 768px) {
+      .nav-container {
+        padding: 0.6rem 1rem 0.6rem 0.8rem;
+      }
+      .logo .calligraphy {
+        font-size: 2.5rem;
+        letter-spacing: 4px;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        border-radius: 0 0 12px 12px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      }
+      .nav-menu.active {
+        max-height: 320px;
+      }
+      .nav-menu ul {
+        flex-direction: column;
+        padding: 1rem 0;
+        gap: 1rem;
+        align-items: center;
+      }
+      .nav-menu li a {
+        color: #000000;
+        font-size: 1.1rem;
+      }
+    }
+
+    /* ========== AI 布局：PC左右结构 + 移动端横向滚动保持完整性 ========== */
+    .ai-layout {
+      display: flex;
+      padding-top: 100px;      /* 避开导航栏 */
+      min-height: 100vh;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* 左侧历史侧边栏 */
+    .history-sidebar {
+      width: 280px;
+      background: rgba(250, 242, 225, 0.94);
+      backdrop-filter: blur(12px);
+      border-radius: 32px;
+      margin: 1rem 0 1rem 1rem;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(200, 170, 120, 0.5);
+      height: calc(100vh - 100px);
+      position: sticky;
+      top: 100px;
+      flex-shrink: 0;
+    }
+
+    /* 右侧聊天主区域 */
+    .chat-main {
+      flex: 1;
+      margin: 1rem;
+      background: rgba(255, 248, 235, 0.92);
+      backdrop-filter: blur(12px);
+      border-radius: 48px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(220, 190, 140, 0.6);
+      min-width: 300px;
+    }
+
+    /* 移动端适配：保证左右两栏并排显示（横向滚动），不隐藏侧边栏，与PC布局视觉一致 */
+    @media (max-width: 880px) {
+      body {
+        overflow-x: auto;
+      }
+      .ai-layout {
+        width: 800px;          /* 固定宽度触发横向滚动，保留历史栏+聊天区完整并排 */
+        margin: 0 auto;
+        padding-left: 8px;
+        padding-right: 8px;
+      }
+      .history-sidebar {
+        width: 270px;
+        margin: 0.8rem 0 0.8rem 0.8rem;
+        height: calc(100vh - 90px);
+        position: relative;
+        top: auto;
+        flex-shrink: 0;
+      }
+      .chat-main {
+        margin: 0.8rem 0.8rem 0.8rem 0;
+        min-width: 400px;
+      }
+      .chat-header h2 {
+        font-size: 1.2rem;
+      }
+      .chat-header i {
+        font-size: 1.5rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .ai-layout {
+        width: 740px;
+      }
+      .history-sidebar {
+        width: 250px;
+        padding: 0.8rem;
+      }
+      .chat-main {
+        min-width: 360px;
+      }
+      .message {
+        max-width: 90%;
+        font-size: 0.9rem;
+      }
+    }
+
+    /* 聊天区域内部样式 */
+    .chat-header {
+      background: linear-gradient(135deg, #dbb47a, #c8a16a);
+      padding: 0.9rem 1.8rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid rgba(200, 160, 100, 0.8);
+    }
+
+    .chat-header i {
+      font-size: 2rem;
+      color: #2e241a;
+    }
+
+    .chat-header h2 {
+      font-family: "Ma Shan Zheng", cursive;
+      color: #2e241a;
+      margin: 0;
+      flex: 1;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+    }
+
+    .chat-header a {
+      color: #2e241a;
+      text-decoration: none;
+      background: rgba(255, 255, 200, 0.5);
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      transition: 0.2s;
+      font-weight: 500;
+    }
+
+    .chat-header a:hover {
+      background: rgba(255, 255, 200, 0.8);
+    }
+
+    .chat-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: rgba(250, 242, 225, 0.2);
+    }
+
+    .message {
+      max-width: 85%;
+      padding: 12px 18px;
+      border-radius: 24px;
+      line-height: 1.6;
+      font-size: 1rem;
+      position: relative;
+      animation: fadeInUp 0.2s ease;
+      word-wrap: break-word;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .user-message {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #e7cf9e, #ddc28a);
+      color: #2e241a;
+      border-bottom-right-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .bot-message {
+      align-self: flex-start;
+      background: rgba(255, 252, 240, 0.98);
+      border: 1px solid #e2cba4;
+      border-bottom-left-radius: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .bot-header,
+    .user-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .bot-header i,
+    .user-header i {
+      font-size: 1.2rem;
+    }
+
+    .bot-header span,
+    .user-header span {
+      color: #7c5e3a;
+    }
+
+    .message-content {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .message-content strong {
+      color: #a5591a;
+      font-weight: 700;
+    }
+
+    .message-content ul,
+    .message-content ol {
+      margin: 0.5rem 0 0.5rem 1.5rem;
+    }
+
+    .message-content li {
+      margin: 0.3rem 0;
+    }
+
+    .message-content p {
+      margin: 0.5rem 0;
+    }
+
+    .message-content code {
+      background: rgba(0, 0, 0, 0.05);
+      padding: 0.2rem 0.4rem;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 0.9em;
+    }
+
+    .message-content blockquote {
+      border-left: 3px solid #c8a16a;
+      margin: 0.5rem 0;
+      padding-left: 1rem;
+      color: #6b4c2c;
+      font-style: italic;
+    }
+
+    .input-area {
+      display: flex;
+      padding: 1rem 1.5rem;
+      background: #fef3e0;
+      border-top: 1px solid #e2cba4;
+      gap: 12px;
+    }
+
+    .input-area input {
+      flex: 1;
+      border: 1px solid #dbba87;
+      border-radius: 40px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      background: #fffcf0;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .input-area input:focus {
+      border-color: #bc8a4a;
+      box-shadow: 0 0 0 3px rgba(188, 138, 74, 0.2);
+    }
+
+    .input-area button {
+      background: #c28a4a;
+      border: none;
+      border-radius: 40px;
+      padding: 0 28px;
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .input-area button:hover {
+      background: #a56e38;
+      transform: scale(1.02);
+    }
+
+    .thinking {
+      font-style: italic;
+      color: #9c784e;
+    }
+
+    /* 历史记录侧边栏细节 */
+    .history-header {
+      font-family: "Ma Shan Zheng", cursive;
+      font-size: 1.4rem;
+      color: #67471d;
+      border-left: 4px solid #bc8a4a;
+      padding-left: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .clear-all-btn {
+      background: none;
+      border: none;
+      color: #b44;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: 0.2s;
+    }
+
+    .clear-all-btn:hover {
+      color: #922;
+      transform: scale(1.05);
+    }
+
+    .history-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-item {
+      background: rgba(255, 243, 224, 0.9);
+      border-radius: 24px;
+      padding: 10px 12px;
+      border: 1px solid #e2cba4;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .history-item:hover {
+      background: #f5e6ce;
+      transform: translateX(3px);
+    }
+
+    .history-question {
+      font-weight: 600;
+      color: #5a3a1e;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .history-question span {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .delete-record {
+      background: none;
+      border: none;
+      color: #c28a4a;
+      cursor: pointer;
+      font-size: 0.8rem;
+      margin-left: 6px;
+      opacity: 0.6;
+    }
+
+    .delete-record:hover {
+      opacity: 1;
+      color: #b44;
+    }
+
+    .history-time {
+      font-size: 0.65rem;
+      color: #9c784e;
+      margin-top: 4px;
+    }
+
+    .empty-history {
+      text-align: center;
+      color: #9c784e;
+      padding: 1rem;
+      font-style: italic;
+    }
+
+    /* 滚动条美化 */
+    .history-list::-webkit-scrollbar,
+    .chat-area::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .history-list::-webkit-scrollbar-track,
+    .chat-area::-webkit-scrollbar-track {
+      background: #e2cba4;
+      border-radius: 5px;
+    }
+
+    .history-list::-webkit-scrollbar-thumb,
+    .chat-area::-webkit-scrollbar-thumb {
+      background: #bc8a4a;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <!-- 导航栏 - 完全按照原有 style.css 结构，无任何改动 -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <a href="index.html" class="calligraphy">古筑风华</a>
+      </div>
+      <nav class="nav-menu" id="navMenu">
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+          <li><a href="guji.html">古籍</a></li>
+          <li><a href="ditu.html" class="nav-link">建筑分布</a></li>
+          <li><a href="gerenzhongxin.html"><i class="far fa-user-circle"></i> 个人中心</a></li>
+        </ul>
+      </nav>
+      <div class="menu-toggle" id="mobileToggle">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <div class="ai-layout">
+    <!-- 左侧历史侧边栏 (永不被隐藏，移动端通过横向滚动保证可见) -->
+    <div class="history-sidebar">
+      <div class="history-header">
+        <span><i class="fas fa-history"></i> 我的询问记录</span>
+        <button id="clearAllHistory" class="clear-all-btn" title="清空所有">
+          <i class="fas fa-trash-alt"></i> 清空
+        </button>
+      </div>
+      <div class="history-list" id="historyList">
+        <div class="empty-history">加载中...</div>
+      </div>
+    </div>
+
+    <!-- 右侧聊天主区域 -->
+    <div class="chat-main">
+      <div class="chat-header">
+        <i class="fas fa-robot"></i>
+        <h2>筑筑小能手 · 古建筑智慧伴侣</h2>
+        <a href="index.html"><i class="fas fa-home"></i> 返回</a>
+      </div>
+      <div class="chat-area" id="chatArea">
+        <div class="message bot-message">
+          <div class="bot-header">
+            <i class="fas fa-scroll"></i> <span>筑筑小能手</span>
+          </div>
+          <div class="message-content">
+            我是您的古建筑AI助手，可以为您讲解斗拱、榫卯、历史遗迹，或者推荐建筑学家故事。请问您想了解什么？
+          </div>
+        </div>
+      </div>
+      <div class="input-area">
+        <input type="text" id="chatInput" placeholder="输入问题，例如：什么是斗拱？" autocomplete="off" />
+        <button id="sendBtn">发送</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ---------- 全局 Auth 模块 (与现有 auth.js 完全兼容) ----------
+    window.Auth = (function() {
+      const USERS_KEY = "gujian_users";
+      const CURRENT_USER_KEY = "gujian_current_user";
+
+      function initUsers() {
+        let users = localStorage.getItem(USERS_KEY);
+        if (!users) {
+          const defaultUsers = [
+            { id: "1", nickname: "管理员", phone: "13800000000", password: "admin123", role: "admin", regTime: "2025-01-01 00:00:00" },
+            { id: "2", nickname: "木构守望者", phone: "13811111111", password: "123456", role: "user", regTime: "2025-02-10 14:23:01" },
+            { id: "3", nickname: "飞檐映月", phone: "13822222222", password: "123456", role: "user", regTime: "2025-03-15 09:12:44" },
+          ];
+          localStorage.setItem(USERS_KEY, JSON.stringify(defaultUsers));
+        }
+      }
+
+      function getAllUsers() {
+        const users = localStorage.getItem(USERS_KEY);
+        return users ? JSON.parse(users) : [];
+      }
+
+      function saveUsers(users) {
+        localStorage.setItem(USERS_KEY, JSON.stringify(users));
+      }
+
+      function register(nickname, phone, password) {
+        let users = getAllUsers();
+        if (users.find((u) => u.phone === phone)) {
+          return { success: false, message: "手机号已注册" };
+        }
+        const newId = Date.now().toString();
+        const newUser = { id: newId, nickname, phone, password, role: "user", regTime: new Date().toLocaleString() };
+        users.push(newUser);
+        saveUsers(users);
+        return { success: true, message: "注册成功，请登录" };
+      }
+
+      function login(phone, password) {
+        const users = getAllUsers();
+        const user = users.find((u) => u.phone === phone && u.password === password);
+        if (user) {
+          const { password, ...safeUser } = user;
+          localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(safeUser));
+          return { success: true, user: safeUser };
+        }
+        return { success: false, message: "手机号或密码错误" };
+      }
+
+      function logout() {
+        localStorage.removeItem(CURRENT_USER_KEY);
+      }
+
+      function getCurrentUser() {
+        const userStr = localStorage.getItem(CURRENT_USER_KEY);
+        if (userStr) return JSON.parse(userStr);
+        // 提供默认访客保证聊天记录可用
+        let defaultGuest = localStorage.getItem("ai_guest_user");
+        if (!defaultGuest) {
+          defaultGuest = { id: "guest_arch", nickname: "古建爱好者", role: "guest" };
+          localStorage.setItem("ai_guest_user", JSON.stringify(defaultGuest));
+          localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(defaultGuest));
+          return defaultGuest;
+        }
+        return JSON.parse(defaultGuest);
+      }
+
+      function isLoggedIn() { return getCurrentUser() !== null; }
+      function isAdmin() { const user = getCurrentUser(); return user && user.role === "admin"; }
+
+      initUsers();
+      return { register, login, logout, getCurrentUser, isLoggedIn, isAdmin, getAllUsers, saveUsers };
+    })();
+
+    // ---------- DeepSeek AI 配置 ----------
+    // API Key 由后端代理保管，避免暴露在公网页面中
+    const API_BASE = (function () {
+      if (window.location.protocol === "http:" || window.location.protocol === "https:") {
+        const port = window.location.port;
+        if (port === "3001" || port === "443" || port === "80" || port === "") {
+          return window.location.origin + "/api";
+        }
+      }
+      return "http://localhost:3001/api";
+    })();
+    const ZHIPU_API_URL = API_BASE + "/proxy/deepseek";
+
+    function getHistoryKey() {
+      const user = Auth.getCurrentUser();
+      return user ? `chat_history_${user.id}` : null;
+    }
+
+    function getChatHistory() {
+      const key = getHistoryKey();
+      if (!key) return [];
+      const stored = localStorage.getItem(key);
+      return stored ? JSON.parse(stored) : [];
+    }
+
+    function saveChatHistory(history) {
+      const key = getHistoryKey();
+      if (key) localStorage.setItem(key, JSON.stringify(history));
+    }
+
+    function addRecord(question, answer) {
+      const user = Auth.getCurrentUser();
+      if (!user) return false;
+      const history = getChatHistory();
+      history.unshift({
+        id: Date.now(),
+        question: question,
+        answer: answer,
+        timestamp: new Date().toLocaleString(),
+      });
+      if (history.length > 100) history.pop();
+      saveChatHistory(history);
+      renderHistoryList();
+      return true;
+    }
+
+    function deleteRecord(id) {
+      let history = getChatHistory();
+      history = history.filter((item) => item.id != id);
+      saveChatHistory(history);
+      renderHistoryList();
+    }
+
+    function clearAllHistory() {
+      if (confirm("确定要清空所有询问记录吗？")) {
+        const key = getHistoryKey();
+        if (key) localStorage.removeItem(key);
+        renderHistoryList();
+      }
+    }
+
+    function renderHistoryList() {
+      const container = document.getElementById("historyList");
+      const user = Auth.getCurrentUser();
+      if (!user) {
+        container.innerHTML = '<div class="empty-history"><i class="fas fa-user-lock"></i> 请先登录个人中心</div>';
+        return;
+      }
+      const history = getChatHistory();
+      if (history.length === 0) {
+        container.innerHTML = '<div class="empty-history"><i class="fas fa-comments"></i> 暂无记录，开始提问吧～</div>';
+        return;
+      }
+      let html = "";
+      history.forEach((record) => {
+        const shortQ = record.question.length > 28 ? record.question.substring(0, 28) + "…" : record.question;
+        html += `
+          <div class="history-item" data-id="${record.id}">
+            <div class="history-question">
+              <span title="${escapeHtml(record.question)}">❓ ${escapeHtml(shortQ)}</span>
+              <button class="delete-record" data-id="${record.id}"><i class="fas fa-times-circle"></i></button>
+            </div>
+            <div class="history-time"><i class="far fa-clock"></i> ${escapeHtml(record.timestamp)}</div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+      document.querySelectorAll(".history-item").forEach((el) => {
+        const id = parseInt(el.getAttribute("data-id"));
+        el.addEventListener("click", (e) => {
+          if (e.target.closest(".delete-record")) return;
+          const record = history.find((r) => r.id === id);
+          if (record) {
+            appendMessage("user", record.question);
+            appendMessage("bot", record.answer);
+          }
+        });
+      });
+      document.querySelectorAll(".delete-record").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const id = parseInt(btn.getAttribute("data-id"));
+          deleteRecord(id);
+        });
+      });
+    }
+
+    const chatArea = document.getElementById("chatArea");
+    const chatInput = document.getElementById("chatInput");
+    const sendBtn = document.getElementById("sendBtn");
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>]/g, function(m) {
+        if (m === "&") return "&amp;";
+        if (m === "<") return "&lt;";
+        if (m === ">") return "&gt;";
+        return m;
+      });
+    }
+
+    function formatMessage(text) {
+      let formatted = escapeHtml(text);
+      formatted = formatted.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+      formatted = formatted.replace(/\n/g, '<br>');
+      formatted = formatted.replace(/^[•\-\*]\s+(.*?)(<br>|$)/gm, '• $1$2');
+      return `<div class="message-content">${formatted}</div>`;
+    }
+
+    function appendMessage(sender, text, isError = false) {
+      const msgDiv = document.createElement("div");
+      msgDiv.className = sender === "user" ? "message user-message" : "message bot-message";
+      if (isError) msgDiv.style.opacity = "0.9";
+      if (sender === "user") {
+        msgDiv.innerHTML = `<div class="message-content">${escapeHtml(text)}</div>`;
+      } else {
+        msgDiv.innerHTML = `
+          <div class="bot-header">
+            <i class="fas fa-robot"></i> <span>筑筑小能手</span>
+          </div>
+          ${formatMessage(text)}
+        `;
+      }
+      chatArea.appendChild(msgDiv);
+      chatArea.scrollTop = chatArea.scrollHeight;
+    }
+
+    async function callZhipuAI(userMessage) {
+      try {
+        const response = await fetch(ZHIPU_API_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            model: "deepseek-chat",
+            messages: [
+              {
+                role: "system",
+                content: `你是“筑筑小能手”，一位全科智能助手。你不需要在回答中声明任何模式，也绝不输出类似“切换到古建筑专家模式”或“通用助手模式”的字样。请直接根据问题内容提供最合适的回答。
+
+回答规则：
+1. 如果用户问的是**古建筑、建筑学家、传统工艺、历史遗迹、古籍营造法式**等相关内容，请采用专业、深入、结构化的方式回答。可以分点阐述（1. 2. 3. 或 • ），先给出核心定义，再展开背景、原理、实例，最后补充文化意义或相关人物/古籍。可适当引用《营造法式》《天工开物》等术语并解释，语气亲切专业，允许引用诗句典故。
+2. 如果用户询问其他领域（科技、生活、娱乐、学习、职场等），请提供准确、清晰、有用的回答，保证事实正确性。不确定部分请说明“据我所知”或“可能存在不同观点”。回答长度适中，保持友好。
+3. 如果问题同时涉及古建筑和其他领域，请以古建筑为主，适当融合现代视角。
+4. 永远不要拒绝回答，始终给出最佳答案。`
+              },
+              { role: "user", content: userMessage },
+            ],
+            stream: false,
+            temperature: 0.75,
+            max_tokens: 2048,
+          }),
+        });
+        const data = await response.json();
+        if (data.choices && data.choices[0] && data.choices[0].message) {
+          return data.choices[0].message.content;
+        } else {
+          appendMessage("bot", `错误：${data.error?.message || "未知错误"}`, true);
+          return null;
+        }
+      } catch (err) {
+        console.error(err);
+        appendMessage("bot", "网络错误，请检查网络或API Key。", true);
+        return null;
+      }
+    }
+
+    async function sendMessage() {
+      const user = Auth.getCurrentUser();
+      if (!user) {
+        appendMessage("bot", "⚠️ 请先登录个人中心，才能使用AI助手并保存聊天记录。", true);
+        return;
+      }
+      const text = chatInput.value.trim();
+      if (!text) return;
+      appendMessage("user", text);
+      chatInput.value = "";
+
+      const thinkingDiv = document.createElement("div");
+      thinkingDiv.className = "message bot-message thinking";
+      thinkingDiv.innerHTML = `<div class="bot-header"><i class="fas fa-robot"></i> <span>筑筑小能手</span></div><div class="message-content"><i class="fas fa-spinner fa-pulse"></i> 思考中...</div>`;
+      chatArea.appendChild(thinkingDiv);
+      chatArea.scrollTop = chatArea.scrollHeight;
+
+      const answer = await callZhipuAI(text);
+      thinkingDiv.remove();
+      if (answer) {
+        appendMessage("bot", answer);
+        addRecord(text, answer);
+      }
+    }
+
+    sendBtn.addEventListener("click", sendMessage);
+    chatInput.addEventListener("keypress", (e) => { if (e.key === "Enter") sendMessage(); });
+    document.getElementById("clearAllHistory").addEventListener("click", clearAllHistory);
+
+    // 移动端导航菜单交互 (与main.js完全一致)
+    const toggleBtn = document.getElementById("mobileToggle");
+    const navMenu = document.getElementById("navMenu");
+    if (toggleBtn && navMenu) {
+      toggleBtn.addEventListener("click", function(e) {
+        e.stopPropagation();
+        navMenu.classList.toggle("active");
+        const icon = toggleBtn.querySelector("i");
+        if (icon) {
+          if (navMenu.classList.contains("active")) {
+            icon.classList.remove("fa-bars");
+            icon.classList.add("fa-times");
+          } else {
+            icon.classList.remove("fa-times");
+            icon.classList.add("fa-bars");
+          }
+        }
+      });
+      const navLinks = navMenu.querySelectorAll("a");
+      navLinks.forEach(link => {
+        link.addEventListener("click", function() {
+          if (window.innerWidth <= 768 && navMenu.classList.contains("active")) {
+            navMenu.classList.remove("active");
+            const icon = toggleBtn.querySelector("i");
+            if (icon) {
+              icon.classList.remove("fa-times");
+              icon.classList.add("fa-bars");
+            }
+          }
+        });
+      });
+    }
+    renderHistoryList();
+  </script>
+</body>
+</html>

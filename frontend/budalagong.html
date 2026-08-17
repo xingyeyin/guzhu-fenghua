@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>布达拉宫 · 世界屋脊上的明珠 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .main-content {
+        max-width: 1200px;
+        margin: 100px auto 40px;
+        padding: 0 2rem;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 20px;
+        padding: 6px 12px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 30px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-title {
+        font-size: 2.4rem;
+        font-family: "Ma Shan Zheng", cursive;
+        border-left: 6px solid #bc7a3a;
+        padding-left: 1.2rem;
+        margin-bottom: 1rem;
+        color: #2c1a0c;
+      }
+      .hero-image-wrapper {
+        position: relative;
+        margin-bottom: 40px;
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: 0 16px 32px rgba(0, 0, 0, 0.16);
+        background-color: #f3ede5;
+      }
+      .hero-image {
+        width: 100%;
+        display: block;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+      }
+      .hero-image:hover {
+        transform: scale(1.01);
+      }
+      .favorite-btn {
+        position: absolute;
+        top: 18px;
+        left: 18px;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(8px);
+        border: none;
+        border-radius: 44px;
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        z-index: 20;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      }
+      .favorite-btn i {
+        font-size: 26px;
+        color: #ff6b6b;
+        transition: transform 0.2s ease;
+        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+      }
+      .favorite-btn:hover {
+        transform: scale(1.06);
+        background: rgba(0, 0, 0, 0.7);
+      }
+      .favorite-btn:hover i {
+        transform: scale(1.1);
+      }
+      .favorite-btn.favorited i {
+        color: #ff4757;
+        text-shadow: 0 0 8px rgba(255, 71, 87, 0.5);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+        margin-top: 20px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 245, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 28px;
+        padding: 28px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-6px);
+        background: rgba(255, 255, 245, 0.68);
+        box-shadow: 0 24px 36px rgba(0, 0, 0, 0.12);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        border-bottom: 2px dashed #dbbf94;
+        padding-bottom: 12px;
+      }
+      .card-header i {
+        color: #b87c4f;
+        font-size: 26px;
+      }
+      .card-header h3 {
+        font-size: 1.6rem;
+        font-family: "Ma Shan Zheng", cursive;
+        color: #2c1a0c;
+        margin: 0;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 1rem;
+        line-height: 1.75;
+        color: #2c1a0c;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 14px;
+        font-size: 0.95rem;
+        line-height: 1.65;
+      }
+      .feature-list li i {
+        color: #b87c4f;
+        margin-top: 4px;
+        width: 22px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 10px;
+        margin: 20px 0;
+        flex-wrap: wrap;
+      }
+      .stat-item {
+        background: rgba(255, 245, 235, 0.7);
+        padding: 6px 14px;
+        border-radius: 40px;
+        font-size: 0.85rem;
+        color: #5a3a22;
+      }
+      .stat-number {
+        font-weight: 700;
+        color: #b87c4f;
+      }
+      .quote-touch {
+        border-left: 4px solid #b87c4f;
+        padding: 12px 0 12px 20px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #5a3a22;
+        background: rgba(255, 245, 235, 0.3);
+        border-radius: 0 16px 16px 0;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(184, 124, 79, 0.15);
+        color: #8b5a2e;
+        padding: 6px 16px;
+        border-radius: 40px;
+        font-size: 0.8rem;
+        margin-top: 16px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #e2cfb0;
+        margin: 20px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 0.85rem;
+        color: #5a3a22;
+        border-top: 1px solid rgba(210, 180, 140, 0.3);
+        margin-top: 40px;
+      }
+      .toast-msg {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #2c241a;
+        color: #f3deba;
+        padding: 8px 24px;
+        border-radius: 40px;
+        font-size: 0.9rem;
+        z-index: 1001;
+        display: none;
+        white-space: nowrap;
+        font-family: "Noto Serif SC", serif;
+      }
+      @media (max-width: 768px) {
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+        .cards-grid {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .detail-title {
+          font-size: 1.8rem;
+        }
+        .favorite-btn {
+          width: 40px;
+          height: 40px;
+          top: 12px;
+          left: 12px;
+        }
+        .favorite-btn i {
+          font-size: 22px;
+        }
+        .toast-msg {
+          white-space: normal;
+          font-size: 0.8rem;
+          width: 90%;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="nav-link active">建筑分布</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="siquantadong.html" class="back-link">
+        <i class="fas fa-arrow-left"></i> 返回寺观塔幢
+      </a>
+      <h1 class="detail-title">布达拉宫 · 世界屋脊上的明珠</h1>
+
+      <div class="hero-image-wrapper">
+        <img
+          class="hero-image"
+          src="images/budalagong.jpg"
+          alt="布达拉宫"
+          onerror="
+            this.onerror = null;
+            this.src = 'images/budalagong.jpg';
+          "
+        />
+        <button id="favHeartBtn" class="favorite-btn" title="点击收藏">
+          <i class="far fa-heart"></i>
+        </button>
+      </div>
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-pray"></i>
+            <h3>红山宫堡 · 雪域圣殿</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <strong>布达拉宫</strong
+              >，位于西藏自治区拉萨市玛布日山（红山）上，是世界上海拔最高、最宏伟的宫殿式建筑群，被誉为“世界屋脊上的明珠”。布达拉宫始建于公元7世纪（约631年），由吐蕃赞普松赞干布为迎娶文成公主而建，后毁于战火。17世纪（1645年），五世达赖喇嘛阿旺洛桑嘉措重建布达拉宫，历时近50年形成白宫主体；十三世达赖喇嘛时期增建红宫及灵塔殿，形成现规模。布达拉宫集宫殿、佛寺、灵塔、城堡于一体，占地总面积36万平方米，主楼高117米，共13层，东西长360米。1994年，布达拉宫被联合国教科文组织列入《世界遗产名录》。
+            </p>
+            <p>
+              布达拉宫由白宫、红宫及附属建筑组成。白宫是达赖喇嘛冬宫和原西藏地方政府办公地，主殿东大殿（措钦夏）为重大宗教和政治活动场所。红宫位于中央，供奉历代达赖喇嘛灵塔，其中五世达赖灵塔最为宏伟，塔身包金，镶嵌珍珠、宝石上万颗。宫内珍藏佛像、壁画、唐卡、经卷、瓷器、玉器、金册金印等文物数十万件。壁画题材包括佛教故事、历史事件、民俗风情，尤以文成公主进藏图最为著名。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">1645年</span> 重建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">117m</span> 主楼高
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">世界遗产</span> 1994年
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                五世达赖灵塔用黄金3721公斤，镶嵌珠宝18677颗。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                宫墙全部为花岗石砌筑，最厚处达5米，底部深入岩层。
+              </li>
+              <li>
+                <i class="fas fa-flag-checkered"></i>
+                布达拉宫曾作为原西藏地方政府（噶厦）办公地，集政教合一。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “布达拉宫，是全世界最接近天空的宫殿。” —— 佚名
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 世界文化遗产 · 全国重点文物保护单位 ·
+              国家5A级景区
+            </div>
+          </div>
+        </div>
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>高原明珠 · 亘古守护</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              布达拉宫自17世纪重建以来，历代达赖喇嘛及中央政府不断修缮，尤其是新中国成立后，先后进行两次大规模维修（1989—1994年、2002—2009年），采用传统工艺与现代科技结合的方式加固地基，维修壁画、木构，建立安防与消防系统。2015年，布达拉宫实施文物数字化保护项目，对珍贵壁画、唐卡、灵塔进行三维扫描与高精度图片采集，建立数据库。近年安装地震监测仪和微环境传感器，实现预防性保护。
+            </p>
+            <p>
+              布达拉宫脚下是著名的转经道“孜廓”，信徒络绎不绝。宫前广场为世界海拔最高的城市广场。游客需提前预约，按既定路线参观（白宫门廊、东大殿、红宫各灵塔殿、金顶群等）。宫内设立“布达拉宫珍宝馆”，精选金册、玉印、瓷器等轮展。景区推行分时段参观，控制瞬时游客量，保护文物安全。年接待游客超百万人次，为西藏最热门的旅游目的地。文创产品如金顶书签、转经筒U盘、藏香等广受欢迎。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                布达拉宫金顶群为鎏金铜瓦，阳光下金光灿烂，可俯瞰拉萨全城。
+              </li>
+              <li>
+                <i class="fas fa-water"></i>
+                龙王潭（宗角禄康）位于宫后，为原取土遗址，现为市民休闲公园。
+              </li>
+              <li>
+                <i class="fas fa-map-marked-alt"></i>
+                布达拉宫与大昭寺、八廓街、罗布林卡共同组成拉萨核心世界遗产区。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              布达拉宫的管理与保护模式成为世界遗产的典范，壁画保护成果在国际上获赞誉。每年藏历新年、雪顿节期间，布达拉宫夜间灯光秀璀璨夺目。从吐蕃王朝到新时代，布达拉宫见证了西藏的沧桑变迁，是中华民族共同的文化瑰宝。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 全国爱国主义教育示范基地 ·
+              西藏自治区文物保护模范单位 · 国家一级博物馆
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 0.85rem;
+          color: #6b4c2c;
+          text-align: right;
+          border-top: 1px solid #eeddcc;
+          padding-top: 20px;
+        "
+      >
+        <i class="fas fa-scroll"></i>
+        参考资料：《布达拉宫志》《西藏文物志》《拉萨史话》《世界遗产-布达拉宫》
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <div id="toastMsg" class="toast-msg"></div>
+
+    <script>
+      // 认证与收藏模块
+      const USERS_KEY = "gujian_users";
+      const CURRENT_USER_KEY = "gujian_current_user";
+      const FAV_PREFIX = "gujian_fav_";
+
+      function showToast(msg) {
+        const toast = document.getElementById("toastMsg");
+        toast.textContent = msg;
+        toast.style.display = "block";
+        setTimeout(() => {
+          toast.style.display = "none";
+        }, 2200);
+      }
+
+      function getCurrentUser() {
+        const s = localStorage.getItem(CURRENT_USER_KEY);
+        return s ? JSON.parse(s) : null;
+      }
+
+      function getFavorites(userId) {
+        if (!userId) return [];
+        const key = FAV_PREFIX + userId;
+        const stored = localStorage.getItem(key);
+        return stored ? JSON.parse(stored) : [];
+      }
+
+      function addFavorite(userId, item) {
+        if (!userId) return false;
+        const list = getFavorites(userId);
+        if (list.some((i) => i.id === item.id)) return false;
+        list.push({
+          id: item.id,
+          name: item.name,
+          type: item.type || "寺观塔幢",
+          date: new Date().toLocaleString(),
+        });
+        localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(list));
+        return true;
+      }
+
+      function removeFavorite(userId, id) {
+        if (!userId) return false;
+        let list = getFavorites(userId);
+        const newList = list.filter((i) => i.id !== id);
+        if (newList.length === list.length) return false;
+        localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(newList));
+        return true;
+      }
+
+      function isFavorited(userId, id) {
+        return getFavorites(userId).some((i) => i.id === id);
+      }
+
+      const building = {
+        id: "budalagong",
+        name: "布达拉宫",
+        type: "寺观塔幢",
+      };
+      const favBtn = document.getElementById("favHeartBtn");
+      const heartIcon = favBtn?.querySelector("i");
+
+      function updateFavUI() {
+        if (!favBtn || !heartIcon) return;
+        const user = getCurrentUser();
+        if (user && isFavorited(user.id, building.id)) {
+          heartIcon.classList.remove("far");
+          heartIcon.classList.add("fas");
+          favBtn.classList.add("favorited");
+        } else {
+          heartIcon.classList.remove("fas");
+          heartIcon.classList.add("far");
+          favBtn.classList.remove("favorited");
+        }
+      }
+
+      function toggleFav(e) {
+        e.stopPropagation();
+        const user = getCurrentUser();
+        if (!user) {
+          if (
+            confirm(
+              "您尚未登录，请先登录个人中心后再收藏。\n点击“确定”前往登录页面。",
+            )
+          ) {
+            window.location.href = "gerenzhongxin.html";
+          }
+          return;
+        }
+        if (isFavorited(user.id, building.id)) {
+          if (removeFavorite(user.id, building.id)) {
+            showToast("已取消收藏");
+            updateFavUI();
+            if (favBtn) {
+              favBtn.style.transform = "scale(0.95)";
+              setTimeout(() => {
+                if (favBtn) favBtn.style.transform = "";
+              }, 150);
+            }
+          } else {
+            showToast("取消收藏失败");
+          }
+        } else {
+          if (addFavorite(user.id, building)) {
+            showToast("收藏成功！可在个人中心查看");
+            updateFavUI();
+            if (favBtn) {
+              favBtn.style.transform = "scale(1.1)";
+              setTimeout(() => {
+                if (favBtn) favBtn.style.transform = "";
+              }, 150);
+            }
+          } else {
+            showToast("收藏失败");
+          }
+        }
+      }
+
+      if (favBtn) {
+        favBtn.addEventListener("click", toggleFav);
+        updateFavUI();
+        window.addEventListener("storage", () => updateFavUI());
+      }
+
+      // 移动端菜单
+      (function () {
+        const toggleBtn = document.getElementById("mobileToggle");
+        const navMenu = document.getElementById("navMenu");
+        if (toggleBtn && navMenu) {
+          toggleBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            navMenu.classList.toggle("active");
+            const icon = toggleBtn.querySelector("i");
+            if (icon) {
+              icon.classList.toggle("fa-bars");
+              icon.classList.toggle("fa-times");
+            }
+          });
+          const links = navMenu.querySelectorAll("a");
+          links.forEach((link) => {
+            link.addEventListener("click", () => {
+              if (
+                window.innerWidth <= 768 &&
+                navMenu.classList.contains("active")
+              ) {
+                navMenu.classList.remove("active");
+                const icon = toggleBtn?.querySelector("i");
+                if (icon) {
+                  icon.classList.remove("fa-times");
+                  icon.classList.add("fa-bars");
+                }
+              }
+            });
+          });
+          window.addEventListener("resize", function () {
+            if (
+              window.innerWidth > 768 &&
+              navMenu.classList.contains("active")
+            ) {
+              navMenu.classList.remove("active");
+              const icon = toggleBtn?.querySelector("i");
+              if (icon) {
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+              }
+            }
+          });
+        }
+      })();
+    </script>
+    <!-- 图片命名：budalagong.jpg，放置于 images/ 文件夹，建议16:9比例，可选用红山全景或白宫正面景观 -->
+  </body>
+</html>

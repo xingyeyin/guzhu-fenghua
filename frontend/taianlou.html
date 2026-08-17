@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>大埔泰安楼 · 客家石楼奇观 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">大埔泰安楼 · 客家石楼奇观</h1>
+      <img
+        src="images/taianlou.jpg"
+        alt="广东大埔泰安楼"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-fort-awesome"></i>
+            <h3>方石围屋 · 蓝氏祖宅</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">泰安楼</span
+              >位于广东省梅州市大埔县湖寮镇龙岗村，始建于清乾隆二十八年（1763年），由蓝氏先祖<span
+                class="highlight-person"
+                >蓝少垣</span
+              >主持建造，是客家地区罕见的<span class="highlight-person"
+                >方形石楼</span
+              >，距今已有260余年历史。泰安楼坐东北向西南，占地面积6684平方米，建筑面积5136平方米，楼高三层，共11.9米，外墙为石墙，内墙为土坯墙，属砖石木结构，是广东现存规模最大、保存最完好的方形石围楼，被誉为“客家建筑瑰宝”。
+            </p>
+            <p>
+              泰安楼整体呈“回”字形布局，内设三进厅堂、上下两堂及左右两廊。楼内共有房间200间，正中为祖堂，供奉蓝氏历代祖先牌位。楼内天井宽敞，以鹅卵石铺墁，中心设圆形排水口。整座建筑只有一个大门出入，门框用厚实的花岗岩板镶砌，门板钉铁皮加固，防御功能极强。楼外墙底部用大块花岗岩条石砌筑，高约2米，上部为夯土墙，墙体厚实。楼四角设碉楼，墙体开有内小外大的射击孔和瞭望窗，是客家围楼防御功能的典型体现。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">清乾隆二十八年</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">6684㎡</span> 占地面积
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">三楼200间</span> 房间
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-mountain"></i>
+                泰安楼是目前中国少见的方形石围楼，与福建圆形土楼形成鲜明对比，体现了客家建筑“方圆并举”的智慧。
+              </li>
+              <li>
+                <i class="fas fa-leaf"></i>
+                楼内木雕、石雕、彩绘丰富，梁架刻有花鸟瑞兽，格扇门窗透雕“八仙过海”“渔樵耕读”等图案。
+              </li>
+              <li>
+                <i class="fas fa-crown"></i>
+                2019年10月，泰安楼被国务院公布为<span class="highlight-person"
+                  >第八批全国重点文物保护单位</span
+                >，编号8-0405-3-208。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “泰安楼，客家方形石围楼之典范，规模宏整，构造奇巧，为粤东民居一绝。”
+              —— 《大埔县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 客家方形围楼典型
+              · 大埔人文地标
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-hand-sparkles"></i>
+            <h3>活态传承 · 围楼新生</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              泰安楼自建成后一直为蓝氏家族居住，最多时居住过上百人。楼内水井、石磨、碓臼、粮仓等生活设施一应俱全，是客家人聚族而居、团结互助的生动缩影。1991年，大埔县人民政府公布泰安楼为县级文物保护单位；2002年升格为广东省文物保护单位；2014年完成整体修缮，恢复历史风貌；2019年晋升为全国重点文物保护单位。如今，泰安楼作为“大埔客家民居博物馆”对外开放，楼内陈列客家生产生活用具、服饰、婚嫁用品等民俗文物。
+            </p>
+            <p>
+              每年农历正月十五，泰安楼举办“迎灯会”——蓝氏族人提灯笼绕楼巡游，祈求新年风调雨顺。楼前广场定期上演广东汉乐、鲤鱼灯舞等非遗表演。2020年，泰安楼完成数字化测绘与VR全景展示系统，游客可在线漫游石楼三层、细看木雕彩绘。2023年，泰安楼被列入“客家文化（梅州）生态保护实验区”核心景点，与花萼楼、张弼士故居、百侯古镇等串联，成为梅州客家文化精品线路的重要节点。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                研学基地推出“泰安楼营造密码”“客家迁徙与围楼”等课程，青少年可在匠人指导下体验夯土技艺。
+              </li>
+              <li>
+                <i class="fas fa-camera"></i>
+                楼外半月塘与方形石楼倒映成趣，晨昏时分光影绝美，是摄影爱好者的热门取景地。
+              </li>
+              <li>
+                <i class="fas fa-utensils"></i>
+                楼门前设有“客家小吃工坊”，游客可品尝算盘子、笋粄、老鼠粄等大埔特色美食。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              2024年，大埔县启动“泰安楼整体保护与环境提升工程”，计划修复周边古民居、恢复碉楼原貌，并建设“客家石楼数字展示中心”，让这座260年方石围楼在新时代继续讲述客家人的迁徙与坚守。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 全国重点文保 ·
+              客家方形围楼活化石 · 免费开放景区
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《大埔县志》《广东古建筑·客家卷》《梅州文物志》、大埔县文物局档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>荡口华氏老义庄 · 清代慈善建筑 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 统一模板样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">荡口华氏老义庄</h1>
+      <img
+        src="images/dangkouhuashilaoyizhuang.jpg"
+        alt="荡口华氏老义庄"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>华氏义庄 · 慈善遗珍</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              荡口华氏老义庄位于江苏省无锡市锡山区荡口古镇，始建于清代，是江南地区保存最为完整的清代义庄建筑之一。义庄是古代宗族设立的慈善机构，旨在赈济族中贫困、助学育人。华氏为荡口望族，明代文学家、书画家华察（1497-1574）即出自此族，其“荡口华氏义庄”在清代中期达到鼎盛。老义庄坐北朝南，为三进三路院落，现存门厅、轿厅、正厅、后堂、仓廪及东西厢房等建筑，占地约2000平方米，布局严整，规模宏大，是研究江南宗族慈善制度与建筑形制的重要实例。
+            </p>
+            <p>
+              据清光绪《无锡金匮县志》及《华氏宗谱》记载，荡口华氏义庄始建于清乾隆年间，由华氏族人华进思捐田千亩创建，后历代增修。正厅“敦睦堂”面阔三间，进深三间，单檐硬山顶，前廊设船篷轩，梁架为抬梁式与穿斗式结合，用料讲究。厅内悬挂“敦睦堂”匾额及清代题刻“济美”“垂裕”，体现了华氏家族“敦亲睦族、济世利人”的宗族理念。义庄原有义田数千亩，年收租谷用于族内赈济、助学、施棺、修祠等，惠及数百年。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">清乾隆</span> 年间建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">千亩义田</span> 济族
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">三进三路</span> 格局
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                荡口华氏义庄是江南地区现存规模最大、保存最完好的清代义庄，被誉为“江南义庄之冠”。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                清代著名学者、无锡人秦瀛曾撰《华氏义庄记》，赞“华氏义庄，规制大备，惠及百世”。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                新中国成立后，义庄曾作荡口粮库，主体建筑得以保存，现为江苏省文物保护单位。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “荡口华氏义庄，乾隆间建，正厅三楹，规制宏整，义田千亩，惠泽族中，为锡东义庄之最。”——清光绪《无锡金匮县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 江苏省文物保护单位 · 清代义庄 ·
+              慈善建筑典范
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-palette"></i>
+            <h3>木雕砖刻 · 乡约家风</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              荡口华氏老义庄建筑装饰精美，木雕、砖雕、石雕俱佳。正厅前廊船篷轩的荷包梁、轩梁上雕有缠枝莲、卷草、如意纹，线条流畅；雀替、撑栍雕刻人物故事，有“渔樵耕读”“二十四孝”等题材，刀法细腻。隔扇门窗为“一马三箭”式，裙板浮雕博古、花卉。门楼砖雕有“鹤鹿同春”“凤穿牡丹”，额枋砖刻“积善余庆”四字。仓廪建筑高大宽敞，墙体厚实，地面铺设防潮砖，设通风孔，体现了义庄粮食仓储的功能需求。
+            </p>
+            <p>
+              义庄内现存清代碑刻3通，其中《华氏义庄条规碑》详细记载了义庄的管理制度、赈济标准及助学章程，是研究清代慈善史的重要文献。后堂设有“华氏家风馆”，展示华察生平、华氏家训及荡口古镇历史文化。近年来，无锡市文物部门对义庄进行了全面修缮，恢复了清代建筑风貌，并辟为“荡口义庄博物馆”，免费向公众开放。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                正厅梁架采用“扁作”做法，月梁造形卷杀柔和，脊檩下用雕花垫板，为清代江南义庄建筑典型特征。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                清咸丰年间，太平军攻占无锡，义庄一度停办，同治年间由华氏后裔恢复，延续至民国。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                院内古银杏一株，树龄约两百年，秋季金黄灿烂，与古建相映。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，荡口华氏老义庄已成为荡口古镇的核心景点，游客可在此感受江南宗族慈善文化，欣赏清代民居建筑艺术，品味“积善之家，必有余庆”的传统美德。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 清代民居 · 慈善遗珍 · 宗族文化 ·
+              荡口胜迹
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《无锡金匮县志》《江苏义庄》《无锡文物志》、锡山区文物局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

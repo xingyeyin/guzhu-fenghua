@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>建水龙王庙 · 山寺珍泉景最幽 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">建水龙王庙 · 山寺珍泉景最幽</h1>
+      <img
+        src="images/longwangmiao.jpg"
+        alt="建水龙王庙"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：历史沿革 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-history"></i>
+            <h3>千年古寺 · 龙潭禅院</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">建水龙王庙</span
+              >位于云南省红河哈尼族彝族自治州建水县城西12公里的绍和山麓，又名<span
+                class="highlight-person"
+                >黄龙寺、龙潭禅院</span
+              >。始建于南宋时期，距今已有八百余年历史，是建水地区历史最悠久的寺庙之一。<span
+                class="highlight-person"
+              ></span
+              >寺院依山就势而建，海拔约1606米，与山下黄龙潭相映成趣，素有<span
+                class="highlight-person"
+                >“山寺珍泉景最幽”</span
+              >的美誉，山下古甸龙潭泉水终年喷涌，水温常年维持在7℃至8℃，为建水八景之一。<span
+                class="highlight-person"
+              ></span>
+            </p>
+            <p>
+              寺院于明代、清代及民国时期历经多次修缮。<span
+                class="highlight-person"
+              ></span
+              >相传明代彻空禅师降伏黄龙于此建寺，亦有一说认为寺名为佛教黄龙派所传。明朝时期，黄龙寺因受明神宗及其母慈圣皇太后的赏赐和恩典，曾一度十分兴盛。<span
+                class="highlight-person"
+              ></span
+              >清乾隆、道光、咸丰年间均有续修记载。1987年，黄龙寺被公布为建水县文物保护单位；2003年，黄龙寺被列为<span
+                class="highlight-person"
+                >云南省文物保护单位</span
+              >。<span class="highlight-person"></span>
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">南宋</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">800+</span> 年历史
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">7.5万㎡</span> 占地面积
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                2003年被列为云南省文物保护单位（省级文保编号7-33），是建水“古建筑博物馆”的重要组成。<span
+                  class="highlight-person"
+                ></span>
+              </li>
+              <li>
+                <i class="fas fa-map-pin"></i>
+                地处建水“滇南邹鲁”文化旅游核心区，与建水文庙、朱家花园、双龙桥等共同阐释建水国家级历史文化名城的深厚底蕴。<span
+                  class="highlight-person"
+                ></span>
+              </li>
+              <li>
+                <i class="fas fa-tint"></i>
+                山麓“古甸龙潭”温泉宜人，被古人誉为“冬暖夏凉不枯竭”的天然泳场，是建水城西山水画卷的中心景致。<span
+                  class="highlight-person"
+                ></span>
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 云南省文物保护单位 · 建水八景 ·
+              八百载古刹
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：建筑格局 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>三进院落 · 殿宇巍峨</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              黄龙寺建筑群占地约<span class="highlight-number">7.5万平方米</span
+              >，依山就势，依次升高，整体呈中轴对称布局。<span
+                class="highlight-person"
+              ></span
+              >主轴线形成<span class="highlight-person">三进院落</span
+              >，四组建筑，由<span class="highlight-person"
+                >龙王庙（正殿）、观音殿、雷神殿、清凉台</span
+              >等建筑组成。<span class="highlight-person"></span
+              >最前方左右各建一阁，下临绝壁，古木藤蔓虬劲苍翠。<span
+                class="highlight-person"
+              ></span
+              >主体建筑保留抬梁式木构架，悬山顶、小青瓦屋面，檐下施简洁斗拱，整体风格古朴厚重。<span
+                class="highlight-person"
+              ></span>
+            </p>
+            <p>
+              寺内还分布有毗卢阁、玉皇殿、大雄宝殿等殿堂。<span
+                class="highlight-person"
+              ></span
+              >后山顶有<span class="highlight-person">“赐经亭”</span
+              >，为纪念明神宗及太后赠经所建，至今保存完好，是研究明代石构建筑的重要实物。<span
+                class="highlight-person"
+              ></span
+              >寺后殿内有一石，称<span class="highlight-person">“龙眼石”</span
+              >，敲之发出如鼓之声；若遇石面漫出水珠，则预报天将降雨，世代被乡民视若神物。<span
+                class="highlight-person"
+              ></span>
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-dragon"></i>
+                龙王庙是其寺院正殿，殿内原供奉龙王神像，供四方百姓祈雨禳灾，香火延绵至今。
+              </li>
+              <li>
+                <i class="fas fa-crown"></i>
+                寺门“黄龙寺”横额为康有为所书，弥足珍贵。明代《富春山图》、唐代铜佛、水墨罗汉画屏等曾藏寺内，只可惜历经沧桑多已散失。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                寺前古木参天，三宝树枝繁叶茂，百余步可达寺门，松杉碧绕，环境清幽。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 抬梁式木构 · 赐经亭石建 ·
+              康有为题匾
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片三：神泉龙潭 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-water"></i>
+            <h3>古甸龙潭 · 祈雨灵应</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              建水龙王庙依千年古泉<span class="highlight-person"
+                >“古甸龙潭”</span
+              >而建，水势可观，潭水冬暖夏凉，终年不竭。<span
+                class="highlight-person"
+              ></span
+              >据明万历年间碑记载，此潭水质清澈甘醇，“大旱不涸，水涨不浊”，被民间视为龙之所居，历代临近百姓因旱而祷，无不响应灵验。<span
+                class="highlight-person"
+              ></span
+              >明代曾任建水知州的沈正隆曾题云：“清泉激湍，鳞甲生焉，祷雨者率以临此。”<span
+                class="highlight-person"
+              ></span
+              >龙潭石壁上至今留有清代石刻“古甸龙潭”，字迹苍劲。
+            </p>
+            <p>
+              清代乾隆、道光年间，数次祈雨灵验的祥瑞之事被记录在《临安府志》中，使得龙王庙名声远播。<span
+                class="highlight-person"
+              ></span
+              >庙前坡下龙潭现辟为天然泳池，水温常年维持在7℃至8℃，夏日游人络绎不绝，是建水城西知名的生态旅游景区。<span
+                class="highlight-person"
+              ></span
+              >寺内还保留着清代《重修黄龙寺记》《创建龙王庙并永禁赌博碑记》等碑刻，碑文详细记载了当年的祈雨传统、寺庙修缮及民间约束。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-trowel"></i>
+                清代道光年间，云南地方官吏刊刻《祷雨龙潭灵应记》，今仅存文献遗珍，惜实物已散。
+              </li>
+              <li>
+                <i class="fas fa-leaf"></i>
+                “古甸龙潭”不仅是寺庙的生命之源，也是古代建水春耕和秋播的晴雨表，千百年来形成了一整套民间祈雨仪式。
+              </li>
+              <li>
+                <i class="fas fa-hand-sparkles"></i>
+                潭边古木、瀑布、拱桥与寺院相掩映，每逢春秋吉日，居民仍来此祈拜龙王，延续“祈雨谢龙”的民间传统。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-id-card"></i> 千年龙潭 · 明代祷雨圣地 ·
+              清代石刻遗存
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片四：方丈弘法与文化遗产活化 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>弘法传灯 · 古寺新生</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              长期以来，黄龙寺因年久失修，主体古建一度面临倒塌风险。方丈<span
+                class="highlight-person"
+                >释持忠</span
+              >自2004年起主持修复工程，投入4000万元完成大雄宝殿、玉皇殿等主体结构加固修复，恢复清代殿宇历史面貌。<span
+                class="highlight-person"
+              ></span
+              >二期计划扩建五方院、山顶大佛等<sup>5/6/7</sup>，近年来黄龙寺已免费向公众开放，每日开放时间为08:00至18:00，香客、学者和游客络绎不绝。
+            </p>
+            <p>
+              黄龙寺、龙王庙作为建水“滇南邹鲁”儒学、佛教、民俗文化交融的缩影，已被陆续纳入红河州文保联动平台，与建水文庙、团山古村、双龙桥等共同构成“建水国家文物保护利用示范区”的重要组成部分。<span
+                class="highlight-person"
+              ></span
+              >根据建水县“1+8+n”古城保护机制，黄龙寺保护修缮遵循“保护优先、修旧如旧”原则，坚持不让古法失传、不许匠作断代。<span
+                class="highlight-person"
+              ></span
+              >当地每年还会在龙王庙前举办龙舟祭祀活态非遗展演，再现明清时期祈雨仪轨。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                围绕“龙潭水文化”，建水开发了黄龙寺研学课堂，吸引西南大学、云南大学等学生开展水文、古建、碑刻实训。
+              </li>
+              <li>
+                <i class="fas fa-vihara"></i>
+                寺内珍藏的清初《五百罗汉图》长卷以古儒之缘结缘于香客，全部善款都纳入古建保护和文保基金之中。
+              </li>
+              <li>
+                <i class="fas fa-crown"></i>
+                2023年、2024年国家、省、州文旅文物部门多次赴黄龙寺调研古建保护需求，积极争取专项修缮资金，已初步纳入“拯救老屋行动”预备名单。<span
+                  class="highlight-person"
+                ></span>
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “老祖师爷给我们留下很多文化，我们现代的人在享受这些，也应该给后人留下些这个时代的文化。”——
+              黄龙寺方丈释持忠
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 省保单位 · 龙潭人文胜境 ·
+              免费开放
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《建水州志》《临安府志》、红河州文化和旅游局、建水县文物管理所、黄龙寺方丈室记录
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

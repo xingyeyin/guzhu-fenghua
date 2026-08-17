@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes"
+    />
+    <title>古筑风华 · 驿站会馆 | 驿路沧桑 会馆春秋</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ========== 终极压制 彻底消除导航下拉 ========== */
+      .nav-menu {
+        position: static !important;
+        max-height: none !important;
+        overflow: visible !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+      }
+      .nav-menu ul {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+      }
+      @media (max-width: 9999px) {
+        .nav-menu {
+          position: static !important;
+          max-height: none !important;
+          overflow: visible !important;
+        }
+        .nav-menu ul {
+          flex-direction: row !important;
+        }
+      }
+
+      /* ===== 页面布局 ===== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-image: url("images/home-bg.jpg");
+        background-size: cover;
+        background-position: center center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        font-family: "Noto Serif SC", "Times New Roman", serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .city-wall-layout {
+        display: flex;
+        align-items: flex-start;
+        min-height: 100vh;
+        padding-top: 100px;
+        padding-left: 0px;
+        padding-right: 20px;
+        background: transparent !important;
+        flex-wrap: wrap;
+      }
+
+      .left-section {
+        position: relative;
+        width: 500px;
+        height: auto;
+        min-height: 85vh;
+        flex-shrink: 0;
+        background: transparent !important;
+      }
+
+      /* 主圆 */
+      .main-circle-7 {
+        position: absolute;
+        left: -10px;
+        bottom: -10px;
+        width: 850px;
+        height: 830px;
+        cursor: pointer;
+        background: transparent !important;
+        transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        will-change: transform;
+      }
+      .main-circle-7:hover {
+        transform: translateY(-5px);
+      }
+      .main-circle-7 img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      /* 六个小细节圆 */
+      .small-circle-7-1,
+      .small-circle-7-2,
+      .small-circle-7-3,
+      .small-circle-7-4,
+      .small-circle-7-5,
+      .small-circle-7-6 {
+        position: absolute;
+        border-radius: 50%;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        will-change: transform;
+      }
+      .small-circle-7-1:hover,
+      .small-circle-7-2:hover,
+      .small-circle-7-3:hover,
+      .small-circle-7-4:hover,
+      .small-circle-7-5:hover,
+      .small-circle-7-6:hover {
+        transform: translateY(-5px);
+      }
+      .small-circle-7-1 {
+        width: 200px;
+        height: 210px;
+        top: -38px;
+        left: 10px;
+      }
+      .small-circle-7-2 {
+        width: 200px;
+        height: 210px;
+        top: -30px;
+        left: 170px;
+      }
+      .small-circle-7-3 {
+        width: 200px;
+        height: 210px;
+        top: 45px;
+        left: 330px;
+      }
+      .small-circle-7-4 {
+        width: 200px;
+        height: 220px;
+        top: 160px;
+        left: 438px;
+      }
+      .small-circle-7-5 {
+        width: 200px;
+        height: 225px;
+        top: 320px;
+        left: 465px;
+      }
+      .small-circle-7-6 {
+        width: 215px;
+        height: 235px;
+        top: 477px;
+        left: 430px;
+      }
+      .small-circle-7-1 img,
+      .small-circle-7-2 img,
+      .small-circle-7-3 img,
+      .small-circle-7-4 img,
+      .small-circle-7-5 img,
+      .small-circle-7-6 img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .right-section {
+        flex: 1;
+        padding-top: 10px;
+        background: transparent !important;
+        margin-bottom: 40px;
+        position: relative;
+        left: 60px;
+        top: -40px;
+      }
+
+      .section-title {
+        font-size: 40px;
+        font-family: "Ma Shan Zheng", cursive;
+        border-left: 5px solid #bc7a3a;
+        padding-left: 12px;
+        margin: 0 20px 8px 0;
+        color: #2c1a0c;
+        margin-left: -200px;
+        margin-top: -40px;
+      }
+
+      .section-desc {
+        font-size: 26px;
+        line-height: 1.5;
+        margin: 0 20px 20px 0;
+        color: #956c42;
+        max-width: 90%;
+        margin-left: -100px;
+      }
+
+      .pyramid-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0px;
+      }
+      .pyramid-row {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      /* 卡片样式 */
+      .card-7-1,
+      .card-7-2,
+      .card-7-3,
+      .card-7-4,
+      .card-7-5,
+      .card-7-6,
+      .card-7-7,
+      .card-7-8,
+      .card-7-9,
+      .card-7-10 {
+        width: 150px;
+        text-align: center;
+        cursor: pointer;
+        background: transparent;
+        transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        border-radius: 16px;
+        padding: 6px 4px;
+        will-change: transform;
+      }
+      .card-7-1:hover,
+      .card-7-2:hover,
+      .card-7-3:hover,
+      .card-7-4:hover,
+      .card-7-5:hover,
+      .card-7-6:hover,
+      .card-7-7:hover,
+      .card-7-8:hover,
+      .card-7-9:hover,
+      .card-7-10:hover {
+        transform: translateY(-5px);
+      }
+      .card-7-1 img,
+      .card-7-2 img,
+      .card-7-3 img,
+      .card-7-4 img,
+      .card-7-5 img,
+      .card-7-6 img,
+      .card-7-7 img,
+      .card-7-8 img,
+      .card-7-9 img,
+      .card-7-10 img {
+        width: 100%;
+        height: 90px;
+        object-fit: contain;
+        pointer-events: none;
+      }
+      .card-name {
+        font-size: 18px;
+        font-weight: bold;
+        margin-top: 5px;
+        color: #65452e;
+        line-height: 1.3;
+      }
+      .card-subtitle {
+        font-size: 15px;
+        color: #74563b;
+        margin-top: 2px;
+      }
+
+      /* ========= 驿站会馆浮窗：土黄暗褐色调，厚重粗犷 ========= */
+      .post-tooltip {
+        position: fixed;
+        z-index: 10000;
+        max-width: 340px;
+        min-width: 260px;
+        background: rgba(65, 55, 45, 0.94);
+        backdrop-filter: blur(10px);
+        border-radius: 24px;
+        padding: 14px 18px;
+        box-shadow:
+          0 8px 20px rgba(0, 0, 0, 0.25),
+          0 0 0 1px rgba(180, 150, 110, 0.4);
+        border-left: 4px solid #bd8a4a;
+        color: #f5ecdc;
+        font-family: "Noto Serif SC", serif;
+        transition:
+          opacity 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1),
+          visibility 0s linear 0.22s;
+        pointer-events: none;
+        visibility: hidden;
+        opacity: 0;
+        will-change: opacity, visibility;
+      }
+      .post-tooltip.visible {
+        visibility: visible;
+        opacity: 1;
+        transition:
+          opacity 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1),
+          visibility 0s linear 0s;
+      }
+      .post-tooltip .tooltip-title {
+        font-family: "Ma Shan Zheng", cursive;
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+        border-bottom: 2px dashed #dbb06a;
+        display: inline-block;
+        padding-right: 12px;
+        letter-spacing: 1px;
+        color: #ffe2b5;
+      }
+      .post-tooltip .tooltip-list {
+        list-style: none;
+        margin: 8px 0 0 0;
+        padding-left: 0;
+      }
+      .post-tooltip .tooltip-list li {
+        margin-bottom: 8px;
+        font-size: 0.85rem;
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        color: #f0e2ce;
+      }
+      .post-tooltip .tooltip-list li i {
+        margin-top: 3px;
+        font-size: 0.8rem;
+        color: #e6bc7a;
+        width: 20px;
+        text-align: center;
+      }
+      .post-tooltip .sub-detail {
+        margin: 6px 0 0 20px;
+        font-size: 0.8rem;
+        border-left: 2px solid #dbb06a;
+        padding-left: 10px;
+        color: #ecdaad;
+      }
+
+      @media (max-width: 780px) {
+        .post-tooltip {
+          max-width: 270px;
+          padding: 10px 14px;
+        }
+        .tooltip-list li {
+          font-size: 0.75rem;
+        }
+      }
+
+      /* 响应式布局 */
+      @media (max-width: 1100px) {
+        .city-wall-layout {
+          flex-direction: column;
+          padding-left: 15px;
+          padding-right: 15px;
+        }
+        .left-section {
+          width: 100%;
+          min-height: 580px;
+          margin-bottom: 20px;
+        }
+        .main-circle-7 {
+          width: 650px;
+          height: 650px;
+          left: -30px;
+          bottom: -20px;
+        }
+        .small-circle-7-1,
+        .small-circle-7-2,
+        .small-circle-7-3,
+        .small-circle-7-4,
+        .small-circle-7-5,
+        .small-circle-7-6 {
+          transform: scale(0.85);
+          transform-origin: top left;
+        }
+        .right-section {
+          padding-top: 20px;
+          width: 100%;
+          left: 0;
+          top: 0;
+        }
+        .section-title,
+        .section-desc {
+          margin-left: 0;
+          margin-right: 10px;
+        }
+      }
+      @media (max-width: 780px) {
+        .main-circle-7 {
+          width: 550px;
+          height: 550px;
+          left: -20px;
+        }
+        .small-circle-7-1 {
+          width: 150px;
+          height: 150px;
+          top: 20px;
+          left: 10px;
+        }
+        .small-circle-7-2 {
+          width: 150px;
+          height: 150px;
+          top: 100px;
+          left: 130px;
+        }
+        .small-circle-7-3 {
+          width: 150px;
+          height: 150px;
+          top: 150px;
+          left: 250px;
+        }
+        .small-circle-7-4 {
+          width: 150px;
+          height: 150px;
+          top: 250px;
+          left: 330px;
+        }
+        .small-circle-7-5 {
+          width: 150px;
+          height: 150px;
+          top: 370px;
+          left: 380px;
+        }
+        .small-circle-7-6 {
+          width: 160px;
+          height: 160px;
+          top: 490px;
+          left: 370px;
+        }
+        .card-7-1,
+        .card-7-2,
+        .card-7-3,
+        .card-7-4,
+        .card-7-5,
+        .card-7-6,
+        .card-7-7,
+        .card-7-8,
+        .card-7-9,
+        .card-7-10 {
+          width: 105px;
+        }
+        .card-7-1 img,
+        .card-7-2 img,
+        .card-7-3 img,
+        .card-7-4 img,
+        .card-7-5 img,
+        .card-7-6 img,
+        .card-7-7 img,
+        .card-7-8 img,
+        .card-7-9 img,
+        .card-7-10 img {
+          height: 75px;
+        }
+        .pyramid-row {
+          gap: 8px;
+        }
+        .right-section {
+          left: 0;
+          top: 0;
+        }
+      }
+      @media (max-width: 580px) {
+        .main-circle-7 {
+          width: 440px;
+          height: 440px;
+        }
+        .small-circle-7-1 {
+          width: 110px;
+          height: 110px;
+        }
+        .small-circle-7-2 {
+          width: 110px;
+          height: 110px;
+          top: 70px;
+          left: 100px;
+        }
+        .small-circle-7-3 {
+          width: 110px;
+          height: 110px;
+          top: 110px;
+          left: 185px;
+        }
+        .small-circle-7-4 {
+          width: 110px;
+          height: 110px;
+          top: 180px;
+          left: 245px;
+        }
+        .small-circle-7-5 {
+          width: 110px;
+          height: 110px;
+          top: 270px;
+          left: 285px;
+        }
+        .small-circle-7-6 {
+          width: 120px;
+          height: 120px;
+          top: 370px;
+          left: 275px;
+        }
+        .section-title {
+          font-size: 22px;
+        }
+        .section-desc {
+          font-size: 12px;
+        }
+        .card-7-1,
+        .card-7-2,
+        .card-7-3,
+        .card-7-4,
+        .card-7-5,
+        .card-7-6,
+        .card-7-7,
+        .card-7-8,
+        .card-7-9,
+        .card-7-10 {
+          width: 88px;
+        }
+        .card-7-1 img,
+        .card-7-2 img,
+        .card-7-3 img,
+        .card-7-4 img,
+        .card-7-5 img,
+        .card-7-6 img,
+        .card-7-7 img,
+        .card-7-8 img,
+        .card-7-9 img,
+        .card-7-10 img {
+          height: 65px;
+        }
+        .card-name {
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="nav-link active">建筑分布</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <div class="city-wall-layout">
+      <div class="left-section">
+        <!-- 主圆：鸡鸣驿城意象 -->
+        <div class="main-circle-7" data-name="鸡鸣驿城">
+          <img
+            src="images/main-circle-7.png"
+            alt="驿站会馆主图"
+            onerror="
+              this.onerror = null;
+              this.src = 'https://picsum.photos/id/104/800/600';
+            "
+          />
+        </div>
+        <!-- 六个细节圆 -->
+        <div class="small-circle-7-1" data-name="城墙主体">
+          <img
+            src="images/small-circle-7-1.png"
+            alt="城墙主体"
+            onerror="this.src = 'https://picsum.photos/id/220/200/200'"
+          />
+        </div>
+        <div class="small-circle-7-2" data-name="驿城台基地面">
+          <img
+            src="images/small-circle-7-2.png"
+            alt="驿城台基地面"
+            onerror="this.src = 'https://picsum.photos/id/221/200/200'"
+          />
+        </div>
+        <div class="small-circle-7-3" data-name="城楼民居木构">
+          <img
+            src="images/small-circle-7-3.png"
+            alt="城楼民居木构"
+            onerror="this.src = 'https://picsum.photos/id/222/200/200'"
+          />
+        </div>
+        <div class="small-circle-7-4" data-name="屋顶瓦面">
+          <img
+            src="images/small-circle-7-4.png"
+            alt="屋顶瓦面"
+            onerror="this.src = 'https://picsum.photos/id/223/200/200'"
+          />
+        </div>
+        <div class="small-circle-7-5" data-name="驿城防御结构">
+          <img
+            src="images/small-circle-7-5.png"
+            alt="驿城防御结构"
+            onerror="this.src = 'https://picsum.photos/id/224/200/200'"
+          />
+        </div>
+        <div class="small-circle-7-6" data-name="古驿专属特色">
+          <img
+            src="images/small-circle-7-6.png"
+            alt="古驿专属特色"
+            onerror="this.src = 'https://picsum.photos/id/225/200/200'"
+          />
+        </div>
+      </div>
+
+      <div class="right-section">
+        <h2 class="section-title">驿站会馆</h2>
+        <p class="section-desc">
+          驿路沧桑，会馆春秋。汇聚南北商驿风华。轻触建筑，探寻古道旧影。
+        </p>
+        <div class="pyramid-container">
+          <!-- 第一行 -->
+          <div class="pyramid-row">
+            <div class="card-7-1" data-name="鸡鸣驿城">
+              <img
+                src="images/building-7-01.png"
+                alt="鸡鸣驿城"
+                onerror="this.src = 'https://picsum.photos/id/150/150/90'"
+              />
+              <div class="card-name">鸡鸣驿城</div>
+              <div class="card-subtitle">邮政活化石</div>
+            </div>
+          </div>
+          <!-- 第二行 -->
+          <div class="pyramid-row">
+            <div class="card-7-2" data-name="盂城驿">
+              <img
+                src="images/building-7-02.png"
+                alt="盂城驿"
+                onerror="this.src = 'https://picsum.photos/id/151/150/90'"
+              />
+              <div class="card-name">盂城驿</div>
+              <div class="card-subtitle">京杭古驿</div>
+            </div>
+            <div class="card-7-3" data-name="社旗山陕会馆">
+              <img
+                src="images/building-7-03.png"
+                alt="社旗山陕会馆"
+                onerror="this.src = 'https://picsum.photos/id/152/150/90'"
+              />
+              <div class="card-name">社旗山陕会馆</div>
+              <div class="card-subtitle">天下第一会馆</div>
+            </div>
+          </div>
+          <!-- 第三行 -->
+          <div class="pyramid-row">
+            <div class="card-7-4" data-name="聊城山陕会馆">
+              <img
+                src="images/building-7-04.png"
+                alt="聊城山陕会馆"
+                onerror="this.src = 'https://picsum.photos/id/153/150/90'"
+              />
+              <div class="card-name">聊城山陕会馆</div>
+              <div class="card-subtitle">运河商魂</div>
+            </div>
+            <div class="card-7-5" data-name="开封山陕甘会馆">
+              <img
+                src="images/building-7-05.png"
+                alt="开封山陕甘会馆"
+                onerror="this.src = 'https://picsum.photos/id/154/150/90'"
+              />
+              <div class="card-name">开封山陕甘会馆</div>
+              <div class="card-subtitle">木雕绝品</div>
+            </div>
+            <div class="card-7-6" data-name="亳州山陕会馆（花戏楼）">
+              <img
+                src="images/building-7-06.png"
+                alt="亳州山陕会馆"
+                onerror="this.src = 'https://picsum.photos/id/155/150/90'"
+              />
+              <div class="card-name">亳州山陕会馆</div>
+              <div class="card-subtitle">花戏楼</div>
+            </div>
+          </div>
+          <!-- 第四行 -->
+          <div class="pyramid-row">
+            <div class="card-7-7" data-name="自贡西秦会馆">
+              <img
+                src="images/building-7-07.png"
+                alt="自贡西秦会馆"
+                onerror="this.src = 'https://picsum.photos/id/156/150/90'"
+              />
+              <div class="card-name">自贡西秦会馆</div>
+              <div class="card-subtitle">盐都瑰宝</div>
+            </div>
+            <div class="card-7-8" data-name="重庆湖广会馆">
+              <img
+                src="images/building-7-08.png"
+                alt="重庆湖广会馆"
+                onerror="this.src = 'https://picsum.photos/id/157/150/90'"
+              />
+              <div class="card-name">重庆湖广会馆</div>
+              <div class="card-subtitle">移民丰碑</div>
+            </div>
+            <div class="card-7-9" data-name="北京湖广会馆">
+              <img
+                src="images/building-7-09.png"
+                alt="北京湖广会馆"
+                onerror="this.src = 'https://picsum.photos/id/158/150/90'"
+              />
+              <div class="card-name">北京湖广会馆</div>
+              <div class="card-subtitle">戏楼翰墨</div>
+            </div>
+            <div class="card-7-10" data-name="天津广东会馆">
+              <img
+                src="images/building-7-10.png"
+                alt="天津广东会馆"
+                onerror="this.src = 'https://picsum.photos/id/159/150/90'"
+              />
+              <div class="card-name">天津广东会馆</div>
+              <div class="card-subtitle">岭南津韵</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ========= 鸡鸣驿城手绘细节标注清单 =========
+      const postDetails = [
+        {
+          // 1. 城墙主体部分
+          title: "🏰 城墙主体部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-cube"></i> <strong>主体材质</strong>：青灰城砖包裹夯土，砖面沉暗古朴，自带岁月风化的粗糙肌理</li>
+                    <li><i class="fas fa-border-all"></i> <strong>砖缝</strong>：深灰粗粝砖缝咬合紧实，墙体转角处有自然磨损缺口，附着浅褐土渍</li>
+                    <li><i class="fas fa-water"></i> <strong>风化纹理</strong>：砖面边角酥损剥落，表面布满细微裂纹，墙根处丛生暗绿青苔</li>
+                    <li><i class="fas fa-shield-alt"></i> <strong>特殊细节</strong>：墙面留存斑驳弹痕、刻痕，垛口方正规整，尽显古驿沧桑质感</li>
+                </ul>
+            `,
+        },
+        {
+          // 2. 驿城台基地面部分
+          title: "⛰️ 驿城台基地面部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-mountain"></i> <strong>材质</strong>：青石板+素土铺地，石板厚实粗糙，土面平实质朴</li>
+                    <li><i class="fas fa-hand-peace"></i> <strong>纹理</strong>：石板久经车马踩踏，表面温润光滑，边缘棱角磨损残缺，布满深浅车辙印</li>
+                    <li><i class="fas fa-puzzle-piece"></i> <strong>构造细节</strong>：平地式规整布局，街巷纵横平直，路面略有起伏，整体古朴厚重</li>
+                </ul>
+            `,
+        },
+        {
+          // 3. 城楼民居木构部分
+          title: "🏛️ 城楼民居木构部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-tree"></i> <strong>梁柱</strong>：深棕原木梁柱，木纹粗犷清晰，漆皮斑驳脱落，尽显老旧木质质感</li>
+                    <li><i class="fas fa-layer-group"></i> <strong>斗拱</strong>：形制简约质朴，无繁复彩画，木色暗沉，衔接处有自然磨损痕迹</li>
+                    <li><i class="fas fa-window-maximize"></i> <strong>门窗槛墙</strong>：原木色木质门窗，棂格简洁朴素，土墙斑驳泛黄，造型平实厚重</li>
+                </ul>
+            `,
+        },
+        {
+          // 4. 屋顶瓦面部分
+          title: "🏯 屋顶瓦面部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-church"></i> <strong>材质</strong>：青灰筒板瓦，色泽暗沉哑光，无艳丽釉色，尽显古朴本色</li>
+                    <li><i class="fas fa-charging-station"></i> <strong>纹理</strong>：瓦垄整齐排布，瓦当、滴水素面无纹，瓦面落满薄尘，缝隙长有枯草</li>
+                    <li><i class="fas fa-dragon"></i> <strong>屋脊檐角</strong>：屋脊平直简洁，无繁复装饰，檐角平缓微翘，整体沉稳大气</li>
+                </ul>
+            `,
+        },
+        {
+          // 5. 驿城防御结构部分
+          title: "⚔️ 驿城防御结构部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-road"></i> <strong>城门瓮城</strong>：青砖拱券城门，瓮城围合规整，门洞厚重深邃，防御感十足</li>
+                    <li><i class="fas fa-stairs"></i> <strong>马道台阶</strong>：青石马道斜缓延伸，踏步宽厚结实，表面布满马蹄磨损印记</li>
+                    <li><i class="fas fa-shield-alt"></i> <strong>墙体防御</strong>：城墙高大厚实，垛口、瞭望孔排布规整，整体方正雄浑，尽显军事驿城风貌</li>
+                </ul>
+            `,
+        },
+        {
+          // 6. 古驿专属特色细节
+          title: "🏜️ 古驿专属特色细节",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-road"></i> <strong>驿道印记</strong>：主街驿道车辙深陷，石板磨痕密集，见证千年邮驿往来</li>
+                    <li><i class="fas fa-city"></i> <strong>市井肌理</strong>：民居、驿署、庙宇错落排布，街巷烟火气浓厚，兼具军事与市井双重质感</li>
+                    <li><i class="fas fa-palette"></i> <strong>配色特点</strong>：青灰瓦墙、原木梁柱、土黄墙体，色调沉郁古朴，尽显边塞古驿苍凉悠远意境</li>
+                </ul>
+                <div class="sub-detail"><i class="fas fa-horse"></i> 鸡鸣驿：千年邮驿，塞外风霜</div>
+            `,
+        },
+      ];
+
+      // 创建浮窗元素
+      const tooltipDiv = document.createElement("div");
+      tooltipDiv.className = "post-tooltip";
+      tooltipDiv.id = "postDetailTooltip";
+      document.body.appendChild(tooltipDiv);
+
+      // 获取六个细节圆
+      const postSmallCircles = [
+        document.querySelector(".small-circle-7-1"),
+        document.querySelector(".small-circle-7-2"),
+        document.querySelector(".small-circle-7-3"),
+        document.querySelector(".small-circle-7-4"),
+        document.querySelector(".small-circle-7-5"),
+        document.querySelector(".small-circle-7-6"),
+      ].filter((el) => el !== null);
+
+      let activeIndex = -1;
+      let hideTimeout = null;
+
+      function showTooltip(event, index) {
+        if (activeIndex === index && tooltipDiv.classList.contains("visible"))
+          return;
+        const info = postDetails[index];
+        if (!info) return;
+        tooltipDiv.innerHTML = `
+            <div class="tooltip-title"><i class="fas fa-horse-head"></i> ${info.title}</div>
+            ${info.content}
+            <div style="margin-top:8px; font-size:0.7rem; text-align:right; opacity:0.8;"><i class="fas fa-road"></i> 驿站会馆 · 古道沧桑</div>
+        `;
+        let left = event.clientX + 20;
+        let top = event.clientY + 15;
+        const rect = tooltipDiv.getBoundingClientRect();
+        const winWidth = window.innerWidth;
+        const winHeight = window.innerHeight;
+        if (left + rect.width > winWidth - 10)
+          left = event.clientX - rect.width - 10;
+        if (top + rect.height > winHeight - 10)
+          top = event.clientY - rect.height - 10;
+        if (left < 5) left = 8;
+        if (top < 5) top = 8;
+        tooltipDiv.style.left = left + "px";
+        tooltipDiv.style.top = top + "px";
+        tooltipDiv.classList.add("visible");
+        activeIndex = index;
+      }
+
+      function hideTooltip() {
+        tooltipDiv.classList.remove("visible");
+        activeIndex = -1;
+      }
+
+      postSmallCircles.forEach((circle, idx) => {
+        if (!circle) return;
+        circle.addEventListener("mouseenter", (e) => {
+          if (hideTimeout) clearTimeout(hideTimeout);
+          showTooltip(e, idx);
+        });
+        circle.addEventListener("mousemove", (e) => {
+          if (tooltipDiv.classList.contains("visible") && activeIndex === idx) {
+            let left = e.clientX + 20;
+            let top = e.clientY + 15;
+            const rect = tooltipDiv.getBoundingClientRect();
+            const winWidth = window.innerWidth,
+              winHeight = window.innerHeight;
+            if (left + rect.width > winWidth - 10)
+              left = e.clientX - rect.width - 10;
+            if (top + rect.height > winHeight - 10)
+              top = e.clientY - rect.height - 10;
+            if (left < 5) left = 8;
+            if (top < 5) top = 8;
+            requestAnimationFrame(() => {
+              tooltipDiv.style.left = left + "px";
+              tooltipDiv.style.top = top + "px";
+            });
+          }
+        });
+        circle.addEventListener("mouseleave", () => {
+          hideTimeout = setTimeout(() => hideTooltip(), 150);
+        });
+        circle.addEventListener("touchstart", (e) => {
+          e.preventDefault();
+          if (hideTimeout) clearTimeout(hideTimeout);
+          showTooltip(e, idx);
+          setTimeout(() => hideTooltip(), 3000);
+        });
+      });
+
+      // 建筑跳转映射
+      const nameToFilePost = {
+        鸡鸣驿城: "jimingyicheng",
+        盂城驿: "yuchengyi",
+        社旗山陕会馆: "sheqishanshanhuiguan",
+        聊城山陕会馆: "liaochengshanshanhuiguan",
+        开封山陕甘会馆: "kaifengshanshanganhuiguan",
+        "亳州山陕会馆（花戏楼）": "bozhouhuaxilou",
+        自贡西秦会馆: "zigongxiqinhuiguan",
+        重庆湖广会馆: "chongqinghuguanghuiguan",
+        北京湖广会馆: "beijinghuguanghuiguan",
+        天津广东会馆: "tianjinguangdonghuiguan",
+      };
+
+      function navigateToBuilding(name) {
+        if (name && nameToFilePost[name]) {
+          window.location.href = `${nameToFilePost[name]}.html`;
+        } else if (name) {
+          alert(`「${name}」详情页正在古驿道旁筹备，敬请期待。`);
+        }
+      }
+
+      const clickableElements = document.querySelectorAll(
+        ".main-circle-7, .small-circle-7-1, .small-circle-7-2, .small-circle-7-3, .small-circle-7-4, .small-circle-7-5, .small-circle-7-6, .card-7-1, .card-7-2, .card-7-3, .card-7-4, .card-7-5, .card-7-6, .card-7-7, .card-7-8, .card-7-9, .card-7-10",
+      );
+      clickableElements.forEach((el) => {
+        if (el.hasClickListener) return;
+        el.hasClickListener = true;
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          let name = el.getAttribute("data-name");
+          if (!name) {
+            const nameDiv = el.querySelector(".card-name");
+            if (nameDiv) name = nameDiv.innerText.trim();
+          }
+          if (name) navigateToBuilding(name);
+        });
+      });
+      const mainPost = document.querySelector(".main-circle-7");
+      if (mainPost && !mainPost.hasAttribute("data-name"))
+        mainPost.setAttribute("data-name", "鸡鸣驿城");
+    </script>
+  </body>
+</html>

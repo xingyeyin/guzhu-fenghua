@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>江川文庙 · 钟秀毓英 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">江川文庙 · 钟秀毓英</h1>
+      <img
+        src="images/placeholder.jpg"
+        alt="江川文庙"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：历史沿革 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-history"></i>
+            <h3>屡毁屡建 · 庙学合一</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              江川文庙位于云南省玉溪市江川区江城镇北面1公里处、钟秀山南麓，今为江川区第二中学校园所在地。江川文庙始建于<span
+                class="highlight-person"
+                >明嘉靖四十五年（1566年）</span
+              >，后因兵燹损毁。清<span class="highlight-person"
+                >乾隆二十八年（1763年）</span
+              >原址地震坍塌<span class="highlight-person"></span>，<span
+                class="highlight-person"
+                >乾隆四十四年（1779年）</span
+              >原址重建，至<span class="highlight-person"
+                >道光四年（1824年）</span
+              >最终建成，前后历时<span class="highlight-person">45年</span
+              >。<span class="highlight-person"></span
+              >整组建筑以曲阜孔庙为范本，建筑布局在继承中国传统建筑中轴对称的前提下，融合了江南文庙的灵秀风格，是<span
+                class="highlight-person"
+                >云南现存规模最大、保存最完整的文庙之一</span
+              >。文庙建成后一直为兴学办教的重要场所，清光绪三十二年（1908年）创办江川中学堂，此后学校建制多次变迁，1973年至今为<span
+                class="highlight-person"
+                >江川区第二中学</span
+              >，是江川规模最大的古建筑群。<span class="highlight-person"></span
+              >1996年被公布为省级重点文物保护单位，2019年10月7日被国务院公布为<span
+                class="highlight-person"
+                >第八批全国重点文物保护单位</span
+              >，编号<span class="highlight-person">8-0449-3-252</span>。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">45年</span> 建造周期
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">20000㎡</span> 占地面积
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">全国重点文保</span> 2019年
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>2019年10月7日，被国务院公布为<span
+                  class="highlight-person"
+                  >第八批全国重点文物保护单位</span
+                >，编号8-0449-3-252。
+              </li>
+              <li>
+                <i class="fas fa-church"></i
+                >江川文庙（钟秀书院）建筑群前学后庙，庙学合一，是云南规模较大的文庙之一，江川区现存规模最大、保存最完整的古建筑群。
+              </li>
+              <li>
+                <i class="fas fa-dove"></i>明代著名文学家<span
+                  class="highlight-person"
+                  >李元阳</span
+                >曾为文庙题撰《江川重修儒学记》。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “孔子之教，如日中天。江川人士立庙尊圣，置学传道，使文风远播，士林蔚起。”——
+              万历《江川县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 第八批国保 ·
+              云南最大文庙之一
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：建筑格局与石雕艺术 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>中轴对称 · 二门二庑四祠</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              江川文庙主体建筑坐北朝南，由<span class="highlight-person"
+                >“一殿、二门、二庑四祠、一池”</span
+              >组成，外配崇圣宫、钟秀书院。主轴线上沿地势逐级升高，由南至北依次为<span
+                class="highlight-person"
+                >泮池及状元桥、棂星门、大成门、乡贤名宦二祠、东西两庑、大成殿、崇圣祠</span
+              >，两侧对称分布孝义祠、节孝祠等。大成殿为单檐歇山顶，琉璃瓦屋面，面阔五间16.5米，进深三间11.5米，抬梁式梁架，檐部雕龙刻凤是整个文庙的核心。棂星门置石雕抱鼓，悬“道冠古今”匾额，大成门悬“佑启人文”匾额。大成殿前青砖平台（月台）长12米宽11.2米，东南西三面围以石柱孔桥状护栏。<span
+                class="highlight-person"
+              ></span
+              >整组建筑气势雄伟、构思巧妙、布局参差有致，完美体现了曲阜孔庙与江南文庙的风格融合，是研究云南明清官式建筑和地方工艺的绝佳标本。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-palette"></i>大成殿<span
+                  class="highlight-person"
+                  >24扇紫檀木雕花屏门</span
+                >，三层棱空雕刻龙凤缠戏、花鸟瑞兽，玲珑剔透，被誉为“滇南木雕精粹”。
+              </li>
+              <li>
+                <i class="fas fa-gem"></i>月台两侧各立<span
+                  class="highlight-person"
+                  >镂空石雕“龙抱柱”</span
+                >一通，高2.5米，整石雕成，柱础上龙爪拏云、雏凤相向而鸣，为清代石雕艺术之集大成者。
+              </li>
+              <li>
+                <i class="fas fa-water"></i
+                ><span class="highlight-person">泮池呈规则半圆形</span
+                >，中架三孔石拱状元桥，形制严谨，在云南文庙中亦不多见。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 中轴对称 · 一殿二门二庑四祠 ·
+              曲阜范本
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片三：钟秀毓英 · 林则徐题匾 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-pen-fancy"></i>
+            <h3>钟秀书院 · 林公赐名</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              江川文庙西院原有<span class="highlight-person">“金莲书院”</span
+              >，其名称源自旧城金莲山。清道光二十六年（1846年）4月，<span
+                class="highlight-person"
+                >林则徐</span
+              >来滇任云贵总督，次年7月巡阅滇南路过江川，知县刘绍高与书院山长赵士选陪同察看，谈及书院名称。林公认为“金莲”内含玄意不务实际，遂以相邻钟秀山之名亲题“<span
+                class="highlight-person"
+                >钟秀书院</span
+              >”——取“<span class="highlight-person">钟天地之灵，集山川之秀</span
+              >”之意。书院自此易名，四字匾额苍劲峻拔，成为林则徐与江川文教结缘的永恒印记。原匾额留存县文管所，现大成殿前悬挂其复刻版。<span
+                class="highlight-person"
+              ></span
+              >书院内原有魁星楼（藏书楼），曾珍藏大量经史典籍，是清代到民国时期江川士子求学的重要场所。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>林则徐亲题<span
+                  class="highlight-person"
+                  >“钟秀书院”</span
+                >匾额，为文庙珍品，现藏于江川区文物管理所。
+              </li>
+              <li>
+                <i class="fas fa-scroll"></i>清代江川共出<span
+                  class="highlight-person"
+                  >9位文进士</span
+                >，这些人大多与钟秀书院的办学传统息息相关，印证了林则徐“培文风、励士学”的期盼。
+              </li>
+              <li>
+                <i class="fas fa-chalkboard-user"></i
+                >钟秀书院自清光绪三十二年创办中学堂以来，文脉不断，现为江川二中“国学教育实践基地”和“中华优秀传统文化研习点”。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “钟秀书院悬匾额，虎门销烟垂青史。”—— 江川文庙历史典故
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-id-card"></i> 林则徐赐名 · 钟秀书院匾额 ·
+              江川文教圣地
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片四：御匾与祭孔盛典 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-drumstick-bite"></i>
+            <h3>御匾恩荣 · 祭孔盛典</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              大成殿檐下悬有清朝三代皇帝御赐匾额三块：康熙帝<span
+                class="highlight-person"
+                >“万世师表”</span
+              >、道光帝<span class="highlight-person">“圣协时中”</span
+              >、末代皇帝溥仪<span class="highlight-person">“中和位育”</span
+              >，由江川信众于清光绪二十六年（1900年）摹刻同形同大复制后悬奉至今。每年农历八月二十七日（孔子诞辰），文庙按清代规制举行盛大的祭孔典礼——大成殿前石阶踏跺浪花中雕有一只蟹螯（寓意科举一甲），祭典中击鼓108通、鸣钟36响、鸣炮36响、宣读祭文、主陪祭官拜石列位、焚香献帛，礼成之后四乡百姓分享牺牲祭品。这一仪式不仅是江川最隆重的年度文化盛事，也承载着江川人对尊师重道与国家文教融合的期盼。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i
+                ><span class="highlight-person"
+                  >康熙御匾“万世师表”、道光御匾“圣协时中”、宣统御匾“中和位育”</span
+                >，现统悬于大成殿。
+              </li>
+              <li>
+                <i class="fas fa-users"></i
+                >清代到民国年间，每年祭孔参与者数千人，为滇中规模最大的祭孔活动之一。
+              </li>
+              <li>
+                <i class="fas fa-drum"></i
+                >江川祭孔典礼保留了击鼓鸣钟、三献、佾舞等环节，是云南省非物质文化遗产的重要展示窗口。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “祭孔盛典延续文脉，三朝御匾辉映儒林。”—— 江川文史资料
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 康熙道光宣统御匾 · 清代祭孔传统
+              · 江川非遗活态传承
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《江川县志》《云南文庙》、江川区人民政府官网、百度百科、第八批全国重点文物保护单位名录、澎湃新闻报道
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

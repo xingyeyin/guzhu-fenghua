@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>阮氏双碑楼 · 清代石雕双碑楼 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 统一模板样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">阮氏双碑楼</h1>
+      <img
+        src="images/ruanshishuangbeilou.jpg"
+        alt="阮氏双碑楼"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-gem"></i>
+            <h3>双碑合璧 · 兄弟流芳</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              阮氏双碑楼位于山西省运城市永济市蒲州镇，始建于清代，是为旌表阮氏家族兄弟阮廷宾、阮廷弼而建的石构双碑楼。双碑楼为仿木结构石雕建筑，双碑并立，共处一楼，造型独特，保存完好，是晋南地区罕见的清代双碑连体石构建筑，具有较高的艺术价值和历史研究价值。
+            </p>
+            <p>
+              据清光绪《永济县志》载：“阮氏双碑楼，在蒲州城东，为旌表阮廷宾、阮廷弼兄弟而建。兄弟二人孝友纯笃，乐善好施，乡人感其德，公举请旌，光绪二十年敕建。”
+              双碑楼坐北朝南，通高约8米，双碑各通高约4米，宽1.2米。碑楼为四柱三间式，楼顶为歇山式石雕，檐下刻石雕斗拱、垂莲柱，碑额镌“圣旨”二字。左碑为《阮廷宾德行碑》，右碑为《阮廷弼德行碑》，楷书端严，记述了二人生平善行。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">清光绪</span> 二十年建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">双碑并立</span> 一体
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">仿木石构</span> 精美
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                蒲州阮氏为清代河东望族，阮廷宾、阮廷弼兄弟以孝友、仗义闻名乡里，赈灾济困，修桥补路，深得民心。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                碑文由永济知县、书法家李焕章撰并书，楷法精严，文章骈俪，堪称“清代河东石刻双璧”。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                1940年代，双碑楼曾遭日军破坏，部分石雕受损，1987年永济县文物部门进行全面修缮，现为山西省文物保护单位。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “阮氏双碑楼，光绪二十年建，双碑并峙，雕镂精工，为蒲州石构之冠。”——清光绪《永济县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 山西省文物保护单位 · 清代双碑石楼 ·
+              蒲州遗珍
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-palette"></i>
+            <h3>石雕艺术 · 孝义传承</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              阮氏双碑楼石雕工艺精湛，是清代晋南石雕艺术的杰出代表。碑楼四柱为方形石柱，柱础雕作须弥座，浮雕覆莲、如意纹。柱间横枋浮雕“二龙戏珠”“凤穿牡丹”等图案，刀法圆润细腻。楼顶仿木结构歇山顶，正脊雕行龙，垂脊雕吻兽，檐下石雕斗拱、椽子、瓦垅，模仿木构建筑惟妙惟肖。碑楼两端各立石狮一只，高约1米，形态威猛。整座碑楼通体青石雕成，白描、浅浮雕、高浮雕、镂雕并用，代表了清末河东石雕的最高水平。
+            </p>
+            <p>
+              双碑碑文内容丰富，除记载二人生平善行外，还保存了清代河东地区的民风民俗、慈善活动、物价信息等，是研究清代晋南社会经济史的一手文献。碑楼周围原有石栏杆，现仅存基址。2005年，永济市文物部门对碑楼进行了加固防风化处理，安装了保护栏和防雷设施。双碑楼现已成为永济市蒲州镇的文化地标。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                双碑楼是晋南极为少见的双碑连体建筑，形制独特，为研究清代碑楼建筑提供了珍贵实例。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                碑文中保留了光绪年间永济县申报旌表、礼部核验、皇帝钦准的完整程序记录，是研究清代旌表制度的实物档案。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                碑楼旁原有古槐一株，树龄约150年，已枯，现补栽柏树数株，环绕四周。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，阮氏双碑楼与附近的蒲津渡铁牛、普救寺、万固寺等共同构成永济市文化旅游环线，免费向公众开放，成为探寻清代晋南乡绅文化的重要窗口。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 清代双碑石楼 · 石刻艺术 ·
+              乡绅文化 · 永济遗珍
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《永济县志》《山西碑刻大全》《运城文物志》、永济市文物局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

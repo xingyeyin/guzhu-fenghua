@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>巴慰祖宅 · 清代篆刻家故居 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 统一模板样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">巴慰祖宅</h1>
+      <img
+        src="images/baweizuzhai.jpg"
+        alt="巴慰祖宅"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-home"></i>
+            <h3>篆刻名家 · 徽派故居</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              巴慰祖宅位于安徽省黄山市歙县渔梁街，是清代著名篆刻家、书画家巴慰祖的故居。巴慰祖（1744-1793），字予籍，号隽堂，又号莲舫，清代篆刻家，“歙四子”之一，善篆隶，精于金石考据，其篆刻风格工致秀雅，与程邃、胡唐、汪肇龙并称“歙中四家”。故居坐北朝南，为徽派传统民居，现存门厅、正堂、厢房及后院等建筑，砖木结构，硬山顶，占地面积约300平方米，布局紧凑，木雕精美，是研究徽州文人生涯与清代文人住宅的珍贵实例。
+            </p>
+            <p>
+              据《歙县志》及《巴氏宗谱》记载，巴慰祖宅建于清代乾隆年间，为巴慰祖祖父辈所建，巴慰祖在此读书、治印、会友，度过了其主要创作生涯。正堂“宝砚斋”面阔三间，进深二间，堂内悬挂“宝砚斋”匾额及巴慰祖自撰对联“金石千秋，书香一脉”。故居内存有巴慰祖篆刻作品（复制品）及治印工具、藏书、砚台等遗物。后院为巴慰祖小园，种竹栽花，环境清幽，体现文人雅士的隐逸情趣。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">清乾隆</span> 年间建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">徽派</span> 民居
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">巴慰祖</span> 故居
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                巴慰祖篆刻风格秀雅工致，善用冲刀，对清代皖派篆刻影响深远，其故居是徽州篆刻文化的重要载体。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                清代书法家、篆刻家邓石如曾访巴慰祖，交流印艺，题赠“宝砚斋”匾额，赞其“金石之友，雅士风流”。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                2012年，巴慰祖宅被列为安徽省文物保护单位，现为“巴慰祖纪念馆”，免费向公众开放。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “巴慰祖，予籍，歙人，篆刻精绝，与程邃齐名，所居宝砚斋，士林宝之。”——民国《歙县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 安徽省文物保护单位 · 清代文人故居 ·
+              篆刻文化遗存
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-palette"></i>
+            <h3>宝砚遗踪 · 金石流芳</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              巴慰祖宅作为清代文人故居，建筑装饰朴素而不失雅致。正堂梁架为穿斗式，不施彩绘，木本色裸露，体现文人尚简之风。堂前庭院铺青石，设石桌石凳。书房“宝砚斋”窗户设计简洁，采光良好，便于文事。室内陈设按照清代文人家居复原，展示巴慰祖生平及篆刻艺术。故居内存有巴慰祖使用的砚台一方，砚底刻“宝砚斋”篆字，为其自制，极为珍贵。此外，还陈列有巴慰祖篆刻作品拓片、印章原石（复制品）及《巴慰祖印谱》等文献资料。
+            </p>
+            <p>
+              渔梁街是歙县著名的历史文化街区，巴慰祖宅与渔梁坝、崇报祠等古建毗邻，游客可一并游览。2008年，歙县文物部门对巴慰祖宅进行了全面修缮，恢复了清中期风貌，并辟为“歙县篆刻艺术馆”，展示徽州篆刻史。如今，巴慰祖宅免费向公众开放，成为书法篆刻爱好者的“朝圣”之地。故居后院常举办金石文化雅集，文人墨客汇聚，传承巴慰祖“金石千秋，书香一脉”的精神。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                故居木雕简洁，梁柱间无富丽雕饰，反映了清代文人住宅“尚朴去华”的审美追求。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                清代咸丰年间，故居部分房屋曾遭太平军火焚，后由巴氏后裔修复，现存建筑保留清代中晚期格局。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                院中古桂一株，树龄约两百年，秋日金花满枝，香飘满院，传为巴慰祖手植。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，巴慰祖宅已成为歙县“徽州古城—渔梁街”旅游线路的重要节点，游客可在此品味徽派文人故居的雅致，感受清代篆刻大家的艺术魅力，体验“金石有声，书香传世”的徽州文脉。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 清代文人故居 · 篆刻艺术 ·
+              渔梁古街 · 免费参观
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《歙县志》《安徽古建筑》《黄山文物志》、歙县文物局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

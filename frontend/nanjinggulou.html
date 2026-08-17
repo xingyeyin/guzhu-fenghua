@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>南京鼓楼 · 明代报时楼阁 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 统一模板样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">南京鼓楼</h1>
+      <img
+        src="images/nanjinggulou.jpg"
+        alt="南京鼓楼"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-drumstick-bite"></i>
+            <h3>明都遗构 · 鼓楼雄峙</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              南京鼓楼位于江苏省南京市鼓楼区，始建于明代，是明朝都城南京的报时中心，也是中国古代城市钟鼓楼制度的杰出代表。鼓楼坐北朝南，城台为砖石砌筑，高约9米，东西长约44米，南北宽约22米，城台正中开三门券洞，上建二层重檐歇山顶楼阁，通高约30米，气势雄伟。鼓楼与钟楼（已毁）东西对峙，共同构成明代南京城的报时系统。
+            </p>
+            <p>
+              据明洪武《京城图志》及清代《江宁府志》记载，鼓楼建于明洪武十五年（1382年），是朱元璋定都南京后营建的都城配套设施之一。城台上原置大鼓两面、漏壶等计时器具，每至晨暮击鼓报时，声闻全城。清末战火中楼阁被毁，现存楼阁为清光绪十五年（1889年）重建。城台上仍保存着明代鼓楼柱础和石构件，为南京明代都城建筑的重要遗存。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">明洪武</span> 十五年建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">三重歇山</span> 楼阁
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">都城报时</span> 中心
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                南京鼓楼是明代都城规划的重要建筑，与西安鼓楼、北京鼓楼并称“中国三大明代鼓楼”。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                清代文人袁枚曾登鼓楼赋诗：“百尺高楼接太微，凭栏四望暮云垂。金陵王气今何在，唯有青山似旧时。”
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                1923年，鼓楼被辟为“鼓楼公园”，成为南京最早的市民公园之一，现为江苏省文物保护单位。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “鼓楼，在府西北，明洪武十五年建。上置铜壶滴漏，更鼓以司晨昏。”——明《洪武京城图志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 江苏省文物保护单位 · 明代都城遗迹 ·
+              南京地标
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-palette"></i>
+            <h3>城台遗构 · 金陵胜景</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              鼓楼城台为明代原构，用城砖砌筑，砖上多有铭文，记载了产地对窑户信息，是研究明代城砖烧造制度的宝贵实物。城台券门为三孔，中间券洞高阔，可通车马，两侧券洞供行人。券洞内青石路面车辙深陷，见证了数百年交通的繁忙。城台顶部现存明代鼓楼柱础石二十四块，石质为青石，直径约0.8米，排列有序，可见当年鼓楼底层木柱的宏大尺度。
+            </p>
+            <p>
+              清代重建的楼阁为二层重檐歇山顶，斗拱七踩三昂，梁架彩绘为清代晚期风格，青绿旋子彩画，枋心绘有龙纹、锦纹。楼内现陈列有清代大鼓复制品和南京钟鼓楼历史展览。登楼远眺，紫金山、玄武湖、明城墙、新街口等城市景观尽收眼底。鼓楼公园内古木参天，银杏、松柏郁郁葱葱，是市民休闲散步的场所。每年元旦、除夕，鼓楼举行撞钟祈福活动，市民云集，传统延续至今。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                城台明代城砖上可见“应天府提调官”“上元县窑户”等铭文，是研究明代城砖管理制度的一手资料。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                1928年，南京国民政府将鼓楼开辟为“鼓楼公园”，并设立孙中山先生纪念碑。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                园内古银杏数株，树龄逾百年，秋季金黄灿烂，与古建筑相映成趣。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，鼓楼及其周边已成为南京鼓楼区的核心文化地标，免费向公众开放。游客可在此感受明代都城的宏大格局，俯瞰南京城市风光，品味六百年岁月留下的历史印记。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 明代城台 · 都城遗珍 · 金陵胜景 ·
+              南京文化名片
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《洪武京城图志》《江宁府志》《南京文物志》、南京市文物局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

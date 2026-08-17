@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>通州燃灯塔 · 一枝塔影认通州 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">通州燃灯塔 · 一枝塔影认通州</h1>
+      <img
+        src="images/yongtongranlata.jpg"
+        alt="北京通州燃灯塔"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：千年古刹 · 燃灯塔概况 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-tower-cell"></i>
+            <h3>千年古塔 · 北周遗珍</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              通州燃灯塔，全称“燃灯佛舍利塔”，位于北京市通州区大城街1号，是北京地区始建年代最早的佛塔。塔始建于北周宇文觉元年（公元557年），唐贞观七年（633年）由尉迟敬德将军监修再造，辽、元、明、清历代均有修缮。[reference:0]现存塔身为清康熙三十五年（1696年）仿辽代形制重建，1976年唐山大地震波及通州，塔刹莲花砌座半圮而落；1987年全面修整，并按原样重建了塔刹。[reference:1]
+            </p>
+            <p>
+              燃灯塔为八角十三层密檐式实心砖塔，砖木结构，通高56米，与西城区天宁寺塔并列为北京最高最大的古塔。[reference:2]塔身正南券洞内供奉燃灯佛，每层均悬挂风铃。塔的束腰部分雕有仙人、力士、花朵等精美图案。[reference:3]全塔所嵌砖雕、灰塑神像多达424尊，而最令人惊叹的当属其2248枚风铃——这一数量为世界之最。[reference:4]塔顶西北原自生一株奇特的榆树，高3.7米，因危及塔身安全，1987年修缮时移植至塔下公园，如今新枝簇簇，当地人称为“塔榆”。[reference:5]
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">1400+</span> 年历史
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">56</span> 米通高
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">2248</span> 枚风铃
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">424</span> 尊雕像
+              </div>
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 运河四大名塔 ·
+              京畿最高古塔
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：文脉荟萃 · 三庙一塔活化新章 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>文脉荟萃 · 三庙一塔活化新章</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              燃灯塔与儒教文庙、佛教佑胜教寺、道教紫清宫构成了国内唯一的“三教合一”古建筑群——“三庙一塔”。[reference:6]文庙始建于元大德二年（1298年），比北京孔庙早四年，是北京现存第二大文庙。[reference:7]佑胜教寺似始建于北齐，是燃灯佛舍利塔的附属寺院；紫清宫则供奉太上老君。三庙呈“品”字形排列，儒、释、道三教同处一院，全国罕见。[reference:8]
+            </p>
+            <p>
+              燃灯塔是京杭大运河最北端的标志。“无恙蒲帆新雨后，一枝塔影认通州”，清代诗人王维珍的这句诗，道出了燃灯塔的千年使命——漕运船工望见此塔，便知已抵达京畿。[reference:9]“古塔凌云”被列为明代“通州八景”之首，北京大学未名湖畔的博雅塔，正是仿照燃灯塔的样式建造。[reference:10]如今，燃灯塔及周边古建筑群已纳入北京（通州）大运河文化旅游景区5A级核心区域。[reference:11]2026年五一期间，景区推出“漕运密令”沉浸式夜游及非遗市集，游客化身为漕运使者，在与NPC的互动解谜中亲历漕运繁华。[reference:12]千年古塔，正以全新的方式讲述着运河故事。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 国内唯一三教合一古建群 ·
+              京杭大运河北端点 · 沉浸式夜游体验
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：北京市民族宗教事务委员会、百度百科、澎湃新闻、北京青年报等。
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>少林寺 · 禅宗祖庭 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 完全沿用山海关页面的媒体网格布局 */
+      .main-content {
+        max-width: 1200px;
+        margin: 100px auto 40px;
+        padding: 0 2rem;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 20px;
+        padding: 6px 12px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 30px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-title {
+        font-size: 2.4rem;
+        font-family: "Ma Shan Zheng", cursive;
+        border-left: 6px solid #bc7a3a;
+        padding-left: 1.2rem;
+        margin-bottom: 1rem;
+        color: #2c1a0c;
+      }
+      .media-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        margin-bottom: 40px;
+      }
+      .media-left img {
+        width: 100%;
+        height: auto;
+        border-radius: 24px;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        transition: transform 0.3s ease;
+        object-fit: cover;
+        aspect-ratio: 16/9;
+      }
+      .media-left img:hover {
+        transform: scale(1.01);
+      }
+      .video-wrapper {
+        position: relative;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        background-color: #000;
+      }
+      .video-wrapper video {
+        width: 100%;
+        aspect-ratio: 16/9;
+        display: block;
+      }
+      .favorite-btn {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(6px);
+        border: none;
+        border-radius: 40px;
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        z-index: 10;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      }
+      .favorite-btn i {
+        font-size: 24px;
+        color: #ff6b6b;
+        transition: transform 0.2s ease;
+        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+      }
+      .favorite-btn:hover {
+        transform: scale(1.05);
+        background: rgba(0, 0, 0, 0.7);
+      }
+      .favorite-btn:hover i {
+        transform: scale(1.1);
+      }
+      .favorite-btn.favorited i {
+        color: #ff4757;
+        text-shadow: 0 0 6px rgba(255, 71, 87, 0.4);
+      }
+      .sound-hint {
+        margin-top: 8px;
+        text-align: center;
+        font-size: 0.85rem;
+        color: #b87c4f;
+        cursor: pointer;
+        background: rgba(255, 245, 235, 0.8);
+        display: inline-block;
+        width: auto;
+        padding: 4px 12px;
+        border-radius: 30px;
+        transition: opacity 0.3s;
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+        margin-top: 20px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 245, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 28px;
+        padding: 28px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-6px);
+        background: rgba(255, 255, 245, 0.6);
+        box-shadow: 0 24px 36px rgba(0, 0, 0, 0.12);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        border-bottom: 2px dashed #dbbf94;
+        padding-bottom: 12px;
+      }
+      .card-header i {
+        color: #b87c4f;
+        font-size: 24px;
+      }
+      .card-header h3 {
+        font-size: 1.6rem;
+        font-family: "Ma Shan Zheng", cursive;
+        color: #2c1a0c;
+        margin: 0;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 1rem;
+        line-height: 1.75;
+        color: #2c1a0c;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 14px;
+        font-size: 0.95rem;
+        line-height: 1.65;
+      }
+      .feature-list li i {
+        color: #b87c4f;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 10px;
+        margin: 20px 0;
+        flex-wrap: wrap;
+      }
+      .stat-item {
+        background: rgba(255, 245, 235, 0.7);
+        padding: 6px 14px;
+        border-radius: 40px;
+        font-size: 0.85rem;
+        color: #5a3a22;
+      }
+      .stat-number {
+        font-weight: 700;
+        color: #b87c4f;
+      }
+      .quote-touch {
+        border-left: 4px solid #b87c4f;
+        padding: 12px 0 12px 20px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #5a3a22;
+        background: rgba(255, 245, 235, 0.3);
+        border-radius: 0 16px 16px 0;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(184, 124, 79, 0.15);
+        color: #8b5a2e;
+        padding: 6px 16px;
+        border-radius: 40px;
+        font-size: 0.8rem;
+        margin-top: 16px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #e2cfb0;
+        margin: 20px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 0.85rem;
+        color: #5a3a22;
+        border-top: 1px solid rgba(210, 180, 140, 0.3);
+        margin-top: 40px;
+      }
+      .toast-msg {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #2c241a;
+        color: #f3deba;
+        padding: 8px 20px;
+        border-radius: 40px;
+        font-size: 0.9rem;
+        z-index: 1001;
+        display: none;
+        white-space: nowrap;
+      }
+      @media (max-width: 768px) {
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+        .media-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+        .cards-grid {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .detail-title {
+          font-size: 1.8rem;
+        }
+        .favorite-btn {
+          width: 36px;
+          height: 36px;
+          top: 8px;
+          left: 8px;
+        }
+        .favorite-btn i {
+          font-size: 20px;
+        }
+        .toast-msg {
+          white-space: normal;
+          font-size: 0.8rem;
+          width: 90%;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="nav-link active">建筑分布</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="siquantadong.html" class="back-link" id="backLink">
+        <i class="fas fa-arrow-left"></i> 返回寺观塔幢
+      </a>
+      <h1 class="detail-title">少林寺 · 禅宗祖庭</h1>
+
+      <div class="media-grid">
+        <div class="media-left">
+          <img
+            src="images/placeholder.jpg"
+            alt="少林寺山门"
+            onerror="
+              this.onerror = null;
+              this.src = 'images/shaolinsi.jpg';
+            "
+          />
+        </div>
+        <div class="media-right">
+          <div class="video-wrapper">
+            <video
+              id="shaolinVideo"
+              controls
+              autoplay
+              muted
+              playsinline
+              poster="images/shaolinsi_poster.jpg"
+            >
+              <source src="videos/shaolinsi.mp4" type="video/mp4" />
+              您的浏览器不支持 video 标签。
+            </video>
+            <button id="favHeartBtn" class="favorite-btn" title="点击收藏">
+              <i class="far fa-heart"></i>
+            </button>
+          </div>
+          <div id="soundHint" class="sound-hint">
+            <i class="fas fa-volume-mute"></i> 点击此处开启声音
+          </div>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-fort-awesome"></i>
+            <h3>禅宗祖庭 · 功夫摇篮</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <strong>少林寺</strong
+              >，位于河南省登封市嵩山五乳峰下，是中国佛教禅宗祖庭和中国功夫的发源地，素有“天下第一名刹”之称。始建于北魏太和十九年（495年），孝文帝为安置印度高僧跋陀而建。北魏孝昌三年（527年），菩提达摩在此面壁九年，创立禅宗，少林寺遂成禅宗祖庭。唐初“十三棍僧救唐王”，少林功夫名扬天下。2010年，少林寺建筑群（常住院、塔林、初祖庵）作为“登封‘天地之中’历史建筑群”的一部分，被列入世界文化遗产。
+            </p>
+            <p>
+              少林寺常住院七进院落，依次为山门、天王殿、大雄宝殿、藏经阁、方丈室、立雪亭、千佛殿。山门“少林寺”匾额为康熙皇帝御笔。千佛殿内供明代毗卢佛铜像，墙壁绘有《五百罗汉朝毗卢》大型壁画。殿内地面有48个深陷的脚坑，为历代武僧练功所踏。塔林为历代高僧墓塔群，现存唐至清砖石墓塔240余座，是中国规模最大的古塔群。初祖庵为纪念达摩而建，庵内宋代大殿为河南现存最早的木构建筑之一。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">495年</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">240余座</span> 塔林规模
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">世界遗产</span> 2010年
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-shield-alt"></i>
+                千佛殿壁画《五百罗汉朝毗卢》，面积达300平方米，为明代佛教壁画珍品。
+              </li>
+              <li>
+                <i class="fas fa-dragon"></i>
+                塔林墓塔造型各异，有方形、六角形、圆形、喇嘛塔等，是研究佛教建筑和雕刻的宝库。
+              </li>
+              <li>
+                <i class="fas fa-landmark"></i>
+                立雪亭为纪念二祖慧可“立雪断臂”求法而建，亭内供达摩、慧可像。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “少林者，少室之林也。天下功夫出少林，少林功夫甲天下。” —— 民间俗语
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 世界文化遗产 · 全国重点文物保护单位 ·
+              国家5A级景区
+            </div>
+          </div>
+        </div>
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>武禅一如 · 四海传扬</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              少林功夫以“禅武合一”为核心理念，套路多达700余种，包括拳术、器械、对练、七十二绝技等。1982年电影《少林寺》上映，使少林功夫风靡全球，少林寺成为中外游客朝圣之地。寺内每天上演武术表演，武僧展示象形拳、十八般兵器、气功等绝技。少林药局传承“少林正骨”等中医秘方，亦为国家级非物质文化遗产。
+            </p>
+            <p>
+              少林寺注重对外交流，在世界各地设立少林文化中心，派武僧巡演。寺内设有“少林寺武僧团培训基地”，培养后继人才。游览少林寺，还可登达摩洞、访二祖庵，体验“达摩面壁”的禅意。近年来，少林寺推出“禅修体验”“功夫夏令营”等活动，游客可学习八段锦、禅茶、抄经。夜游项目“少林·禅武光影”利用灯光秀展示少林禅武文化，震撼人心。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-ruler-combined"></i>
+                少林药局古方“少林黑膏药”对治疗骨伤有奇效，被列为非遗。
+              </li>
+              <li>
+                <i class="fas fa-crown"></i>
+                藏经阁藏有明版《少林寺志》、少林拳谱等珍贵古籍。
+              </li>
+              <li>
+                <i class="fas fa-map-marked-alt"></i>
+                周边有嵩阳书院、中岳庙、嵩岳寺塔、观星台、三皇寨。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              少林寺历经千余年风雨，几经焚毁又重兴，如今依然是海内外佛子和武术爱好者心中的圣地。“禅”与“武”在此交融，少林精神传遍世界。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 全国爱国主义教育示范基地 ·
+              中国佛教文化传承地 · 世界功夫文化圣地
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 0.85rem;
+          color: #6b4c2c;
+          text-align: right;
+          border-top: 1px solid #eeddcc;
+          padding-top: 20px;
+        "
+      >
+        <i class="fas fa-scroll"></i>
+        参考资料：《少林寺志》《登封少林寺》《禅宗祖庭》《中国武术史》
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <div id="toastMsg" class="toast-msg"></div>
+
+    <script>
+      // ======================= 内嵌认证与收藏模块（与个人中心完全兼容） =======================
+      const USERS_KEY = "gujian_users";
+      const CURRENT_USER_KEY = "gujian_current_user";
+      const FAV_PREFIX = "gujian_fav_";
+
+      function showToast(msg) {
+        const toast = document.getElementById("toastMsg");
+        toast.textContent = msg;
+        toast.style.display = "block";
+        setTimeout(() => {
+          toast.style.display = "none";
+        }, 2000);
+      }
+
+      function getCurrentUser() {
+        const s = localStorage.getItem(CURRENT_USER_KEY);
+        return s ? JSON.parse(s) : null;
+      }
+
+      function getFavorites(userId) {
+        if (!userId) return [];
+        const key = FAV_PREFIX + userId;
+        const stored = localStorage.getItem(key);
+        return stored ? JSON.parse(stored) : [];
+      }
+
+      function addFavorite(userId, item) {
+        if (!userId) return false;
+        const list = getFavorites(userId);
+        if (list.some((i) => i.id === item.id)) return false;
+        list.push({
+          id: item.id,
+          name: item.name,
+          type: item.type || "寺观塔幢",
+          date: new Date().toLocaleString(),
+        });
+        localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(list));
+        return true;
+      }
+
+      function removeFavorite(userId, id) {
+        if (!userId) return false;
+        let list = getFavorites(userId);
+        const newList = list.filter((i) => i.id !== id);
+        if (newList.length === list.length) return false;
+        localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(newList));
+        return true;
+      }
+
+      function isFavorited(userId, id) {
+        return getFavorites(userId).some((i) => i.id === id);
+      }
+
+      const building = { id: "shaolinsi", name: "少林寺", type: "寺观塔幢" };
+      const favBtn = document.getElementById("favHeartBtn");
+      const heartIcon = favBtn?.querySelector("i");
+
+      function updateFavUI() {
+        if (!favBtn || !heartIcon) return;
+        const user = getCurrentUser();
+        if (user && isFavorited(user.id, building.id)) {
+          heartIcon.classList.remove("far");
+          heartIcon.classList.add("fas");
+          favBtn.classList.add("favorited");
+        } else {
+          heartIcon.classList.remove("fas");
+          heartIcon.classList.add("far");
+          favBtn.classList.remove("favorited");
+        }
+      }
+
+      function toggleFav(e) {
+        e.stopPropagation();
+        const user = getCurrentUser();
+        if (!user) {
+          if (
+            confirm(
+              "您尚未登录，请先登录个人中心后再收藏。\n点击“确定”前往登录页面。",
+            )
+          ) {
+            window.location.href = "gerenzhongxin.html";
+          }
+          return;
+        }
+        if (isFavorited(user.id, building.id)) {
+          if (removeFavorite(user.id, building.id)) {
+            showToast("已取消收藏");
+            updateFavUI();
+            if (favBtn) {
+              favBtn.style.transform = "scale(0.95)";
+              setTimeout(() => {
+                if (favBtn) favBtn.style.transform = "";
+              }, 150);
+            }
+          } else {
+            showToast("取消收藏失败");
+          }
+        } else {
+          if (addFavorite(user.id, building)) {
+            showToast("收藏成功！可在个人中心查看");
+            updateFavUI();
+            if (favBtn) {
+              favBtn.style.transform = "scale(1.1)";
+              setTimeout(() => {
+                if (favBtn) favBtn.style.transform = "";
+              }, 150);
+            }
+          } else {
+            showToast("收藏失败，可能已经收藏过");
+          }
+        }
+      }
+
+      if (favBtn) {
+        favBtn.addEventListener("click", toggleFav);
+        updateFavUI();
+        window.addEventListener("storage", (e) => {
+          if (e.key === CURRENT_USER_KEY || e.key?.startsWith(FAV_PREFIX)) {
+            updateFavUI();
+          }
+        });
+      }
+
+      // 视频声音解锁
+      (function () {
+        const video = document.getElementById("shaolinVideo");
+        const hint = document.getElementById("soundHint");
+        if (video && hint) {
+          let soundUnlocked = false;
+          hint.addEventListener("click", () => {
+            if (video.muted) {
+              video.muted = false;
+              soundUnlocked = true;
+              hint.innerHTML = '<i class="fas fa-volume-up"></i> 声音已开启';
+              setTimeout(() => {
+                hint.style.opacity = "0.5";
+              }, 2000);
+            }
+          });
+          const unlockAudio = () => {
+            if (!soundUnlocked && video.muted) {
+              video.muted = false;
+              soundUnlocked = true;
+              hint.innerHTML = '<i class="fas fa-volume-up"></i> 声音已开启';
+              setTimeout(() => {
+                hint.style.opacity = "0.5";
+              }, 2000);
+              document.removeEventListener("click", unlockAudio);
+            }
+          };
+          document.addEventListener("click", unlockAudio);
+        }
+      })();
+
+      // 移动端菜单
+      (function () {
+        const toggleBtn = document.getElementById("mobileToggle");
+        const navMenu = document.getElementById("navMenu");
+        if (toggleBtn && navMenu) {
+          toggleBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            navMenu.classList.toggle("active");
+            const icon = toggleBtn.querySelector("i");
+            if (icon) {
+              icon.classList.toggle("fa-bars");
+              icon.classList.toggle("fa-times");
+            }
+          });
+          const links = navMenu.querySelectorAll("a");
+          links.forEach((link) => {
+            link.addEventListener("click", () => {
+              if (
+                window.innerWidth <= 768 &&
+                navMenu.classList.contains("active")
+              ) {
+                navMenu.classList.remove("active");
+                const icon = toggleBtn?.querySelector("i");
+                if (icon) {
+                  icon.classList.remove("fa-times");
+                  icon.classList.add("fa-bars");
+                }
+              }
+            });
+          });
+          window.addEventListener("resize", function () {
+            if (
+              window.innerWidth > 768 &&
+              navMenu.classList.contains("active")
+            ) {
+              navMenu.classList.remove("active");
+              const icon = toggleBtn?.querySelector("i");
+              if (icon) {
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+              }
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

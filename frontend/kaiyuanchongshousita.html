@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>开原崇寿寺塔 · 辽金古塔 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 统一模板样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">开原崇寿寺塔</h1>
+      <img
+        src="images/kaiyuanchongshousita.jpg"
+        alt="开原崇寿寺塔"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-tower-cell"></i>
+            <h3>辽金古塔 · 北国雄姿</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              开原崇寿寺塔位于辽宁省铁岭市开原市老城街，始建于辽代，金代重修，是辽北地区保存较为完好的辽金密檐式砖塔。塔为八角十三级密檐式实心砖塔，通高约45米，造型雄伟挺拔。塔身各面雕有佛像、飞天、莲花等砖雕图案，刀法遒劲，具有辽金时期佛教艺术的典型特征。塔身南面辟佛龛，内供佛像。塔下原有崇寿寺，早废，唯塔巍然矗立。
+            </p>
+            <p>
+              据民国《开原县志》载：“崇寿寺塔，在城东北隅，辽乾统年间建，金大定年间重修。高十三级，巍然耸峙，为邑中胜景。”
+              崇寿寺塔为八角形基座，塔身各角砌有倚柱，柱头施普拍枋。每层檐下施仿木构砖雕斗拱、菱角牙子，檐角微翘，悬挂风铎。塔身各面镶嵌佛龛，龛内砖雕坐佛，佛像两侧胁侍菩萨或供养人。塔顶为铁制刹杆，上承覆钵、相轮、宝珠，部分构件历经修缮保存至今。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">辽乾统</span> 年间始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">八角十三级</span> 密檐
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">45米</span> 高
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                开原古为辽代咸州、金代隆州，崇寿寺塔是辽金时期佛教在东北传播的重要物证。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                清代康熙帝东巡时曾途经开原，远眺崇寿寺塔，留有“遥望浮图插碧空，千年胜迹镇辽东”的诗句。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                二十世纪七十年代，塔身曾遭雷击，顶层檐角受损，后经抢修加固，现为辽宁省文物保护单位。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “崇寿寺塔，辽建，金重修。八角十三级，高约十丈，檐角悬铎，风动声闻数里。”——民国《开原县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 辽宁省文物保护单位 · 辽金密檐砖塔 ·
+              开原地标
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-paintbrush"></i>
+            <h3>砖雕造像 · 辽风遗韵</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              崇寿寺塔最珍贵的是塔身表面保存的砖雕佛像和飞天。塔身各面镶嵌佛龛数十座，内雕坐佛，佛像螺发肉髻，面相丰圆，结跏趺坐于莲台，身后饰舟形背光，雕工精细。佛像两侧或上方浮雕飞天、供养人，飞天身姿轻盈，飘带翻飞，具有辽代佛教艺术的典型风格。须弥座束腰部分浮雕伎乐天、花卉、瑞兽，其中一组伎乐天手持琵琶、筚篥等乐器，动态生动，为研究辽金音乐舞蹈提供了宝贵资料。
+            </p>
+            <p>
+              塔下原有崇寿寺，现存清代重修碑记两通，记载了康熙、乾隆年间对塔、寺的维修情况。2015年，开原市文物部门对崇寿寺塔进行了全面修缮，加固了塔基，补配了残损的檐砖、风铎，安装了避雷设施，并对塔身进行了防风化处理。塔周现辟为崇寿寺塔公园，铺设步道，增设石凳，成为市民休闲和游客寻古的好去处。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                塔身砖雕采用“活砖起突”手法，佛像凸出砖面2-3厘米，立体感强，刀法简练而传神。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                清代光绪年间，开原大地震，塔身微倾但整体无恙，体现了辽金砖塔结构的稳定性。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                塔周古槐数株，树龄约三百年，与古塔相映，春来枝繁叶茂，冬季苍劲挺拔。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，开原崇寿寺塔已成为古城开原的文化象征，吸引着众多古塔爱好者和历史研究者前来考察。每当夕阳西下，古塔倒影映在护城河中，美不胜收。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 辽金砖塔 · 砖雕珍品 · 古城地标 ·
+              免费参观
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《开原县志》《辽宁古塔》《铁岭文物志》、开原市文物局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

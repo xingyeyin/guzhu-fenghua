@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>古筑风华 · 古建筑详情</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .page-content {
+        padding-top: 100px;
+        min-height: 100vh;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(2px);
+      }
+      .building-container {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 2rem;
+        background: rgba(255, 248, 235, 0.96);
+        border-radius: 48px;
+        box-shadow: 0 20px 30px rgba(0, 0, 0, 0.2);
+      }
+      .building-title {
+        font-family: "Ma Shan Zheng", cursive;
+        font-size: 2.5rem;
+        color: #5a3a1e;
+        border-left: 8px solid #bc8a4a;
+        padding-left: 1.2rem;
+        margin-bottom: 1rem;
+      }
+      .building-meta {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+        color: #8f6d48;
+        font-size: 0.9rem;
+      }
+      .building-desc {
+        font-size: 1.1rem;
+        line-height: 1.8;
+        color: #2f241b;
+        margin: 1.5rem 0;
+      }
+      .btn-fav {
+        background: #c28a4a;
+        color: white;
+        border: none;
+        padding: 0.6rem 1.8rem;
+        border-radius: 40px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .btn-fav.disabled {
+        background: #aaa;
+        cursor: not-allowed;
+      }
+      .btn-back {
+        background: transparent;
+        border: 1px solid #c28a4a;
+        color: #c28a4a;
+        margin-left: 1rem;
+      }
+      @media (max-width: 768px) {
+        .page-content {
+          padding-top: 80px;
+        }
+        .building-title {
+          font-size: 1.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="nav-link active">建筑分布</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+    <main class="page-content">
+      <div class="building-container" id="buildingContent">
+        <!-- 动态渲染 -->
+      </div>
+    </main>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/favorites.js"></script>
+    <script>
+      // 古建筑完整数据库（可扩充）
+      const buildingsDB = {
+        // 城垣城楼
+        西安城墙: {
+          category: "城垣城楼",
+          dynasty: "明",
+          location: "陕西西安",
+          desc: "中国现存规模最大、保存最完整的古代城垣。始建于明洪武七年，周长13.74公里。",
+        },
+        南京明城墙: {
+          category: "城垣城楼",
+          dynasty: "明",
+          location: "江苏南京",
+          desc: "世界最长、规模最大的古城墙，依山傍水，设计独特。",
+        },
+        山海关: {
+          category: "城垣城楼",
+          dynasty: "明",
+          location: "河北秦皇岛",
+          desc: "明长城东端起点，有“天下第一关”之称。",
+        },
+        嘉峪关: {
+          category: "城垣城楼",
+          dynasty: "明",
+          location: "甘肃嘉峪关",
+          desc: "明长城西端起点，河西咽喉。",
+        },
+        // 宫殿府邸
+        故宫太和殿: {
+          category: "宫殿府邸",
+          dynasty: "明清",
+          location: "北京",
+          desc: "紫禁城最高大殿，皇帝登基、大婚等重大典礼场所。",
+        },
+        沈阳故宫: {
+          category: "宫殿府邸",
+          dynasty: "清",
+          location: "辽宁沈阳",
+          desc: "清朝入关前的皇宫，满汉风格融合。",
+        },
+        布达拉宫: {
+          category: "宫殿府邸",
+          dynasty: "唐-清",
+          location: "西藏拉萨",
+          desc: "世界上海拔最高的宫堡建筑群，藏传佛教圣地。",
+        },
+        大明宫: {
+          category: "宫殿府邸",
+          dynasty: "唐",
+          location: "陕西西安",
+          desc: "唐代帝王大朝政之所，规模宏大。",
+        },
+        // 宅第民居
+        乔家大院: {
+          category: "宅第民居",
+          dynasty: "清",
+          location: "山西祁县",
+          desc: "晋商宅院典范，布局呈“囍”字形。",
+        },
+        王家大院: {
+          category: "宅第民居",
+          dynasty: "清",
+          location: "山西灵石",
+          desc: "规模宏大的民居建筑群，号称“民间故宫”。",
+        },
+        福建土楼: {
+          category: "宅第民居",
+          dynasty: "宋-现代",
+          location: "福建",
+          desc: "客家人聚居的圆形/方形土楼，防御与居住一体。",
+        },
+        徽派民居: {
+          category: "宅第民居",
+          dynasty: "明清",
+          location: "安徽、江西",
+          desc: "白墙黛瓦，马头墙，天井院落。",
+        },
+        // 坛庙祠堂
+        天坛: {
+          category: "坛庙祠堂",
+          dynasty: "明",
+          location: "北京",
+          desc: "明清皇帝祭天场所，祈年殿为标志。",
+        },
+        地坛: {
+          category: "坛庙祠堂",
+          dynasty: "明",
+          location: "北京",
+          desc: "祭地之坛，与天坛呼应。",
+        },
+        太庙: {
+          category: "坛庙祠堂",
+          dynasty: "明",
+          location: "北京",
+          desc: "皇帝祭祀祖先的家庙。",
+        },
+        曲阜孔庙: {
+          category: "坛庙祠堂",
+          dynasty: "历代",
+          location: "山东曲阜",
+          desc: "祭祀孔子的本庙，世界文化遗产。",
+        },
+        // 以下仅示例，您可以根据需要扩充所有分类下的建筑...
+        应县木塔: {
+          category: "寺观塔幢",
+          dynasty: "辽",
+          location: "山西应县",
+          desc: "世界现存最古老最高的木结构塔，高67.31米。",
+        },
+        佛光寺: {
+          category: "寺观塔幢",
+          dynasty: "唐",
+          location: "山西五台",
+          desc: "中国现存唐代木构殿堂，梁思成称为“中国古代建筑第一瑰宝”。",
+        },
+        都江堰: {
+          category: "堤坝渠堰",
+          dynasty: "战国",
+          location: "四川都江堰",
+          desc: "无坝引水水利工程，至今灌溉成都平原。",
+        },
+      };
+
+      function getQueryParam(param) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(param);
+      }
+
+      const buildingName = getQueryParam("name"); // 例如 ?name=佛光寺
+      const container = document.getElementById("buildingContent");
+
+      if (!buildingName || !buildingsDB[buildingName]) {
+        container.innerHTML = `<div class="building-title">建筑不存在</div><p>请返回首页选择正确的古建筑。</p><button class="btn-fav btn-back" onclick="location.href='index.html'">返回首页</button>`;
+      } else {
+        const b = buildingsDB[buildingName];
+        const itemId = `building_${buildingName}`;
+        const currentUser = Auth.getCurrentUser();
+        const isFav = currentUser
+          ? FavoritesManager.isFavorited(currentUser.id, itemId)
+          : false;
+
+        let html = `
+                <div class="building-title">${buildingName}</div>
+                <div class="building-meta">
+                    <span><i class="fas fa-tag"></i> ${b.category}</span>
+                    <span><i class="fas fa-crown"></i> ${b.dynasty}</span>
+                    <span><i class="fas fa-map-marker-alt"></i> ${b.location}</span>
+                </div>
+                <div class="building-desc">${b.desc}</div>
+                <div>
+                    <button id="favBtn" class="btn-fav" ${isFav ? "disabled" : ""}><i class="far fa-heart"></i> ${isFav ? "已收藏" : "收藏此建筑"}</button>
+                    <button id="backBtn" class="btn-fav btn-back"><i class="fas fa-arrow-left"></i> 返回上一页</button>
+                </div>
+            `;
+        container.innerHTML = html;
+
+        const favBtn = document.getElementById("favBtn");
+        if (favBtn && !isFav) {
+          favBtn.addEventListener("click", () => {
+            const user = Auth.getCurrentUser();
+            if (!user) {
+              alert("请先登录个人中心");
+              return;
+            }
+            const added = FavoritesManager.addFavorite(user.id, {
+              id: itemId,
+              name: buildingName,
+              type: b.category,
+              date: new Date().toLocaleString(),
+            });
+            if (added) {
+              favBtn.innerHTML = '<i class="fas fa-heart"></i> 已收藏';
+              favBtn.disabled = true;
+              alert(`「${buildingName}」已添加到我的收藏`);
+            } else {
+              alert("已经收藏过了");
+            }
+          });
+        }
+        document.getElementById("backBtn").addEventListener("click", () => {
+          // 返回上一页（通常是分类页）
+          if (document.referrer) {
+            window.location.href = document.referrer;
+          } else {
+            window.location.href = "index.html";
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

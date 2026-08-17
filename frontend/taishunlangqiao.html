@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>泰顺廊桥 · 编梁木拱的活化石 | 古筑风华</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ========== 媒体网格布局 & 视频模块 (与嘉峪关完全一致) ========== */
+    .main-content {
+      max-width: 1200px;
+      margin: 100px auto 40px;
+      padding: 0 2rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 6px 12px;
+      color: #2d5f54;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      background-color: transparent;
+      border-radius: 30px;
+    }
+    .back-link:hover {
+      transform: translateX(-4px);
+      color: #1f4a41;
+      background-color: rgba(45, 95, 84, 0.1);
+    }
+
+    .detail-title {
+      font-size: 2.4rem;
+      font-family: "Ma Shan Zheng", cursive;
+      border-left: 6px solid #bc7a3a;
+      padding-left: 1.2rem;
+      margin-bottom: 1rem;
+      color: #2c1a0c;
+    }
+
+    /* 图文网格容器 */
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    /* 左侧图片 */
+    .media-left img {
+      width: 100%;
+      height: auto;
+      border-radius: 24px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease;
+      object-fit: cover;
+      aspect-ratio: 16/9;
+    }
+    .media-left img:hover {
+      transform: scale(1.01);
+    }
+
+    /* 右侧视频容器 */
+    .video-wrapper {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+      background-color: #000;
+    }
+    .video-wrapper video {
+      width: 100%;
+      aspect-ratio: 16/9;
+      display: block;
+    }
+
+    /* 收藏按钮（位于视频左上角） */
+    .favorite-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+      border: none;
+      border-radius: 40px;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    .favorite-btn i {
+      font-size: 24px;
+      color: #ff6b6b;
+      transition: transform 0.2s ease;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+    }
+    .favorite-btn:hover {
+      transform: scale(1.05);
+      background: rgba(0, 0, 0, 0.7);
+    }
+    .favorite-btn:hover i {
+      transform: scale(1.1);
+    }
+    .favorite-btn.favorited i {
+      color: #ff4757;
+      text-shadow: 0 0 6px rgba(255, 71, 87, 0.4);
+    }
+
+    /* 声音提示 */
+    .sound-hint {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #b87c4f;
+      cursor: pointer;
+      background: rgba(255, 245, 235, 0.8);
+      display: inline-block;
+      width: auto;
+      padding: 4px 12px;
+      border-radius: 30px;
+      transition: opacity 0.3s;
+    }
+
+    /* 卡片样式 (与原泰顺廊桥内容完全一致) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      margin-top: 20px;
+    }
+    .heritage-card {
+      background: rgba(255, 255, 245, 0.4);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+      transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .heritage-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 245, 0.68);
+      box-shadow: 0 24px 36px rgba(0, 0, 0, 0.12);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      border-bottom: 2px dashed #dbbf94;
+      padding-bottom: 12px;
+    }
+    .card-header i {
+      color: #b87c4f;
+      font-size: 26px;
+    }
+    .card-header h3 {
+      font-size: 1.6rem;
+      font-family: "Ma Shan Zheng", cursive;
+      color: #2c1a0c;
+      margin: 0;
+    }
+    .card-body p {
+      margin-bottom: 18px;
+      text-align: justify;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: #2c1a0c;
+    }
+    .feature-list {
+      list-style: none;
+      margin: 20px 0;
+    }
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .feature-list li i {
+      color: #b87c4f;
+      margin-top: 4px;
+      width: 22px;
+      text-align: center;
+    }
+    .stat-row {
+      display: flex;
+      gap: 10px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      background: rgba(255, 245, 235, 0.7);
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      color: #5a3a22;
+    }
+    .stat-number {
+      font-weight: 700;
+      color: #b87c4f;
+    }
+    .quote-touch {
+      border-left: 4px solid #b87c4f;
+      padding: 12px 0 12px 20px;
+      margin: 24px 0;
+      font-style: italic;
+      color: #5a3a22;
+      background: rgba(255, 245, 235, 0.3);
+      border-radius: 0 16px 16px 0;
+    }
+    .badge-category {
+      display: inline-block;
+      background: rgba(184, 124, 79, 0.15);
+      color: #8b5a2e;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      margin-top: 16px;
+    }
+    hr.card-divider {
+      border: none;
+      height: 1px;
+      background: #e2cfb0;
+      margin: 20px 0;
+    }
+    .footer {
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.85rem;
+      color: #5a3a22;
+      border-top: 1px solid rgba(210, 180, 140, 0.3);
+      margin-top: 40px;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2c241a;
+      color: #f3deba;
+      padding: 8px 24px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      z-index: 1001;
+      display: none;
+      white-space: nowrap;
+      font-family: "Noto Serif SC", serif;
+    }
+
+    /* 响应式布局 */
+    @media (max-width: 768px) {
+      .main-content {
+        margin-top: 80px;
+        padding: 0 1rem;
+      }
+      .media-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .detail-title {
+        font-size: 1.8rem;
+      }
+      .favorite-btn {
+        width: 40px;
+        height: 40px;
+        top: 12px;
+        left: 12px;
+      }
+      .favorite-btn i {
+        font-size: 22px;
+      }
+      .toast-msg {
+        white-space: normal;
+        font-size: 0.8rem;
+        width: 90%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar transparent">
+    <div class="nav-container">
+      <div class="logo">
+        <a href="index.html" class="calligraphy">古筑风华</a>
+      </div>
+      <nav class="nav-menu" id="navMenu">
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+          <li><a href="guji.html">古籍</a></li>
+          <li><a href="ditu.html">建筑分布</a></li>
+          <li><a href="gerenzhongxin.html"><i class="far fa-user-circle"></i> 个人中心</a></li>
+        </ul>
+      </nav>
+      <div class="menu-toggle" id="mobileToggle">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <a href="qiaohanmatou.html" class="back-link">
+      <i class="fas fa-arrow-left"></i> 返回桥涵码头
+    </a>
+    <h1 class="detail-title">泰顺廊桥 · 编梁木拱的活化石</h1>
+
+    <!-- 媒体网格布局：左侧图片 + 右侧视频（与嘉峪关完全一致） -->
+    <div class="media-grid">
+      <div class="media-left">
+        <img src="images/taishunlangqiao.jpg" alt="泰顺廊桥 · 编梁木拱活化石" 
+             onerror="this.onerror=null; this.src='images/taishunlangqiao.jpg';" />
+      </div>
+      <div class="media-right">
+        <div class="video-wrapper">
+          <video id="taishunlangqiaoVideo" controls autoplay muted playsinline poster="images/taishunlangqiao_poster.jpg">
+            <source src="videos/taishunlangqiao.mp4" type="video/mp4" />
+            您的浏览器不支持 video 标签。
+          </video>
+          <button id="favHeartBtn" class="favorite-btn" title="点击收藏">
+            <i class="far fa-heart"></i>
+          </button>
+        </div>
+        <div id="soundHint" class="sound-hint">
+          <i class="fas fa-volume-mute"></i> 点击此处开启声音
+        </div>
+      </div>
+    </div>
+
+    <!-- 文化卡片内容（与原泰顺廊桥内容完全一致，保留所有细节） -->
+    <div class="cards-grid">
+      <div class="heritage-card">
+        <div class="card-header">
+          <i class="fas fa-archway"></i>
+          <h3>千载遗珠 · 编木廊桥</h3>
+        </div>
+        <div class="card-body">
+          <p><strong>泰顺廊桥</strong>，泛指浙江省温州市泰顺县境内保存完好的古代廊桥群落。泰顺素有“中国廊桥之乡”之美誉，境内存有各时期廊桥200余座，其中古廊桥32座，15座被列为全国重点文物保护单位。这里的廊桥类型涵盖编梁木拱廊桥、八字撑木拱廊桥、木平廊桥、石拱廊桥等，其中以编梁木拱廊桥最具文物价值，堪称世界桥梁史上的“活化石”。2009年，“中国木拱桥传统营造技艺”被列入联合国教科文组织《急需保护的非物质文化遗产名录》，2024年转入《人类非物质文化遗产代表作名录》。2025年，泰顺廊桥作为“闽浙木拱廊桥”的重要组成部分再次入选《中国世界文化遗产预备名单》。</p>
+          <p>编梁式木拱廊桥最令人惊叹的特征，是没有桥墩、不用铁钉、不设榫头。廊桥结构可归纳为“三无”（无钉、无桥墩、无榫头）和“四要素”（撑、压、顶、编）。其基本组合单元为六根杆件——纵向四根、横向两根，平面呈“井”字形互相叠压穿插。由于桥梁承受自重和荷载时会持续受压，构件之间利用受压产生的摩擦力越压越紧，反而更加坚固牢靠。这种以小构件编织成宏大拱架的技术，超越木材自身长度的限制，实现了大跨度拱形结构，是中国传统木构桥梁中技术含量最高的一种建筑样式。</p>
+          <div class="stat-row">
+            <div class="stat-item"><span class="stat-number">200余座</span> 廊桥总数</div>
+            <div class="stat-item"><span class="stat-number">32座</span> 古廊桥</div>
+            <div class="stat-item"><span class="stat-number">15座</span> 全国重点文保</div>
+          </div>
+          <ul class="feature-list">
+            <li><i class="fas fa-cube"></i> 编梁木拱结构以小木构件编织成大跨拱，力学原理与《清明上河图》中虹桥相似，被学界称为“汴水虹桥在泰顺的再现”。</li>
+            <li><i class="fas fa-tree"></i> 泰顺廊桥以柳杉、杉木为主要材料，借助水的浮力运送巨型木料，在河道上垒堰蓄水，用传统拖拽和木滑轮吊装。</li>
+            <li><i class="fas fa-leaf"></i> 桥上建有廊屋，既遮风挡雨保护木构件，又为过往行人提供休憩、祭拜和社交空间，被誉为“有屋顶的桥”。</li>
+          </ul>
+          <div class="quote-touch">
+            “独飞溪谷千余载，风雨侵蚀永不朽。为民为客休安过，天下惟有木廊桥。” —— 泰顺“咏桥诗”
+          </div>
+          <div class="badge-category">
+            <i class="fas fa-tag"></i> 全国重点文物保护单位 · 世界文化遗产预备名录 · 人类非物质文化遗产代表作
+          </div>
+        </div>
+      </div>
+      <div class="heritage-card">
+        <div class="card-header">
+          <i class="fas fa-church"></i>
+          <h3>姐妹双桥 · 古村文脉</h3>
+        </div>
+        <div class="card-body">
+          <p>泰顺廊桥以“姐妹桥”——北涧桥和溪东桥最为著名，两桥相隔仅百米，坐落于泗溪镇廊桥文化园，是国家AAAA级景区核心景观。北涧桥建于清康熙十三年（1674年），全长约51.9米，宽5.4米，净跨29米，桥上建有20间廊屋，灰瓦红身，飞檐走兽，桥旁百年樟树与乌桕相依，“桥下有碇步，桥头有古树，桥上有廊屋”堪称经典景观。溪东桥为“姐姐桥”，始建于明隆庆四年（1570年），桥长42米，净跨31米，桥上廊屋15间，屋檐翼角飞挑，斗角绕云，是泰顺造型最佳的木拱廊桥之一。清代官员、文人多经此桥升迁赴任，故溪东桥又有“吉祥之桥”的美称。</p>
+          <p>廊桥不仅是桥梁，更是乡村信仰与民俗的空间载体。每逢初一十五、逢年过节，村民在桥上祭拜桥神、供奉香火，祈求平安。廊屋两侧设置了木凳和神龛，当地有“跨溪而建的廊桥是交通要道，廊屋为‘匆匆过客’提供临时驿站”的说法。相传造桥时匠人会按“风水法”在桥下埋藏镇桥铁剑，桥头植护桥樟树；圆桥仪式上，乡贤率先踩桥走通，村民随后紧随，以求家宅平安。</p>
+          <ul class="feature-list">
+            <li><i class="fas fa-water"></i> 2016年台风“莫兰蒂”冲毁三座国保廊桥，村民自发打捞回90％以上构件，非遗传承人精准拼装恢复原貌。</li>
+            <li><i class="fas fa-tree"></i> 三条桥为泰顺历史最久远的木拱廊桥，建于清道光年间（1843年重修），保存基本完整。</li>
+            <li><i class="fas fa-map-marked-alt"></i> “廊桥寻梦”精品游线串联文兴桥、廊桥记忆馆、廊桥文化园、仙居桥等，每年吸引游客超200万人次。</li>
+          </ul>
+          <hr class="card-divider" />
+          <p>泰顺还建成了非遗展示、研学旅行体系。2021年，“泰顺廊桥灾后修复工程”入选全国优秀古迹遗址保护项目推荐名单。当地实施数字化监测预警平台，构建“人防+技防+司法协同”保护体系，让编梁木拱营造技艺从濒危走向复兴。廊桥上络绎不绝的游客承接着这份千年智慧，也让世界看到了中国深山里的桥梁奇迹。</p>
+          <div class="badge-category">
+            <i class="fas fa-university"></i> 中国廊桥之乡 · 国家非遗旅游经典景区 · 浙江省文化遗产保护示范基地
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px; font-size: 0.85rem; color: #6b4c2c; text-align: right; border-top: 1px solid #eeddcc; padding-top: 20px;">
+      <i class="fas fa-scroll"></i> 参考资料：《泰顺廊桥》《廊桥文化》《中国木拱桥传统营造技艺》《温州文化遗产》
+    </div>
+  </div>
+
+  <div class="footer">
+    © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+  </div>
+  <div id="toastMsg" class="toast-msg"></div>
+
+  <script>
+    // ======================= 认证与收藏模块（与嘉峪关/个人中心完全兼容） =======================
+    const USERS_KEY = "gujian_users";
+    const CURRENT_USER_KEY = "gujian_current_user";
+    const FAV_PREFIX = "gujian_fav_";
+
+    function showToast(msg) {
+      const toast = document.getElementById("toastMsg");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.style.display = "block";
+      setTimeout(() => {
+        toast.style.display = "none";
+      }, 2200);
+    }
+
+    function getCurrentUser() {
+      const s = localStorage.getItem(CURRENT_USER_KEY);
+      return s ? JSON.parse(s) : null;
+    }
+
+    function getFavorites(userId) {
+      if (!userId) return [];
+      const key = FAV_PREFIX + userId;
+      const stored = localStorage.getItem(key);
+      return stored ? JSON.parse(stored) : [];
+    }
+
+    function addFavorite(userId, item) {
+      if (!userId) return false;
+      const list = getFavorites(userId);
+      if (list.some(i => i.id === item.id)) return false;
+      list.push({
+        id: item.id,
+        name: item.name,
+        type: item.type || "桥涵码头",
+        date: new Date().toLocaleString(),
+      });
+      localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(list));
+      return true;
+    }
+
+    function removeFavorite(userId, id) {
+      if (!userId) return false;
+      let list = getFavorites(userId);
+      const newList = list.filter(i => i.id !== id);
+      if (newList.length === list.length) return false;
+      localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(newList));
+      return true;
+    }
+
+    function isFavorited(userId, id) {
+      return getFavorites(userId).some(i => i.id === id);
+    }
+
+    const building = { id: "taishunlangqiao", name: "泰顺廊桥", type: "桥涵码头" };
+    const favBtn = document.getElementById("favHeartBtn");
+    const heartIcon = favBtn?.querySelector("i");
+
+    function updateFavUI() {
+      if (!favBtn || !heartIcon) return;
+      const user = getCurrentUser();
+      if (user && isFavorited(user.id, building.id)) {
+        heartIcon.classList.remove("far");
+        heartIcon.classList.add("fas");
+        favBtn.classList.add("favorited");
+      } else {
+        heartIcon.classList.remove("fas");
+        heartIcon.classList.add("far");
+        favBtn.classList.remove("favorited");
+      }
+    }
+
+    function toggleFav(e) {
+      e.stopPropagation();
+      const user = getCurrentUser();
+      if (!user) {
+        if (confirm("您尚未登录，请先登录个人中心后再收藏。\n点击“确定”前往登录页面。")) {
+          window.location.href = "gerenzhongxin.html";
+        }
+        return;
+      }
+      if (isFavorited(user.id, building.id)) {
+        if (removeFavorite(user.id, building.id)) {
+          showToast("已取消收藏");
+          updateFavUI();
+          if (favBtn) {
+            favBtn.style.transform = "scale(0.95)";
+            setTimeout(() => { if (favBtn) favBtn.style.transform = ""; }, 150);
+          }
+        } else {
+          showToast("取消收藏失败");
+        }
+      } else {
+        if (addFavorite(user.id, building)) {
+          showToast("收藏成功！可在个人中心查看");
+          updateFavUI();
+          if (favBtn) {
+            favBtn.style.transform = "scale(1.1)";
+            setTimeout(() => { if (favBtn) favBtn.style.transform = ""; }, 150);
+          }
+        } else {
+          showToast("收藏失败");
+        }
+      }
+    }
+
+    if (favBtn) {
+      favBtn.addEventListener("click", toggleFav);
+      updateFavUI();
+      window.addEventListener("storage", (e) => {
+        if (e.key === CURRENT_USER_KEY || e.key?.startsWith(FAV_PREFIX)) {
+          updateFavUI();
+        }
+      });
+    }
+
+    // ======================= 视频声音解锁逻辑（与嘉峪关完全一致） =======================
+    (function() {
+      const video = document.getElementById("taishunlangqiaoVideo");
+      const hint = document.getElementById("soundHint");
+      if (video && hint) {
+        let soundUnlocked = false;
+        // 手动点击提示开启声音
+        hint.addEventListener("click", () => {
+          if (video.muted) {
+            video.muted = false;
+            soundUnlocked = true;
+            hint.innerHTML = '<i class="fas fa-volume-up"></i> 声音已开启';
+            setTimeout(() => {
+              hint.style.opacity = "0.5";
+            }, 2000);
+          }
+        });
+        // 额外全局点击解锁（保证首次交互自动有声）
+        const unlockAudio = () => {
+          if (!soundUnlocked && video.muted) {
+            video.muted = false;
+            soundUnlocked = true;
+            hint.innerHTML = '<i class="fas fa-volume-up"></i> 声音已开启';
+            setTimeout(() => {
+              hint.style.opacity = "0.5";
+            }, 2000);
+            document.removeEventListener("click", unlockAudio);
+          }
+        };
+        document.addEventListener("click", unlockAudio);
+      }
+    })();
+
+    // ======================= 移动端导航菜单交互（与嘉峪关及全局保持一致） =======================
+    (function () {
+      const toggleBtn = document.getElementById("mobileToggle");
+      const navMenu = document.getElementById("navMenu");
+      if (toggleBtn && navMenu) {
+        toggleBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          navMenu.classList.toggle("active");
+          const icon = toggleBtn.querySelector("i");
+          if (icon) {
+            icon.classList.toggle("fa-bars");
+            icon.classList.toggle("fa-times");
+          }
+        });
+        const links = navMenu.querySelectorAll("a");
+        links.forEach((link) => {
+          link.addEventListener("click", () => {
+            if (window.innerWidth <= 768 && navMenu.classList.contains("active")) {
+              navMenu.classList.remove("active");
+              const icon = toggleBtn?.querySelector("i");
+              if (icon) {
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+              }
+            }
+          });
+        });
+        window.addEventListener("resize", function () {
+          if (window.innerWidth > 768 && navMenu.classList.contains("active")) {
+            navMenu.classList.remove("active");
+            const icon = toggleBtn?.querySelector("i");
+            if (icon) {
+              icon.classList.remove("fa-times");
+              icon.classList.add("fa-bars");
+            }
+          }
+        });
+      }
+    })();
+
+    // 图片后备容错处理
+    const mainImg = document.querySelector('.media-left img');
+    if (mainImg && mainImg.complete && mainImg.naturalWidth === 0) {
+      mainImg.onerror = function() {
+        if (!this.dataset.fallback) {
+          this.dataset.fallback = 'true';
+          this.src = 'images/taishunlangqiao.jpg';
+        }
+      };
+    }
+  </script>
+
+  <!-- 
+    =========================  视频文件命名及放置说明（与嘉峪关规范一致） =========================
+    1. 视频文件路径：   videos/taishunlangqiao.mp4          （请准备泰顺廊桥的相关视频，H.264编码，16:9）
+    2. 视频封面图路径： images/taishunlangqiao_poster.jpg   （用于视频未播放时的预览图，推荐1280x720）
+    3. 左侧主图沿用：   images/taishunlangqiao.jpg          （静态建筑图片，保持不变）
+    
+    若暂时没有视频文件，浏览器会在video区域显示“不支持或无法加载”，但仍会保留控件区域，布局完整。
+    声音交互逻辑：默认自动静音播放，用户点击“开启声音”按钮或任意点击页面后自动开启有声播放。
+  -->
+</body>
+</html>

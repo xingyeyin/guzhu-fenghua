@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>江华雷家大院 · 湘南瑶乡古建瑰宝 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">雷家大院建筑群 · 湘南瑶乡古建瑰宝</h1>
+      <img
+        src="images/leijiadayuan.jpg"
+        alt="江华雷家大院建筑群"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-home"></i>
+            <h3>瑶乡望族 · 雷氏家声</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">雷家大院建筑群</span
+              >位于湖南省永州市江华瑶族自治县（全国瑶族人口最多、面积最广的瑶族自治县[reference:0]），是清代至民国时期雷氏望族聚居的宅院群落。大院初建于清道光年间，后经民国时期续修扩建，形成现有规模。雷氏为江华名门，诗礼传家，曾出过举人、贡生多人，在湘南瑶乡地区享有声望。大院既保留了汉族传统民居的庄重规制，又融合了瑶族建筑的乡土特色，是湘南地区清代至民国时期多元文化交融的典型见证。
+            </p>
+            <p>
+              雷家大院建筑群占地面积约3000平方米，现存建筑面积约1200平方米，整体呈“两进三天井”院落式布局，沿中轴线依次为门楼、正厅、后堂，两侧设东西厢房，外围筑有封火墙。建筑采用穿斗式木构架，青瓦硬山顶，马头墙高耸。门楼为砖石牌坊式，门额石刻“雷家大院”四字，笔力雄健。正厅面阔五间，抬梁式结构，明间悬“积善堂”匾额，堂前悬挂清代功名牌、贡元牌匾，彰显家族荣耀。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">清至民国</span> 跨代建造
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">3000㎡</span> 占地面积
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">瑶汉融合</span> 建筑特色
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-tree"></i>
+                大院选址背山面水，符合风水理念，院内至今保留古井、古樟，环境清幽。
+              </li>
+              <li>
+                <i class="fas fa-trophy"></i>
+                雷氏家族在清代曾出举人、贡生数人，大院内存有旗杆石、功名匾额等遗迹。
+              </li>
+              <li>
+                <i class="fas fa-palette"></i>
+                建筑装饰融合瑶族图腾元素，木雕、石雕题材既有传统“福禄寿喜”“渔樵耕读”，也有瑶族盘王传说图案。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “江华瑶族自治县是全国瑶族人口最多、面积较广的瑶族自治县。瑶族于江华聚居的历史久远，定居时间长。”
+              —— 《江华瑶族》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 湖南省级文物保护单位 ·
+              湘南瑶汉融合建筑标本 · 清代至民国宅院群
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-hand-sparkles"></i>
+            <h3>宅院风华 · 活态传承</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              雷家大院建筑群内木雕、石雕、砖雕“三雕”齐全，尤以正厅槅扇门透雕“四季花卉”“八宝纹”最为精美。柱础石刻浮雕“麒麟送子”“鹿鹤同春”，寓意吉祥。西厢房壁面上留有民国时期题壁诗文，记录了当年私塾教读的痕迹。后院原有碉楼，现已不存，遗址仍可辨。
+            </p>
+            <p>
+              新中国成立后，雷家大院曾用作村公所、粮仓，主体结构得以保存。2005年，江华县人民政府将其列为县级文物保护单位；2013年升格为湖南省文物保护单位。近年来，文物部门对门楼、正厅进行了抢险加固，修复瓦面及三雕构件。如今，大院作为“江华瑶族民居陈列馆”对外开放，展出瑶族服饰、织锦、银饰、农耕器具等民俗文物。
+            </p>
+            <p>
+              每年农历十月十六“盘王节”，雷氏后裔与周边瑶民在大院举行祭祖仪式、长鼓舞表演、瑶歌对唱等活动。研学基地开设“瑶家木构体验”课程，青少年可在匠人指导下学习榫卯拼搭、木雕拓印。2022年，大院完成数字化测绘与VR全景展示系统建设。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                研学课程“瑶乡古建寻踪”包含古建测绘、瑶族民居文化讲解、非遗体验（瑶族织锦、长鼓舞）。
+              </li>
+              <li>
+                <i class="fas fa-mountain"></i>
+                大院周边有瑶族古寨、风雨桥、古栈道等遗迹，与雷家大院共同构成“瑶乡古建走廊”。
+              </li>
+              <li>
+                <i class="fas fa-utensils"></i>
+                每年盘王节期间，大院推出“瑶家十八酿”美食宴，游客可品尝地道瑶家风味。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              2024年，江华县启动“雷家大院整体保护利用工程”，计划修缮西厢房、恢复后院景观，同时建设“瑶族民居数字博物馆”，让这座百年宅院焕发新的生机。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 省级文物保护单位 ·
+              湘南瑶族民居范例 · 研学基地
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《江华县志》《湖南省文物保护单位名录》《瑶族民居调查》、江华瑶族自治县文物局档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

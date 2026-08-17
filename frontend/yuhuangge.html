@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>建水玉皇阁及崇文塔·文献名邦佛教道场 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">建水玉皇阁及崇文塔·文献名邦佛教道场</h1>
+      <img
+        src="images/yuhuangge.jpg"
+        alt="云南建水玉皇阁及崇文塔"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：历史沿革 · 佛道合一 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-history"></i>
+            <h3>佛道合一 · 滇南宝地</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              建水<span class="highlight-person">玉皇阁及崇文塔</span
+              >位于云南省红河哈尼族彝族自治州建水县城内东侧桂林街96号，坐西朝东，始建于明代万历年间（公元1573—1620年），玉皇阁因中殿供奉玉皇大帝塑像而得名，崇文塔始建于元代，原名“白塔”（又称白马寺塔），玉皇阁与崇文塔是建水“古建筑博物馆”中记录和反映佛道两教相互融合发展历史的重要史证[reference:0][reference:1]。据明万历年间工部尚书、建水人包见捷倡导修建，清代雍正八年（公元1730年）重修正殿，现存主体建筑为三进院布局[reference:2][reference:3]。
+            </p>
+            <p>
+              明清易代之际，玉皇阁在明末战乱中焚毁，南明永历甲午年（公元1654年）重建，雍正八年（1730年）重修正殿，现存建筑群规模形成于清代中期[reference:4]。白马寺（又称观音寺）原为佛教禅院，崇文塔原本属于白马寺，二者与玉皇阁仅一墙之隔，后来白马寺倒塌，崇文塔由此并入玉皇阁，使玉皇阁及崇文塔成为佛、道两教共同活动的场所，在中国宗教建筑史上实属罕见[reference:5][reference:6]。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">明万历年间</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">400+</span> 年历史
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">全国重点</span> 文保单位
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                2019年10月，玉皇阁及崇文塔被国务院公布为<span
+                  class="highlight-person"
+                  >第八批全国重点文物保护单位</span
+                >，编号8-0441-3-244，同时建水县国保单位增至10处，数量居红河州第一[reference:7][reference:8]。
+              </li>
+              <li>
+                <i class="fas fa-star-of-life"></i>
+                建水文笔塔、崇文塔、崇文塔等构成“尊孔崇文”大树文风的历史见证，玉皇阁及崇文塔被称为“建水古城不可移动文物中的活化石”[reference:9]。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                玉皇阁及崇文塔位于建水古城东城门附近，与朝阳楼、朱家花园、文庙等构成完整的古城人文生态空间[reference:10]。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 佛道合璧古建筑 ·
+              第八批国保
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：建筑布局 · 阁殿壮观 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>三进四殿 · 阁塔辉映</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              玉皇阁占地面积约<span class="highlight-number">4600平方米</span
+              >，依中轴线依次排列着<span class="highlight-person"
+                >山门、牌坊、前殿（凌宵殿）、中殿、后殿等建筑</span
+              >，后因白马寺并入，布局扩大为三进四殿的四合院式布局[reference:11]。
+            </p>
+            <p>
+              <span class="highlight-person">前殿（凌宵殿）</span
+              >是玉皇阁建筑群中最为宏大的一座殿宇，也是建水诸多古建筑中<span
+                class="highlight-person"
+                >唯一的“移柱法”抬梁式木构架建筑</span
+              >，面阔17.4米，进深16米，五开间加回廊，重檐歇山顶，呈现壮观又不失活泼的气势[reference:12][reference:13]。
+            </p>
+            <p>
+              中殿外檐四周有20根檐柱，形成一个通透的回廊，檐角形如飞鸟展翅，营造出开阔明亮的通感体验[reference:14]。后殿与崇文塔紧邻，建筑群整体体现了明清时期滇南地区营造法式的丰硕成就。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-dragon"></i>
+                玉皇阁拥有重檐歇山顶、五踩斗拱、雕花格扇门窗，整座殿宇采用小青瓦屋面，飞檐翘角，脊饰吻兽，极具滇南地方特色。
+              </li>
+              <li>
+                <i class="fas fa-puzzle-piece"></i>
+                “移柱法”抬梁式木构架使凌宵殿明间开阔明亮，可正面供奉玉皇大帝造像。
+              </li>
+              <li>
+                <i class="fas fa-leaf"></i>
+                玉皇阁周边古木参天，庭前桂花、山茶等树种与秀美殿宇相映成趣，历来是文人雅士游赏登临的去处。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 三进院建筑群 · 移柱法抬梁式构架
+              · 佛道同辉建筑布局
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片三：崇文塔·十七级密檐宝塔 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-pagelines"></i>
+            <h3>崇文古塔 · 冠甲全滇</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">崇文塔</span
+              >位于玉皇阁中殿与后殿之间，是这一建筑群中历史最久远的存在。塔始建于元代，原名“白塔”（亦称白马寺塔），最初是佛教寺院白马寺的镇寺之塔，后白马寺倒塌，白塔并入玉皇阁，遂改名“崇文塔”，取崇尚文教之意[reference:15][reference:16]。清嘉庆四年（公元1799年），崇文塔被暴雨毁损，道光六年（公元1826年）重建，塔身现保存完好[reference:17]。
+            </p>
+            <p>
+              崇文塔呈<span class="highlight-person">四方形</span>，为<span
+                class="highlight-person"
+                >十七级密檐式实心砖塔</span
+              >，通高<span class="highlight-number">20余米</span
+              >，塔基为白石须弥座，塔身由底层向上逐级收分，轮廓秀丽挺拔。宝塔四面各设佛龛，供奉佛像一尊，塔顶由四块石板镶砌，装饰有<span
+                class="highlight-person"
+                >琉璃宝顶</span
+              >，极具历史沉淀感[reference:18][reference:19]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-gem"></i> 塔基上镶嵌清代滇中著名书法家<span
+                  class="highlight-person"
+                  >阚祯兆</span
+                >草书《宁边楼碑记》，笔力雄健，狂放不拘，被专家学者推为书中珍品，金石价值极高[reference:20][reference:21]。
+              </li>
+              <li>
+                <i class="fas fa-crown"></i>
+                建水古城素有“文献名邦”“滇南邹鲁”之誉，明清时期全滇开科取士，建水生员考中者常占半数以上；崇文塔与建水文笔塔一道，成为“儒佛归一”“尊孔崇文”大树文风的历史见证[reference:22]。
+              </li>
+              <li>
+                <i class="fas fa-archway"></i>
+                登临古城朝阳楼即可远眺到崇文塔，塔身掩映在古树、殿宇之间，形成“阁塔辉映”的文化意象。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-id-card"></i> 十七级密檐实心砖塔 ·
+              阚祯兆《宁边楼碑记》 · 建水儒文化宝鼎
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片四：文保活化与免费开放 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>国保新阶 · 古城新韵</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              玉皇阁及崇文塔于2003年公布为省级文物保护单位，2019年正式升格为全国重点文物保护单位，现向公众免费开放[reference:23][reference:24]。
+            </p>
+            <p>
+              近年来，建水县政府积极推进文化遗产保护与活化利用，玉皇阁及崇文塔已被纳入“古建筑博物馆”数字化研学项目，并在崇文塔碑记前设立书法临摹碑和新文保展示牌。寺院东南侧开辟崇文花鸟小径，与四周小摊亭等构成文旅街区，吸引访客触摸元代佛塔与明朝殿宇交相辉映的一段古城时光。玉皇阁及崇文塔与建水文庙、学政考棚、朱家花园共同组成古城核心人文游线，是感受“凤翥鸾翔”气息的打卡胜地。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                师生团队可以围绕“塔内草书、大殿抬梁”开展碑帖研学、古建测绘、现场讲解等沉浸式文物课堂。
+              </li>
+              <li>
+                <i class="fas fa-camera"></i>
+                每年樱花季，阁前跨院樱花绽放，以崇文塔为背景的古风旅拍屡成社交媒体爆款。
+              </li>
+              <li>
+                <i class="fas fa-bus"></i>
+                玉皇阁所在桂林街周边有多条建水古街老巷，文保单位与人间烟火相得益彰，值得慢行深访。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “一塔一阁，佛道合流；传文留教，文献名邦。”—— 建水玉皇阁及崇文塔
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 免费开放 · 古建研学基地 ·
+              建水古城“八庙”核心组成
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《建水州志》《红河州文物志》、建水县文物管理所档案、第八批全国重点文物保护单位名录、百度百科
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

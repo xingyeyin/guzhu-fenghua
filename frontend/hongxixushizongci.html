@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>洪溪徐氏宗祠 · 明代宗祠 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 统一模板样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">洪溪徐氏宗祠</h1>
+      <img
+        src="images/hongxixushizongci.jpg"
+        alt="洪溪徐氏宗祠"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>徐氏家庙 · 明代宗祠</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              洪溪徐氏宗祠位于江苏省苏州市吴江区洪溪镇，始建于明代，是吴江地区保存较为完整的明代宗族祠堂建筑。宗祠坐北朝南，现存正堂、享堂、东西厢房及门厅等建筑，正堂为明代遗构，具有典型的明代江南木构风格。宗祠整体布局规整，木雕精美，是研究明代江南宗族制度与建筑艺术的重要实物。
+            </p>
+            <p>
+              据清乾隆《吴江县志》及《徐氏宗谱》记载，徐氏为吴江望族，始祖于南宋迁居洪溪，明成化年间由七世孙徐贵创建宗祠，万历、崇祯及清代各朝均有修缮。正堂面阔三间，进深二间，单檐硬山顶，前廊设船篷轩，梁架为抬梁式与穿斗式结合，柱头施斗拱，脊檩下雕花垫板。堂内原供徐氏历代先祖牌位，现为徐氏文化陈列室。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">明成化</span> 年间建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">硬山顶</span> 正堂
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">吴江望族</span> 宗祠
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                洪溪徐氏在明清两代科甲连绵，出过进士、举人十余人，其中徐大任官至南京太仆寺卿。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                明代著名文学家王思任曾撰《徐氏祠堂记》，赞“洪溪徐氏，代有闻人，崇祠赫奕，祖德流芳”。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                抗日战争时期，宗祠曾作为抗日义勇军驻地，为苏南抗战做出了贡献，现为苏州市文物保护单位。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “洪溪徐氏宗祠，明成化建，正堂三楹，规制严整，为吴江宗祠之冠。”——清乾隆《吴江县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 苏州市文物保护单位 · 明代宗祠 ·
+              徐氏家族史迹
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-palette"></i>
+            <h3>木雕彩画 · 祖德遗风</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              宗祠正堂的木雕与彩绘最为精彩。前廊船篷轩的荷包梁、轩梁上雕有缠枝莲、卷草、如意纹，线条流畅；雀替、撑栱雕刻人物故事，有“二十四孝”“渔樵耕读”等题材，刀法细腻。堂内梁枋彩绘为明代原作，以青绿旋子彩画为主，枋心绘有锦纹、花卉，局部贴金。脊檩下方施雕花垫板，浮雕“双狮戏球”“凤穿牡丹”等图案，保存完好。
+            </p>
+            <p>
+              享堂内悬挂清代“祖德流芳”“世德作求”等匾额，为乾隆年间所立。东西厢房现为徐氏家族史陈列室，展示《徐氏宗谱》及清代科举捷报等文物。祠内现存明清碑刻4通，其中明万历《徐氏祠堂记》记载了建祠沿革及族规。祠堂前原有石狮一对、旗杆石数对，现仅存基址。院内古桂花树一株，树龄约三百年，每年秋季花香满院。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                正堂木柱采用“包镶”工艺，内杉外楠，既保证强度又防潮防腐，为江南明代建筑特色。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                清代同治年间，徐氏宗祠作为当地团练议事之所，为保卫乡里发挥了作用。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                院内古桂花树，树龄约三百年，金秋时节繁花满树，香飘数里，为祠堂一景。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              近年来，吴江区文物部门对徐氏宗祠进行了全面修缮，恢复了明代建筑风貌，并开辟为吴江家族文化展示馆，免费向公众开放。游客可在此了解江南宗族文化，欣赏明代木雕彩画技艺。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 明代木构 · 木雕彩画 · 家族文化 ·
+              吴江遗珍
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《吴江县志》《苏州文物志》《江苏宗祠建筑》、吴江区文物局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

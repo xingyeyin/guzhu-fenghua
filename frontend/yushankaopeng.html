@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>玉山考棚 · 清代科举试院 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式（导航栏、基础容器） -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 本页面独有样式，沿袭长椿寺卡片风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，与长椿寺结构完全一致 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">玉山考棚</h1>
+      <img
+        src="images/yushankaopeng.jpg"
+        alt="玉山考棚 · 清代童试考场"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：历史沿革与科举制度 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-scroll"></i>
+            <h3>童试遗珍 · 选才之阶</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              玉山考棚位于江西省玉山县城内，始建于清乾隆五十七年（1792年），是清代举行<span
+                class="highlight-person"
+                >童试</span
+              >（县试、府试）的专用考场，也是江西省现存唯一保存完整的县级考棚。考棚坐北朝南，占地面积约2000平方米，现存建筑由头门、考廊、号舍、公堂及考官寓所组成，整体布局严谨，功能分区清晰，为研究清代科举制度与考试建筑提供了不可多得的实物资料。
+            </p>
+            <p>
+              明清时期，玉山县文风鼎盛，隶属广信府，是闽浙赣三省交通要冲。每逢童试之年，玉山及周边各县生童汇聚于此，历经县试、府试两关，合格者方取得生员（秀才）资格。据统计，清代玉山县共考取进士38人、举人百余，其中不乏汪应铨、徐谦等名臣，考棚见证了无数寒窗苦读的士子命运转折。2019年，玉山考棚被公布为第八批全国重点文物保护单位。
+            </p>
+
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">清·乾隆</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">江西唯一</span> 县级考棚
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">38位</span> 进士故里
+              </div>
+            </div>
+
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-gavel"></i>
+                考棚头门为八字形砖石结构，门额嵌“考棚”二字石匾，为乾隆年间玉山知县李实福题写。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                现存号舍三列，每列约20间，每间号舍宽约1.2米，进深1.5米，青砖隔断，原置号板（上板为桌、下板为凳），可容纳百余名考生同时应试。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                公堂（至公堂）面阔三间，硬山顶，梁架简朴，是考官点名、发卷、收卷及评定试卷之所，堂前原有“天开文运”牌坊，现已不存。
+              </li>
+            </ul>
+
+            <div class="quote-touch">
+              “玉山考棚，规制虽简，犹存古意。遥想当年童子试，纸笔沙沙，四书五经，皆在此间。”
+              —— 《玉山县志·学校志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 清代科举建筑孤例
+              · 江西省文物保护单位
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：建筑形制与保护活化 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>号舍森森 · 文脉薪传</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              考棚的建筑设计高度体现了科举考试的严肃性与功能性。号舍分列东西两厢，中间为甬道，直通公堂。每间号舍三面封闭，仅南向开口，考生入场后即封闭号门，考试期间不得出入，内置两块活动木板，白天为桌凳，夜间可拼为卧榻，条件极为艰苦。号舍墙壁上至今残留墨迹与刻字，有当年士子留下的诗句或姓名，是珍贵的科举“涂鸦”遗存。
+            </p>
+            <p>
+              2007—2010年，玉山县文物部门对考棚进行了全面修缮，恢复了号舍屋面、木构架及夯土地面，并依托考棚建立了科举文化陈列馆，展出了清代童试试卷、夹带小抄、准考证（浮票）等文物原件。每年九月，考棚内还会举办“开笔礼”“童试体验”等传统文化活动，吸引众多学子前来感受科举文化。
+            </p>
+
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-puzzle-piece"></i>
+                公堂后存有一口古井，名“文泉”，传为当年考生取水研墨所用，至今水质清冽，井圈石上刻有“道光壬寅年重修”字样。
+              </li>
+              <li>
+                <i class="fas fa-mountain"></i>
+                考棚西侧附属建筑为“考官寓所”，保存有厨房、茶房及卷库，展现了清代考试期间考官的办公与生活空间。
+              </li>
+              <li>
+                <i class="fas fa-book-open"></i>
+                2018年数字博物馆项目对考棚进行了三维扫描与虚拟复原，网上展厅可全景漫游每个号舍，细品科举细节。
+              </li>
+            </ul>
+
+            <hr class="card-divider" />
+            <p>
+              如今，玉山考棚不仅成为研究科举制度的实景课堂，也是当地重要的文化旅游景点。每逢中高考前夕，许多家长会带着孩子前来参观，祈求“文运昌盛”，延续着千年科举文化的民间记忆。
+            </p>
+
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 科举文化活化石 ·
+              清代基层教育见证 · 研学旅行热门地
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《玉山县志》《江西科举史话》《江西文物志》、玉山考棚管理处资料、国家文物局第八批国保档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        // 确保返回地图链接正确
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+        // 移动端菜单交互（与main.js协同）
+        const toggleBtn = document.getElementById("mobileToggle");
+        const navMenu = document.getElementById("navMenu");
+        if (toggleBtn && navMenu && !window._menuHooked) {
+          toggleBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            navMenu.classList.toggle("active");
+            const icon = toggleBtn.querySelector("i");
+            if (icon) {
+              if (navMenu.classList.contains("active")) {
+                icon.classList.remove("fa-bars");
+                icon.classList.add("fa-times");
+              } else {
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+              }
+            }
+          });
+          window._menuHooked = true;
+        }
+        // 高亮地图导航
+        document.querySelectorAll(".nav-menu a").forEach((link) => {
+          if (link.getAttribute("href") === "ditu.html")
+            link.classList.add("active");
+        });
+      })();
+    </script>
+  </body>
+</html>

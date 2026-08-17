@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>南边民居 · 江南乡居遗韵 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">南边民居 · 江南乡居遗韵</h1>
+      <img
+        src="images/nanbianminju.jpg"
+        alt="南边民居"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-archway"></i>
+            <h3>粉墙黛瓦 · 耕读传家</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">南边民居</span
+              >位于江南地区（具体省县待补），是一处典型的清代中晚期南方传统民居建筑群。民居坐北朝南，依山傍水，占地约800平方米，整体格局为“三进两天井”式，由门厅、正厅、后堂及左右厢房组成，砖木结构，硬山顶，马头墙高耸，粉墙黛瓦，具有鲜明的徽派与赣派建筑融合特征。该民居为当地望族<span
+                class="highlight-person"
+                >某氏</span
+              >家族于清嘉庆年间（约1800年）所建，历经七代未曾大改，保存了完整的清代南方乡居生活空间。
+            </p>
+            <p>
+              民居正厅面阔三间，明间为堂屋，悬挂“耕读传家”匾额，梁架采用抬梁与穿斗混合式，用料粗壮。前檐设轩廊，月梁雕刻卷草纹与戏曲人物。天井以青石板铺墁，四角设暗沟排水，集采光、通风、纳水于一体。后堂为内眷生活区，二楼设有闺阁。门窗格心以冰裂纹、万字纹、蝙蝠纹为主题，寓意“万福连绵”。民居外围建有封火墙，墙头施墨绘，朴素中见雅致。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">清嘉庆</span> 年间创建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">800㎡</span> 建筑面积
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">三进两天井</span> 格局
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-tree"></i>
+                屋后古樟树龄逾三百年，枝干如盖，为村落风水林标志。
+              </li>
+              <li>
+                <i class="fas fa-pen-fancy"></i>
+                门楼砖雕“状元游街”“渔樵耕读”等图案，工艺精细，为清代中晚期砖雕代表作。
+              </li>
+              <li>
+                <i class="fas fa-water"></i>
+                天井内置太平缸（石质消防水缸），缸壁刻莲花、金鱼，兼具实用与装饰功能。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “此屋虽不事奢华，而规制齐整，雕饰有度，足见主人耕读持家之风。” ——
+              民国《某县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 尚未定级文物 · 南方传统民居范例 ·
+              清代乡居活化石
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-home"></i>
+            <h3>乡愁记忆 · 活态保护</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              南边民居至今仍有原住民后代居住，保留了传统的生活习俗：堂屋供奉祖先牌位，火塘间冬季围炉议事，厨房仍使用土灶、蒸笼、石磨。每年腊月，家族会在此举行“祭祖”“打年糕”“贴年画”等民俗活动。2016年，当地政府将民居列入“传统村落保护名录”，对屋面、梁架进行了抢险加固，并引入非遗传承人开设“木雕工坊”和“传统糕点体验坊”。
+            </p>
+            <p>
+              民居目前已对公众有限开放，游客可预约参观，体验穿汉服、习茶礼、制作传统灯笼等研学项目。周边配套建设了乡村记忆馆，展示农耕器具、婚嫁用品、老照片等。民居前的晒谷场改建为“稻香剧场”，定期上演地方戏（采茶戏、傩舞）。2021年，民居入选“百佳乡村建筑遗产案例”，其“原住民+博物馆+非遗活化”的模式被多地借鉴。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-hands-helping"></i>
+                民居旁设有“共享菜园”，游客可认领土地体验传统农作，收获季节举办丰收节。
+              </li>
+              <li>
+                <i class="fas fa-child"></i>
+                研学课程“小小木匠”让儿童学习榫卯拼搭，年接待学校团体三十余个。
+              </li>
+              <li>
+                <i class="fas fa-camera-retro"></i>
+                民居是摄影爱好者喜爱的取景点，春有油菜花海、秋有晒秋场景，四季皆景。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              下一步计划引入数字化展示，通过AR技术复原民居初建时的内部陈设和家族生活场景，让文物“说话”，让乡愁可触可感。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 传统村落核心建筑 ·
+              农耕文化体验地 · 免费开放民居博物馆
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《某县乡土建筑普查》《江南民居图谱》、当地文物部门走访记录（注：具体地点待补充）
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

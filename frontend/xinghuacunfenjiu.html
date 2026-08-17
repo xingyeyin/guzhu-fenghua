@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>杏花村汾酒老作坊 · 酒都之源 | 古筑风华</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    /* ========== 媒体网格布局 & 视频模块 (与嘉峪关完全一致) ========== */
+    .main-content {
+      max-width: 1200px;
+      margin: 100px auto 40px;
+      padding: 0 2rem;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 6px 12px;
+      color: #2d5f54;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      background-color: transparent;
+      border-radius: 30px;
+    }
+    .back-link:hover {
+      transform: translateX(-4px);
+      color: #1f4a41;
+      background-color: rgba(45, 95, 84, 0.1);
+    }
+
+    .detail-title {
+      font-size: 2.4rem;
+      font-family: "Ma Shan Zheng", cursive;
+      border-left: 6px solid #bc7a3a;
+      padding-left: 1.2rem;
+      margin-bottom: 1rem;
+      color: #2c1a0c;
+    }
+
+    /* 图文网格容器 - 核心布局 */
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    /* 左侧图片 */
+    .media-left img {
+      width: 100%;
+      height: auto;
+      border-radius: 24px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease;
+      object-fit: cover;
+      aspect-ratio: 16/9;
+    }
+    .media-left img:hover {
+      transform: scale(1.01);
+    }
+
+    /* 右侧视频容器 */
+    .video-wrapper {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+      background-color: #000;
+    }
+    .video-wrapper video {
+      width: 100%;
+      aspect-ratio: 16/9;
+      display: block;
+    }
+
+    /* 收藏按钮（位于视频左上角） */
+    .favorite-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+      border: none;
+      border-radius: 40px;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    .favorite-btn i {
+      font-size: 24px;
+      color: #ff6b6b;
+      transition: transform 0.2s ease;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+    }
+    .favorite-btn:hover {
+      transform: scale(1.05);
+      background: rgba(0, 0, 0, 0.7);
+    }
+    .favorite-btn:hover i {
+      transform: scale(1.1);
+    }
+    .favorite-btn.favorited i {
+      color: #ff4757;
+      text-shadow: 0 0 6px rgba(255, 71, 87, 0.4);
+    }
+
+    /* 声音提示 */
+    .sound-hint {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #b87c4f;
+      cursor: pointer;
+      background: rgba(255, 245, 235, 0.8);
+      display: inline-block;
+      width: auto;
+      padding: 4px 12px;
+      border-radius: 30px;
+      transition: opacity 0.3s;
+    }
+
+    /* 卡片样式 (保留杏花村汾酒老作坊原有内容) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      margin-top: 20px;
+    }
+    .heritage-card {
+      background: rgba(255, 255, 245, 0.4);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+      transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .heritage-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 245, 0.68);
+      box-shadow: 0 24px 36px rgba(0, 0, 0, 0.12);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      border-bottom: 2px dashed #dbbf94;
+      padding-bottom: 12px;
+    }
+    .card-header i {
+      color: #b87c4f;
+      font-size: 26px;
+    }
+    .card-header h3 {
+      font-size: 1.6rem;
+      font-family: "Ma Shan Zheng", cursive;
+      color: #2c1a0c;
+      margin: 0;
+    }
+    .card-body p {
+      margin-bottom: 18px;
+      text-align: justify;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: #2c1a0c;
+    }
+    .feature-list {
+      list-style: none;
+      margin: 20px 0;
+    }
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .feature-list li i {
+      color: #b87c4f;
+      margin-top: 4px;
+      width: 22px;
+      text-align: center;
+    }
+    .stat-row {
+      display: flex;
+      gap: 10px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      background: rgba(255, 245, 235, 0.7);
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      color: #5a3a22;
+    }
+    .stat-number {
+      font-weight: 700;
+      color: #b87c4f;
+    }
+    .quote-touch {
+      border-left: 4px solid #b87c4f;
+      padding: 12px 0 12px 20px;
+      margin: 24px 0;
+      font-style: italic;
+      color: #5a3a22;
+      background: rgba(255, 245, 235, 0.3);
+      border-radius: 0 16px 16px 0;
+    }
+    .badge-category {
+      display: inline-block;
+      background: rgba(184, 124, 79, 0.15);
+      color: #8b5a2e;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      margin-top: 16px;
+    }
+    hr.card-divider {
+      border: none;
+      height: 1px;
+      background: #e2cfb0;
+      margin: 20px 0;
+    }
+    .footer {
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.85rem;
+      color: #5a3a22;
+      border-top: 1px solid rgba(210, 180, 140, 0.3);
+      margin-top: 40px;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2c241a;
+      color: #f3deba;
+      padding: 8px 24px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      z-index: 1001;
+      display: none;
+      white-space: nowrap;
+      font-family: "Noto Serif SC", serif;
+    }
+
+    /* 响应式布局 */
+    @media (max-width: 768px) {
+      .main-content {
+        margin-top: 80px;
+        padding: 0 1rem;
+      }
+      .media-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .detail-title {
+        font-size: 1.8rem;
+      }
+      .favorite-btn {
+        width: 40px;
+        height: 40px;
+        top: 12px;
+        left: 12px;
+      }
+      .favorite-btn i {
+        font-size: 22px;
+      }
+      .toast-msg {
+        white-space: normal;
+        font-size: 0.8rem;
+        width: 90%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar transparent">
+    <div class="nav-container">
+      <div class="logo">
+        <a href="index.html" class="calligraphy">古筑风华</a>
+      </div>
+      <nav class="nav-menu" id="navMenu">
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+          <li><a href="guji.html">古籍</a></li>
+          <li><a href="ditu.html">建筑分布</a></li>
+          <li><a href="gerenzhongxin.html"><i class="far fa-user-circle"></i> 个人中心</a></li>
+        </ul>
+      </nav>
+      <div class="menu-toggle" id="mobileToggle">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <a href="dianpuzuofang.html" class="back-link">
+      <i class="fas fa-arrow-left"></i> 返回店铺作坊
+    </a>
+    <h1 class="detail-title">杏花村汾酒老作坊 · 酒都之源</h1>
+
+    <!-- 媒体网格布局：左侧图片 + 右侧视频（与嘉峪关完全一致） -->
+    <div class="media-grid">
+      <div class="media-left">
+        <img src="images/xinghuacunfenjiu.jpg" alt="杏花村汾酒老作坊 · 酒都之源" onerror="this.onerror=null; this.src='images/xinghuacunfenjiu.jpg';" />
+      </div>
+      <div class="media-right">
+        <div class="video-wrapper">
+          <video id="xinghuacunfenjiuVideo" controls autoplay muted playsinline poster="images/xinghuacunfenjiu_poster.jpg" preload="auto">
+            <source src="videos/xinghuacunfenjiu.mp4" type="video/mp4" />
+            您的浏览器不支持 video 标签。
+          </video>
+          <button id="favHeartBtn" class="favorite-btn" title="点击收藏">
+            <i class="far fa-heart"></i>
+          </button>
+        </div>
+        <div id="soundHint" class="sound-hint">
+          <i class="fas fa-volume-mute"></i> 点击此处开启声音
+        </div>
+      </div>
+    </div>
+
+    <!-- 文化卡片内容（与杏花村汾酒老作坊原有内容完全一致） -->
+    <div class="cards-grid">
+      <div class="heritage-card">
+        <div class="card-header">
+          <i class="fas fa-fort-awesome"></i>
+          <h3>杏花村 · 中华名酒第一村</h3>
+        </div>
+        <div class="card-body">
+          <p><strong>杏花村汾酒老作坊</strong>，位于山西省汾阳市杏花村镇，是明清至民国时期汾酒酿造、存储、销售的核心遗址，也是中国白酒酿造技艺和酒文化的重要发源地。汾酒酿造史可追溯至北齐（550年），明清时期达到鼎盛，杏花村“宝泉益”“义泉涌”等老字号作坊林立，所产汾酒远销海内外。老作坊现存古井、发酵地缸、酿酒作坊、酒库、店铺门面等遗址，占地面积约2000平方米。2006年被列为全国重点文物保护单位，2012年列入中国世界文化遗产预备名录，现为汾酒老作坊博物馆。</p>
+          <p>老作坊采用“前店后坊”式布局，前为售酒门市，后为酿酒作坊和酒库。作坊内保留有清代至民国时期的发酵地缸500余口，采用传统的“地缸发酵、清蒸二次清”工艺。院内还有古井一口，井水清冽，富含矿物质，是酿造汾酒的关键水源。作坊内陈列有清代酒篓、酒坛、蒸馏器具、账册、字号牌匾等文物，以及汾酒酿造工序场景复原。</p>
+          <div class="stat-row">
+            <div class="stat-item"><span class="stat-number">北齐</span> 酿酒史</div>
+            <div class="stat-item"><span class="stat-number">500余口</span> 地缸</div>
+            <div class="stat-item"><span class="stat-number">前店后坊</span> 格局</div>
+          </div>
+          <ul class="feature-list">
+            <li><i class="fas fa-shield-alt"></i> 作坊内保存有“宝泉”古井，相传为唐代名将郭子仪所掘，沿用至今。</li>
+            <li><i class="fas fa-dragon"></i> 发酵地缸为陶制，“地缸发酵”是汾酒区别于其他香型的核心技术。</li>
+            <li><i class="fas fa-landmark"></i> 博物馆藏有民国《汾酒酿造工艺全图》木刻版，为国家一级文物。</li>
+          </ul>
+          <div class="quote-touch">
+            “借问酒家何处有，牧童遥指杏花村。” —— 杜牧《清明》
+          </div>
+          <div class="badge-category">
+            <i class="fas fa-tag"></i> 全国重点文物保护单位 · 世界文化遗产预备名录 · 国家4A级景区
+          </div>
+        </div>
+      </div>
+      <div class="heritage-card">
+        <div class="card-header">
+          <i class="fas fa-church"></i>
+          <h3>清香鼻祖 · 活态酒坊</h3>
+        </div>
+        <div class="card-body">
+          <p>汾酒是中国“清香型白酒”的鼻祖，其酿造技艺“清蒸二次清、地缸固态发酵”被列入国家级非物质文化遗产。杏花村汾酒老作坊作为汾酒传统酿造技艺的活态传承地，至今仍小规模生产仿古汾酒，延续古法。老作坊还设有“汾酒文化体验区”，游客可参观古法踩曲、装甑、蒸馏等工序，并品尝刚出锅的“原浆汾酒”。每年农历三月，杏花村举办“汾酒文化节”，有祭酒神、开酿大典、品酒大赛等活动。</p>
+          <p>老作坊周边已建成汾酒博物馆、醉仙楼、复古酿酒作坊等景点，形成“杏花村-汾酒文化景区”。2020年，央视《非遗里的中国》在此拍摄汾酒技艺专题片。景区内还设有“晋商与汾酒”展览，展示汾酒随晋商走西口、闯关东的传播史。游客可体验DIY调酒、品鉴年份酒，购买复古坛装汾酒作为纪念。</p>
+          <ul class="feature-list">
+            <li><i class="fas fa-ruler-combined"></i> 作坊内石磨、石碾、木锹、竹篓等酿酒工具多为清代原物。</li>
+            <li><i class="fas fa-crown"></i> 博物馆藏有1915年巴拿马太平洋万国博览会汾酒甲等大奖章（复制品）。</li>
+            <li><i class="fas fa-map-marked-alt"></i> 周边有贾家庄、文峰塔、太符观、汾阳王府等景区。</li>
+          </ul>
+          <hr class="card-divider" />
+          <p>2019年，杏花村汾酒老作坊入选“国家工业遗产”。千年杏花村，杯酒承春秋，老作坊如同一本活态史书，记录着中国白酒的根脉与匠心。</p>
+          <div class="badge-category">
+            <i class="fas fa-university"></i> 国家级非物质文化遗产传承基地 · 山西省爱国主义教育基地 · 中国白酒活态博物馆
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px; font-size: 0.85rem; color: #6b4c2c; text-align: right; border-top: 1px solid #eeddcc; padding-top: 20px;">
+      <i class="fas fa-scroll"></i> 参考资料：《汾阳县志》《杏花村汾酒作坊志》《中国白酒文化》《晋商与汾酒》
+    </div>
+  </div>
+
+  <div class="footer">
+    © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+  </div>
+  <div id="toastMsg" class="toast-msg"></div>
+
+  <script>
+    // ======================= 认证与收藏模块（与个人中心完全兼容） =======================
+    const USERS_KEY = "gujian_users";
+    const CURRENT_USER_KEY = "gujian_current_user";
+    const FAV_PREFIX = "gujian_fav_";
+
+    function showToast(msg) {
+      const toast = document.getElementById("toastMsg");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.style.display = "block";
+      setTimeout(() => {
+        toast.style.display = "none";
+      }, 2200);
+    }
+
+    function getCurrentUser() {
+      const s = localStorage.getItem(CURRENT_USER_KEY);
+      return s ? JSON.parse(s) : null;
+    }
+
+    function getFavorites(userId) {
+      if (!userId) return [];
+      const key = FAV_PREFIX + userId;
+      const stored = localStorage.getItem(key);
+      return stored ? JSON.parse(stored) : [];
+    }
+
+    function addFavorite(userId, item) {
+      if (!userId) return false;
+      const list = getFavorites(userId);
+      if (list.some(i => i.id === item.id)) return false;
+      list.push({
+        id: item.id,
+        name: item.name,
+        type: item.type || "店铺作坊",
+        date: new Date().toLocaleString(),
+      });
+      localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(list));
+      return true;
+    }
+
+    function removeFavorite(userId, id) {
+      if (!userId) return false;
+      let list = getFavorites(userId);
+      const newList = list.filter(i => i.id !== id);
+      if (newList.length === list.length) return false;
+      localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(newList));
+      return true;
+    }
+
+    function isFavorited(userId, id) {
+      return getFavorites(userId).some(i => i.id === id);
+    }
+
+    const building = { id: "xinghuacunfenjiu", name: "杏花村汾酒老作坊", type: "店铺作坊" };
+    const favBtn = document.getElementById("favHeartBtn");
+    const heartIcon = favBtn?.querySelector("i");
+
+    function updateFavUI() {
+      if (!favBtn || !heartIcon) return;
+      const user = getCurrentUser();
+      if (user && isFavorited(user.id, building.id)) {
+        heartIcon.classList.remove("far");
+        heartIcon.classList.add("fas");
+        favBtn.classList.add("favorited");
+      } else {
+        heartIcon.classList.remove("fas");
+        heartIcon.classList.add("far");
+        favBtn.classList.remove("favorited");
+      }
+    }
+
+    function toggleFav(e) {
+      e.stopPropagation();
+      const user = getCurrentUser();
+      if (!user) {
+        if (confirm("您尚未登录，请先登录个人中心后再收藏。\n点击“确定”前往登录页面。")) {
+          window.location.href = "gerenzhongxin.html";
+        }
+        return;
+      }
+      if (isFavorited(user.id, building.id)) {
+        if (removeFavorite(user.id, building.id)) {
+          showToast("已取消收藏");
+          updateFavUI();
+          if (favBtn) {
+            favBtn.style.transform = "scale(0.95)";
+            setTimeout(() => { if (favBtn) favBtn.style.transform = ""; }, 150);
+          }
+        } else {
+          showToast("取消收藏失败");
+        }
+      } else {
+        if (addFavorite(user.id, building)) {
+          showToast("收藏成功！可在个人中心查看");
+          updateFavUI();
+          if (favBtn) {
+            favBtn.style.transform = "scale(1.1)";
+            setTimeout(() => { if (favBtn) favBtn.style.transform = ""; }, 150);
+          }
+        } else {
+          showToast("收藏失败，可能已经收藏过");
+        }
+      }
+    }
+
+    if (favBtn) {
+      favBtn.addEventListener("click", toggleFav);
+      updateFavUI();
+      window.addEventListener("storage", (e) => {
+        if (e.key === CURRENT_USER_KEY || e.key?.startsWith(FAV_PREFIX)) {
+          updateFavUI();
+        }
+      });
+    }
+
+    // ======================= 视频声音解锁逻辑（与嘉峪关完全一致） =======================
+    (function() {
+      const video = document.getElementById("xinghuacunfenjiuVideo");
+      const hint = document.getElementById("soundHint");
+      if (video && hint) {
+        // 确保视频资源被正确加载
+        video.load();
+        
+        let soundUnlocked = false;
+        hint.addEventListener("click", () => {
+          if (video.muted) {
+            video.muted = false;
+            soundUnlocked = true;
+            hint.innerHTML = '<i class="fas fa-volume-up"></i> 声音已开启';
+            setTimeout(() => {
+              hint.style.opacity = "0.5";
+            }, 2000);
+          }
+        });
+        
+        const unlockAudio = () => {
+          if (!soundUnlocked && video.muted) {
+            video.muted = false;
+            soundUnlocked = true;
+            hint.innerHTML = '<i class="fas fa-volume-up"></i> 声音已开启';
+            setTimeout(() => {
+              hint.style.opacity = "0.5";
+            }, 2000);
+            document.removeEventListener("click", unlockAudio);
+          }
+        };
+        document.addEventListener("click", unlockAudio);
+        
+        // 视频加载失败时的处理
+        video.addEventListener("error", function(e) {
+          console.warn("视频加载失败:", e);
+          hint.innerHTML = '<i class="fas fa-exclamation-triangle"></i> 视频加载失败，请检查文件路径';
+        });
+      }
+    })();
+
+    // ======================= 移动端导航菜单交互 =======================
+    (function () {
+      const toggleBtn = document.getElementById("mobileToggle");
+      const navMenu = document.getElementById("navMenu");
+      if (toggleBtn && navMenu) {
+        toggleBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          navMenu.classList.toggle("active");
+          const icon = toggleBtn.querySelector("i");
+          if (icon) {
+            icon.classList.toggle("fa-bars");
+            icon.classList.toggle("fa-times");
+          }
+        });
+        const links = navMenu.querySelectorAll("a");
+        links.forEach((link) => {
+          link.addEventListener("click", () => {
+            if (window.innerWidth <= 768 && navMenu.classList.contains("active")) {
+              navMenu.classList.remove("active");
+              const icon = toggleBtn?.querySelector("i");
+              if (icon) {
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+              }
+            }
+          });
+        });
+        window.addEventListener("resize", function () {
+          if (window.innerWidth > 768 && navMenu.classList.contains("active")) {
+            navMenu.classList.remove("active");
+            const icon = toggleBtn?.querySelector("i");
+            if (icon) {
+              icon.classList.remove("fa-times");
+              icon.classList.add("fa-bars");
+            }
+          }
+        });
+      }
+    })();
+
+    // 主动移除可能来自全局的导航高亮（确保没有任何高亮类）
+    (function removeNavHighlights() {
+      const allNavLinks = document.querySelectorAll('.nav-menu a, .nav-link');
+      allNavLinks.forEach(link => {
+        link.classList.remove('active');
+      });
+    })();
+  </script>
+
+  <!-- 
+    =========================  视频文件命名及放置说明（与嘉峪关规范一致） =========================
+    1. 视频文件路径：   videos/xinghuacunfenjiu.mp4          （请准备杏花村汾酒老作坊的相关视频，H.264编码，16:9）
+    2. 视频封面图路径： images/xinghuacunfenjiu_poster.jpg   （用于视频未播放时的预览图，推荐1920x1080）
+    3. 左侧主图沿用：   images/xinghuacunfenjiu.jpg          （静态建筑图片，保持不变）
+    
+    若暂时没有视频文件，浏览器会在video区域显示“不支持或无法加载”，但仍会保留控件区域，布局完整。
+    声音交互逻辑：默认自动静音播放，用户点击“开启声音”按钮或任意点击页面后自动开启有声播放。
+    所有导航、收藏功能与全局个人中心完全兼容，收藏ID为 xinghuacunfenjiu。已主动移除所有导航高亮样式。
+  -->
+</body>
+</html>

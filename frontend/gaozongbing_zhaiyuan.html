@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>张掖高总兵宅院 · 西北仅存的清代武官衙署 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">张掖高总兵宅院 · 西北仅存的清代武官衙署</h1>
+      <img
+        src="images/gaozongbing_zhaiyuan.jpg"
+        alt="张掖高总兵宅院"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：将门府邸 · 西北仅存武官衙署 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-fort-awesome"></i>
+            <h3>将门府邸 · 西北仅存武官衙署</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">张掖高总兵宅院</span>，俗称<span
+                class="highlight-person"
+                >“高总兵府”</span
+              >，位于甘肃省张掖市甘州区民主西街83号。它是清康熙年间凉州镇总兵<span
+                class="highlight-person"
+                >高孟</span
+              >的府邸，始建于康熙三十年（公元1691年）[reference:0]。这座宅院坐北向南，呈两进四合院式布局，院落平面东西宽22米，南北长83.43米，占地面积<span
+                class="highlight-number"
+                >1835.46</span
+              >平方米，建筑面积<span class="highlight-number">1415.05</span
+              >平方米[reference:1]。建筑群沿中轴线分布有一殿、二殿及后楼等主体建筑，两侧设有东西厢房，气势庄严，是<span
+                class="highlight-person"
+                >甘肃省乃至西北地区仅存的清代军事衙署</span
+              >[reference:2]，也是解读清代边塞军事制度和建筑艺术的钥匙。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">369</span> 年历史
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">1835㎡</span> 占地面积
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">国保</span> 八批
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                2019年10月7日，张掖高总兵宅院入选<span class="highlight-person"
+                  >第八批全国重点文物保护单位</span
+                >，编号8-0476-3-279，同日被列为甘肃省第八批全国重点文物保护单位之一[reference:3]。
+              </li>
+              <li>
+                <i class="fas fa-flag-checkered"></i>
+                高总兵宅院的营造与高孟将军的功勋，直接反映了清朝初期平定三藩之乱、致力解决边疆问题的重大历史事件，对研究清朝早期政治、军事格局有重要价值[reference:4]。
+              </li>
+              <li>
+                <i class="fas fa-scroll"></i>
+                建筑墙体由青砖垒砌，收分明显，结构稳健；梁柱选用历代松木，榫卯精细，装饰上既有官式建筑的气派，又融入了河西走廊传统砖木雕工艺，是清代官式建筑与边地手法融合的典范[reference:5]。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 西北仅存清武衙署
+              · 第八批国保
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：跨代营造 · 七架梁硬山顶 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-archway"></i>
+            <h3>跨代营造 · 雕梁画栋</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              历经三百余年沧桑，宅院除照壁、大门、大堂和泉池园林早年湮灭外，主体建筑仍保存完好[reference:6]。现存中轴线上依次分布<span
+                class="highlight-person"
+                >前殿、后殿与双层后楼</span
+              >，砖木结构严谨，榫卯精密，展现出厚重而不失灵动的清代武官府邸建筑风格。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-church"></i>
+                <strong>前殿（大堂）</strong
+                >：面阔五间、进深三间，单檐歇山顶，前后出廊，前檐施斗拱，上承七架梁，檐下斗拱繁复有序，营造出庄重的官衙威仪[reference:7]。殿内梁架由桐油严密封护，脊檩下施麻叶头带斗拱，瓜柱间施云刻驼峰，雕饰细致，门窗沿用传统隔扇格局，是了解清代西北官式建筑木作工艺的直接标本<sup>17-18</sup>。
+              </li>
+              <li>
+                <i class="fas fa-church"></i>
+                <strong>后殿（二殿）</strong
+                >：尺度比前殿略小，面阔五间，单檐硬山顶，无斗拱，起承转合间与前殿形成醒目的规制递降[reference:8]。后殿脊檩、抱头梁及雀替等处仍留有建初彩绘残迹，具有极高的原位保护价值。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                <strong>后楼（主楼+东、西配楼）</strong
+                >：两层硬山顶砖木楼阁，主楼面阔五间、进深三间，东西配楼各三间，楼间以天桥一脉贯通，绕以木构栏杆，形成戍楼与宅院结合的独特风景<sup>23-26</sup>。墀头砖雕、木刻雀替等处所刻纹饰繁复细腻，是清代河西砖雕艺术的代表作。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 硬山顶楼阁 · 七架梁结构 ·
+              彩绘驼峰 · 天桥回栏
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片三：传奇英雄 · 歃血搏三藩 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-fist-raised"></i>
+            <h3>骁将传奇 · 从寒门到总兵</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              宅院的主人高孟（字浩然）是土生土长的甘州人，从士兵一路拼杀成为康熙朝的一品总兵。史料记载他<span
+                class="highlight-person"
+                >“性耿直，精骑术，多力善搏”</span
+              >，曾先后担任宁夏、延绥、川北、凉州等镇总兵[17]。其功名系于平定三藩之乱的战功——先是征讨陕西叛将王辅臣，一箭射死悍将李甲，旋即因功升职[21];继而在讨伐吴三桂时，于攻城白刃战中硬闯敌阵，用头盔击碎了号称“万人敌”的唐四侯，因此名震华夏[21]。康熙帝念其功勋，特允其归乡颐养，诏令在甘州城中修筑总兵府，成就了一代“魔神下凡”的边塞传奇[11][21]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-gem"></i>
+                从布衣到一品总兵，高孟的仕途逆袭代表了清初以军功名世、凭实力崛起的武臣样本，凸显“马上建功”的尚武传统。
+              </li>
+              <li>
+                <i class="fas fa-dove"></i>
+                府邸建成后，高孟深居简出，持重一方。民间盛传他因进献美女的误会而被“下旨问斩”，从而引出一段“饮马河”与“饮马桥”的传说，时至今日仍镌刻在张掖的街巷地名之中，为总兵府增添了几许神秘色彩[11]。
+              </li>
+              <li>
+                <i class="fas fa-water"></i>
+                高孟宅院虽以官式气度为主，却掩不住高将军粗放率真的性情，与明清士大夫精致的内院文化形成鲜明对照，令人睹物思人。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “高孟战功显赫，数十年征战为清王朝立下了汗马功劳，被康熙皇帝封为延绥总兵，继而接任川北、宁夏、凉州总兵。”<br />——
+              张掖档案 高孟生平
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-id-card"></i> 寒门将帅 · 三藩功勋 · 魔神下凡 ·
+              康乾风云
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片四：千年文脉 · 修旧如真 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>古物光华 · 修旧如真</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              作为八批国保单位，张掖高总兵宅院的保护利用近年来进入科学化、高质量阶段。2023—2025年，世界银行贷款助力“张掖市文化遗产展示及传统村开发项目——高总兵宅院片区改造”全面落地，概算总投资<span
+                class="highlight-number"
+                >4200余万元</span
+              >，对宅院片区的外立面、屋面、景观绿化及市政管网进行了系统修缮改造[26]。2024年宅院片区铺装工程及安防提升高效推进，2025年8月区政府又专门对高总兵宅院、万寿寺、大佛寺等调研，压茬推动“保护+展示利用”深度融合[4]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-trowel"></i>
+                2023—2025年，世行贷款专项资金持续推进宅院保护与活化，投资4200余万元，强调传统工艺与古建筑的原真性[11]。
+              </li>
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                未来展厅将整合东仓片区现有9座古仓廒实物，系统展示西北军屯、抗击外侮、非遗活化等内容，形成军事文化与农耕文明的展示走廊[17]。
+              </li>
+              <li>
+                <i class="fas fa-dove"></i>
+                昔日戒备森严的总兵府，在历经百余年的沉寂后，正依托数字化测绘及可逆性技术，活化为一处向公众讲述“清代西陲总兵与西北武官历史”的文化殿堂，让人文精神在步移景换中代代赓续。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              从朱门紧闭的军事衙署到游人可入的国保地标，高总兵宅院正以全新的面貌，守望河西走廊的浩浩边疆记忆。目前宅院立面已修缮完毕，预计于2025年下半年逐步对外开放。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 4200万提质 · 展陈搬迁 ·
+              “文物+”非遗利用基地
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：甘肃省文物局、甘州区文体广电旅游局、澎湃新闻、《张掖档案》、中国甘肃网等公开信息。
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

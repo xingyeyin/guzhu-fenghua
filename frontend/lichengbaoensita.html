@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>荔城报恩寺塔 · 北宋石塔 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 统一模板样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">荔城报恩寺塔</h1>
+      <img
+        src="images/lichengbaoensita.jpg"
+        alt="荔城报恩寺塔"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-place-of-worship"></i>
+            <h3>北宋石塔 · 荔城胜迹</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              报恩寺塔位于福建省莆田市荔城区报恩寺内，始建于北宋，是闽中地区保存较为完好的宋代石构佛塔。塔为八角五级楼阁式实心石塔，通高约15米，造型庄重古朴。塔身底层较高，南面辟门，内供佛像。二层以上逐层收分，每层檐下施仿木构石雕斗拱、椽头、瓦垅，檐角微翘，整体比例和谐，体现了宋代石塔的典型风格。报恩寺始建于唐代，北宋时香火鼎盛，塔为寺中标志，历经千年风雨仍巍然屹立。
+            </p>
+            <p>
+              据清乾隆《莆田县志》载：“报恩寺塔，在城北，宋绍圣年间建。五级八角，高约五丈，为邑中胜景。”
+              塔身各面镶嵌浮雕佛像、菩萨、护法天王，刀法简洁有力，具有北宋石刻的典型特征。塔身二层以上每面设柱头、补间铺作，石雕斗拱一斗三升，栌斗、散斗等细节清晰。塔基为石砌须弥座，雕饰覆莲、牡丹、如意纹。塔顶覆钵、相轮、宝珠保存完好。塔旁存有清代《重修报恩寺塔碑记》一通，记载了乾隆年间修缮史实。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">北宋绍圣</span> 年间建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">八角五级</span> 楼阁式
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">15米</span> 高
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                报恩寺塔是莆田现存最古老的石塔，与广化寺释迦文佛塔、龙华双塔并称“莆田宋代三塔”。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                宋代莆田籍名臣蔡襄曾游报恩寺，赋诗“古塔凌空倚碧霄，报恩寺里佛光饶”，石刻今存寺内。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                抗日战争时期，塔身曾遭日军炮击，西南角檐角受损，1950年莆田县政府拨资抢修，现为福建省文物保护单位。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “报恩寺塔，宋绍圣建，五级八角，石雕精丽，为莆阳名胜。”——清乾隆《莆田县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 福建省文物保护单位 · 北宋石塔 ·
+              莆田地标
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-palette"></i>
+            <h3>石雕斗拱 · 海丝遗韵</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              报恩寺塔最具特色的是塔身表面保存的宋代石雕斗拱和佛像。各层檐下石雕斗拱形制严谨，每面补间铺作一朵，柱头铺作转角，斗、栱、昂、枋等仿木构件刻画细腻。斗拱之上为石板叠涩出檐，檐口微翘，轮廓优美。塔身各面镶嵌佛龛，内雕坐佛，佛像高浮雕，螺发肉髻，面相丰圆，莲座、背光清晰可辨。须弥座束腰部分浮雕花卉、瑞兽，刀法流畅。底层门洞两侧浮雕力士像，肌肉隆起，神态威猛。
+            </p>
+            <p>
+              塔心为实心，不能登临。塔下报恩寺为清代重建，保存有宋代石柱、石槽等遗物。2006年，莆田市文物部门对报恩寺塔进行了全面加固和防风化处理，清理了塔身植被，补配了残损的檐石，安装了避雷设施。塔周辟为报恩寺广场，铺设步道，增设石凳、文化介绍牌，免费向公众开放。如今，报恩寺塔已成为莆田市民休闲、游客观光的重要场所，登临塔下，近观古寺红墙，远眺荔城风貌，感受千年古塔的沧桑与壮美。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                塔身石雕斗拱采用“单栱替木”做法，栌斗、散斗比例协调，为宋代闽中石塔典型特征。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                明代倭寇犯境，报恩寺被毁，唯塔幸免，石塔成为莆田人民抗倭不屈的象征。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                塔旁古榕一株，树龄约三百年，枝繁叶茂，根须垂地，与古塔相映成趣。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，报恩寺塔与木兰陂、广化寺、三清殿等共同构成莆田历史文化名城的重要文脉，吸引着越来越多的游客前来寻访海丝遗迹，品味荔城宋韵。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 北宋石雕 · 海丝遗韵 · 莆田胜迹 ·
+              免费参观
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《莆田县志》《福建古塔》《莆田文物志》、莆田市文物局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>溪北书院 · 海南清末书院之冠 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">溪北书院 · 海南清末书院之冠</h1>
+      <img
+        src="images/xibeishuyuan.jpg"
+        alt="海南文昌溪北书院"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>琼北学府 · 硕儒遗泽</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">溪北书院</span
+              >位于海南省文昌市铺前镇，始建于清光绪十九年（1893年），由清末著名书法家、教育家<span
+                class="highlight-person"
+                >潘存</span
+              >发起筹资建造，并获得了雷琼兵备道<span class="highlight-person"
+                >朱采</span
+              >和两广总督<span class="highlight-person">张之洞</span
+              >的支持。[reference:0]书院因地处珠溪河北岸而得名，西北面对七星岭，山水环绕，环境清幽。[reference:1]占地面积20余亩，建筑面积达3000多平方米，是海南清末著名书院之一，也是目前<span
+                class="highlight-person"
+                >海南建筑规模最大、保存最完整的古代书院</span
+              >。[reference:2][reference:3]
+            </p>
+            <p>
+              溪北书院的创建者<span class="highlight-person">潘存</span
+              >（1818—1893），字仲模，号孺初，铺前镇港头村人，自幼被称为“神童”，34岁中举人，任户部员外郎。他在北京居官30年，与李慈铭、陈乔森齐名，号“三才子”。潘存疾恶如仇，不倚权贵，66岁时辞官南归，一心致力于兴学育才，先后在府城苏泉书院、文城蔚文书院任教。[reference:4]近年史学界考证，确认潘存系提出<span
+                class="highlight-person"
+                >“海南建省第一人”</span
+              >——1884年，潘存向朝廷提议“琼州改建行省”，并亲自撰拟《琼崖建省理由与方案》，呈报两广总督张之洞。[reference:5]光绪十九年（1893年），在张之洞和朱采的支持下，潘存开始筹建溪北书院。然而没等亲自执教，潘存在书院即将落成之日与世长辞，享年76岁，留下了深深的遗憾。[reference:6]
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">1893年</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">130+</span> 年历史
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">海南最大</span> 古代书院
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                2009年，入选海南省第二批省级文物保护单位；2019年10月16日，被国务院公布为<span
+                  class="highlight-person"
+                  >第八批全国重点文物保护单位</span
+                >，编号8-0420-3-223。[reference:7]
+              </li>
+              <li>
+                <i class="fas fa-church"></i>
+                溪北书院与琼台书院、东坡书院并列为海南三大著名书院，是清末海南儒学教育的重要见证。[reference:8]
+              </li>
+              <li>
+                <i class="fas fa-leaf"></i>
+                书院选址注重风水格局，大门前方半月形泮池，取“昭昭明月”之意，与周边山水形胜相融。[reference:9]
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “学问无他，求益乎身心家国天下；载籍极博，折中于易书诗礼春秋。” ——
+              潘存（悬挂于讲堂两侧长联）
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 海南三大书院之一
+              · 清末儒学教育圣地
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-landmark"></i>
+            <h3>四合格局 · 阙字传教</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              溪北书院坐北朝南，整体呈<span class="highlight-person"
+                >四合院式布局</span
+              >，由大门、讲堂、经正楼、经堂和斋舍五部分组成，东西廊相连，四周围墙环绕，规模宏大，建筑古朴，气势庄严。[reference:10]书院大门前方有一座半月形的泮池，讲堂和经正楼的两侧分别有东廊和西廊，两道廊庑之外，各有三座学舍（西北角的一座已毁），走向和布局极其对称。[reference:11]头门为卷棚顶铺琉璃瓦，面阔三开间，两边有砖砌侧间。[reference:12]讲堂即为“训导”学生的场所，作为传统木构建筑，其屋架为抬梁式木构架，面阔五开间，进深十九檩，形制高大。讲堂后为经正楼，原为藏书之处，原为木构建筑，1921年因台风损毁后改建为中西合璧式二层楼，主体为抬梁式两层木构架，四周置钢筋水泥回形走廊。[reference:13]
+            </p>
+            <p>
+              溪北书院最令人称道之处，在于其匾额及楹联中的<span
+                class="highlight-person"
+                >“缺笔”意涵</span
+              >。门匾上“溪北书院”四字为潘存的得意门生、清末著名书法家杨守敬所题，“书院”二字中<span
+                class="highlight-person"
+                >“書”字缺一横</span
+              >。[reference:14]讲堂前的匾额“讲堂”二字为潘存自书，“講”字直笔缺一竖。[reference:15]后人解读认为，这是潘存告诫后学：<span
+                class="highlight-person"
+                >“学问无尽、学无止境”</span
+              >——毕生有讲不完的学，毕生有读不完的书，要刻苦自励、孜孜不倦。[reference:16]大门两侧刻挂短联<span
+                class="highlight-person"
+                >“维持风俗，教育人才”</span
+              >，据说为潘存撰联和书写，言简意赅地阐述了书院的创办宗旨。[reference:17]
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-pen-fancy"></i>
+                讲堂内悬潘存手书长联：“学问无他求益乎身心家国天下；载籍极博折中于易书诗礼春秋”，弘扬儒家经世致用之学。[reference:18]
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                院内古树参天，鸡蛋花树、枇杷树吐露芬芳，庭院日晷刻着“寸阴如金”，勉励学子珍惜光阴。[reference:19][reference:20]
+              </li>
+              <li>
+                <i class="fas fa-dove"></i>
+                经正楼二楼的“寸阴如金”日晷与百年木雕纹饰相映成趣，堪称古典美学与劝学意蕴的完美融合。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              溪北书院现位于文北中学校园内，自辛亥革命以来一直作为学校使用，是<span
+                class="highlight-person"
+                >“活着的教育殿堂”</span
+              >，至今仍在持续发挥着教书育人的功能。[reference:21]书院历经130余年风雨洗礼，台风不止、屡毁屡修，充分体现了其建筑工艺之坚固。如今，书院依然保存完好，院内青砖黛瓦间的文化氛围无可取代，学生们在这里读书，在这里上劳动课，是国学教育、社会研学和传统科举文化体验的重要基地，暑期研学、国学课堂等活动常年开展。[reference:22]
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 全国重点文保 · 活态教育圣地 ·
+              免费开放（文北中学校园内）
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《文昌县志》《海南书院文化探源》《溪北书院志》、文昌市旅游和文化广电体育局档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>阳城寿圣寺及琉璃塔 · 明代琉璃塔 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 统一模板样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">阳城寿圣寺及琉璃塔</h1>
+      <img
+        src="images/placeholder.jpg"
+        alt="阳城寿圣寺及琉璃塔"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-gem"></i>
+            <h3>琉璃宝塔 · 明清华章</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              阳城寿圣寺及琉璃塔位于山西省晋城市阳城县芹池镇，始建于明代，清代重修，是晋东南地区保存较为完整的佛教寺院与琉璃塔组合建筑群。寺院坐北朝南，现存正殿、东西配殿及琉璃塔等建筑。琉璃塔为八角十级密檐式砖塔，通体贴饰琉璃构件，高约25米，造型秀丽，色彩华丽，是明代晋东南琉璃工艺的杰出代表。
+            </p>
+            <p>
+              据清同治《阳城县志》载：“寿圣寺，在县西北芹池镇，明万历年间建，寺内有琉璃塔一座，高十级，金碧辉映，为邑中奇观。”
+              塔身底层较高，南面辟门，内供佛像。二层以上逐层收分，每层檐下施琉璃斗拱、栏杆、莲瓣，檐角悬琉璃风铎。塔身琉璃构件以黄、绿、蓝三色为主，浮雕佛像、菩萨、飞天、瑞兽、花卉，图案繁复精致。塔顶置铁制刹杆，上承宝珠。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">明万历</span> 年间建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">八角十级</span> 密檐
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">三彩琉璃</span> 贴面
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                寿圣寺琉璃塔与阳城海会寺双塔、润城东岳庙琉璃塔并称“阳城三琉璃”，是明代阳城琉璃烧造鼎盛的见证。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                明代阳城籍进士、吏部尚书王国光曾游寿圣寺，赋诗“琉璃宝塔接云霞，十里青山映佛家”。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                抗日战争时期，塔身曾遭炮击，西北角琉璃受损，后由村民藏匿保护，1990年经专家修复，现为山西省文物保护单位。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “寿圣寺琉璃塔，明万历建，十级八面，通身琉璃，日映之光彩夺目，为阳城胜景。”——清同治《阳城县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 山西省文物保护单位 · 明代琉璃塔 ·
+              晋东南琉璃艺术瑰宝
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-pray"></i>
+            <h3>寿圣禅寺 · 琉璃遗珍</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              寿圣寺琉璃塔最珍贵的是塔身表面保存完整的明代琉璃构件。一层塔身转角处镶琉璃盘龙柱，龙身盘绕，鳞爪毕现。二层以上每层檐下饰琉璃斗拱、阑额、普拍枋，斗拱之精细可与木构媲美。塔身各面嵌琉璃佛龛，内雕坐佛、胁侍菩萨，佛像庄严，衣纹流畅。塔刹底部设琉璃仰莲，贴金箔，阳光照耀下金光闪闪。整塔宛如一座巨大的琉璃艺术品。
+            </p>
+            <p>
+              寺内正殿为明代遗构，面阔三间，进深二间，单檐悬山顶，殿内原供佛像已失，现存石质佛座及清代壁画。东西配殿为清代建筑。寺内存有明、清碑刻4通，记载了寿圣寺沿革及琉璃塔的烧造窑口（阳城后则腰乔氏琉璃）。2008年，文物部门采用传统工艺对塔身琉璃进行了科学养护，补配了少量缺失构件，塔体更加稳固。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                塔身琉璃构件采用“匣钵装烧”工艺，釉色肥厚，胎体致密，代表了明代晋东南琉璃烧造的最高水平。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                二十世纪六十年代，寿圣寺改为仓库，琉璃塔幸免于难，但部分构件风化，现已得到科学保护。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                寺前古槐一株，树龄约400年，枝干苍劲，与琉璃塔、古寺共同构成一幅静谧的画卷。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，寿圣寺及琉璃塔已成为阳城古建旅游的热门打卡地，每年吸引大量古建和摄影爱好者前来参观。周边环境整治后，寺前广场开阔，与远处的析城山相映成趣。当地民谚有“看了琉璃塔，一生富贵有”，塔以其华丽壮观寄托着人们的美好祝愿。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 明代琉璃极致 · 阳城三琉璃之一 ·
+              摄影圣地 · 免费参观
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《阳城县志》《山西古塔》《晋城文物志》、阳城县文物局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

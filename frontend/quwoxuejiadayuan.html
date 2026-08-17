@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>曲沃薛家大院 · 清代晋商宅院 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 统一模板样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">曲沃薛家大院</h1>
+      <img
+        src="images/quwoxuejiadayuan.jpg"
+        alt="曲沃薛家大院"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-home"></i>
+            <h3>晋商宅院 · 清代民居</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              曲沃薛家大院位于山西省临汾市曲沃县曲村镇，始建于清代，是晋南地区保存较为完整的晋商宅院建筑群。大院坐北朝南，为四合院穿心式布局，现存院门、正房、厢房、倒座及私塾院等建筑，占地面积约2000平方米。薛家以经商发家，在曲沃、侯马等地经营粮油、当铺，是清代曲沃望族之一。大院整体建筑精美，砖、木、石雕俱佳，是研究晋南晋商宅院文化的宝贵实物。
+            </p>
+            <p>
+              据《曲沃县志》及薛氏家谱记载，薛家大院始建于清乾隆年间，道光、同治时期不断扩建，形成规模。院落采用“前店后宅”格局，临街为商铺，穿门入巷后为住宅区。正房面阔三间，进深二间，单檐硬山顶，前檐插廊，梁架为抬梁式。厢房为二层楼阁式，上层设木栏杆，可凭栏观景。院内青砖墁地，铺设“福”字纹，寓意吉祥。门楼为垂花门式，砖雕“敦厚家风”匾额，体现了薛氏家族的持家理念。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">清乾隆</span> 年间始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">前店后宅</span> 格局
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">三雕</span> 精美
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                曲沃古为“天府雄镇”，明清晋商重镇，薛家经营有道，鼎盛时期商铺遍布晋南。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                清代著名书法家、曲沃人卫绛曾题“薛宅”二字，悬于门首，笔力雄健，惜已不存。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                抗日战争时期，薛家大院曾为八路军一一五师驻地，院墙留有抗战标语，现为红色纪念地。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “薛氏大院，乾隆间建，门楼高峻，砖雕精良，为曲沃民居之冠。”——民国《曲沃县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 曲沃县文物保护单位 · 清代晋商宅院 ·
+              三雕艺术宝库
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-palette"></i>
+            <h3>三雕荟萃 · 晋商家风</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              薛家大院最富特色的是精美的“三雕”（砖雕、木雕、石雕）。门楼砖雕最为精致，仿木结构垂花门，砖雕斗拱、雀替、挂落，正脊砖雕“福禄寿”三星及缠枝牡丹。门楣上方横匾“积善余庆”，两侧砖雕楹联“孝友传家，诗书继世”。正房前廊木雕为狮子滚绣球、凤穿牡丹，梁枋雕刻卷草、云纹，施金彩，虽经百年仍可见当年金碧辉煌。柱础石雕为青石，浮雕覆莲、麒麟、天马，刀法圆润。
+            </p>
+            <p>
+              院内现存清碑2通，记载了薛家历代经商及捐资助学、修路架桥等善举。私塾院为清代家塾，内供奉孔子牌位，墙上保留有“忠信笃敬”家训题壁。院中古井一口，石质井圈，井水清澈，历三百年仍可使用。民国时期，薛家后人捐出大院作为曲沃县女子小学，培养了一代新女性。2010年，曲沃县政府对薛家大院进行了全面修缮，恢复了院落原貌，现为晋商文化研学基地。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                砖雕采用“透雕”“浮雕”多种技法，人物须眉毕现，花卉层次分明，为晋南砖雕之上品。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                1938年春，日军炮击曲沃，大院东厢房被炸，后修复，墙上弹痕犹存，见证峥嵘岁月。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                院中古槐一株，树龄约200年，枝繁叶茂，夏季浓荫蔽日，为村民纳凉闲谈之所。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，薛家大院已成为曲沃县“晋南民居博物馆”的重要组成部分，免费向公众开放。游客可在此感受晋商家族的兴衰变迁，欣赏清代“三雕”艺术，领略“诚信仁义”的晋商精神。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 清代晋商宅院 · 三雕艺术 ·
+              晋商精神 · 曲沃遗珍
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《曲沃县志》《山西民居》《临汾文物志》、曲沃县文物局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

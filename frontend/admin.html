@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>古建筑管理系统</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Noto Serif SC', serif; background: linear-gradient(135deg, #f5f0e6 0%, #e8dfd4 100%); min-height: 100vh; }
+    
+    .admin-header { background: linear-gradient(135deg, #2d5f54 0%, #1f4a41 100%); color: white; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    .admin-header .logo { font-family: 'Ma Shan Zheng', cursive; font-size: 1.8rem; }
+    .admin-header .user-info { display: flex; align-items: center; gap: 1rem; }
+    .admin-header button { background: rgba(255,255,255,0.2); border: none; color: white; padding: 0.5rem 1rem; border-radius: 20px; cursor: pointer; transition: all 0.3s; }
+    .admin-header button:hover { background: rgba(255,255,255,0.3); }
+    
+    .admin-container { display: flex; }
+    .sidebar { width: 200px; background: #2c1a0c; min-height: calc(100vh - 70px); padding-top: 1rem; }
+    .sidebar a { display: block; color: #d4c4a8; padding: 0.8rem 1.5rem; text-decoration: none; transition: all 0.3s; border-left: 3px solid transparent; }
+    .sidebar a:hover, .sidebar a.active { background: rgba(45,95,84,0.3); border-left-color: #bc7a3a; color: white; }
+    .sidebar i { margin-right: 0.5rem; }
+    
+    .main-content { flex: 1; padding: 2rem; }
+    .content-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+    .content-header h1 { color: #2c1a0c; font-family: 'Ma Shan Zheng', cursive; font-size: 2rem; }
+    .btn { background: #2d5f54; color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 8px; cursor: pointer; transition: all 0.3s; font-family: 'Noto Serif SC', serif; }
+    .btn:hover { background: #1f4a41; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(45,95,84,0.3); }
+    .btn-danger { background: #c25450; }
+    .btn-danger:hover { background: #a84440; }
+    
+    .data-table { width: 100%; border-collapse: collapse; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    .data-table th, .data-table td { padding: 1rem; text-align: left; border-bottom: 1px solid #e8dfd4; }
+    .data-table th { background: #2d5f54; color: white; font-weight: 500; }
+    .data-table tr:hover { background: #faf8f5; }
+    .data-table .actions { display: flex; gap: 0.5rem; }
+    .data-table .actions button { padding: 0.4rem 0.8rem; border: none; border-radius: 6px; cursor: pointer; font-size: 0.8rem; }
+    .data-table .actions .edit { background: #bc7a3a; color: white; }
+    .data-table .actions .delete { background: #c25450; color: white; }
+    
+    .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); justify-content: center; align-items: center; z-index: 1000; }
+    .modal-overlay.active { display: flex; }
+    .modal { background: white; border-radius: 12px; padding: 2rem; width: 90%; max-width: 600px; max-height: 80vh; overflow-y: auto; }
+    .modal h2 { color: #2c1a0c; margin-bottom: 1.5rem; font-family: 'Ma Shan Zheng', cursive; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; margin-bottom: 0.5rem; color: #4a3728; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 0.8rem; border: 1px solid #d4c4a8; border-radius: 8px; font-family: 'Noto Serif SC', serif; }
+    .form-group textarea { min-height: 100px; resize: vertical; }
+    .modal-actions { display: flex; gap: 1rem; justify-content: flex-end; margin-top: 1.5rem; }
+    
+    .stats-card { background: white; border-radius: 12px; padding: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .stats-card .number { font-size: 2.5rem; font-weight: bold; color: #2d5f54; }
+    .stats-card .label { color: #666; margin-top: 0.5rem; }
+    
+    .login-container { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    .login-box { background: white; padding: 3rem; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.15); width: 90%; max-width: 400px; }
+    .login-box h2 { text-align: center; margin-bottom: 2rem; font-family: 'Ma Shan Zheng', cursive; color: #2c1a0c; }
+    .login-box .btn { width: 100%; margin-top: 1rem; }
+    .login-box .error { color: #c25450; text-align: center; margin-bottom: 1rem; }
+    
+    @media (max-width: 768px) {
+      .admin-container { flex-direction: column; }
+      .sidebar { width: 100%; min-height: auto; }
+      .sidebar a { display: inline-block; padding: 0.5rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div id="loginPage">
+    <div class="login-container">
+      <div class="login-box">
+        <h2>管理系统登录</h2>
+        <div class="error" id="loginError"></div>
+        <div class="form-group">
+          <label>用户名</label>
+          <input type="text" id="username" placeholder="请输入用户名" />
+        </div>
+        <div class="form-group">
+          <label>密码</label>
+          <input type="password" id="password" placeholder="请输入密码" />
+        </div>
+        <button class="btn" onclick="login()">登录</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="adminPage" style="display: none;">
+    <header class="admin-header">
+      <div class="logo">古筑风华 · 管理系统</div>
+      <div class="user-info">
+        <span id="currentUser"></span>
+        <button onclick="logout()">退出登录</button>
+      </div>
+    </header>
+
+    <div class="admin-container">
+      <nav class="sidebar">
+        <a href="#" class="active" onclick="showPage('dashboard')"><i class="fas fa-tachometer-alt"></i> 数据概览</a>
+        <a href="#" onclick="showPage('buildings')"><i class="fas fa-building"></i> 古建筑管理</a>
+        <a href="#" onclick="showPage('components')"><i class="fas fa-cubes"></i> 构件管理</a>
+        <a href="#" onclick="showPage('users')"><i class="fas fa-users"></i> 用户管理</a>
+        <a href="#" onclick="exportData('buildings')"><i class="fas fa-download"></i> 导出数据</a>
+      </nav>
+
+      <main class="main-content">
+        <div id="dashboard" class="page">
+          <div class="content-header"><h1>数据概览</h1></div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+            <div class="stats-card"><div class="number" id="statBuildings">0</div><div class="label">古建筑总数</div></div>
+            <div class="stats-card"><div class="number" id="statVisits">0</div><div class="label">总访问量</div></div>
+            <div class="stats-card"><div class="number" id="statUsers">0</div><div class="label">用户总数</div></div>
+          </div>
+          <h2 style="margin-bottom: 1rem;">热门古建筑</h2>
+          <table class="data-table">
+            <thead><tr><th>排名</th><th>名称</th><th>访问量</th></tr></thead>
+            <tbody id="topBuildings"></tbody>
+          </table>
+        </div>
+
+        <div id="buildings" class="page" style="display: none;">
+          <div class="content-header">
+            <h1>古建筑管理</h1>
+            <button class="btn" onclick="openBuildingModal()">+ 新增建筑</button>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>ID</th><th>名称</th><th>分类</th><th>朝代</th><th>省份</th><th>操作</th></tr></thead>
+            <tbody id="buildingsTable"></tbody>
+          </table>
+        </div>
+
+        <div id="components" class="page" style="display: none;">
+          <div class="content-header">
+            <h1>构件管理</h1>
+            <button class="btn" onclick="openComponentModal()">+ 新增构件</button>
+          </div>
+          <table class="data-table">
+            <thead><tr><th>ID</th><th>名称</th><th>所属建筑</th><th>类型</th><th>材质</th><th>操作</th></tr></thead>
+            <tbody id="componentsTable"></tbody>
+          </table>
+        </div>
+
+        <div id="users" class="page" style="display: none;">
+          <div class="content-header"><h1>用户管理</h1></div>
+          <table class="data-table">
+            <thead><tr><th>ID</th><th>用户名</th><th>邮箱</th><th>角色</th><th>注册时间</th><th>操作</th></tr></thead>
+            <tbody id="usersTable"></tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="buildingModal">
+    <div class="modal">
+      <h2 id="modalTitle">新增古建筑</h2>
+      <input type="hidden" id="buildingId" />
+      <div class="form-group"><label>名称</label><input type="text" id="buildingName" required /></div>
+      <div class="form-group"><label>分类</label><select id="buildingCategory"><option>亭台楼阙</option><option>城垣城楼</option><option>宫殿府邸</option><option>宅第民居</option><option>园林景观</option><option>桥梁涵洞</option><option>寺庙观堂</option><option>书院学堂</option></select></div>
+      <div class="form-group"><label>朝代</label><input type="text" id="buildingDynasty" /></div>
+      <div class="form-group"><label>省份</label><input type="text" id="buildingProvince" /></div>
+      <div class="form-group"><label>位置</label><input type="text" id="buildingLocation" /></div>
+      <div class="form-group"><label>经度</label><input type="text" id="buildingLng" /></div>
+      <div class="form-group"><label>纬度</label><input type="text" id="buildingLat" /></div>
+      <div class="form-group"><label>描述</label><textarea id="buildingDesc"></textarea></div>
+      <div class="form-group"><label>历史背景</label><textarea id="buildingHistory"></textarea></div>
+      <div class="form-group"><label>建筑工艺</label><textarea id="buildingCraft"></textarea></div>
+      <div class="form-group"><label>建筑特色</label><textarea id="buildingFeatures"></textarea></div>
+      <div class="form-group"><label>保护级别</label><input type="text" id="buildingProtection" /></div>
+      <div class="form-group"><label>图片URL</label><input type="text" id="buildingImage" /></div>
+      <div class="form-group"><label>视频URL</label><input type="text" id="buildingVideo" /></div>
+      <div class="modal-actions">
+        <button class="btn" onclick="saveBuilding()">保存</button>
+        <button class="btn btn-danger" onclick="closeModal()">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="componentModal">
+    <div class="modal">
+      <h2 id="componentModalTitle">新增构件</h2>
+      <input type="hidden" id="componentId" />
+      <div class="form-group"><label>所属建筑</label><select id="componentBuilding"></select></div>
+      <div class="form-group"><label>名称</label><input type="text" id="componentName" required /></div>
+      <div class="form-group"><label>类型</label><input type="text" id="componentType" /></div>
+      <div class="form-group"><label>材质</label><input type="text" id="componentMaterial" /></div>
+      <div class="form-group"><label>工艺技法</label><textarea id="componentTechniques"></textarea></div>
+      <div class="form-group"><label>描述</label><textarea id="componentDesc"></textarea></div>
+      <div class="form-group"><label>图片URL</label><input type="text" id="componentImage" /></div>
+      <div class="modal-actions">
+        <button class="btn" onclick="saveComponent()">保存</button>
+        <button class="btn btn-danger" onclick="closeModal()">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = (function () {
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        const port = window.location.port;
+        if (port === '3001' || port === '443' || port === '80' || port === '') {
+          return window.location.origin + '/api';
+        }
+      }
+      return 'http://localhost:3001/api';
+    })();
+    let token = localStorage.getItem('adminToken');
+
+    async function login() {
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const res = await fetch(`${API_BASE}/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        token = data.token;
+        localStorage.setItem('adminToken', token);
+        document.getElementById('currentUser').textContent = data.user.username;
+        document.getElementById('loginPage').style.display = 'none';
+        document.getElementById('adminPage').style.display = 'block';
+        loadDashboard();
+      } else {
+        document.getElementById('loginError').textContent = data.error;
+      }
+    }
+
+    function logout() {
+      token = null;
+      localStorage.removeItem('adminToken');
+      document.getElementById('adminPage').style.display = 'none';
+      document.getElementById('loginPage').style.display = 'block';
+    }
+
+    function showPage(page) {
+      document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+      document.querySelectorAll('.sidebar a').forEach(a => a.classList.remove('active'));
+      event.target.classList.add('active');
+      document.getElementById(page).style.display = 'block';
+      if (page === 'dashboard') loadDashboard();
+      else if (page === 'buildings') loadBuildings();
+      else if (page === 'components') loadComponents();
+      else if (page === 'users') loadUsers();
+    }
+
+    async function loadDashboard() {
+      const [statsRes, topRes, buildingsRes] = await Promise.all([
+        fetch(`${API_BASE}/stats`, { headers: { Authorization: `Bearer ${token}` } }),
+        fetch(`${API_BASE}/stats/top`, { headers: { Authorization: `Bearer ${token}` } }),
+        fetch(`${API_BASE}/buildings`)
+      ]);
+      const stats = await statsRes.json();
+      const top = await topRes.json();
+      const buildings = await buildingsRes.json();
+      document.getElementById('statBuildings').textContent = buildings.length;
+      document.getElementById('statVisits').textContent = stats.total_visits || 0;
+      document.getElementById('statUsers').textContent = stats.unique_users || 0;
+      document.getElementById('topBuildings').innerHTML = top.map((b, i) => 
+        `<tr><td>${i+1}</td><td>${b.name}</td><td>${b.visits}</td></tr>`
+      ).join('');
+    }
+
+    async function loadBuildings() {
+      const res = await fetch(`${API_BASE}/buildings`);
+      const buildings = await res.json();
+      document.getElementById('buildingsTable').innerHTML = buildings.map(b => `
+        <tr><td>${b.id}</td><td>${b.name}</td><td>${b.category}</td><td>${b.dynasty}</td><td>${b.province}</td>
+        <td class="actions"><button class="edit" onclick="editBuilding(${b.id})">编辑</button><button class="delete" onclick="deleteBuilding(${b.id})">删除</button></td></tr>
+      `).join('');
+    }
+
+    async function loadComponents() {
+      const [componentsRes, buildingsRes] = await Promise.all([
+        fetch(`${API_BASE}/buildings`),
+        fetch(`${API_BASE}/buildings`)
+      ]);
+      const buildings = await buildingsRes.json();
+      const allComponents = [];
+      for (const b of buildings) {
+        const compRes = await fetch(`${API_BASE}/buildings/${b.id}`);
+        const data = await compRes.json();
+        if (data.components) {
+          data.components.forEach(c => allComponents.push({ ...c, buildingName: b.name }));
+        }
+      }
+      document.getElementById('componentsTable').innerHTML = allComponents.map(c => `
+        <tr><td>${c.id}</td><td>${c.name}</td><td>${c.buildingName}</td><td>${c.type}</td><td>${c.material}</td>
+        <td class="actions"><button class="edit" onclick="editComponent(${c.id})">编辑</button><button class="delete" onclick="deleteComponent(${c.id})">删除</button></td></tr>
+      `).join('');
+    }
+
+    async function loadUsers() {
+      const token = localStorage.getItem('token');
+      const fallback = [{ id: 1, username: 'admin', email: 'admin@example.com', role: 'admin', created_at: '2024-01-01' }];
+      try {
+        const res = await fetch(`${API_BASE}/users`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (!res.ok) throw new Error('unauthorized');
+        const data = await res.json();
+        const users = Array.isArray(data) ? data : (data.items || fallback);
+        document.getElementById('usersTable').innerHTML = users.map(u => `
+          <tr><td>${u.id}</td><td>${u.username}</td><td>${u.email || '-'}</td><td>${u.role}</td><td>${u.created_at || ''}</td>
+          <td class="actions"><button class="delete" onclick="deleteUser(${u.id})">删除</button></td></tr>
+        `).join('');
+      } catch (e) {
+        document.getElementById('usersTable').innerHTML = fallback.map(u => `
+          <tr><td>${u.id}</td><td>${u.username}</td><td>${u.email}</td><td>${u.role}</td><td>${u.created_at}</td>
+          <td class="actions"></td></tr>
+        `).join('');
+      }
+    }
+
+    function openBuildingModal(building = null) {
+      document.getElementById('modalTitle').textContent = building ? '编辑古建筑' : '新增古建筑';
+      document.getElementById('buildingId').value = building?.id || '';
+      document.getElementById('buildingName').value = building?.name || '';
+      document.getElementById('buildingCategory').value = building?.category || '亭台楼阙';
+      document.getElementById('buildingDynasty').value = building?.dynasty || '';
+      document.getElementById('buildingProvince').value = building?.province || '';
+      document.getElementById('buildingLocation').value = building?.location || '';
+      document.getElementById('buildingLng').value = building?.lng || '';
+      document.getElementById('buildingLat').value = building?.lat || '';
+      document.getElementById('buildingDesc').value = building?.description || '';
+      document.getElementById('buildingHistory').value = building?.history || '';
+      document.getElementById('buildingCraft').value = building?.craft || '';
+      document.getElementById('buildingFeatures').value = building?.features || '';
+      document.getElementById('buildingProtection').value = building?.protection_level || '';
+      document.getElementById('buildingImage').value = building?.image_url || '';
+      document.getElementById('buildingVideo').value = building?.video_url || '';
+      document.getElementById('buildingModal').classList.add('active');
+    }
+
+    async function saveBuilding() {
+      const id = document.getElementById('buildingId').value;
+      const data = {
+        name: document.getElementById('buildingName').value,
+        category: document.getElementById('buildingCategory').value,
+        dynasty: document.getElementById('buildingDynasty').value,
+        province: document.getElementById('buildingProvince').value,
+        location: document.getElementById('buildingLocation').value,
+        lng: document.getElementById('buildingLng').value,
+        lat: document.getElementById('buildingLat').value,
+        description: document.getElementById('buildingDesc').value,
+        history: document.getElementById('buildingHistory').value,
+        craft: document.getElementById('buildingCraft').value,
+        features: document.getElementById('buildingFeatures').value,
+        protection_level: document.getElementById('buildingProtection').value,
+        image_url: document.getElementById('buildingImage').value,
+        video_url: document.getElementById('buildingVideo').value
+      };
+      const method = id ? 'PUT' : 'POST';
+      const url = id ? `${API_BASE}/buildings/${id}` : `${API_BASE}/buildings`;
+      const res = await fetch(url, {
+        method, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify(data)
+      });
+      if (res.ok) {
+        closeModal();
+        loadBuildings();
+      }
+    }
+
+    async function editBuilding(id) {
+      const res = await fetch(`${API_BASE}/buildings/${id}`);
+      const building = await res.json();
+      openBuildingModal(building);
+    }
+
+    async function deleteBuilding(id) {
+      if (!confirm('确定要删除这个古建筑吗？')) return;
+      const res = await fetch(`${API_BASE}/buildings/${id}`, {
+        method: 'DELETE', headers: { Authorization: `Bearer ${token}` }
+      });
+      if (res.ok) loadBuildings();
+    }
+
+    function openComponentModal(component = null) {
+      document.getElementById('componentModalTitle').textContent = component ? '编辑构件' : '新增构件';
+      document.getElementById('componentId').value = component?.id || '';
+      document.getElementById('componentName').value = component?.name || '';
+      document.getElementById('componentType').value = component?.type || '';
+      document.getElementById('componentMaterial').value = component?.material || '';
+      document.getElementById('componentTechniques').value = component?.techniques || '';
+      document.getElementById('componentDesc').value = component?.description || '';
+      document.getElementById('componentImage').value = component?.image_url || '';
+      loadBuildingsForSelect();
+      document.getElementById('componentModal').classList.add('active');
+    }
+
+    async function editComponent(id) {
+      const allComponents = [];
+      const buildings = await (await fetch(`${API_BASE}/buildings`)).json();
+      for (const b of buildings) {
+        const data = await (await fetch(`${API_BASE}/buildings/${b.id}`)).json();
+        if (data.components) {
+          data.components.forEach(c => allComponents.push({ ...c, buildingId: b.id, buildingName: b.name }));
+        }
+      }
+      const component = allComponents.find(c => c.id === id);
+      if (component) {
+        document.getElementById('componentModalTitle').textContent = '编辑构件';
+        document.getElementById('componentId').value = component.id;
+        document.getElementById('componentName').value = component.name || '';
+        document.getElementById('componentType').value = component.type || '';
+        document.getElementById('componentMaterial').value = component.material || '';
+        document.getElementById('componentTechniques').value = component.techniques || '';
+        document.getElementById('componentDesc').value = component.description || '';
+        document.getElementById('componentImage').value = component.image_url || '';
+        
+        await loadBuildingsForSelect();
+        document.getElementById('componentBuilding').value = component.buildingId;
+        document.getElementById('componentModal').classList.add('active');
+      }
+    }
+
+    async function deleteComponent(id) {
+      if (!confirm('确定要删除这个构件吗？')) return;
+      const res = await fetch(`${API_BASE}/components/${id}`, {
+        method: 'DELETE', headers: { Authorization: `Bearer ${token}` }
+      });
+      if (res.ok) loadComponents();
+    }
+
+    async function deleteUser(id) {
+      if (!confirm('确定要删除这个用户吗？')) return;
+      alert('用户删除功能需要单独实现API');
+    }
+
+    async function loadBuildingsForSelect() {
+      const res = await fetch(`${API_BASE}/buildings`);
+      const buildings = await res.json();
+      document.getElementById('componentBuilding').innerHTML = buildings.map(b => 
+        `<option value="${b.id}">${b.name}</option>`
+      ).join('');
+    }
+
+    async function saveComponent() {
+      const id = document.getElementById('componentId').value;
+      const data = {
+        building_id: document.getElementById('componentBuilding').value,
+        name: document.getElementById('componentName').value,
+        type: document.getElementById('componentType').value,
+        material: document.getElementById('componentMaterial').value,
+        techniques: document.getElementById('componentTechniques').value,
+        description: document.getElementById('componentDesc').value,
+        image_url: document.getElementById('componentImage').value
+      };
+      const method = id ? 'PUT' : 'POST';
+      const url = id ? `${API_BASE}/components/${id}` : `${API_BASE}/components`;
+      const res = await fetch(url, {
+        method, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify(data)
+      });
+      if (res.ok) {
+        closeModal();
+        loadComponents();
+      }
+    }
+
+    function closeModal() {
+      document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('active'));
+    }
+
+    async function exportData(type) {
+      const res = await fetch(`${API_BASE}/export/${type}`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${type}.xlsx`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    window.onload = () => {
+      if (token) {
+        document.getElementById('loginPage').style.display = 'none';
+        document.getElementById('adminPage').style.display = 'block';
+        loadDashboard();
+      }
+    };
+  </script>
+</body>
+</html>

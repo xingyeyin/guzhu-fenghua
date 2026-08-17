@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>泸县圆通寺 · 蜀中明代斗拱孤例 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">泸县圆通寺 · 五百余年斗拱珍品</h1>
+      <img
+        src="images/placeholder.jpg"
+        alt="四川泸县圆通寺"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>五百年古刹 · 泸州唯一</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">泸县圆通寺</span
+              >，又名圆通禅林、元通寺，位于四川省泸州市泸县喻寺镇雷坝村，是泸县乃至整个泸州地区<span
+                class="highlight-person"
+                >仅存的明代宗教寺庙建筑，也是唯一残存的仿斗拱建筑古庙</span
+              >，堪称蜀中古建遗珍。[reference:0][reference:1]<br />
+              圆通寺始建于<span class="highlight-person"
+                >明正德元年（1506年）</span
+              >，历时16年至嘉靖元年（1522年）竣工；万历三十六年（1608年）进行重建，清光绪四年（1878年）再度培修，2006—2007年再次维修，历代修缮脉络清晰。[reference:2]<br />
+              寺院依山而建，三级台基层层递升，一殿高过一殿，规模宏大。原含上、中、下三重大殿及山门，占地十数亩，建筑面积约966.5平方米，占地面积2464平方米，气势庄严。[reference:3][reference:4]
+            </p>
+            <p>
+              圆通寺在泸州佛教史上地位显著，明代在寺中发现墨迹“大明国四川省僧正司所辖泸州圆通寺”，证明五百多年前该寺即由政府直辖，不同于民间捐建寺庙，足见其受重视程度。[reference:5]<br />
+              “戊戌变法六君子”之一的<span class="highlight-person">刘光第</span
+              >曾与圆通寺大德禅师为至交挚友，并在寺中驻留，留下“永保清宁”四字墨宝。刘光第遇难后，大德禅师将其遗书刻成匾额，悬于寺中，至今成为纪念这段文人风骨的珍贵文物。[reference:6]
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">明正德元年</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">500+</span> 年历史
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">全国重点</span> 文保单位
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                2019年，泸县圆通寺被国务院公布为<span class="highlight-person"
+                  >第八批全国重点文物保护单位</span
+                >，编号8-0426-3-229，与奇峰渡槽、福宝古建筑群等一同入选，泸县国保单位增至9处，居全省县区首位。[reference:7][reference:8]
+              </li>
+              <li>
+                <i class="fas fa-scroll"></i>
+                2002年12月列为<span class="highlight-person"
+                  >第六批四川省文物保护单位</span
+                >，1993年公布为市级文保单位，三级保护体系完整。[reference:9][reference:10]
+              </li>
+              <li>
+                <i class="fas fa-gem"></i>
+                2005年依法由泸县民宗部门登记，现为合法宗教活动场所，仍有僧众主持日常佛事。[reference:11]
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “圆通寺是西南地区留存有丰富的题记和明确纪年的珍贵明代斗拱建筑，是四川古建筑从官式建筑体系向地方化风格蜕变的过渡式古建筑。”
+              —— 四川省文物专家组
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 ·
+              泸州唯一明代斗拱古庙 · 清代省保 · 四川明代建筑孤例
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-trowel"></i>
+            <h3>三层台基 斗拱之花</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              圆通寺坐东南向西北，复四院布局，由山门、第一进院、前殿、第二进院、大殿及两侧厢房、第三进院遗址及后殿遗址等组成。[reference:12]寺院设计精巧，主要建筑集中在三层石梯之上，左右厢房、禅房、膳堂、客厅等环绕分布，殿堂、楼阁均为石木结构，斗拱、雀替、莲花层层，布局巧妙，制作精细，独具匠心。[reference:13]
+            </p>
+            <p>
+              圆通寺建筑精华在于<span class="highlight-person"
+                >大殿的前后双重檐及满置斗拱</span
+              >。大殿（中殿）为二重檐歇山式屋顶，抬梁式屋架，面阔12米，进深11米，通高9米，台基高1米，五级阶梯式踏道。[reference:14]殿内用<span
+                class="highlight-person"
+                >四根高6.3米、长宽均为0.5米的四方大石柱</span
+              >直接支撑屋面，这是圆通寺非常独特的结构特色。[reference:15]石柱之间以粗大梁枋、穿枋互相拉结，山墙与墙柱均为石质，体现了地方化匠师因地制宜的精湛技艺。<br />
+              檐下四周<span class="highlight-person">遍施斗拱60朵</span
+              >，上下檐斗拱形制多样——下檐七踩，上檐五踩，细节多变，达12种之多，且基本未受到后代扰动。[reference:16]斗拱有内外之分，用三层马形雀替层层叠造，形成单昂三踩斗拱，犹如莲花朵朵，托起大雄宝殿之金顶，造型精巧别致，艺术性与功能性兼具。[reference:17]这些精美的斗拱是<span
+                class="highlight-person"
+                >四川古建筑从元代到明代演变的典型标本</span
+              >，具有极高的研究与观摩价值。[reference:18]
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-temple"></i>
+                前殿为石木结构，二重檐歇山式屋顶，抬梁穿斗混合屋架，共七椽袱，前后设搭牵用四柱，面阔14米，进深8.4米，通高8米，形制开阔。[reference:19]
+              </li>
+              <li>
+                <i class="fas fa-id-card"></i>
+                寺院内外遗存<span class="highlight-person"
+                  >大量明清时期石刻文物造像</span
+                >及历代维修题记，梁、檩、枋上墨书题记清晰可辨，为圆通寺建筑断代提供了无可辩驳的实物证据。[reference:20]
+              </li>
+              <li>
+                <i class="fas fa-water"></i>
+                石质结构贯穿全寺，山墙柱、承重柱均以石为材，历经数百年雨水冲刷仍坚固如初，体现了明代工匠对材质特性的深刻理解。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              2023—2024年，圆通寺进行了<span class="highlight-person"
+                >保护修缮（含白蚁防治）工程</span
+              >，四川省文物局检查组多次到场督导，强调严格遵循“保护第一、修旧如旧”原则，科学推进修缮施工。[reference:21][reference:22]<br />
+              如今，这座历经500余年风雨的古寺在精心守护下重现历史光彩。圆通寺与相临的奇峰渡槽（同为第八批国保）组成泸县南北文物呼应格局，成为川南地区探访明代建筑艺术的重要目的地。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 明正德遗构 · 川内罕见仿斗拱孤例
+              · 8批国保修缮工程进行中
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《泸县志》《四川古建筑志》、泸县文化广播电视和旅游局、巴巴百科、省文物局官网、泸州新闻等
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

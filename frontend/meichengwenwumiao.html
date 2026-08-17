@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>梅城文武庙古建筑群 · 文武并峙 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">梅城文武庙古建筑群 · 文武并峙</h1>
+      <img
+        src="images/placeholder.jpg"
+        alt="湖南安化梅城文武庙古建筑群"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-landmark"></i>
+            <h3>文庙武庙 · 并峙梅城</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">梅城文武庙古建筑群</span
+              >位于湖南省益阳市安化县梅城镇，是全国罕见的文庙与武庙并排而立的古建筑群。文庙始建于北宋熙宁五年（1072年），历代多次迁建重修，现存建筑为清道光十六年（1836年）所建；武庙（又称关帝庙）始建于明万历年间，现存建筑为清同治年间重修。两庙相邻而建，左侧为文庙（祀孔子），右则为武庙（祀关羽），东西并列，中隔一墙，形成“文武并峙”的独特格局，反映了中国古代“左文右武”的礼制思想，被誉为“潇湘第一文武庙”。
+            </p>
+            <p>
+              <span class="highlight-person">文庙</span
+              >坐北朝南，占地约2000平方米，沿中轴线依次为棂星门、泮池、状元桥、大成门、大成殿、崇圣祠。大成殿面阔五间，重檐歇山顶，黄琉璃瓦，殿内供奉孔子及四配十二哲塑像。庙内藏有康熙、乾隆御书“万世师表”“斯文在兹”匾额。棂星门为四柱三间石牌坊，雕刻精美。<span
+                class="highlight-person"
+                >武庙</span
+              >同样坐北朝南，占地约800平方米，依次为山门、戏楼、正殿、后殿。正殿供奉关羽坐像，殿前月台石刻蟠龙，气势威武。武庙戏楼为二层歇山式，檐下木雕“三国演义”故事，栩栩如生。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">北宋熙宁</span> 文庙始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">明万历</span> 武庙始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">文武并峙</span> 全国罕见
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-scroll"></i>
+                文庙曾为安化县学所在地，明清两代培养出进士、举人百余人，是梅山文化区的儒学中心。
+              </li>
+              <li>
+                <i class="fas fa-dragon"></i>
+                武庙正殿关公塑像两侧塑有周仓、关平立像，彩绘保存完好，为清代雕塑艺术珍品。
+              </li>
+              <li>
+                <i class="fas fa-gavel"></i>
+                文武庙之间原有“文武官厅”，供文武官员祭祀时更衣歇息，现仅存遗址。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “梅城文武庙并列一城，文庙尊孔，武庙崇关，规制宏整，为湖湘所仅见。”
+              —— 清·同治《安化县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 湖南省文物保护单位 · 文武并列独特格局 ·
+              梅山文化核心地标
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>双庙同辉 · 文脉传承</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              梅城文武庙古建筑群历经宋、元、明、清、民国至今，屡毁屡建，见证了安化千年的文教与信仰变迁。1949年后，文庙曾用作安化县第一中学图书馆，武庙曾作粮仓，因此主体建筑得以保存。2002年，安化县人民政府拨款修缮；2011年被公布为湖南省文物保护单位。如今，文武庙已辟为“安化梅山文化博物馆”，展出梅山傩戏面具、黑茶文物、乡土文献等。文庙大成殿恢复祭孔典礼，每年9月28日举行；武庙正殿每年农历五月十三（关公磨刀日）举行武圣祭祀及民俗表演。
+            </p>
+            <p>
+              武庙戏楼定期上演安化花鼓戏、梅山傩戏等非遗项目。文武庙之间新建“文武廊”，以碑刻形式介绍历代科举名人与乡贤事迹。2020年，文武庙完成数字化测绘，建立VR全景展示系统。2023年，文武庙纳入“梅山文化生态保护区”核心景点，与梅城古街、安化黑茶博物馆串联，成为安化文化旅游的必到之地。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                研学课程“文武双修”包含开笔礼、射箭体验、梅山武术入门、碑刻拓印等。
+              </li>
+              <li>
+                <i class="fas fa-leaf"></i>
+                文庙泮池植有莲花，夏日花开，与红墙绿瓦相映，常有书画写生活动。
+              </li>
+              <li>
+                <i class="fas fa-mask"></i>
+                每年三月三，文武庙举办“梅山文化节”，傩面巡游、黑茶品鉴、山歌对唱精彩纷呈。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              2025年，文武庙古建筑群将迎来全面修缮提升，计划恢复文武官厅、棂星门石坊，并筹建“湖湘文武庙数字博物馆”，以沉浸式体验再现古代祭祀场景。如今文武庙免费向公众开放，已成为安化城市名片和青少年传统文化教育基地。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 省级文保 · 文武双全研学基地 ·
+              免费开放景区
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《安化县志》《湖南文庙通览》《益阳文物志》、安化县文物局档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

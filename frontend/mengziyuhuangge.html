@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>蒙自玉皇阁 · 三峰插云 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">蒙自玉皇阁 · 三峰插云</h1>
+      <img
+        src="images/mengziyuhuangge.jpg"
+        alt="云南蒙自玉皇阁"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：历史沿革 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-history"></i>
+            <h3>万历始建 · 三阁鼎立</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">蒙自玉皇阁</span>，又名<span
+                class="highlight-person"
+                >通明阁</span
+              >，位于云南省红河哈尼族彝族自治州蒙自市承恩街原县政府内，始建于明万历六年（1578年），由当地绅士尹仕林、李如珊、杜鸾等人筹建[reference:0]。玉皇阁坐南朝北，通高约20米，是蒙自现存时代最早的一组古建筑。2019年10月7日，蒙自玉皇阁被国务院公布为<span
+                class="highlight-person"
+                >第八批全国重点文物保护单位</span
+              >，编号8-0440-3-243[reference:1]。
+            </p>
+            <p>
+              玉皇阁主体建筑为正方形三重檐歇山顶木结构楼阁，面阔、进深均为19.80米，占地面积393平方米。玉皇阁梁架用材粗大，造型朴拙，具典型的明代建筑风格[reference:2]。东西两阁并列于玉皇阁两侧，始建于清雍正年间，均为二重檐歇山顶方形楼阁，具清代早期建筑风格。玉皇阁及东西两阁殿宇巍峨，结构宏敞，史书称<span
+                class="highlight-person"
+                >“三阁并列”</span
+              >如<span class="highlight-person">“三峰插云”</span>[reference:3]。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">1578</span> 年始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">20m</span> 通高
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">全国重点</span> 文保单位
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                2019年10月，与“新安所镇古建筑群”一同入选第八批全国重点文物保护单位，蒙自市国保单位增至5处[reference:4]。
+              </li>
+              <li>
+                <i class="fas fa-church"></i>
+                三阁鼎立格局为滇南罕见，是研究明清时期道教建筑规制与地方建筑技术演变的重要实物参照。
+              </li>
+              <li>
+                <i class="fas fa-museum"></i>
+                解放后曾作为粮食局宿舍和县政府宿舍，建筑主体得以幸存，现为文物保护单位整体对外开放[reference:5]。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “玉皇阁及东西两阁殿宇巍峨，结构宏敞，三阁并列如三峰插云。” ——
+              地方史志
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 蒙自最早古建筑 ·
+              明清三阁鼎立奇观
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：建筑格局与明代木构遗风 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>明代楼阁 · 斗拱雄大</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              玉皇阁主体建筑为典型的明代<span class="highlight-person"
+                >三重檐歇山顶木结构楼阁</span
+              >，坐南朝北，平面呈正方形，面阔、进深均为19.80米，通高约20米[reference:6]。梁架结构为<span
+                class="highlight-person"
+                >穿斗与抬梁相结合式</span
+              >，施草袱，设副阶通廊。阁身设垂带式踏道五级，四面通透，可登临远眺。檐下斗拱用材粗大：角科、柱头科施斗栱各一攒，平升科斗栱二攒，均出两跳。斗拱雄大疏朗，造型朴拙凝重，是滇南地区明代木结构建筑的杰出代表[reference:7]。
+            </p>
+            <p>
+              东西两阁位于玉皇阁两侧，均为清雍正年间（1723—1735年）增建。两阁同为二重檐歇山顶，穿斗与抬梁相结合式梁架，方形楼阁，彻上明造。通高12米，面阔、进深均约12米，较玉皇阁层次清晰舒展。三座建筑连同其下台基共同组成一处金碧辉煌的古建筑群，汇聚滇南明清木构工艺之大成[reference:8]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-dragon"></i>
+                三阁前后错落、主次分明。玉皇阁居中隆起雄峙；东西两阁左右拱卫，统率出清代早期建筑严谨轻盈的通透风貌，整体互为映射，在滇南寺庙建筑中别具一格。
+              </li>
+              <li>
+                <i class="fas fa-landmark"></i>
+                原建筑群包括前殿灵官殿、中殿太上老君殿、后殿玉皇大帝殿，体现“儒、释、道三教合一”的信仰格局[reference:9]。
+              </li>
+              <li>
+                <i class="fas fa-clipboard-list"></i>
+                清康熙二十四年（1685年）知县孙居湜会同乡绅修复前殿及两厢，雍正十二年（1734年）增建山门，形成现完整格局[reference:10]。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 明代三重檐歇山顶 · 斗拱雄大朴拙
+              · 清代东西双阁
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片三：碑刻遗存与宗教交融 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-gem"></i>
+            <h3>碑刻遗珍 · 三教合一</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              玉皇阁内存宝贵碑刻，包括明永历五年（1651年）《常住通明阁碑》及清康熙二十六年（1687年）《重建通明阁碑记》。两碑记载了明末清初玉皇阁（通明阁）的维修始末、土地田产及捐助信众名录，是研究蒙自明清社会史与宗教经济的重要文献[reference:11]。碑阴还保留着清代地方官吏及乡绅士子的题跋墨迹，为解读阁宇延革增添了丰厚的文化史料。
+            </p>
+            <p>
+              玉皇阁是<span class="highlight-person"
+                >滇南特有的儒、释、道三教合一的神殿之一</span
+              >。前殿供奉灵官，中殿供奉太上老君，后殿通明阁供奉玉皇大帝，东西两阁分别设有地藏殿与观音殿，充分体现了明清时期滇南地区多宗教并存的信仰体系[reference:12]。玉皇阁现为红河州佛教协会、蒙自市佛教协会所在地，每逢庙会和传统节日，到玉皇阁拜佛观光的香客和游客多达上千人[reference:13]。每年中秋佳节，寺院在此举行祈福供月法会，香花灯果，梵音缭绕，延续着这一圣地的宗教文化活动[reference:14]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-scroll"></i>
+                《常住通明阁碑》所载明永历五年年号为南明纪年，为云南南明时期历史遗存提供了实物印证。
+              </li>
+              <li>
+                <i class="fas fa-hands-helping"></i>
+                2004年12月，蒙自县人民政府正式批准玉皇阁开放为合法的宗教活动场所[reference:15]。
+              </li>
+              <li>
+                <i class="fas fa-chalkboard"></i>
+                坚持“保护第一、原状展示”原则，碑刻以原地保存为主，配合简易玻璃罩防护，读者可近距离浏览明代石韵。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-id-card"></i> 明永历碑·康熙碑 · 儒释道三教合一 ·
+              滇南宗教圣地
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片四：文保升级与活化利用 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>百年升格 · 科学保护</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              玉皇阁于1983年被公布为蒙自县文物保护单位；2003年2月19日公布为红河州文物保护单位；同年12月18日公布为省级文物保护单位；2019年10月7日升格为第八批全国重点文物保护单位[reference:16]。保护级别四次递进，完整见证了蒙自市文化遗产保护事业的历史进程。
+            </p>
+            <p>
+              2024年，国家文物局批复蒙自玉皇阁修缮立项[reference:17]；2025年6月，消防和安防工程立项计划书已正式上报国家文物局，将重点消除文物本体消防隐患，提升安防预警能力。同时，玉皇阁与南湖公园、建水文庙、碧色寨等联合形成“蒙自古城人文研学带”，每年接待访客持续增多。玉皇阁免费开放，游客及信众均可瞻礼滇南明清木构，沉浸式对话四百余年历史现场。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-bus"></i>
+                位于蒙自南湖公园北侧，距西南联大蒙自分校旧址、蒙自海关旧址仅数分钟路程，适宜串联成人文体验环线。
+              </li>
+              <li>
+                <i class="fas fa-magnifying-glass"></i>
+                2023年以来，蒙自市建立文物局、文管所、检察院三方联合巡查机制，对玉皇阁本体结构及环境进行月度监测，有效遏制周边破坏隐患[reference:18]。
+              </li>
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                每年依托玉皇阁举办“文物保护公众开放课”、“古建研学传拓体验”等活动，推动文化遗产活化共享。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “采取原地保护与技术创新相结合，加大文物本体预防性保护力度，让四百年玉皇阁永续传承。”
+              —— 蒙自市文物管理所
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 县级·州级·省级·全国重点 ·
+              免费开放 · 南湖畔国保地标
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《蒙自县志》《蒙自市文物志》、蒙自市人民政府官网、百度百科、第八批全国重点文物保护单位名录、蒙自市文物管理所档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

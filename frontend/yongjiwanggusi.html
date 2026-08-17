@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>永济万固寺 · 明代古刹 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 统一模板样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">永济万固寺</h1>
+      <img
+        src="images/yongjiwanggusi.jpg"
+        alt="永济万固寺"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-pray"></i>
+            <h3>古刹万固 · 中条胜境</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              万固寺位于山西省永济市蒲州镇中条山麓，始建于北魏，唐宋元明清历代重修，现存多为明代建筑，是晋南地区保存较为完整的佛教寺院。寺院依山而建，中轴线依次为山门、大雄宝殿、药师殿、多宝佛塔等，殿宇层叠，气势恢宏。寺名“万固”取“万法坚固”之意，为河东名刹。
+            </p>
+            <p>
+              据明万历《永济县志》载：“万固寺，在州东南五里中条山，北魏建，名‘繇山寺’。明洪武、嘉靖重修，万历间增建多宝佛塔。殿阁参差，为蒲东胜境。”
+              多宝佛塔为寺内主体建筑，八角十三级砖塔，高约47米，挺拔秀丽，与普救寺莺莺塔东西遥望，并称“蒲州双塔”。塔身底层设佛龛，内供多宝佛像。各层檐下施仿木构砖雕斗拱，檐角悬风铎。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">北魏</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">明万历</span> 增塔
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">47米</span> 高塔
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                万固寺多宝佛塔与普救寺莺莺塔并称“蒲州双塔”，明代以来为蒲州古城重要天际线标志。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                明代著名文人王崇古、张四维等曾游历万固寺并赋诗，赞“塔影凌空，梵宫隐翠”。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                抗日战争时期，万固寺曾为国民革命军第四集团军指挥部驻地，寺内留有抗日将领题刻，现为红色纪念点。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “万固寺，在中条山麓，北魏建，明万历增建多宝塔，高十三级，与普救塔东西相望，为蒲州双塔。”——明万历《永济县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 山西省文物保护单位 · 蒲州双塔之一 ·
+              北魏古刹
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-palette"></i>
+            <h3>密檐古塔 · 砖雕遗珍</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              多宝佛塔砖雕精美，各层檐下用砖雕出斗拱、阑额、普拍枋，形制严谨。塔身底层南面辟门，内设佛龛，原供明代铜铸多宝佛像。二层以上每层设小龛，内原置石雕佛像。塔内为空心，设木梯可登临至九层，凭栏远眺，黄河、华山、蒲州古城尽收眼底。塔刹为铁制，由覆钵、相轮、宝珠组成，傲立云天。
+            </p>
+            <p>
+              寺内大雄宝殿为明代遗构，面阔五间，进深三间，单檐悬山顶，檐下斗拱密布。殿内原供三世佛及菩萨、罗汉塑像，今仅存石质佛座及清代壁画。药师殿、毗卢殿等配殿保存尚好，寺内存有北魏、唐、宋、明、清碑刻十余通，记载了寺院沿革及佛事活动。寺前古柏数株，树龄逾千年，相传为唐代僧人所植。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                塔身砖雕斗拱、阑额、普拍枋等仿木构件雕工精细，是明代砖构建筑的代表作。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                1920年地震塔身微倾，1995年永济市文物部门进行加固修缮，恢复了塔檐风铎，重现“铎声闻十里”之景。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                寺前千年古柏，树干粗壮，枝虬叶茂，被当地人视为“神柏”，常年挂红祈福。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，万固寺与普救寺、蒲津渡遗址共同组成永济黄河文化旅游区。寺内设有“河东佛教文化展”，展示历代造像、碑刻拓片及寺史图片，免费向公众开放。每年农历四月初八佛诞日，寺内举行传统法会，香客云集，梵呗悠扬。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 明代密檐塔 · 蒲州双塔 · 中条梵韵
+              · 永济胜境
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《永济县志》《山西古塔》《运城文物志》、永济市文物局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

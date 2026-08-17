@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>泾县文昌阁 · 清代文峰塔 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 统一模板样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">泾县文昌阁</h1>
+      <img
+        src="images/jingxianwenchangge.jpg"
+        alt="泾县文昌阁"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-graduation-cap"></i>
+            <h3>文峰古塔 · 崇文重教</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              泾县文昌阁位于安徽省宣城市泾县茂林镇，始建于清代，是泾县地区保存较为完整的文峰塔建筑。文昌阁为六面三层楼阁式砖塔，通高约15米，造型秀美挺拔。塔身底层较高，南面辟门，内设楼梯可登临。二层以上逐层收分，每层檐下施仿木构砖雕斗拱、菱角牙子，檐角微翘。塔顶为六角攒尖式，覆青瓦，刹杆上承宝珠。文昌阁是古代泾县士子祈求文运昌盛、科举高中的圣地，与茂林古建筑群共同构成了泾县崇文重教的文化氛围。
+            </p>
+            <p>
+              据清嘉庆《泾县志》载：“文昌阁，在县西茂林镇，清乾隆年间建。三层六面，秀出云霄，为邑中胜景。”
+              茂林镇是泾县望族吴氏聚居地，明清两代文风鼎盛，科举蝉联，曾出过翰林、进士数十人。文昌阁即由吴氏族人捐资兴建，一为培植文风，二为装点山川。阁内底层原供奉文昌帝君塑像，二层供奉魁星，惜已不存。现阁楼内壁存有清代文人题诗壁刻数方，记录当年文人雅士登阁酬唱之事。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">清乾隆</span> 年间建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">三层六面</span> 楼阁式
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">15米</span> 高
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                茂林吴氏是泾县望族，清代出吴芳培、吴存义等显宦，文昌阁寄托了吴氏家族“耕读传家，文脉绵长”的理想。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                清代诗人赵翼曾游茂林，登文昌阁赋诗：“一阁凌空俯碧流，茂林文气郁千秋。登临欲作凌云赋，遥对青山羡白鸥。”
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                抗日战争时期，文昌阁曾作为新四军后方医院哨楼，为抗战做出贡献，现为安徽省文物保护单位。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “文昌阁，在茂林镇东，清乾隆建，一邑文笔，为茂林八景之一。”——清嘉庆《泾县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 安徽省文物保护单位 · 清代文峰塔 ·
+              茂林胜迹
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-palette"></i>
+            <h3>砖雕玲珑 · 文脉相传</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              泾县文昌阁砖雕玲珑精美，塔身各层檐下施三踩斗拱，角科、柱头科、补间铺作一应俱全，栌斗、散斗、齐心斗等构件刻画细腻。斗拱之上为菱角牙子叠涩出檐，檐口微翘，轮廓优美。塔身各面辟有壶门，内设佛龛或窗户，虚实结合。须弥座石雕覆莲、如意纹，刀法流畅。阁内楼梯为“壁内折上”式，可登临至顶层。顶层藻井彩绘为清代原作，内容为“双龙戏珠”“八仙过海”，虽经数百年颜料晦暗，但仍可辨识。
+            </p>
+            <p>
+              阁楼周围原有文昌宫、奎星阁等建筑，现已不存，唯文昌阁独存。2005年，泾县文物部门对文昌阁进行了全面加固和防风化处理，清理了塔身植被，补配了残损的檐砖，安装了避雷设施，并修建了登山步道和观景平台。如今，文昌阁成为茂林镇的地标，免费向公众开放。每年开学季，仍有家长带学子登阁祈福，寄托“金榜题名”的美好愿望。登临塔顶，远眺茂林古村，白墙黛瓦，青山如屏，田园如画。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                塔身砖雕斗拱采用“单拱替木”做法，栌斗、散斗比例协调，为清代皖南文峰塔典型特征。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                清代咸丰年间，太平军与清军在茂林激战，文昌阁周边建筑被毁，唯塔幸免，保留至今。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                塔前古樟一株，树龄约三百年，枝繁叶茂，浓荫覆地，为村民纳凉闲谈之所。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，泾县文昌阁与茂林古建筑群（吴氏大宗祠、尚友堂等）共同构成茂林文化旅游的核心，吸引着众多学子、游客前来登高励志，感受“文风昌盛，人才辈出”的泾川文脉。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 清代文峰塔 · 茂林八景 · 科举文化
+              · 免费参观
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《泾县志》《安徽古塔》《宣城文物志》、泾县文物局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

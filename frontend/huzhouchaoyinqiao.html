@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>湖州潮音桥 · 明代三孔石桥 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 统一模板样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">湖州潮音桥</h1>
+      <img
+        src="images/huzhouchaoyinqiao.jpg"
+        alt="湖州潮音桥"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-water"></i>
+            <h3>苕溪古桥 · 潮音遗韵</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              潮音桥位于浙江省湖州市吴兴区，横跨苕溪，始建于明代，是浙北地区保存较为完好的明代三孔石拱桥。桥东西走向，全长约45米，桥面宽约5米，中孔净跨约10米。桥体用花岗岩砌筑，拱券采用纵联分节并列砌置法，造型古朴雄浑。桥名“潮音”源于桥下急流拍岸，声如潮音，故名。潮音桥与湖州飞英塔、莲花庄并称“湖州三绝”，是湖州古城的重要地标。
+            </p>
+            <p>
+              据清同治《湖州府志》载：“潮音桥，在府城北，明万历年间建，清康熙、乾隆重修。三孔石拱，雄跨苕溪，为北路要津。”
+              桥面两侧设石栏杆，望柱雕覆莲、石狮。中孔拱券顶部嵌石匾一方，楷书“潮音桥”三字，为明代原刻。桥身两端存有清代《重修潮音桥碑记》两通，记载了历代修桥事宜。桥下苕溪水清澈，两岸垂柳依依，景色清幽。每当月夜，桥影倒映，自古为“潮音夜月”一景，名列湖州八景之一。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">明万历</span> 年间建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">三孔石拱</span> 桥
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">45米</span> 全长
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                潮音桥是明代浙北地区现存规模最大的三孔石拱桥，其纵联分节并列拱券技术代表了当时桥梁建筑的高超水平。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                明代著名文人徐中行曾赋诗：“苕溪碧水映长桥，潮音夜半月轮高。多少行人桥上去，不知身世在烟涛。”
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                抗日战争时期，桥体曾遭日军炮击，桥栏受损，1950年湖州市政府进行抢修，现为浙江省文物保护单位。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “潮音桥，明万历建，三洞穹起，飞跨苕溪，一郡之巨观。”——清同治《湖州府志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 浙江省文物保护单位 · 明代石拱桥 ·
+              湖州八景
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-palette"></i>
+            <h3>石构精华 · 潮音夜月</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              潮音桥最具特色的是拱券上的明代石雕和桥体构造。中孔拱券龙门石上浮雕“吸水兽”，怒目圆睁，獠牙外露，传说能镇水护桥。桥墩迎水面设分水尖，尖端上雕刻兽头，憨态可掬。桥面青石铺砌，中央留有独轮车辙深痕，见证了数百年交通的繁忙。桥栏望柱共计32根，柱头雕覆莲者居多，两端望柱雕石狮，形态各异。栏板浮雕花卉、如意云纹，部分栏板刻有“福”“寿”字样。
+            </p>
+            <p>
+              桥北端存明代石狮一对，造型古拙，风化痕迹明显。2007年，湖州市文物部门对潮音桥进行了全面修缮，加固了墩台，补配了残损的栏板望柱，清理了桥身附生植被，安装了桥面照明及河道警示设施。如今，潮音桥已辟为步行桥，禁止机动车辆通行，成为市民休闲散步的佳处。桥畔新建“潮音广场”，立有文物保护碑和诗歌题刻。每当夜幕降临，桥身灯光璀璨，映照水面，再现“潮音夜月”胜景。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                拱券采用“纵联分节并列砌置”法，相邻拱石之间用铁榫固定，结构稳固，历经四百年仍完整如初。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                清代太平天国时期，桥面栏杆被毁，光绪年间由当地乡绅修复，现存石刻多留有光绪年款。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                桥畔古樟一株，树龄约三百年，枝繁叶茂，与古桥相伴，树下常聚老人闲聊对弈。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，潮音桥与毗邻的飞英塔、莲花庄共同构成湖州古城历史文化旅游核心区，游客漫步桥上，可听风声水声，观两岸人家，感受江南水乡桥韵。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 明代石构 · 潮音夜月 · 江南桥韵 ·
+              免费参观
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《湖州府志》《浙江古桥》《湖州文物志》、湖州市文物局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

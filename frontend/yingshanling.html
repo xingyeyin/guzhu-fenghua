@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes" />
+  <title>营缮令 · 古籍典藏 | 古筑风华</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background-image: url("images/home4-bg.jpg") !important;
+      background-size: 100% auto;
+      background-position: top center;
+      background-repeat: no-repeat;
+      background-attachment: scroll;
+      background-color: #2a241e;
+      min-height: 100vh;
+      font-family: "Noto Serif SC", serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.2);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: transparent;
+      z-index: 1000;
+    }
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0.6rem 1rem 0.6rem 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .logo .calligraphy {
+      font-family: "Ma Shan Zheng", "华文行书", cursive;
+      font-size: 3.2rem;
+      font-weight: 400;
+      color: #000000;
+      text-decoration: none;
+      letter-spacing: 6px;
+      transition: opacity 0.2s;
+      text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
+      display: inline-block;
+      transform: rotate(-0.8deg);
+      white-space: nowrap;
+    }
+    .logo .calligraphy:hover {
+      opacity: 0.85;
+    }
+    .nav-menu ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-menu li a {
+      font-family: "Noto Serif SC", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #000000;
+      text-decoration: none;
+      padding: 0.5rem 0;
+      transition: all 0.2s ease;
+    }
+    .nav-menu li a i {
+      margin-right: 6px;
+      color: #000000;
+    }
+    .nav-menu li a:hover {
+      opacity: 0.7;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 0.3rem;
+    }
+    .nav-menu li a.active {
+      border-bottom: 2px solid #000000;
+      font-weight: 600;
+    }
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      color: #000000;
+      cursor: pointer;
+    }
+    .detail-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 100px 2rem 4rem;
+      position: relative;
+      z-index: 10;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+      color: #e6cf9e;
+      text-decoration: none;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 6px 16px;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+      transition: 0.2s;
+    }
+    .back-link i {
+      margin-right: 6px;
+    }
+    .back-link:hover {
+      background: rgba(0, 0, 0, 0.6);
+      color: #f3deba;
+      transform: translateX(-4px);
+    }
+    .detail-grid {
+      display: flex;
+      gap: 3rem;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+    .portrait-area {
+      flex: 1.2;
+      min-width: 260px;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+    .portrait-img {
+      width: 100%;
+      display: block;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      transition: transform 0.3s;
+    }
+    .portrait-img:hover {
+      transform: scale(1.02);
+    }
+    .info-card {
+      flex: 2;
+      background: rgba(30, 26, 22, 0.78);
+      backdrop-filter: blur(16px);
+      border-radius: 2rem;
+      padding: 2rem 2rem 2.5rem;
+      color: #fef7e8;
+      border: 1px solid rgba(200, 170, 120, 0.6);
+      box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.3);
+    }
+
+    /* 名字悬浮视频窗 */
+    .name-video-tooltip {
+      position: fixed;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 215, 150, 0.6);
+      transition: transform 0.2s ease, opacity 0.2s;
+      width: 520px;
+      height: 292px;
+      cursor: pointer;
+    }
+    .name-video-tooltip:hover {
+      transform: scale(1.05);
+      z-index: 1001;
+    }
+    .name-video-tooltip video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      background: #1a1a1a;
+    }
+
+    .hoverable-name {
+      cursor: pointer;
+      display: inline-block;
+      border-bottom: 1px dashed #dbb87c;
+      transition: all 0.2s;
+    }
+    .hoverable-name:hover {
+      color: #ffe0b5;
+      border-bottom-color: #ffcd94;
+    }
+
+    .info-card h1 {
+      font-size: 2.8rem;
+      font-family: "Ma Shan Zheng", cursive;
+      color: #f3deba;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+    }
+    .favorite-btn {
+      float: right;
+      font-size: 1.8rem;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #e6cf9e;
+    }
+    .favorite-btn:hover {
+      transform: scale(1.1);
+    }
+    .favorite-btn.favorited {
+      color: #e34234;
+    }
+    .subtitle {
+      font-size: 1rem;
+      color: #e6cf9e;
+      border-left: 3px solid #c2a15b;
+      padding-left: 1rem;
+      margin: 0.5rem 0 1.5rem 0;
+      clear: both;
+    }
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 1.5rem 0 0.8rem;
+      color: #f3deba;
+      border-bottom: 1px dashed #b5926a;
+      display: inline-block;
+    }
+    .info-card p {
+      line-height: 1.75;
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+    .achievement-list {
+      list-style: none;
+      margin: 0.8rem 0;
+    }
+    .achievement-list li {
+      margin-bottom: 0.6rem;
+      padding-left: 1.4rem;
+      position: relative;
+    }
+    .achievement-list li:before {
+      content: "◆";
+      color: #dbb87c;
+      position: absolute;
+      left: 0;
+    }
+    .quote-text {
+      font-style: italic;
+      margin: 1rem 0;
+      padding: 0.8rem 1.2rem;
+      background: rgba(0, 0, 0, 0.3);
+      border-left: 4px solid #c2a15b;
+      border-radius: 12px;
+      color: #f3e7cf;
+    }
+    @media (max-width: 768px) {
+      .detail-grid {
+        flex-direction: column;
+      }
+      .portrait-area {
+        max-width: 80%;
+        margin: 0 auto;
+      }
+      .info-card h1 {
+        font-size: 2rem;
+      }
+      .logo .calligraphy {
+        font-size: 2.5rem;
+      }
+      .menu-toggle {
+        display: block;
+      }
+      .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+        border-radius: 0 0 12px 12px;
+      }
+      .nav-menu.active {
+        max-height: 320px;
+      }
+      .nav-menu ul {
+        flex-direction: column;
+        padding: 1rem 0;
+        gap: 1rem;
+        align-items: center;
+      }
+      .nav-menu li a {
+        color: #000000;
+        font-size: 1.1rem;
+      }
+      .name-video-tooltip {
+        width: 94% !important;
+        height: auto !important;
+        aspect-ratio: 16/9;
+        left: 3% !important;
+      }
+    }
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: #cbbd9c;
+      font-size: 0.85rem;
+      position: relative;
+      z-index: 10;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2c241a;
+      color: #f3deba;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      z-index: 1001;
+      display: none;
+      white-space: nowrap;
+    }
+    @media (max-width: 480px) {
+      .toast-msg {
+        white-space: normal;
+        font-size: 0.8rem;
+        width: 90%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <a href="index.html" class="calligraphy">古筑风华</a>
+      </div>
+      <nav class="nav-menu" id="navMenu">
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+          <li><a href="guji.html" class="active">古籍</a></li>
+          <li><a href="ditu.html" class="nav-link">建筑分布</a></li>
+          <li><a href="gerenzhongxin.html"><i class="far fa-user-circle"></i> 个人中心</a></li>
+        </ul>
+      </nav>
+      <div class="menu-toggle" id="mobileToggle">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </header>
+  <div class="detail-container">
+    <a href="guji.html" class="back-link"><i class="fas fa-arrow-left"></i> 返回古籍列表</a>
+    <div class="detail-grid">
+      <div class="portrait-area">
+        <img class="portrait-img" src="images/yingshanling.jpg" alt="营缮令"
+          onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20500%22%3E%3Crect%20width%3D%22400%22%20height%3D%22500%22%20fill%3D%22%233d2b1a%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20fill%3D%22%23c9aa7b%22%20text-anchor%3D%22middle%22%20dy%3D%22.3em%22%3E营缮令%3C%2Ftext%3E%3C%2Fsvg%3E'" />
+      </div>
+      <div class="info-card">
+        <h1><span class="hoverable-name" id="nameHover">营缮令</span></h1>
+        <i class="fas fa-heart favorite-btn" id="favBtn"></i>
+        <div class="subtitle">唐 · 李林甫等 | 中国古代首部建筑营造法典</div>
+        <div class="section-title">📜 成书背景与历史渊源</div>
+        <p>
+          《营缮令》编纂于唐代开元年间（713-741年），由李林甫、张九龄等奉敕修订，是《唐令》三十三篇之一，也是中国古代第一部系统规范建筑营造活动的行政法典。唐代国力鼎盛，城市建设、宫殿营缮规模空前，亟需统一的制度规范来管控建筑等级、营造标准与物料使用。《营缮令》以令文形式将建筑礼制、营造工式、物料管理等内容制度化，宋、辽、金、元诸朝皆沿袭其体例并加以修订。
+        </p>
+        <div class="section-title">👨‍🏫 编撰者</div>
+        <p>由唐玄宗朝宰相李林甫领衔，集合礼官、工官共同修订，以《贞观令》《永徽令》为基础，整合隋唐以来建筑营造的规制与实践经验。原令散佚，现存条文主要见于《唐律疏议》《通典》《宋刑统》等文献的引录，日本《养老令》亦保留其核心内容。</p>
+        <div class="section-title">🏛️ 核心内容（建筑相关）</div>
+        <ul class="achievement-list">
+          <li><strong>建筑等级制度</strong> —— 严格规定帝室、王公、品官、庶民的宅舍规模、屋顶形式、装饰纹样，如“王公已下，舍屋不得施重栱藻井”“庶人所造堂舍，不得过三间四架”。</li>
+          <li><strong>都城营缮规范</strong> —— 明确长安城坊格局、官署营建流程、城墙修筑标准，要求“诸营缮造作，皆须用功程节度，不得滥有费损”。</li>
+          <li><strong>物料管理规制</strong> —— 规范建筑用材的采伐、运输、存储，规定“诸采伐材木，各有禁限，违者论如律”，并确立物料核算与审计制度。</li>
+          <li><strong>营造工匠管理</strong> —— 确立工匠服役、培训、考核体系，要求“诸工匠皆当料年力，明立簿籍，按籍而役”，保障营造技艺传承与工程质量。</li>
+          <li><strong>祭祀建筑营造</strong> —— 规定宗庙、社稷、寺观等祭祀建筑的形制、尺度与营造程序，强调“祠祀之所，营缮必遵旧式”。</li>
+        </ul>
+        <div class="section-title">📖 历史地位与后世影响</div>
+        <p>
+          《营缮令》首次将建筑营造纳入国家法律体系，奠定了中国古代建筑“以礼统构”的制度基础。其确立的建筑等级制度成为宋《营造法式》的重要立法依据，元代《通制条格》、明代《大明会典》、清代《工部工程做法则例》均承袭其等级管控核心。日本平安时代《养老令》中的《营缮令》几乎照搬唐令条文，成为日本古代建筑制度的蓝本。近代学者梁思成、刘致平研究唐代建筑时，《营缮令》残文是核心文献依据。
+        </p>
+        <div class="quote-text">
+          “《营缮令》以律令形式固化建筑等级，使唐代建筑既具统一规制，又不失礼制秩序，其影响远及东亚建筑体系。” —— 潘谷西
+        </div>
+        <div class="section-title">🔍 版本流传与现代价值</div>
+        <p>
+          唐《营缮令》原典已佚，现存约20余条残文散见于《唐律疏议》《白氏六帖事类集》《太平御览》等文献，日本《令义解》《令集解》中保留了完整的篇目与核心条文。作为中国古代建筑制度史的核心文献，其条文为还原唐代建筑规制、解读古代建筑等级制度提供了直接依据，对研究中国古代建筑法、建筑管理制度具有不可替代的价值。
+        </p>
+      </div>
+    </div>
+  </div>
+  <footer>古筑风华 · 营缮有令 法式有度</footer>
+  <div id="toastMsg" class="toast-msg"></div>
+
+  <script>
+    // ======================= 认证与收藏模块 =======================
+    const USERS_KEY = "gujian_users", CURRENT_USER_KEY = "gujian_current_user", FAV_PREFIX = "gujian_fav_";
+    let isVideoFullscreen = false;
+
+    function showToast(msg) {
+      const toast = document.getElementById("toastMsg");
+      toast.textContent = msg;
+      toast.style.display = "block";
+      setTimeout(() => { toast.style.display = "none"; }, 2000);
+    }
+    function getCurrentUser() {
+      const s = localStorage.getItem(CURRENT_USER_KEY);
+      return s ? JSON.parse(s) : null;
+    }
+    function getFavorites(userId) {
+      if (!userId) return [];
+      const key = FAV_PREFIX + userId;
+      const stored = localStorage.getItem(key);
+      return stored ? JSON.parse(stored) : [];
+    }
+    function addFavorite(userId, item) {
+      if (!userId) return false;
+      const list = getFavorites(userId);
+      if (list.some(i => i.id === item.id)) return false;
+      list.push({ id: item.id, name: item.name, type: item.type || "古籍", date: new Date().toLocaleString() });
+      localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(list));
+      return true;
+    }
+    function removeFavorite(userId, id) {
+      if (!userId) return false;
+      let list = getFavorites(userId);
+      const newList = list.filter(i => i.id !== id);
+      if (newList.length === list.length) return false;
+      localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(newList));
+      return true;
+    }
+    function isFavorited(userId, id) {
+      return getFavorites(userId).some(i => i.id === id);
+    }
+    const bookItem = { id: "yingshanling", name: "营缮令", type: "古籍" };
+    const favBtn = document.getElementById("favBtn");
+    function updateFavUI() {
+      const user = getCurrentUser();
+      if (user && isFavorited(user.id, bookItem.id)) favBtn.classList.add("favorited");
+      else favBtn.classList.remove("favorited");
+    }
+    function toggleFavorite() {
+      const user = getCurrentUser();
+      if (!user) showToast("请登录个人中心后收藏");
+      else if (isFavorited(user.id, bookItem.id)) {
+        if (removeFavorite(user.id, bookItem.id)) { showToast("已取消收藏"); updateFavUI(); }
+      } else {
+        if (addFavorite(user.id, bookItem)) { showToast("收藏成功！可在个人中心查看"); updateFavUI(); }
+      }
+    }
+    favBtn.addEventListener("click", toggleFavorite);
+    updateFavUI();
+    window.addEventListener("storage", (e) => {
+      if (e.key === CURRENT_USER_KEY || e.key?.startsWith(FAV_PREFIX)) updateFavUI();
+    });
+
+    // ======================= 悬浮视频（营缮令名称） =======================
+    const nameElement = document.getElementById("nameHover");
+    let videoTooltip = null, hideVideoTimeout = null, isVideoHovered = false;
+
+    function startHideVideoTimer() {
+      if (hideVideoTimeout) clearTimeout(hideVideoTimeout);
+      hideVideoTimeout = setTimeout(() => {
+        if (!isVideoHovered && !isVideoFullscreen) destroyVideoTooltip();
+      }, 300);
+    }
+    function cancelHideVideoTimer() {
+      if (hideVideoTimeout) { clearTimeout(hideVideoTimeout); hideVideoTimeout = null; }
+    }
+    function destroyVideoTooltip() {
+      if (videoTooltip) {
+        const videoElem = videoTooltip.querySelector("video");
+        if (videoElem) {
+          videoElem.pause();
+          if (document.exitFullscreen && videoElem === document.fullscreenElement) document.exitFullscreen();
+        }
+        videoTooltip.remove();
+        videoTooltip = null;
+        isVideoFullscreen = false;
+      }
+    }
+    function showVideoTooltip() {
+      if (videoTooltip) return;
+      videoTooltip = document.createElement("div");
+      videoTooltip.className = "name-video-tooltip";
+      const video = document.createElement("video");
+      video.src = "videos/yingshanling.mp4";
+      video.autoplay = true;
+      video.loop = false;
+      video.muted = true;
+      video.controls = true;
+      video.playsInline = true;
+      video.style.width = "100%";
+      video.style.height = "100%";
+      video.play().catch(e => console.log("自动播放失败", e));
+      videoTooltip.appendChild(video);
+      document.body.appendChild(videoTooltip);
+
+      const fullscreenChangeHandler = () => {
+        isVideoFullscreen = !!document.fullscreenElement;
+        if (!isVideoFullscreen && !isVideoHovered && !isNameHovered()) startHideVideoTimer();
+      };
+      video.addEventListener("fullscreenchange", fullscreenChangeHandler);
+      video.addEventListener("webkitfullscreenchange", fullscreenChangeHandler);
+      videoTooltip._fullscreenHandler = fullscreenChangeHandler;
+
+      const rect = nameElement.getBoundingClientRect();
+      let left = rect.left + rect.width / 2 - 260;
+      let top = rect.top - 310;
+      if (top < 10) top = rect.bottom + 10;
+      if (left < 10) left = 10;
+      if (left + 520 > window.innerWidth - 10) left = window.innerWidth - 530;
+      videoTooltip.style.left = left + "px";
+      videoTooltip.style.top = top + "px";
+      videoTooltip.style.opacity = "1";
+
+      videoTooltip.addEventListener("mouseenter", () => { isVideoHovered = true; cancelHideVideoTimer(); });
+      videoTooltip.addEventListener("mouseleave", () => { isVideoHovered = false; startHideVideoTimer(); });
+    }
+    function isNameHovered() {
+      return document.querySelector(".hoverable-name:hover") === nameElement;
+    }
+    nameElement.addEventListener("mouseenter", () => { cancelHideVideoTimer(); showVideoTooltip(); });
+    nameElement.addEventListener("mouseleave", () => { cancelHideVideoTimer(); if (!isVideoHovered && !isVideoFullscreen) startHideVideoTimer(); });
+
+    // ======================= 移动端菜单 =======================
+    (function () {
+      const toggleBtn = document.getElementById("mobileToggle");
+      const navMenu = document.getElementById("navMenu");
+      if (toggleBtn && navMenu) {
+        toggleBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          navMenu.classList.toggle("active");
+          const icon = toggleBtn.querySelector("i");
+          if (icon) {
+            if (navMenu.classList.contains("active")) { icon.classList.remove("fa-bars"); icon.classList.add("fa-times"); }
+            else { icon.classList.remove("fa-times"); icon.classList.add("fa-bars"); }
+          }
+        });
+        const links = navMenu.querySelectorAll("a");
+        links.forEach(link => {
+          link.addEventListener("click", () => {
+            if (window.innerWidth <= 768 && navMenu.classList.contains("active")) {
+              navMenu.classList.remove("active");
+              const icon = toggleBtn.querySelector("i");
+              if (icon) { icon.classList.remove("fa-times"); icon.classList.add("fa-bars"); }
+            }
+          });
+        });
+      }
+      document.querySelectorAll(".nav-menu a").forEach(link => {
+        if (link.getAttribute("href") === "guji.html") link.classList.add("active");
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>于成龙故居 · 天下廉吏第一 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 统一模板样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">于成龙故居</h1>
+      <img
+        src="images/yuchenglongguju.jpg"
+        alt="于成龙故居"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-home"></i>
+            <h3>廉吏故里 · 清初民居</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              于成龙故居位于山西省吕梁市方山县北武当镇来堡村，是清代著名廉吏于成龙出生和少年时期生活的地方。于成龙（1617-1684），字北溟，号于山，清初名臣，官至两江总督，被康熙帝誉为“天下廉吏第一”。故居为清代早期北方典型的四合院式民居，坐北朝南，现存正窑、东西厢房及门楼等建筑，院内有于成龙塑像和生平事迹陈列。
+            </p>
+            <p>
+              据《永宁州志》及于氏族谱记载，于氏家族世居来堡村，故居始建于明末清初，于成龙中举后曾进行修缮。院落占地约600平方米，正窑为砖券窑洞，面阔三间，冬暖夏凉；东西厢房各三间，为砖木结构硬山顶。门楼为砖雕垂花门，雕刻“耕读传家”等字样，体现了于氏家族的文化传统。故居内陈列有于成龙手书匾额、家书复制品及清初家具，再现了廉吏当年的生活场景。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">1617</span> 年于成龙出生
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">400年</span> 历史
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">廉政文化</span> 教育基地
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                于成龙在二十余年的宦海生涯中，三次被举荐为“卓异”，康熙帝称赞“清官第一，天下廉吏第一”。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                故居内保存有于成龙亲笔所书“不负朝廷，不亏百姓”木匾，是其一生为官准则的真实写照。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                2006年，于成龙故居被列为山西省文物保护单位，现为山西省廉政教育基地，每年接待大量党员干部参观学习。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “朕博采舆评，咸称于成龙实天下廉吏第一。”——清·康熙帝
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 山西省文物保护单位 · 廉政教育基地 ·
+              于成龙故里
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-book"></i>
+            <h3>耕读传家 · 清风永驻</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              于成龙故居建筑简朴，与其一生清廉的品格一脉相承。正窑前廊木雕简洁，不施彩绘；窗棂为几何棂格，朴素大方。院内有一口古井，传为于氏家族汲水所用，井水至今清澈。东厢房原为于成龙读书处，现存清初桌椅、书柜等复制品，墙上悬挂于成龙《示亲民官自省六戒》等名言。西厢房现为于成龙家世展室，展示于氏家族谱系及于成龙子孙为官清廉的事迹。
+            </p>
+            <p>
+              故居外的来堡村至今保留着于氏祠堂和于成龙衣冠冢，村中老人仍流传着于成龙“半鸭送子”“糠粥待客”等廉洁故事。近年来，方山县对故居进行了全面修缮，恢复了院落原貌，新建了廉政文化广场和于成龙雕像。每年农历六月十八（相传为于成龙诞辰），当地会举办纪念活动，传承廉吏精神。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                故居的砖窑洞是晋西地区清代民居典型形式，体现了黄土高原传统建筑智慧。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                二十世纪九十年代，于氏后裔主动将故居捐献给国家，用于廉政文化教育。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                院中古槐一株，传为于成龙手植，树龄约三百五十年，枝干苍劲，被村民称为“廉吏槐”。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，于成龙故居已成为方山县最重要的文化旅游名片。游客可来此感受一代廉吏的家风传承，从简朴的建筑中领悟“天下廉吏第一”的精神内涵。故居免费向公众开放，并有义务讲解员讲述于成龙的故事。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 清代民居 · 廉政文化 · 家风传承 ·
+              吕梁胜迹
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《永宁州志》《方山县志》《于成龙评传》、方山县文物局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

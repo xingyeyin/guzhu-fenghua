@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>古筑风华 · 古籍 | 卷中图志</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+    <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background-image: url("images/home3-bg.jpg") !important;
+      background-size: 112% auto !important;
+      background-position: top center !important;
+      background-repeat: no-repeat !important;
+      background-attachment: scroll !important;
+      background-color: #2a241e;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      font-family: "Noto Serif SC", "Times New Roman", serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.2);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .navbar {
+      background: transparent !important;
+      backdrop-filter: none;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+    .books-stage {
+      position: relative;
+      width: 100%;
+      min-height: 260vh;
+      margin-top: 90px;
+      z-index: 10;
+    }
+    .book-card {
+      position: absolute;
+      cursor: pointer;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      transition: transform 0.2s ease;
+      z-index: auto;
+      text-decoration: none;
+      display: block;
+    }
+    .book-card:hover {
+      transform: scale(1.05);
+      z-index: 20;
+    }
+    .book-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 0;
+      box-shadow: none;
+      background: transparent;
+    }
+    .book-tip {
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      background: rgba(250, 245, 235, 0.96);
+      backdrop-filter: blur(4px);
+      border: 1px solid #c4a27a;
+      border-radius: 36px;
+      padding: 6px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #6b4c3b;
+      white-space: nowrap;
+      font-family: "Noto Serif SC", "Ma Shan Zheng", serif;
+      letter-spacing: 0.6px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.05);
+      text-shadow: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      z-index: 99999;
+      pointer-events: none;
+    }
+    .book-card:hover .book-tip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(-20px);
+    }
+
+    /* ========== 移动端适配（与首页导航栏一致） ========== */
+    
+    /* 导航栏移动端适配（横向滚动，不折叠） */
+    @media screen and (max-width: 860px) {
+      .nav-container {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        padding: 0.5rem 1rem;
+      }
+      .nav-menu {
+        position: static;
+        width: auto;
+        background: transparent;
+        backdrop-filter: none;
+        max-height: none;
+        overflow: visible;
+        border-radius: 0;
+        box-shadow: none;
+        transition: none;
+      }
+      .nav-menu.active {
+        max-height: none;
+      }
+      .nav-menu ul {
+        flex-direction: row;
+        padding: 0;
+        gap: 0.8rem;
+      }
+      .nav-menu li a {
+        font-size: 0.85rem;
+        white-space: nowrap;
+        color: #000000;
+      }
+      .menu-toggle {
+        display: none !important;
+      }
+      .logo .calligraphy {
+        font-size: 2.0rem;
+        letter-spacing: 3px;
+        flex-shrink: 0;
+      }
+    }
+
+    @media screen and (max-width: 680px) {
+      .logo .calligraphy {
+        font-size: 1.6rem;
+        letter-spacing: 2px;
+      }
+      .nav-menu li a {
+        font-size: 0.75rem;
+      }
+    }
+    /* ========== 古籍图片移动端缩放 + 位置调整 ========== */
+    
+    /* 平板/大屏手机 (≤1200px) */
+    @media (max-width: 1200px) {
+      /* 整体缩放 */
+      .book-card {
+        transform: scale(0.7);
+        transform-origin: top left;
+      }
+      .book-tip {
+        font-size: 10px !important;
+        padding: 3px 10px !important;
+        white-space: nowrap !important;
+      }
+      .books-stage {
+        min-height: 200vh;
+      }
+      
+      /* 单独调整每一本古籍的位置（根据您的需要修改 left 和 top 的百分比） */
+      
+      /* 1. 考工记 */
+      .book-card[href="kaogongji.html"] {
+        left: 66% !important;
+        top: 3% !important;
+      }
+      /* 2. 木经 */
+      .book-card[href="mujing.html"] {
+        left: 18% !important;
+        top: 12% !important;
+      }
+      /* 3. 洛阳伽蓝记 */
+      .book-card[href="luoyangjialanji.html"] {
+        left: 75% !important;
+        top: 4% !important;
+      }
+      /* 4. 西京杂记 */
+      .book-card[href="xijingzaji.html"] {
+        left: 32% !important;
+        top: 10% !important;
+      }
+      /* 5. 水经注 */
+      .book-card[href="shuijingzhu.html"] {
+        left: 78% !important;
+        top: 12% !important;
+      }
+      /* 6. 三辅黄图 */
+      .book-card[href="sanfuhuangtu.html"] {
+        left: 38% !important;
+        top: 2% !important;
+      }
+      /* 7. 唐六典 */
+      .book-card[href="tangliudian.html"] {
+        left: 40% !important;
+        top: 15% !important;
+      }
+      /* 8. 梓人遗制 */
+      .book-card[href="zirenyizhi.html"] {
+        left: 60% !important;
+        top: 17% !important;
+      }
+      /* 9. 园冶 */
+      .book-card[href="yuanzhi.html"] {
+        left: 32% !important;
+        top: 33% !important;
+      }
+      /* 10. 营造法式 */
+      .book-card[href="yingzaofashi.html"] {
+        left: 19% !important;
+        top: 20% !important;
+      }
+      /* 11. 鲁班经 */
+      .book-card[href="lubanjing.html"] {
+        left: 73% !important;
+        top: 34% !important;
+      }
+      /* 12. 鲁班营造正式 */
+      .book-card[href="lubanyingzaozhengshi.html"] {
+        left: 46% !important;
+        top: 25% !important;
+      }
+      /* 13. 工段营造录 */
+      .book-card[href="gongduanyingzaolu.html"] {
+        left: 47% !important;
+        top: 38% !important;
+      }
+      /* 14. 工程做法则例 */
+      .book-card[href="gongchengzuofazei.html"] {
+        left: 10% !important;
+        top: 37% !important;
+      }
+      /* 15. 河防通议 */
+      .book-card[href="hefangtongyi.html"] {
+        left: 80% !important;
+        top: 25% !important;
+      }
+      /* 16. 汉宫典职 */
+      .book-card[href="hangongdianzhi.html"] {
+        left: 27% !important;
+        top: 3% !important;
+      }
+      /* 17. 吴兴园林记 */
+      .book-card[href="wuxingyuanlinji.html"] {
+        left: 67% !important;
+        top: 20% !important;
+      }
+      /* 18. 中山王陵兆域图 */
+      .book-card[href="zhongshanwanglingzhaoyutu.html"] {
+        left: 47% !important;
+        top: 1% !important;
+      }
+      /* 19. 营造法原 */
+      .book-card[href="yingzaofayuan.html"] {
+        left: 10% !important;
+        top: 45% !important;
+      }
+      /* 20. 长安志 */
+      .book-card[href="changwuzhi.html"] {
+        left: 3% !important;
+        top: 30% !important;
+      }
+      /* 21. 大金集礼 */
+      .book-card[href="dajinjili.html"] {
+        left: 2% !important;
+        top: 15% !important;
+      }
+      /* 22. 帝京景物略 */
+      .book-card[href="dijingjingwulue.html"] {
+        left: 72% !important;
+        top: 40% !important;
+      }
+      /* 23. 东京梦华录 */
+      .book-card[href="dongjingmenghualu.html"] {
+        left: 5% !important;
+        top: 23% !important;
+      }
+      /* 24. 读史方舆纪要 */
+      .book-card[href="dudipian.html"] {
+        left: 75% !important;
+        top: -1% !important;
+      }
+      /* 25. 宫室考 */
+      .book-card[href="gongshikao.html"] {
+        left: 3% !important;
+        top: 8% !important;
+      }
+      /* 26. 汉书地理志 */
+      .book-card[href="hanshudilizhi.html"] {
+        left: 2% !important;
+        top: 0% !important;
+      }
+      /* 27. 建康实录 */
+      .book-card[href="jiankangshilu.html"] {
+        left: 88% !important;
+        top: 5% !important;
+      }
+      /* 28. 历代帝王宅京记 */
+      .book-card[href="lidaidiwangzhaijingji.html"] {
+        left: 85% !important;
+        top: 17% !important;
+      }
+      /* 29. 洛阳记 */
+      .book-card[href="luoyangji.html"] {
+        left: 32% !important;
+        top: 43% !important;
+      }
+      /* 30. 洛阳名园记 */
+      .book-card[href="lvyuanconghua.html"] {
+        left: 85% !important;
+        top: 45% !important;
+      }
+      /* 31. 南村辍耕录 */
+      .book-card[href="nancunchuogengji.html"] {
+        left: 16% !important;
+        top: 5% !important;
+      }
+      /* 32. 尚书·洛诰 */
+      .book-card[href="shangshuluonuo.html"] {
+        left: 13% !important;
+        top: -3% !important;
+      }
+      /* 33. 闲情偶寄 */
+      .book-card[href="xianqingouji.html"] {
+        left: 62% !important;
+        top: 45% !important;
+      }
+      /* 34. 扬州画舫录 */
+      .book-card[href="yangzhouhuafanglu.html"] {
+        left: 1% !important;
+        top: 37% !important;
+      }
+      /* 35. 营山陵 */
+      .book-card[href="yingshanling.html"] {
+        left: 18% !important;
+        top: 25% !important;
+      }
+      /* 36. 葬书 */
+      .book-card[href="zangshu.html"] {
+        left: 4% !important;
+        top: 48% !important;
+      }
+    }
+    
+    /* 普通手机 (≤550px) - 进一步缩放 */
+    @media (max-width: 550px) {
+      .book-card {
+        transform: scale(0.55);
+        transform-origin: top left;
+      }
+      .book-tip {
+        font-size: 9px !important;
+        padding: 2px 8px !important;
+      }
+      .books-stage {
+        min-height: 220vh;
+      }
+    }
+    
+    /* 小屏手机 (≤450px) - 进一步缩放 */
+    @media (max-width: 450px) {
+      .book-card {
+        transform: scale(0.45);
+        transform-origin: top left;
+      }
+      .book-tip {
+        font-size: 8px !important;
+        padding: 2px 6px !important;
+      }
+      .books-stage {
+        min-height: 240vh;
+      }
+    }
+
+    .page-content, .container, main.page-content { display: none; }
+    .subtle-footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      color: #d6c6a8;
+      font-size: 0.8rem;
+      position: relative;
+      z-index: 10;
+      background: transparent;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar transparent">
+    <div class="nav-container">
+      <div class="logo">
+        <a href="index.html" class="calligraphy">古筑风华</a>
+      </div>
+      <nav class="nav-menu" id="navMenu">
+        <ul>
+          <li><a href="index.html" class="nav-link">首页</a></li>
+          <li><a href="jianzhuxuejia.html" class="nav-link">建筑学家</a></li>
+          <li><a href="guji.html" class="nav-link active">古籍</a></li>
+          <li><a href="ditu.html" class="nav-link">建筑分布</a></li>
+          <li><a href="gerenzhongxin.html"><i class="far fa-user-circle"></i> 个人中心</a></li>
+        </ul>
+      </nav>
+      <div class="menu-toggle" id="mobileToggle">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </header>
+
+  <div class="books-stage">
+    <!-- ================= 原有19本古籍（位置完全保留） ================= -->
+    <!-- 1. 考工记 · 佚名 -->
+    <a href="kaogongji.html" class="book-card" style="left: 63%; top: 4.5%; width: 170px;">
+      <img class="book-img" src="images/kaogongji.png" alt="考工记" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E考工记%3C%2Ftext%3E%3C%2Fsvg%3E'">
+      <div class="book-tip">考工记 · 佚名</div>
+    </a>
+
+    <!-- 2. 木经 · 喻皓 -->
+    <a href="mujing.html" class="book-card" style="left: 19%; top: 20%; width: 160px;">
+      <img class="book-img" src="images/mujing.png" alt="木经" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E木经%3C%2Ftext%3E%3C%2Fsvg%3E'">
+      <div class="book-tip">木经 · 喻皓</div>
+    </a>
+
+    <!-- 3. 洛阳伽蓝记 · 杨衒之 -->
+    <a href="luoyangjialanji.html" class="book-card" style="right: 16%; top: 7.5%; width: 175px;">
+      <img class="book-img" src="images/luoyangjialanji.png" alt="洛阳伽蓝记" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E伽蓝记%3C%2Ftext%3E%3C%2Fsvg%3E'">
+      <div class="book-tip">洛阳伽蓝记 · 杨衒之</div>
+    </a>
+
+    <!-- 4. 西京杂记 · 刘歆 -->
+    <a href="xijingzaji.html" class="book-card" style="left: 33%; top: 15%; width: 150px;">
+      <img class="book-img" src="images/xijingzaji.png" alt="西京杂记" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E西京杂记%3C%2Ftext%3E%3C%2Fsvg%3E'">
+      <div class="book-tip">西京杂记 · 刘歆</div>
+    </a>
+
+    <!-- 5. 水经注 · 郦道元 -->
+    <a href="shuijingzhu.html" class="book-card" style="right:15%; top: 20%; width: 180px;">
+      <img class="book-img" src="images/shuijingzhu.png" alt="水经注" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E水经注%3C%2Ftext%3E%3C%2Fsvg%3E'">
+      <div class="book-tip">水经注 · 郦道元</div>
+    </a>
+
+    <!-- 6. 三辅黄图 · 佚名 -->
+    <a href="sanfuhuangtu.html" class="book-card" style="left: 39.5%; top:3%; width: 150px;">
+      <img class="book-img" src="images/sanfuhuangtu.png" alt="三辅黄图" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E三辅黄图%3C%2Ftext%3E%3C%2Fsvg%3E'">
+      <div class="book-tip">三辅黄图 · 佚名</div>
+    </a>
+
+    <!-- 7. 唐六典 · 李林甫等 -->
+    <a href="tangliudian.html" class="book-card" style="right: 45%; top: 25%; width: 200px;">
+      <img class="book-img" src="images/tangliudian.png" alt="唐六典" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E唐六典%3C%2Ftext%3E%3C%2Fsvg%3E'">
+      <div class="book-tip">唐六典 · 李林甫等</div>
+    </a>
+
+    <!-- 8. 梓人遗制 · 薛景石 -->
+    <a href="zirenyizhi.html" class="book-card" style="left: 60%; top: 30%; width: 190px;">
+      <img class="book-img" src="images/zirenyizhi.png" alt="梓人遗制" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E梓人遗制%3C%2Ftext%3E%3C%2Fsvg%3E'">
+      <div class="book-tip">梓人遗制 · 薛景石</div>
+    </a>
+
+    <!-- 9. 园冶 · 计成 (图片yuanye.png) -->
+    <a href="yuanzhi.html" class="book-card" style="right: 55.5%; top: 55%; width: 220px;">
+      <img class="book-img" src="images/yuanye.png" alt="园冶" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E园冶%3C%2Ftext%3E%3C%2Fsvg%3E'">
+      <div class="book-tip">园冶 · 计成</div>
+    </a>
+
+    <!-- 10. 营造法式 · 李诫 -->
+    <a href="yingzaofashi.html" class="book-card" style="left: 22.5%; top: 33%; width: 210px;">
+      <img class="book-img" src="images/yingzaofashi.png" alt="营造法式" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E营造法式%3C%2Ftext%3E%3C%2Fsvg%3E'">
+      <div class="book-tip">营造法式 · 李诫</div>
+    </a>
+
+    <!-- 11. 鲁班经 · 午荣 -->
+    <a href="lubanjing.html" class="book-card" style="right: 16%; top: 58%; width: 230px;">
+      <img class="book-img" src="images/lubanjing.png" alt="鲁班经" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E鲁班经%3C%2Ftext%3E%3C%2Fsvg%3E'">
+      <div class="book-tip">鲁班经 · 午荣</div>
+    </a>
+
+    <!-- 12. 鲁班营造正式 · 鲁班 -->
+    <a href="lubanyingzaozhengshi.html" class="book-card" style="left: 45.5%; top: 45%; width: 240px;">
+      <img class="book-img" src="images/lubanyingzaozhengshi.png" alt="鲁班营造正式" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E鲁班营造正式%3C%2Ftext%3E%3C%2Fsvg%3E'">
+      <div class="book-tip">鲁班营造正式</div>
+    </a>
+
+    <!-- 13. 工段营造录 · 佚名 -->
+    <a href="gongduanyingzaolu.html" class="book-card" style="right: 35%; top: 66%; width: 280px;">
+      <img class="book-img" src="images/gongduanyingzaolu.png" alt="工段营造录" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E工段营造录%3C%2Ftext%3E%3C%2Fsvg%3E'">
+      <div class="book-tip">工段营造录 · 佚名</div>
+    </a>
+
+    <!-- 14. 工程做法则例 · 清工部 -->
+    <a href="gongchengzuofazei.html" class="book-card" style="left: 13%; top: 62%; width: 270px;">
+      <img class="book-img" src="images/gongchengzuofazei.png" alt="工程做法则例" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E工程做法则例%3C%2Ftext%3E%3C%2Fsvg%3E'">
+      <div class="book-tip">工程做法则例 · 清工部</div>
+    </a>
+
+    <!-- 15. 河防通议 · 沙克什 -->
+    <a href="hefangtongyi.html" class="book-card" style="right: 9%; top: 44%; width: 210px;">
+      <img class="book-img" src="images/hefangtongyi.png" alt="河防通议" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E河防通议%3C%2Ftext%3E%3C%2Fsvg%3E'">
+      <div class="book-tip">河防通议 · 沙克什</div>
+    </a>
+
+    <!-- 16. 汉宫典职 · 佚名 -->
+    <a href="hangongdianzhi.html" class="book-card" style="left: 30%; top: 5%; width: 180px;">
+      <img class="book-img" src="images/hangongdianzhi.png" alt="汉宫典职" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E汉宫殿志%3C%2Ftext%3E%3C%2Fsvg%3E'">
+      <div class="book-tip">汉宫典职 · 佚名</div>
+    </a>
+
+    <!-- 17. 吴兴园林记 · 佚名 -->
+    <a href="wuxingyuanlinji.html" class="book-card" style="right: 22%; top: 38%; width: 220px;">
+      <img class="book-img" src="images/wuxingyuanlinji.png" alt="吴兴园林记" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E五姓园林记%3C%2Ftext%3E%3C%2Fsvg%3E'">
+      <div class="book-tip">吴兴园林记 · 佚名</div>
+    </a>
+
+    <!-- 18. 中山王陵兆域图 · 佚名 -->
+    <a href="zhongshanwanglingzhaoyutu.html" class="book-card" style="left: 48%; top: 3%; width: 180px;">
+      <img class="book-img" src="images/zhongshanwanglingzhaoyutu.png" alt="中山王陵兆域图" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E兆域图%3C%2Ftext%3E%3C%2Fsvg%3E'">
+      <div class="book-tip">中山王陵兆域图 · 佚名</div>
+    </a>
+
+    <!-- 19. 营造法原 · 姚承祖 -->
+    <a href="yingzaofayuan.html" class="book-card" style="right: 70%; top: 80%; width: 280px;">
+      <img class="book-img" src="images/yingzaofayuan.png" alt="营造法原" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E营造法原%3C%2Ftext%3E%3C%2Fsvg%3E'">
+      <div class="book-tip">营造法原 · 姚承祖</div>
+    </a>
+
+<!-- 1. 长安志 · 宋敏求 -->
+<a href="changwuzhi.html" class="book-card" style="left: 4%; top: 52%; width: 240px;">
+  <img class="book-img" src="images/changwuzhi.png" alt="长安志" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E长安志%3C%2Ftext%3E%3C%2Fsvg%3E'">
+  <div class="book-tip">长安志 · 宋敏求</div>
+</a>
+
+<!-- 2. 大金集礼 · 张暐等 -->
+<a href="dajinjili.html" class="book-card" style="left: 1%; top: 28%; width: 180px;">
+  <img class="book-img" src="images/dajinjili.png" alt="大金集礼" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E大金集礼%3C%2Ftext%3E%3C%2Fsvg%3E'">
+  <div class="book-tip">大金集礼 · 张暐等</div>
+</a>
+
+<!-- 3. 帝京景物略 · 刘侗、于奕正 -->
+<a href="dijingjingwulue.html" class="book-card" style="left: 80%; top: 66%; width: 280px;">
+  <img class="book-img" src="images/dijingjingwulue.png" alt="帝京景物略" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E帝京景物略%3C%2Ftext%3E%3C%2Fsvg%3E'">
+  <div class="book-tip">帝京景物略 · 刘侗、于奕正</div>
+</a>
+
+<!-- 4. 东京梦华录 · 孟元老 -->
+<a href="dongjingmenghualu.html" class="book-card" style="left: 7%; top: 40%; width: 220px;">
+  <img class="book-img" src="images/dongjingmenghualu.png" alt="东京梦华录" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E东京梦华录%3C%2Ftext%3E%3C%2Fsvg%3E'">
+  <div class="book-tip">东京梦华录 · 孟元老</div>
+</a>
+
+<!-- 5. 读史方舆纪要 · 顾祖禹 -->
+<a href="dudipian.html" class="book-card" style="left:75%; top: 1%; width: 140px;">
+  <img class="book-img" src="images/dudipian.png" alt="读史方舆纪要" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E读史方舆纪要%3C%2Ftext%3E%3C%2Fsvg%3E'">
+  <div class="book-tip">读史方舆纪要 · 顾祖禹</div>
+</a>
+
+<!-- 6. 宫室考 · 佚名 -->
+<a href="gongshikao.html" class="book-card" style="left: 2%; top: 15%; width: 190px;">
+  <img class="book-img" src="images/gongshikao.png" alt="宫室考" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E宫室考%3C%2Ftext%3E%3C%2Fsvg%3E'">
+  <div class="book-tip">宫室考 · 佚名</div>
+</a>
+
+<!-- 7. 汉书地理志 · 班固 -->
+<a href="hanshudilizhi.html" class="book-card" style="left: 1%; top: 1%; width: 180px;">
+  <img class="book-img" src="images/hanshudilizhi.png" alt="汉书地理志" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E汉书地理志%3C%2Ftext%3E%3C%2Fsvg%3E'">
+  <div class="book-tip">汉书地理志 · 班固</div>
+</a>
+
+<!-- 8. 建康实录 · 许嵩 -->
+<a href="jiankangshilu.html" class="book-card" style="left: 86%; top: 10%; width: 200px;">
+  <img class="book-img" src="images/jiankangshilu.png" alt="建康实录" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E建康实录%3C%2Ftext%3E%3C%2Fsvg%3E'">
+  <div class="book-tip">建康实录 · 许嵩</div>
+</a>
+
+<!-- 右侧列（right ≤ 10%，top 从 6% 到 72%） -->
+<!-- 9. 历代帝王宅京记 · 顾炎武 -->
+<a href="lidaidiwangzhaijingji.html" class="book-card" style="left: 80%; top: 30%; width: 260px;">
+  <img class="book-img" src="images/lidaidiwangzhaijingji.png" alt="历代帝王宅京记" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E历代帝王宅京记%3C%2Ftext%3E%3C%2Fsvg%3E'">
+  <div class="book-tip">历代帝王宅京记 · 顾炎武</div>
+</a>
+
+<!-- 10. 洛阳记 · 陆机 -->
+<a href="luoyangji.html" class="book-card" style="left: 35%; top: 72%; width: 350px;">
+  <img class="book-img" src="images/luoyangji.png" alt="洛阳记" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E洛阳记%3C%2Ftext%3E%3C%2Fsvg%3E'">
+  <div class="book-tip">洛阳记 · 陆机</div>
+</a>
+
+<!-- 11. 洛阳名园记 · 李格非 -->
+<a href="lvyuanconghua.html" class="book-card" style="left: 80%; top: 76%; width: 300px;">
+  <img class="book-img" src="images/lvyuanconghua.png" alt="洛阳名园记" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E洛阳名园记%3C%2Ftext%3E%3C%2Fsvg%3E'">
+  <div class="book-tip">洛阳名园记 · 李格非</div>
+</a>
+
+<!-- 12. 南村辍耕录 · 陶宗仪 -->
+<a href="nancunchuogengji.html" class="book-card" style="left: 19%; top: 7%; width: 180px;">
+  <img class="book-img" src="images/nancunchuogengji.png" alt="南村辍耕录" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E南村辍耕录%3C%2Ftext%3E%3C%2Fsvg%3E'">
+  <div class="book-tip">南村辍耕录 · 陶宗仪</div>
+</a>
+
+<!-- 13. 尚书·洛诰 · 佚名 -->
+<a href="shangshuluonuo.html" class="book-card" style="left: 15%; top: -5%; width: 200px;">
+  <img class="book-img" src="images/shangshuluonuo.png" alt="尚书洛诰" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E尚书洛诰%3C%2Ftext%3E%3C%2Fsvg%3E'">
+  <div class="book-tip">尚书·洛诰 · 佚名</div>
+</a>
+
+<!-- 14. 闲情偶寄 · 李渔 -->
+<a href="xianqingouji.html" class="book-card" style="left: 66%; top: 75%; width: 200px;">
+  <img class="book-img" src="images/xianqingouji.png" alt="闲情偶寄" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E闲情偶寄%3C%2Ftext%3E%3C%2Fsvg%3E'">
+  <div class="book-tip">闲情偶寄 · 李渔</div>
+</a>
+
+<!-- 15. 扬州画舫录 · 李斗 -->
+<a href="yangzhouhuafanglu.html" class="book-card" style="left: 2%; top: 64%; width: 240px;">
+  <img class="book-img" src="images/yangzhouhuafanglu.png" alt="扬州画舫录" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E扬州画舫录%3C%2Ftext%3E%3C%2Fsvg%3E'">
+  <div class="book-tip">扬州画舫录 · 李斗</div>
+</a>
+
+<!-- 16. 营山陵 · 佚名 -->
+<a href="yingshanling.html" class="book-card" style="left: 20%; top: 40%; width: 240px;">
+  <img class="book-img" src="images/yingshanling.png" alt="营山陵" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E营山陵%3C%2Ftext%3E%3C%2Fsvg%3E'">
+  <div class="book-tip">营山陵 · 佚名</div>
+</a>
+
+<!-- 17. 葬书 · 郭璞 -->
+<a href="zangshu.html" class="book-card" style="left: 3%; top: 82%; width: 240px;">
+  <img class="book-img" src="images/zangshu.png" alt="葬书" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%23ddd2b6%22%2F%3E%3Ctext%20x%3D%2250%22%20y%3D%2255%22%20text-anchor%3D%22middle%22%20fill%3D%22%238b6944%22%20font-size%3D%2212%22%3E葬书%3C%2Ftext%3E%3C%2Fsvg%3E'">
+  <div class="book-tip">葬书 · 郭璞</div>
+</a>
+  </div>
+
+  <div class="subtle-footer">古筑风华 · 典籍琳琅 匠心永续</div>
+
+  <script>
+    // 移动端导航菜单切换 + 高亮当前页面
+    (function() {
+      const toggleBtn = document.getElementById('mobileToggle');
+      const navMenu = document.getElementById('navMenu');
+      if (toggleBtn && navMenu) {
+        toggleBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          navMenu.classList.toggle('active');
+          const icon = toggleBtn.querySelector('i');
+          if (icon) {
+            if (navMenu.classList.contains('active')) {
+              icon.classList.remove('fa-bars');
+              icon.classList.add('fa-times');
+            } else {
+              icon.classList.remove('fa-times');
+              icon.classList.add('fa-bars');
+            }
+          }
+        });
+        const navLinks = navMenu.querySelectorAll('a');
+        navLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            if (window.innerWidth <= 768 && navMenu.classList.contains('active')) {
+              navMenu.classList.remove('active');
+              const icon = toggleBtn.querySelector('i');
+              if (icon) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+              }
+            }
+          });
+        });
+        window.addEventListener('resize', () => {
+          if (window.innerWidth > 768 && navMenu.classList.contains('active')) {
+            navMenu.classList.remove('active');
+            const icon = toggleBtn.querySelector('i');
+            if (icon) {
+              icon.classList.remove('fa-times');
+              icon.classList.add('fa-bars');
+            }
+          }
+        });
+      }
+      // 高亮当前页 nav-link
+      const currentPath = window.location.pathname.split('/').pop() || 'guji.html';
+      document.querySelectorAll('.nav-menu .nav-link').forEach(link => {
+        const href = link.getAttribute('href');
+        if (href === currentPath || (currentPath === '' && href === 'guji.html')) {
+          link.classList.add('active');
+        } else if (href === 'guji.html' && currentPath === 'guji.html') {
+          link.classList.add('active');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

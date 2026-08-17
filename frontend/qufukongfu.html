@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>曲阜孔府 · 天下第一家 | 古筑风华</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .main-content {
+      max-width: 1200px;
+      margin: 100px auto 40px;
+      padding: 0 2rem;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      padding: 6px 12px;
+      color: #2d5f54;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      background-color: transparent;
+      border-radius: 30px;
+    }
+    .back-link:hover {
+      transform: translateX(-4px);
+      color: #1f4a41;
+      background-color: rgba(45, 95, 84, 0.1);
+    }
+    .detail-title {
+      font-size: 2.4rem;
+      font-family: "Ma Shan Zheng", cursive;
+      border-left: 6px solid #bc7a3a;
+      padding-left: 1.2rem;
+      margin-bottom: 1rem;
+      color: #2c1a0c;
+    }
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+    .media-left img {
+      width: 100%;
+      height: auto;
+      border-radius: 24px;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+      transition: transform 0.3s ease;
+      object-fit: cover;
+      aspect-ratio: 16/9;
+    }
+    .media-left img:hover {
+      transform: scale(1.01);
+    }
+    .video-wrapper {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+      background-color: #000;
+    }
+    .video-wrapper video {
+      width: 100%;
+      aspect-ratio: 16/9;
+      display: block;
+    }
+    .favorite-btn {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+      border: none;
+      border-radius: 40px;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      z-index: 10;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    .favorite-btn i {
+      font-size: 24px;
+      color: #ff6b6b;
+      transition: transform 0.2s ease;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+    }
+    .favorite-btn:hover {
+      transform: scale(1.05);
+      background: rgba(0, 0, 0, 0.7);
+    }
+    .favorite-btn:hover i {
+      transform: scale(1.1);
+    }
+    .favorite-btn.favorited i {
+      color: #ff4757;
+      text-shadow: 0 0 6px rgba(255, 71, 87, 0.4);
+    }
+    .sound-hint {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #b87c4f;
+      cursor: pointer;
+      background: rgba(255, 245, 235, 0.8);
+      display: inline-block;
+      width: auto;
+      padding: 4px 12px;
+      border-radius: 30px;
+      transition: opacity 0.3s;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      margin-top: 20px;
+    }
+    .heritage-card {
+      background: rgba(255, 255, 245, 0.4);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+      transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+    }
+    .heritage-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255, 255, 245, 0.68);
+      box-shadow: 0 24px 36px rgba(0, 0, 0, 0.12);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      border-bottom: 2px dashed #dbbf94;
+      padding-bottom: 12px;
+    }
+    .card-header i {
+      color: #b87c4f;
+      font-size: 26px;
+    }
+    .card-header h3 {
+      font-size: 1.6rem;
+      font-family: "Ma Shan Zheng", cursive;
+      color: #2c1a0c;
+      margin: 0;
+    }
+    .card-body p {
+      margin-bottom: 18px;
+      text-align: justify;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: #2c1a0c;
+    }
+    .feature-list {
+      list-style: none;
+      margin: 20px 0;
+    }
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .feature-list li i {
+      color: #b87c4f;
+      margin-top: 4px;
+      width: 22px;
+      text-align: center;
+    }
+    .stat-row {
+      display: flex;
+      gap: 10px;
+      margin: 20px 0;
+      flex-wrap: wrap;
+    }
+    .stat-item {
+      background: rgba(255, 245, 235, 0.7);
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      color: #5a3a22;
+    }
+    .stat-number {
+      font-weight: 700;
+      color: #b87c4f;
+    }
+    .quote-touch {
+      border-left: 4px solid #b87c4f;
+      padding: 12px 0 12px 20px;
+      margin: 24px 0;
+      font-style: italic;
+      color: #5a3a22;
+      background: rgba(255, 245, 235, 0.3);
+      border-radius: 0 16px 16px 0;
+    }
+    .badge-category {
+      display: inline-block;
+      background: rgba(184, 124, 79, 0.15);
+      color: #8b5a2e;
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      margin-top: 16px;
+    }
+    hr.card-divider {
+      border: none;
+      height: 1px;
+      background: #e2cfb0;
+      margin: 20px 0;
+    }
+    .footer {
+      text-align: center;
+      padding: 30px 20px;
+      font-size: 0.85rem;
+      color: #5a3a22;
+      border-top: 1px solid rgba(210, 180, 140, 0.3);
+      margin-top: 40px;
+    }
+    .toast-msg {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2c241a;
+      color: #f3deba;
+      padding: 8px 24px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      z-index: 1001;
+      display: none;
+      white-space: nowrap;
+      font-family: "Noto Serif SC", serif;
+    }
+    @media (max-width: 768px) {
+      .main-content {
+        margin-top: 80px;
+        padding: 0 1rem;
+      }
+      .media-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .detail-title {
+        font-size: 1.8rem;
+      }
+      .favorite-btn {
+        width: 40px;
+        height: 40px;
+        top: 12px;
+        left: 12px;
+      }
+      .favorite-btn i {
+        font-size: 22px;
+      }
+      .toast-msg {
+        white-space: normal;
+        font-size: 0.8rem;
+        width: 90%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar transparent">
+    <div class="nav-container">
+      <div class="logo"><a href="index.html" class="calligraphy">古筑风华</a></div>
+      <nav class="nav-menu" id="navMenu">
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+          <li><a href="guji.html">古籍</a></li>
+          <li><a href="ditu.html">建筑分布</a></li>
+          <li><a href="gerenzhongxin.html"><i class="far fa-user-circle"></i> 个人中心</a></li>
+        </ul>
+      </nav>
+      <div class="menu-toggle" id="mobileToggle"><i class="fas fa-bars"></i></div>
+    </div>
+  </header>
+
+  <div class="main-content">
+    <a href="gongdianfudi.html" class="back-link"><i class="fas fa-arrow-left"></i> 返回宫殿府邸</a>
+    <h1 class="detail-title">曲阜孔府 · 天下第一家</h1>
+
+    <div class="media-grid">
+      <div class="media-left">
+        <img src="images/qufukongfu.jpg" alt="曲阜孔府大门 · 天下第一家" onerror="this.onerror=null; this.src='images/qufukongfu.jpg';" />
+      </div>
+      <div class="media-right">
+        <div class="video-wrapper">
+          <video id="kongfuVideo" controls autoplay muted playsinline poster="images/qufukongfu_poster.jpg" preload="auto">
+            <source src="videos/qufukongfu.mp4" type="video/mp4" />
+            您的浏览器不支持 video 标签。
+          </video>
+          <button id="favHeartBtn" class="favorite-btn" title="点击收藏"><i class="far fa-heart"></i></button>
+        </div>
+        <div id="soundHint" class="sound-hint"><i class="fas fa-volume-mute"></i> 点击此处开启声音</div>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+      <div class="heritage-card">
+        <div class="card-header"><i class="fas fa-fort-awesome"></i><h3>衍圣公府 · 天下第一家</h3></div>
+        <div class="card-body">
+          <p><strong>曲阜孔府</strong>，又称“衍圣公府”，位于山东省曲阜市孔庙东侧，是孔子嫡系长孙世代居住的府第。始建于宋宝元年间（1038-1040年），明嘉靖年间重修，是我国现存规模最大、保存最完整的贵族府第，素有“天下第一家”之称。1994年，孔府与孔庙、孔林一同被列入《世界遗产名录》。</p>
+          <p>孔府占地约7.4万平方米，分中、东、西三路，九进院落，共有厅、堂、楼、房等480余间。中路为主体建筑，前为官衙，后为内宅。官衙设大堂、二堂、三堂，是衍圣公处理公务、接见官员、审理案件之所；内宅有前上房、前堂楼、后堂楼、后五间等，为家眷生活区。东路为报本堂、慕恩堂等家庙；西路为红萼轩、忠恕堂等书房及花园（后花园称“铁山园”）。</p>
+          <div class="stat-row"><div class="stat-item"><span class="stat-number">1038年</span> 始建</div><div class="stat-item"><span class="stat-number">7.4万㎡</span> 占地</div><div class="stat-item"><span class="stat-number">480余间</span> 建筑</div></div>
+          <ul class="feature-list"><li><i class="fas fa-shield-alt"></i> 孔府大门悬“圣府”匾额，两侧楹联“与国咸休安富尊荣公府第，同天并老文章道德圣人家”，为清代纪昀所书。</li><li><i class="fas fa-dragon"></i> 大堂内陈列衍圣公仪仗、官服、印章等，曾设“金瓜”“钺斧”等兵器，彰显爵位之尊。</li><li><i class="fas fa-landmark"></i> 内宅禁门是官衙与内宅的分界，门上绘有“贪”（传说中贪婪之兽），警醒子孙清廉。</li></ul>
+          <div class="quote-touch">“学道爱人，克己复礼；读书明理，守身知命。” —— 孔府家训</div>
+          <div class="badge-category"><i class="fas fa-tag"></i> 世界文化遗产 · 全国重点文物保护单位 · 国家5A级景区</div>
+        </div>
+      </div>
+      <div class="heritage-card">
+        <div class="card-header"><i class="fas fa-church"></i><h3>诗礼传家 · 千年相承</h3></div>
+        <div class="card-body">
+          <p>孔府是中国封建社会中延续时间最长、规模最大的贵族府第，自孔子第46代孙孔宗愿被封“衍圣公”起，至第77代孙孔德成，承袭31代、近千年。府内收藏有大量珍贵文物，包括历代帝王御赐的冠服、礼器、书画、古籍以及孔府档案（与殷墟甲骨、明清档案并称中国三大档案）。</p>
+          <p>孔府后花园“铁山园”因园内有明代炼铁遗迹而得名，园中亭台水榭，古木参天，奇石盆景，雅致静谧。每年孔子文化节期间，孔府举办“开笔礼”“成人礼”等传统体验活动，再现“诗礼传家”的儒家风范。游客可体验“孔府菜”——中国官府菜代表，其宴席规制严谨，菜品如“诗礼银杏”“阳关三叠”等承载文化内涵。</p>
+          <ul class="feature-list"><li><i class="fas fa-ruler-combined"></i> 孔府档案现存约9000卷，涵盖明代至民国，是研究中国封建社会家族史的珍贵史料。</li><li><i class="fas fa-crown"></i> 前堂楼、后堂楼为衍圣公及夫人起居之所，室内陈设保留清末民国风貌，富丽典雅。</li><li><i class="fas fa-map-marked-alt"></i> 孔府与孔庙相邻，可购买“三孔”联票，一并游览孔林（孔子家族墓地）。</li></ul>
+          <hr class="card-divider" />
+          <p>孔府院深似海，一砖一瓦皆镌刻着儒家“礼乐传家”的印记。漫步其中，可见“重光门”（仪门）只在重大庆典开启，“阁老凳”记录严嵩求情未果的逸闻。千年孔府，不仅是建筑瑰宝，更是中华文明谱系中家族文化的活化石。</p>
+          <div class="badge-category"><i class="fas fa-university"></i> 儒家文化圣地 · 国家级爱国主义教育基地 · 海峡两岸交流基地</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 30px; font-size: 0.85rem; color: #6b4c2c; text-align: right; border-top: 1px solid #eeddcc; padding-top: 20px;"><i class="fas fa-scroll"></i> 参考资料：《曲阜县志》《孔府档案选编》《衍圣公府见闻》《世界遗产·曲阜孔府》</div>
+  </div>
+
+  <div class="footer">© 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新</div>
+  <div id="toastMsg" class="toast-msg"></div>
+
+  <script>
+    const USERS_KEY = "gujian_users";
+    const CURRENT_USER_KEY = "gujian_current_user";
+    const FAV_PREFIX = "gujian_fav_";
+
+    function showToast(msg) {
+      const toast = document.getElementById("toastMsg");
+      if (!toast) return;
+      toast.textContent = msg;
+      toast.style.display = "block";
+      setTimeout(() => { toast.style.display = "none"; }, 2200);
+    }
+
+    function getCurrentUser() {
+      const s = localStorage.getItem(CURRENT_USER_KEY);
+      return s ? JSON.parse(s) : null;
+    }
+
+    function getFavorites(userId) {
+      if (!userId) return [];
+      const key = FAV_PREFIX + userId;
+      const stored = localStorage.getItem(key);
+      return stored ? JSON.parse(stored) : [];
+    }
+
+    function addFavorite(userId, item) {
+      if (!userId) return false;
+      const list = getFavorites(userId);
+      if (list.some(i => i.id === item.id)) return false;
+      list.push({ id: item.id, name: item.name, type: item.type || "宫殿建筑", date: new Date().toLocaleString() });
+      localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(list));
+      return true;
+    }
+
+    function removeFavorite(userId, id) {
+      if (!userId) return false;
+      let list = getFavorites(userId);
+      const newList = list.filter(i => i.id !== id);
+      if (newList.length === list.length) return false;
+      localStorage.setItem(FAV_PREFIX + userId, JSON.stringify(newList));
+      return true;
+    }
+
+    function isFavorited(userId, id) {
+      return getFavorites(userId).some(i => i.id === id);
+    }
+
+    const building = { id: "qufukongfu", name: "曲阜孔府", type: "宫殿建筑" };
+    const favBtn = document.getElementById("favHeartBtn");
+    const heartIcon = favBtn?.querySelector("i");
+
+    function updateFavUI() {
+      if (!favBtn || !heartIcon) return;
+      const user = getCurrentUser();
+      if (user && isFavorited(user.id, building.id)) {
+        heartIcon.classList.remove("far");
+        heartIcon.classList.add("fas");
+        favBtn.classList.add("favorited");
+      } else {
+        heartIcon.classList.remove("fas");
+        heartIcon.classList.add("far");
+        favBtn.classList.remove("favorited");
+      }
+    }
+
+    function toggleFav(e) {
+      e.stopPropagation();
+      const user = getCurrentUser();
+      if (!user) {
+        if (confirm("您尚未登录，请先登录个人中心后再收藏。\n点击“确定”前往登录页面。")) {
+          window.location.href = "gerenzhongxin.html";
+        }
+        return;
+      }
+      if (isFavorited(user.id, building.id)) {
+        if (removeFavorite(user.id, building.id)) {
+          showToast("已取消收藏");
+          updateFavUI();
+          if (favBtn) { favBtn.style.transform = "scale(0.95)"; setTimeout(() => { if (favBtn) favBtn.style.transform = ""; }, 150); }
+        } else { showToast("取消收藏失败"); }
+      } else {
+        if (addFavorite(user.id, building)) {
+          showToast("收藏成功！可在个人中心查看");
+          updateFavUI();
+          if (favBtn) { favBtn.style.transform = "scale(1.1)"; setTimeout(() => { if (favBtn) favBtn.style.transform = ""; }, 150); }
+        } else { showToast("收藏失败，可能已经收藏过"); }
+      }
+    }
+
+    if (favBtn) {
+      favBtn.addEventListener("click", toggleFav);
+      updateFavUI();
+      window.addEventListener("storage", (e) => {
+        if (e.key === CURRENT_USER_KEY || e.key?.startsWith(FAV_PREFIX)) { updateFavUI(); }
+      });
+    }
+
+    // 视频增强加载逻辑
+    (function() {
+      const video = document.getElementById("kongfuVideo");
+      const hint = document.getElementById("soundHint");
+      if (video && hint) {
+        // 确保视频资源被正确加载
+        video.load();
+        
+        let soundUnlocked = false;
+        hint.addEventListener("click", () => {
+          if (video.muted) {
+            video.muted = false;
+            soundUnlocked = true;
+            hint.innerHTML = '<i class="fas fa-volume-up"></i> 声音已开启';
+            setTimeout(() => { hint.style.opacity = "0.5"; }, 2000);
+          }
+        });
+        
+        const unlockAudio = () => {
+          if (!soundUnlocked && video.muted) {
+            video.muted = false;
+            soundUnlocked = true;
+            hint.innerHTML = '<i class="fas fa-volume-up"></i> 声音已开启';
+            setTimeout(() => { hint.style.opacity = "0.5"; }, 2000);
+            document.removeEventListener("click", unlockAudio);
+          }
+        };
+        document.addEventListener("click", unlockAudio);
+        
+        // 视频加载失败时的处理
+        video.addEventListener("error", function(e) {
+          console.warn("视频加载失败:", e);
+          hint.innerHTML = '<i class="fas fa-exclamation-triangle"></i> 视频加载失败，请检查文件路径';
+        });
+      }
+    })();
+
+    (function () {
+      const toggleBtn = document.getElementById("mobileToggle");
+      const navMenu = document.getElementById("navMenu");
+      if (toggleBtn && navMenu) {
+        toggleBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          navMenu.classList.toggle("active");
+          const icon = toggleBtn.querySelector("i");
+          if (icon) { icon.classList.toggle("fa-bars"); icon.classList.toggle("fa-times"); }
+        });
+        const links = navMenu.querySelectorAll("a");
+        links.forEach((link) => {
+          link.addEventListener("click", () => {
+            if (window.innerWidth <= 768 && navMenu.classList.contains("active")) {
+              navMenu.classList.remove("active");
+              const icon = toggleBtn?.querySelector("i");
+              if (icon) { icon.classList.remove("fa-times"); icon.classList.add("fa-bars"); }
+            }
+          });
+        });
+        window.addEventListener("resize", function () {
+          if (window.innerWidth > 768 && navMenu.classList.contains("active")) {
+            navMenu.classList.remove("active");
+            const icon = toggleBtn?.querySelector("i");
+            if (icon) { icon.classList.remove("fa-times"); icon.classList.add("fa-bars"); }
+          }
+        });
+      }
+    })();
+
+    (function removeNavHighlights() {
+      const allNavLinks = document.querySelectorAll('.nav-menu a, .nav-link');
+      allNavLinks.forEach(link => { link.classList.remove('active'); });
+    })();
+  </script>
+</body>
+</html>

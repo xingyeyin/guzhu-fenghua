@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes" />
+  <title>古筑风华</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+  <style>
+    /* ---------- 基础样式 ---------- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; overflow: hidden; }
+    body {
+      background-image: url("images/home-bg.jpg");
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      font-family: "Noto Serif SC", serif;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    
+    /* ---------- 首页布局 ---------- */
+    .home-layout {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 60px;
+      padding-bottom: 10px;
+      padding-left: 5%;
+      padding-right: 0;
+      position: relative;
+    }
+    
+    .left-area { 
+      width: 100%; 
+      display: flex; 
+      justify-content: flex-start; 
+      align-items: center; 
+      position: relative; 
+    }
+    
+    /* 圆形图标容器 */
+    .circle-container {
+      position: relative;
+      width: 100%;
+      max-width: 620px;
+      max-height: 620px;
+      aspect-ratio: 1 / 1;
+      margin: 0;
+      margin-top: -20px;
+      overflow: visible;
+    }
+    
+    .center-link {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) translateY(5mm);
+      width: 88%;
+      height: 88%;
+      z-index: 40;
+      cursor: pointer;
+      transition: transform 0.2s;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+    }
+    .center-link:hover { transform: translate(-50%, -50%) translateY(5mm) scale(1.02); }
+    .center-img {
+      width: 65%;
+      height: 65%;
+      object-fit: contain;
+      display: block;
+      transform: scale(1.728);
+      transform-origin: center;
+      transition: transform 0.2s;
+      pointer-events: auto;
+    }
+    .center-link:hover .center-img { transform: scale(1.728); }
+    
+    @keyframes wave {
+      0% { transform: scale(1.728) rotate(0deg) translateX(0); }
+      25% { transform: scale(1.728) rotate(6deg) translateX(2px); }
+      50% { transform: scale(1.728) rotate(-4deg) translateX(-1px); }
+      75% { transform: scale(1.728) rotate(2deg) translateX(1px); }
+      100% { transform: scale(1.728) rotate(0deg) translateX(0); }
+    }
+    .center-img.wave-animation { animation: wave 0.3s ease-in-out forwards; }
+    
+    .item-wrap { position: absolute; display: inline-block; z-index: 50; overflow: visible; }
+    .surround-img {
+      width: 100px; height: 100px; object-fit: contain;
+      background: transparent !important; cursor: pointer;
+      opacity: 0; transform: scale(0.6) rotate(-5deg);
+      transition: opacity 0.4s, transform 0.45s, filter 0.2s;
+      border: none; outline: none; display: block;
+    }
+    .surround-img.visible { opacity: 1; transform: scale(1) rotate(0deg); }
+    .surround-img.visible:hover { transform: scale(1.05) rotate(2deg); filter: brightness(1.05) drop-shadow(0 6px 12px rgba(0,0,0,0.15)); z-index: 55; }
+    .surround-img.special-bridge.visible { transform: scale(1.25) rotate(0deg); }
+    .surround-img.special-bridge.visible:hover { transform: scale(1.4) rotate(2deg); }
+    .surround-img.special-pond.visible { transform: scale(2) rotate(0deg); }
+    .surround-img.special-pond.visible:hover { transform: scale(2.15) rotate(2deg); }
+    .surround-img.station-hall.visible { transform: scale(1.2) rotate(0deg); }
+    .surround-img.station-hall.visible:hover { transform: scale(1.25) rotate(2deg); }
+    .surround-img.special-residence.visible { transform: scale(1.15) rotate(0deg); }
+    .surround-img.special-residence.visible:hover { transform: scale(1.2) rotate(2deg); }
+    
+    .item-badge {
+      position: absolute; top: -12px; right: -12px;
+      background: rgba(235,215,185,0.92); backdrop-filter: blur(4px);
+      border: 1px solid #c8aa7a; border-radius: 28px;
+      padding: 8px 18px; font-size: 16px; font-weight: 600;
+      color: #4e3e2e; white-space: nowrap;
+      pointer-events: none; opacity: 0; visibility: hidden;
+      transition: all 0.25s ease-in-out;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      font-family: "Noto Serif SC", serif; letter-spacing: 0.5px; z-index: 60;
+    }
+    .item-wrap:hover .item-badge { opacity: 1; visibility: visible; top: -20px; right: -20px; }
+    
+    @media (max-width:600px){ .item-badge{ padding:5px 14px; font-size:13px; } }
+    @media (max-width:450px){ .item-badge{ padding:4px 12px; font-size:12px; } }
+    
+    /* 卷轴 */
+    .scroll-wrap {
+      position: absolute; right: -15px; bottom: 0px; width: 61%;
+      z-index: 5; background: transparent !important;
+      border: none !important; outline: none !important;
+      cursor: pointer; pointer-events: auto;
+    }
+    .scroll-img {
+      width: 100%; height: auto; object-fit: contain; display: block;
+      background: transparent !important; border: none !important; outline: none !important;
+      opacity: 0; transform: scale(0.6) rotate(-5deg);
+      transition: opacity 0.4s cubic-bezier(0.2,0.85,0.4,1), transform 0.45s cubic-bezier(0.25,0.46,0.45,0.94), filter 0.2s;
+    }
+    .scroll-img.show { opacity: 1; transform: scale(1) rotate(0deg); }
+    .scroll-img.show:hover { transform: scale(1.05) rotate(2deg); filter: brightness(1.05) drop-shadow(0 6px 12px rgba(0,0,0,0.15)); transition: transform 0.2s ease-out, filter 0.2s; }
+    img.scroll-img { background: transparent !important; border: 0 !important; outline: 0 !important; box-shadow: none !important; }
+    
+    /* 人物图标容器 */
+    .char-container { position: absolute; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none; z-index: 10000; }
+    .char-wrap { position: absolute; pointer-events: auto; cursor: pointer; opacity: 0; transform: translateY(60px) rotate(-5deg); }
+    .char { object-fit: contain; background: transparent !important; border: none !important; transition: all 0.3s ease; }
+    .char-wrap:hover .char { transform: translateY(-6px) scale(1.08); filter: drop-shadow(0 8px 16px rgba(0,0,0,0.2)); }
+    .tip {
+      position: absolute; bottom: 105%; left: 50%; transform: translateX(-50%);
+      background: rgba(253,249,242,0.98); border: 1px solid #c8a87c; border-radius: 8px;
+      padding: 8px 14px; font-size: 14px; color: #3a2a1f; white-space: nowrap;
+      opacity: 0; visibility: hidden; transition: all 0.3s ease;
+      z-index: 10001; box-shadow: 0 6px 16px rgba(0,0,0,0.2); font-weight: 500;
+      pointer-events: none;
+    }
+    .char-wrap:hover .tip { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(-2px); }
+    @keyframes charEnter { to { opacity: 1; transform: translateY(0) rotate(0deg); } }
+    .char1-wrap { animation: charEnter 1.1s cubic-bezier(0.22,1,0.36,1) forwards 0.8s; left: 59%; top: 63%; }
+    .char2-wrap { animation: charEnter 1.1s cubic-bezier(0.22,1,0.36,1) forwards 1s; left: 65%; top: 70%; }
+    .char3-wrap { animation: charEnter 1.1s cubic-bezier(0.22,1,0.36,1) forwards 1.2s; left: 70%; top: 69%; }
+    .char4-wrap { animation: charEnter 1.1s cubic-bezier(0.22,1,0.36,1) forwards 1.4s; left: 79%; top: 80%; }
+    .char5-wrap { animation: charEnter 1.1s cubic-bezier(0.22,1,0.36,1) forwards 1.6s; left: 86%; top: 71%; }
+    .char1 { width: 88px; height: 130px; }
+    .char2 { width: 105px; height: 140px; }
+    .char3 { width: 200px; height: 155px; }
+    .char4 { width: 120px; height: 150px; }
+    .char5 { width: 140px; height: 150px; }
+    
+    /* 图表卡片 */
+    .card-bar {
+      position: absolute;
+      top: 7%;
+      right: 2%;
+      width: 48%;
+      max-width: 680px;
+      min-width: 340px;
+      background: transparent;
+      z-index: 20;
+      pointer-events: auto;
+    }
+    .card-pie {
+      position: absolute;
+      top: 40%;
+      right: 2%;
+      width: 48%;
+      max-width: 670px;
+      min-width: 340px;
+      background: transparent;
+      z-index: 20;
+      pointer-events: auto;
+    }
+    
+    .chart-card {
+      background: transparent !important;
+      backdrop-filter: none;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 0;
+    }
+    .chart-card h5 {
+      font-size: 0.95rem;
+      text-align: center;
+      margin-bottom: 8px;
+      color: #2c2418;
+      font-weight: 700;
+      letter-spacing: 1px;
+      border-bottom: 1px solid rgba(200, 170, 122, 0.6);
+      display: inline-block;
+      width: auto;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 0 14px 6px;
+      text-shadow: 0 1px 1px rgba(255,255,200,0.3);
+    }
+    .chart-box { width: 100%; height: 220px; cursor: pointer; }
+    .pie-chart-box { width: 100%; height: 220px; cursor: pointer; }
+    
+          /* 移动端适配：仅缩小圆形图标，完全保持PC端布局不变 */
+    @media (max-width: 1200px) {
+      /* 圆形图标容器缩小 */
+      .circle-container {
+        max-width: 499px;
+        margin: 0;
+      }
+      /* 14个环绕图标缩小 */
+      .surround-img {
+        width: 80px;
+        height: 80px;
+      }
+      /* 中间筑筑图片缩小 */
+      .center-img {
+        transform: scale(1.66);
+      }
+      @keyframes wave {
+        0% { transform: scale(1.0) rotate(0deg) translateX(0); }
+        25% { transform: scale(1.0) rotate(6deg) translateX(2px); }
+        50% { transform: scale(1.0) rotate(-4deg) translateX(-1px); }
+        75% { transform: scale(1.0) rotate(2deg) translateX(1px); }
+        100% { transform: scale(1.0) rotate(0deg) translateX(0); }
+      }
+      
+      /* 图表高度微调 */
+      .chart-box, .pie-chart-box {
+        height: 200px;
+      }
+      .chart-card h5 {
+        font-size: 0.85rem;
+      }
+      
+      /* 卷轴稍微缩小 */
+      .scroll-wrap {
+        width: 60%;
+        max-width: 1000px;
+      }
+      
+      /* 人物图标稍微缩小 */
+      .char1 { width: 70px; height: 100px; }
+      .char2 { width: 80px; height: 100px; }
+      .char3 { width: 140px; height: 100px; }
+      .char4 { width: 80px; height: 98px; }
+      .char5 { width: 110px; height: 120px; }
+      .tip {
+        font-size: 12px;
+        padding: 5px 10px;
+      }
+      
+      /* 导航栏移动端适配（保持横向滚动，不折叠） */
+      .nav-container {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        padding: 0.5rem 1rem;
+      }
+      .nav-menu {
+        position: static;
+        width: auto;
+        background: transparent;
+        backdrop-filter: none;
+        max-height: none;
+        overflow: visible;
+        border-radius: 0;
+        box-shadow: none;
+        transition: none;
+      }
+      .nav-menu.active {
+        max-height: none;
+      }
+      .nav-menu ul {
+        flex-direction: row;
+        padding: 0;
+        gap: 0.8rem;
+      }
+      .nav-menu li a {
+        font-size: 0.85rem;
+        white-space: nowrap;
+        color: #000000;
+      }
+      .menu-toggle {
+        display: none !important;
+      }
+      .logo .calligraphy {
+        font-size: 2.0rem;
+        letter-spacing: 3px;
+        flex-shrink: 0;
+      }
+    }
+    
+    /* 更小屏幕进一步缩小 */
+    @media (max-width: 700px) {
+      .circle-container {
+        max-width: 340px;
+      }
+      .surround-img {
+        width: 45px;
+        height: 45px;
+      }
+      .center-img {
+        transform: scale(0.9);
+      }
+      @keyframes wave {
+        0% { transform: scale(0.9) rotate(0deg) translateX(0); }
+        25% { transform: scale(0.9) rotate(6deg) translateX(2px); }
+        50% { transform: scale(0.9) rotate(-4deg) translateX(-1px); }
+        75% { transform: scale(0.9) rotate(2deg) translateX(1px); }
+        100% { transform: scale(0.9) rotate(0deg) translateX(0); }
+      }
+      .char1 { width: 55px; height: 83px; }
+      .char2 { width: 65px; height: 83px; }
+      .char3 { width: 120px; height: 85px; }
+      .char4 { width: 70px; height: 83px; }
+      .char5 { width: 95px; height: 100px; }
+      .logo .calligraphy {
+        font-size: 1.6rem;
+      }
+      .nav-menu li a {
+        font-size: 0.75rem;
+      }
+    }
+    
+    @media (max-width: 550px) {
+      .circle-container {
+        max-width: 280px;
+      }
+      .surround-img {
+        width: 38px;
+        height: 38px;
+      }
+      .center-img {
+        transform: scale(0.8);
+      }
+      @keyframes wave {
+        0% { transform: scale(0.8) rotate(0deg) translateX(0); }
+        25% { transform: scale(0.8) rotate(6deg) translateX(2px); }
+        50% { transform: scale(0.8) rotate(-4deg) translateX(-1px); }
+        75% { transform: scale(0.8) rotate(2deg) translateX(1px); }
+        100% { transform: scale(0.8) rotate(0deg) translateX(0); }
+      }
+      .chart-box, .pie-chart-box {
+        height: 160px;
+      }
+      .char1 { width: 45px; height: 68px; }
+      .char2 { width: 55px; height: 68px; }
+      .char3 { width: 100px; height: 70px; }
+      .char4 { width: 60px; height: 68px; }
+      .char5 { width: 80px; height: 85px; }
+      .logo .calligraphy {
+        font-size: 1.4rem;
+      }
+      .nav-menu li a {
+        font-size: 0.7rem;
+      }
+    }
+    
+    
+    
+    @media (max-width: 550px) {
+      .circle-container {
+        max-width: 250px;
+      }
+      .surround-img {
+        width: 38px;
+        height: 38px;
+      }
+      .center-img {
+        transform: scale(0.8);
+      }
+      @keyframes wave {
+        0% { transform: scale(0.8) rotate(0deg) translateX(0); }
+        25% { transform: scale(0.8) rotate(6deg) translateX(2px); }
+        50% { transform: scale(0.8) rotate(-4deg) translateX(-1px); }
+        75% { transform: scale(0.8) rotate(2deg) translateX(1px); }
+        100% { transform: scale(0.8) rotate(0deg) translateX(0); }
+      }
+      .chart-box, .pie-chart-box {
+        height: 180px;
+      }
+      .char1 { width: 45px; height: 68px; }
+      .char2 { width: 50px; height: 68px; }
+      .char3 { width: 75px; height: 55px; }
+      .char4 { width: 55px; height: 65px; }
+      .char5 { width: 65px; height: 70px; }
+    }
+    
+    /* 更小屏幕进一步缩小 */
+    @media (max-width: 550px) {
+      .surround-img {
+        width: 35px;
+        height: 35px;
+      }
+      .char {
+        width: 35px;
+      }
+      .char1 { width: 30px; height: 45px; }
+      .char2 { width: 35px; height: 45px; }
+      .char3 { width: 45px; height: 30px; }
+      .char4 { width: 35px; height: 40px; }
+      .char5 { width: 40px; height: 45px; }
+      .chart-box, .pie-chart-box {
+        height: 130px;
+      }
+      .chart-card h5 {
+        font-size: 0.65rem;
+      }
+      .logo .calligraphy {
+        font-size: 1.5rem;
+      }
+      .nav-menu li a {
+        font-size: 0.75rem;
+      }
+    }
+    
+    /* PC端原有图表位置调整 */
+    @media (min-width: 769px) {
+      @media (max-width: 900px) {
+        .card-bar { top: 3%; right: 1%; }
+        .card-pie { top: 34%; right: 1%; }
+      }
+      @media (max-width: 700px) {
+        .card-bar { top: 2%; right: 1%; }
+        .card-pie { top: 36%; right: 1%; }
+      }
+      @media (max-width: 550px) {
+        .card-bar, .card-pie {
+          position: relative;
+          top: auto;
+          right: auto;
+          width: 92%;
+          margin: 10px auto;
+        }
+      }
+    }
+    
+    @media (max-width: 900px) { .chart-box, .pie-chart-box { height: 200px; } }
+    @media (max-width: 700px) { .chart-box, .pie-chart-box { height: 180px; } }
+    body::-webkit-scrollbar { display: none; }
+    body { -ms-overflow-style: none; scrollbar-width: none; }
+    
+    /* 模态框样式保持不变 */
+    .chart-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 999999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .chart-modal-content {
+      display: flex;
+      width: 95vw;
+      height: 90vh;
+      max-width: 1400px;
+      background: #fffaf2;
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      position: relative;
+    }
+    .modal-left {
+      flex: 3;
+      padding: 16px;
+      border-right: 2px solid #e2c9a9;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-left h4 {
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+      color: #5a3e2b;
+      text-align: center;
+    }
+    .big-chart-box {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+    }
+    .modal-right {
+      flex: 2;
+      padding: 16px;
+      overflow-y: auto;
+      background: #fef8ef;
+    }
+    .modal-right h4 {
+      font-size: 1.2rem;
+      color: #5a3e2b;
+      border-left: 5px solid #c8a87c;
+      padding-left: 12px;
+      margin-bottom: 16px;
+    }
+    .category-group {
+      margin-bottom: 24px;
+      border-bottom: 1px solid #eeddcc;
+      padding-bottom: 12px;
+    }
+    .category-name {
+      font-weight: 700;
+      color: #a56731;
+      font-size: 1rem;
+      margin-bottom: 10px;
+      background: #f5e7d3;
+      display: inline-block;
+      padding: 4px 16px;
+      border-radius: 24px;
+    }
+    .building-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    a.building-tag {
+      background: #fff2e6;
+      border: 1px solid #dec198;
+      border-radius: 24px;
+      padding: 4px 12px;
+      font-size: 12px;
+      color: #4e3a2a;
+      transition: 0.1s;
+      text-decoration: none;
+      display: inline-block;
+      cursor: pointer;
+    }
+    a.building-tag:hover {
+      background: #f3e5d5;
+      transform: translateY(-1px);
+      border-color: #b88b54;
+    }
+    .province-stat {
+      font-size: 1rem;
+      font-weight: bold;
+      background: #e7d5be;
+      padding: 8px 16px;
+      border-radius: 32px;
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+    .chart-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #c8a87c;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      font-size: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      transition: 0.2s;
+    }
+    .chart-modal-close:hover {
+      background: #a58356;
+      transform: scale(1.05);
+    }
+    @media (max-width: 800px) {
+      .chart-modal-content {
+        flex-direction: column;
+      }
+      .modal-left {
+        border-right: none;
+        border-bottom: 2px solid #e2c9a9;
+      }
+      .modal-right {
+        max-height: 40%;
+      }
+    }
+    .pie-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.75);
+      z-index: 999999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .pie-modal-content {
+      width: 90vw;
+      max-width: 800px;
+      background: #fffaf2;
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      max-height: 85vh;
+    }
+    .pie-modal-header {
+      padding: 16px 20px;
+      border-bottom: 2px solid #e2c9a9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pie-modal-header h3 {
+      font-size: 1.4rem;
+      color: #5a3e2b;
+    }
+    .pie-modal-close {
+      background: #c8a87c;
+      border: none;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      font-size: 24px;
+      cursor: pointer;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pie-modal-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    .building-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    a.building-item-link {
+      background: #fff2e6;
+      border: 1px solid #dec198;
+      border-radius: 24px;
+      padding: 8px 16px;
+      font-size: 14px;
+      color: #4e3a2a;
+      text-decoration: none;
+      display: block;
+      transition: 0.1s;
+    }
+    a.building-item-link:hover {
+      background: #f3e5d5;
+      border-color: #b88b54;
+      transform: translateX(4px);
+    }
+  </style>
+</head>
+<body>
+<header class="navbar transparent">
+  <div class="nav-container">
+    <div class="logo"><a href="index.html" class="calligraphy">古筑风华</a></div>
+    <nav class="nav-menu" id="navMenu">
+      <ul>
+        <li><a href="index.html" class="active">首页</a></li>
+        <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+        <li><a href="guji.html">古籍</a></li>
+        <li><a href="ditu.html">建筑分布</a></li>
+        <li><a href="gerenzhongxin.html"><i class="far fa-user-circle"></i> 个人中心</a></li>
+      </ul>
+    </nav>
+    <div class="menu-toggle" id="mobileToggle"><i class="fas fa-bars"></i></div>
+  </div>
+</header>
+
+<div class="home-layout">
+  <div class="left-area">
+    <div class="circle-container" id="orbitContainer">
+      <a href="javascript:void(0);" class="center-link" id="centerLink">
+        <img src="images/shu.png" alt="筑筑小能手" class="center-img" id="centerImg" />
+      </a>
+    </div>
+  </div>
+
+  <a href="guji.html" class="scroll-wrap">
+    <img src="images/scroll.png" class="scroll-img" id="scrollImg" alt="古画卷轴" />
+  </a>
+
+  <div class="char-container">
+    <div class="char-wrap char1-wrap" onclick="location.href='jianzhuxuejia.html'">
+      <img src="images/lu-ban.png" class="char char1" />
+      <div class="tip"><strong>鲁班</strong>｜春秋工匠宗师，木工鼻祖</div>
+    </div>
+    <div class="char-wrap char2-wrap" onclick="location.href='jianzhuxuejia.html'">
+      <img src="images/leisi-qi.png" class="char char2" />
+      <div class="tip"><strong>雷思齐</strong>｜清代建筑家，主持皇家陵寝、圆明园等重大建筑工程</div>
+    </div>
+    <div class="char-wrap char3-wrap" onclick="location.href='jianzhuxuejia.html'">
+      <img src="images/liubing-zhong.png" class="char char3" />
+      <div class="tip"><strong>刘秉忠</strong>｜元朝匠师，策划元上都，元大都</div>
+    </div>
+    <div class="char-wrap char4-wrap" onclick="location.href='jianzhuxuejia.html'">
+      <img src="images/li-jie.png" class="char char4" />
+      <div class="tip"><strong>李诫</strong>｜北宋建筑家，编《营造法式》</div>
+    </div>
+    <div class="char-wrap char5-wrap" onclick="location.href='jianzhuxuejia.html'">
+      <img src="images/kuai-xiang.png" class="char char5" />
+      <div class="tip"><strong>蒯祥</strong>｜明代匠师，主持故宫建造</div>
+    </div>
+  </div>
+
+  <div class="card-bar">
+    <div class="chart-card">
+      <h5>🏛️ 全国重点古建筑 · 各省数量分布</h5>
+      <div id="nationalStats" class="chart-box"></div>
+    </div>
+  </div>
+  <div class="card-pie">
+    <div class="chart-card">
+      <h5>🏰 全国著名宫殿分布 · 各省宫殿府邸数量</h5>
+      <div id="palacePieChart" class="pie-chart-box"></div>
+    </div>
+  </div>
+</div>
+
+<div class="chart-modal" id="chartModal">
+  <div class="chart-modal-content">
+    <button class="chart-modal-close" id="chartModalClose">×</button>
+    <div class="modal-left">
+      <h4>📊 各省古建筑分布（点击柱状图查看按分类展示的建筑名录）</h4>
+      <div id="bigChart" class="big-chart-box"></div>
+    </div>
+    <div class="modal-right" id="detailPanel">
+      <h4>🏛️ 古建筑名录 · 按十四分类展示</h4>
+      <div id="buildingDetail"></div>
+    </div>
+  </div>
+</div>
+
+<div class="pie-modal" id="pieModal">
+  <div class="pie-modal-content">
+    <div class="pie-modal-header">
+      <h3 id="pieModalTitle">🏰 宫殿府邸建筑列表</h3>
+      <button class="pie-modal-close" id="pieModalCloseBtn">&times;</button>
+    </div>
+    <div class="pie-modal-body" id="pieModalBody"></div>
+  </div>
+</div>
+
+<script>
+  // 手机菜单切换
+  (function() {
+    const toggleBtn = document.getElementById("mobileToggle");
+    const navMenu = document.getElementById("navMenu");
+    if (toggleBtn && navMenu) {
+      toggleBtn.addEventListener("click", function(e) {
+        e.stopPropagation();
+        navMenu.classList.toggle("active");
+        const icon = toggleBtn.querySelector("i");
+        icon.classList.toggle("fa-bars");
+        icon.classList.toggle("fa-times");
+      });
+    }
+  })();
+
+  // 饼图自定义链接映射表
+  const customLinkMap = {
+    "故宫": "gugong.html",
+    "沈阳故宫": "shenyang-gugong.html",
+    "恭王府及花园": "gongwangfujihuayuan.html",
+    "曲阜孔府": "qufukongfu.html",
+    "圆明园遗址": "yuanmingyuan-yizhi.html",
+    "雍和宫": "yonghegong.html",
+    "醇亲王府": "chunqinwangfu.html",
+    "牟氏庄园": "moushizhuangyuan.html",
+    "孚王府": "fuwangfu.html",
+    "郑王府": "zhengwangfu.html",
+    "承德避暑山庄": "chengde-bishushanzhuang.html",
+    "布达拉宫": "budalagong.html",
+    "大明宫遗址": "daminggong.html",
+    "未央宫遗址": "weiyanggong-yizhi.html",
+    "建章宫遗址": "jianzhanggong-yizhi.html",
+    "华清宫遗址": "huaqinggong-yizhi.html",
+    "兴庆宫遗址": "xingqinggong-yizhi.html",
+    "二里头宫殿遗址": "erlitougongdian-yizhi.html",
+    "殷墟宫殿宗庙遗址": "yinxugongdianzongmiao-yizhi.html",
+    "隋唐洛阳城宫城遗址": "suitangluoyangchenggongcheng-yizhi.html",
+    "明故宫遗址": "minggugong-yizhi.html",
+    "盘龙城宫殿遗址": "panlongchenggongdian-yizhi.html",
+    "元大都宫殿遗址": "yuandadugongdian-yizhi.html",
+    "太平天国忠王府": "taipingtianguozhongwangfu.html",
+    "太平天国侍王府": "taipingtianguoshiwangfu.html",
+    "伊犁将军府": "yilijiangjunfu.html",
+    "元上都遗址": "yuanshangdu-yizhi.html",
+    "成都明蜀王陵": "chengdumingshuwangling.html",
+    "晋祠（唐叔虞祠）": "jinci-tangshuyuci.html",
+    "大同代王府遗址": "datongdaiwangfu-yizhi.html",
+    "克勤郡王府": "keqinjunwangfu.html",
+    "中南海": "zhongnanhai.html",
+    "静明园": "jingmingyuan.html",
+    "地坛": "ditan.html",
+    "月坛": "yuetan.html",
+    "日坛": "ritan.html",
+    "天坛": "tiantan.html",
+    "颐和园": "yiheyuan.html",
+    "北海及团城": "beihaijituancheng.html",
+    "拙政园": "zhuozhengyuan.html",
+    "留园": "liuyuan.html",
+    "狮子林": "shizilin.html",
+    "个园": "geyuan.html",
+    "何园": "heyuan.html",
+    "豫园": "yuyuan.html",
+    "清晖园": "qinghuiyuan.html",
+    "余荫山房": "yuyinshanfang.html",
+    "明北京城城墙遗存": "mingbeijingcheng-qiangyicun.html", 
+    "琉璃河大桥": "liulihedaqiao.html",
+    "德胜门箭楼": "deshengmenjianlou.html",
+    "健锐营演武厅": "jianruiyingyanwuting.html",
+    "安徽会馆": "anhuihuiguan.html",
+    "北京湖广会馆": "beijinghuguanghuiguan.html"
+  };
+  window.getPieBuildingLink = function(buildingName) {
+    if (customLinkMap.hasOwnProperty(buildingName) && customLinkMap[buildingName]) {
+      return customLinkMap[buildingName];
+    }
+    console.warn("未找到建筑链接：" + buildingName);
+    return "#";
+  };
+
+  window.getBuildingLink = function(buildingName) {
+    const encodedName = encodeURIComponent(buildingName);
+    return `buildings/${encodedName}.html`;
+  };
+
+  // 圆形图标轨道布局
+  function mmToPx(mm) { return (mm * 96) / 25.4; }
+  const categories = ["城垣城楼","宫殿府邸","宅邸民居","衙署官邸","学堂书院","驿站会馆","店铺作坊","牌坊影壁","亭台楼阙","苑囿园林","桥涵码头","堤坝渠堰","池塘井泉","综合性建筑群"];
+  const pinyinMap = { 城垣城楼:"chengyuanchenglou.png",宫殿府邸:"gongdianfudi.png",宅邸民居:"zhaidiminju.png",衙署官邸:"yashuguandi.png",学堂书院:"xuetangshuyuan.png",驿站会馆:"yizhanhuiguan.png",店铺作坊:"dianpuzuofang.png",牌坊影壁:"beifangyingbi.png",亭台楼阙:"tingtailouque.png",苑囿园林:"yuanyouyuanlin.png",桥涵码头:"qiaohanmatou.png",堤坝渠堰:"dibaquyan.png",池塘井泉:"chitangjingquan.png",综合性建筑群:"zonghexingjianzhu.png", };
+  const startAngle = -Math.PI / 2;
+  const endAngle = (210 * Math.PI) / 180;
+  const angleSpan = endAngle - startAngle;
+  const total = categories.length;
+  const step = angleSpan / (total - 1);
+  const radiusPercent = 54;
+  const container = document.getElementById("orbitContainer");
+  const imagesMeta = [];
+  for (let i = 0; i < total; i++) {
+    const cat = categories[i];
+    const fileName = pinyinMap[cat];
+    const wrap = document.createElement("div"); wrap.className = "item-wrap";
+    container.appendChild(wrap);
+    const img = document.createElement("img");
+    img.className = "surround-img";
+    if (cat === "驿站会馆") img.classList.add("station-hall");
+    if (cat === "桥涵码头") img.classList.add("special-bridge");
+    if (cat === "池塘井泉") img.classList.add("special-pond");
+    if (cat === "宅邸民居") img.classList.add("special-residence");
+    img.alt = cat;
+    if (fileName) img.src = `images/${fileName}`;
+    const badge = document.createElement("div"); badge.className = "item-badge"; badge.textContent = cat;
+    wrap.appendChild(img); wrap.appendChild(badge);
+    let targetPage = fileName ? fileName.replace(/\.png$/, "") + ".html" : encodeURIComponent(cat).toLowerCase() + ".html";
+    img.addEventListener("click", () => { window.location.href = targetPage; });
+    imagesMeta.push({ element: img, angle: startAngle + i * step, category: cat });
+  }
+  function positionAllImages() {
+    const rect = container.getBoundingClientRect();
+    const w = rect.width, h = rect.height;
+    if (!w || !h) return;
+    const cx = w / 2, cy = h / 2;
+    const r = (Math.min(w, h) * radiusPercent) / 100;
+    imagesMeta.forEach(({ element, angle, category }) => {
+      let x = cx + r * Math.cos(angle);
+      let y = cy + r * Math.sin(angle);
+      if (category === "苑囿园林") x -= mmToPx(3);
+      if (category === "驿站会馆") y -= mmToPx(1);
+      element.parentElement.style.left = `${x - element.offsetWidth / 2}px`;
+      element.parentElement.style.top = `${y - element.offsetHeight / 2}px`;
+    });
+  }
+  imagesMeta.forEach(({ element }) => { element.complete ? setTimeout(positionAllImages, 10) : (element.onload = positionAllImages); });
+  function animateSequentialAppearance() { imagesMeta.forEach((item, i) => { setTimeout(() => item.element.classList.add("visible"), i * (1500 / total)); }); }
+  let resizeTimer; window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => positionAllImages(), 50); });
+  new ResizeObserver(positionAllImages).observe(container);
+
+  // 建筑数据
+  const excelData1 = ["明北京城城墙遗存,北京市","琉璃河大桥,北京市","克勤郡王府,北京市","地坛,北京市","德胜门箭楼,北京市","月坛,北京市","中南海,北京市","日坛,北京市","静明园,北京市","健锐营演武厅,北京市","醇亲王府,北京市","爨底下村古建筑群,北京市","安徽会馆,北京市","北京湖广会馆,北京市","张家口堡,河北省","灵寿石牌坊,河北省","蔚州古城墙,河北省","永平府城墙,河北省","下胡良桥,河北省","滏阳河西八闸,河北省","保定钟楼,河北省","正定城墙,河北省","方顺桥,河北省","登瀛桥,河北省","洗马林城墙,河北省","井陉旧城城墙,河北省","衡水安济桥,河北省","淮军公所,河北省","清河道署,河北省","深州盈亿义仓,河北省","山海关古城民居,河北省","井陉古驿道,河北省","永济桥,河北省","西古堡,河北省","常平仓,河北省","单桥,河北省","弘济桥,河北省","永年城,河北省","万全右卫城,河北省","金门闸,河北省","保定直隶总督署,河北省","保定古城墙,河北省","邢台清风楼,河北省","襄垣永惠桥,山西省","隰县鼓楼,山西省","唱经楼,山西省","石四牌坊和木四牌坊,山西省","平遥惠济桥,山西省","雷履泰旧居,山西省","平遥市楼,山西省","南樊石牌坊及碑亭,山西省","乔寺碑楼,山西省","郭家庄仇氏石牌坊及碑亭,山西省","冠山书院,山西省","闫景李家大院,山西省","汾城古建筑群,山西省","碛口古建筑群,山西省","尧陵,山西省","中阳楼,山西省","原平普济桥,山西省","祁县镇河楼,山西省","大武鼓楼,山西省","大同鼓楼,山西省","董村戏台,山西省","霍州鼓楼,山西省","东姚温牌坊,山西省","于成龙故居,山西省","阳武朱氏牌楼,山西省","阮氏双碑楼,山西省","解州同善义仓,山西省","曲沃薛家大院,山西省","怀覃会馆,山西省","奈曼蒙古王府,内蒙古自治区","四子王旗王府,内蒙古自治区","诺尔古建筑群,内蒙古自治区","僧格林沁王府,内蒙古自治区","银冈书院,辽宁省","中前所城,辽宁省","广宁城,辽宁省","永安石桥,辽宁省","延吉边务督办公署旧址,吉林省","乌拉街清代建筑群,吉林省","瑷珲新城遗址,黑龙江省","牡丹江边墙,黑龙江省","上海古城墙,上海市","豫园,上海市","南京城墙,江苏省","聚宝门(中华门),江苏省","石城门,江苏省","神策门,江苏省","清凉门,江苏省","朝阳门,江苏省","仪凤门,江苏省","玄武门,江苏省","中山门,江苏省","太平门,江苏省","金川门,江苏省","尧化门,江苏省","仙鹤门,江苏省","麒麟门,江苏省","沧波门,江苏省","高桥门,江苏省","上方门,江苏省","夹岗门,江苏省","通济门,江苏省","东水关,江苏省","西水关,江苏省","武定桥,江苏省","文德桥,江苏省","洪泽湖大堤,江苏省","沧浪亭,江苏省","太仓石拱桥,江苏省","盘门,江苏省","狮子林,江苏省","瞻园,江苏省","东林书院,江苏省","昭嗣堂,江苏省","赵用贤宅,江苏省","张溥宅第,江苏省","东山民居,江苏省","艺圃,江苏省","全晋会馆,江苏省","淮安府衙,江苏省","师俭堂,江苏省","吴氏宅第,江苏省","小盘谷,江苏省","高邮当铺,江苏省","甘熙宅第,江苏省","垂虹桥,江苏省","南京鼓楼,江苏省","常州唐氏民宅,江苏省","荡口华氏老义庄,江苏省","八卦桥和河西桥,浙江省","西山桥,浙江省","金昭牌坊、宪台牌坊,浙江省","七家厅,浙江省","台州府城墙,浙江省","马上桥花厅,浙江省","玉山古茶场,浙江省","处州府城墙,浙江省","石门洞摩崖题刻,浙江省","南明山摩崖题刻,浙江省","它山堰,浙江省","鱼鳞石塘,浙江省","嘉兴文生修道院,浙江省","嘉兴天主教堂,浙江省","双魁巷,浙江省","蒲华故居,浙江省","沈钧儒故居,浙江省","朱生豪故居,浙江省","汪胡桢故居,浙江省","褚辅成故居,浙江省","陆费逵故居,浙江省","张元济故居,浙江省","茅盾故居,浙江省","丰子恺故居,浙江省","徐志摩故居,浙江省","金庸故居,浙江省","王国维故居,浙江省","陈省身故居,浙江省","朱彝尊故居,浙江省","钱君匋故居,浙江省","吴镇故居,浙江省","张宗祥故居,浙江省","陈梦家故居,浙江省","吴世昌故居,浙江省","徐邦达故居,浙江省","黄燮清故居,浙江省","蒋百里故居,浙江省","张乐平故居,浙江省","吴昌硕故居,浙江省","绍兴东浦古镇,浙江省","绍兴斗门古镇,浙江省","绍兴安昌古镇,浙江省","绍兴柯桥古镇,浙江省","绍兴钱清古镇,浙江省","绍兴杨汛桥古镇,浙江省","绍兴马鞍古镇,浙江省","绍兴齐贤古镇,浙江省","绍兴福全古镇,浙江省","绍兴兰亭古镇,浙江省","绍兴漓渚古镇,浙江省","绍兴平水古镇,浙江省","绍兴王坛古镇,浙江省","绍兴稽东古镇,浙江省","绍兴富盛古镇,浙江省","绍兴陶堰古镇,浙江省","绍兴孙端古镇,浙江省","绍兴马山古镇,浙江省","绍兴皋埠古镇,浙江省","芝堰村建筑群,浙江省","芙蓉村古建筑群,浙江省","衢州城墙,浙江省","安城城墙,浙江省","慈城古建筑群,浙江省","王守仁故居、墓,浙江省","青藤书屋、徐渭墓,浙江省","宁海古戏台,浙江省","泰顺廊桥,浙江省","仕水矴步,浙江省","崇仁村建筑群,浙江省","三卿口制瓷作坊,浙江省","顺溪古建筑群,浙江省","莫氏庄园,浙江省","杭州忠义桥,浙江省","南渡广济桥,浙江省","詹宝兄弟牌坊,浙江省","独山石雕牌坊,浙江省","湖州潮音桥,浙江省","林应麒功德牌坊,浙江省","紫薇山民居,浙江省","赤岸朱宅建筑群,浙江省","厚吴村古建筑群,浙江省","余姚通济桥,浙江省","金清大桥,浙江省","兰溪通洲桥,浙江省","雅端村古建筑群,浙江省","东阳白坦民宅,浙江省","黄山登山古道及古建筑,安徽省","程大位故居,安徽省","黄村进士第,安徽省","南屏村古建筑群,安徽省","关麓村古建筑群,安徽省","屏山村古建筑群,安徽省","宏村古建筑群,安徽省","西递村古建筑群,安徽省","呈坎村古建筑群,安徽省","棠樾村古建筑群,安徽省","许村古建筑群,安徽省","竹山书院,安徽省","黄田村古建筑群,安徽省","世太史第,安徽省","祁门古戏台,安徽省","江村古建筑群,安徽省","查济古建筑群,安徽省","陈村古建筑群,安徽省","金家村古建筑群,安徽省","严氏宗祠,安徽省","池河太平桥,安徽省","屯溪镇海桥,安徽省","花山谜窟,安徽省","泾县文昌阁,安徽省","歙县太平桥,安徽省","巴慰祖宅,安徽省","唐模檀干园,安徽省","休宁登封桥,安徽省","休宁同安堂,安徽省","三坊七巷和朱紫坊建筑群,福建省","培田村古建筑群,福建省","闽东北廊桥,福建省","安平桥,福建省","洛阳桥,福建省","崇武古城,福建省","水北街明清建筑,福建省","城郊文庙,福建省","考亭书院,福建省","和平古镇,福建省","邵武文庙,福建省","罗源陈氏宗祠,福建省","德远堂,福建省","林氏义庄,福建省","建瓯值庆桥,福建省","安溪土楼,福建省","泉港土坑村古建筑群,福建省","坂埔古厝,福建省","永泰庄寨建筑群,福建省","水美土堡群,福建省","清华彩虹桥,江西省","袁州谯楼,江西省","鹅湖书院,江西省","理坑村民居,江西省","梅关和古驿道,江西省","陈氏牌坊,江西省","赣州古城墙,江西省","福寿沟,江西省","龙南乌石围,江西省","棠阴古建筑群,江西省","浮梁县衙,江西省","玉山考棚,江西省","浒湾书坊建筑群,江西省","临沣寨,河南省","密县县衙,河南省","叶县县衙,河南省","永济桥,河南省","小商桥,河南省","南阳知府衙门,河南省","潞泽会馆,河南省","洛阳山陕会馆,河南省","开封山陕甘会馆,河南省","康百万庄园,河南省","商丘古城,河南省","龙泉澧河石桥,河南省","大程书院,河南省","龙亭大殿,河南省","怀帮会馆,河南省","花洲书院,河南省","荆州古城墙,湖北省","襄阳古城墙,湖北省","恩施土司城旧址,湖北省","大水井古建筑群,湖北省","唐崖土司城址,湖北省","浪口温泉别墅,湖北省","王明璠府第,湖北省","鱼木寨,湖北省","凤凰山古建筑群,湖北省","高罗花屋,湖北省","天心阁古城墙,湖南省","岳阳楼,湖南省","张谷英村古建筑群,湖南省","上甘棠村古建筑群,湖南省","高椅村古建筑群,湖南省","芋头侗寨古建筑群,湖南省","坪坦风雨桥,湖南省","宝庆府古城墙,湖南省","绣衣坊,湖南省","桃花源古建筑群,湖南省","洪江古建筑群,湖南省","余家碑坊,湖南省","凤凰古城堡,湖南省","勾蓝瑶寨,湖南省","澧县多安桥,湖南省","溆浦崇实书院,湖南省","大鹏所城,广东省","南头古城垣,广东省","大万世居,广东省","大田世居,广东省","鹤湖新居,广东省","茂盛世居,广东省","赖恩爵将军府,广东省","刘起龙将军府,广东省","清晖园,广东省","梁园,广东省","可园,广东省","余荫山房,广东省","沙湾古镇,广东省","南社村和塘尾村古建筑群,广东省","道韵楼,广东省","陈芳家宅,广东省","大埔泰安楼,广东省","江头村、长岗岭村古建筑群,广西壮族自治区","燕窝楼,广西壮族自治区","恭城古建筑群,广西壮族自治区","桂林静江府城墙,广西壮族自治区","白帝城,重庆市","湖广会馆,重庆市","平襄楼,四川省","日斯满巴碉房,四川省","旋螺殿,四川省","隘口石坊,四川省","望江楼古建筑群,四川省","洛带会馆,四川省","波日桥,四川省","开江牌坊,四川省","双堡牌坊,四川省","陈子昂读书台,四川省","宝箴塞,四川省","织金古建筑群,贵州省","马头寨古建筑群,贵州省","东山古建筑群,贵州省","寨英村古建筑群,贵州省","思唐古建筑群,贵州省","旧州古建筑群,贵州省","文昌阁、甲秀楼,贵州省","葛镜桥,贵州省","飞云崖古建筑群,贵州省","文昌阁和甲秀楼,贵州省","秀山古建筑群,云南省","喜洲白族民居,云南省","石屏古建筑群,云南省","周城白族民居,云南省","云南提督府旧址,云南省","南薰桥,云南省","海口川字闸,云南省","西安城墙,陕西省","西安钟鼓楼,陕西省","党家村古建筑群,陕西省","蜀河古镇,陕西省","榆林古城,陕西省","姜氏庄园,陕西省","嘉峪关,甘肃省","阳关遗址,甘肃省","玉门关遗址,甘肃省","锁阳城遗址,甘肃省","西夏王陵,宁夏回族自治区"];
+  const excelData2 = ["山海关,河北省","嘉峪关,甘肃省","南京城墙（明城墙）,江苏省","西安城墙（明城墙）,陕西省","平遥城墙,山西省","居庸关,北京市","雁门关,山西省","正阳门（前门）,北京市","剑门关,四川省","娘子关,山西省","故宫,北京市","沈阳故宫,辽宁省","恭王府及花园,北京市","曲阜孔府,山东省","圆明园遗址,北京市","雍和宫,北京市","醇亲王府,北京市","牟氏庄园,山东省","孚王府,北京市","郑王府,北京市","福建土楼,福建省","王家大院,山西省","乔家大院,山西省","宏村古建筑群,安徽省","西递村古建筑群,安徽省","开平碉楼与村落,广东省","乌镇,浙江省","丽江古城,云南省","凤凰古城,湖南省","皇城相府,山西省","直隶总督署,河北省","两江总督署,江苏省","内乡县衙,河南省","平遥县衙,山西省","霍州署,山西省","淮安府衙,江苏省","南阳府衙,河南省","伊犁将军府,新疆维吾尔自治区","绥远将军衙署,内蒙古自治区","江宁织造署旧址,江苏省","岳麓书院,湖南省","白鹿洞书院,江西省","嵩阳书院,河南省","应天书院,河南省","石鼓书院,湖南省","东林书院,江苏省","鹅湖书院,江西省","白鹭洲书院,江西省","国子监,北京市","万松书院,广东省","盂城驿,江苏省","鸡鸣驿城,河北省","社旗山陕会馆,河南省","聊城山陕会馆,山东省","开封山陕甘会馆,河南省","亳州山陕会馆（花戏楼）,安徽省","自贡西秦会馆,四川省","重庆湖广会馆,重庆市","北京湖广会馆,北京市","天津广东会馆,天津市","日昇昌旧址,山西省","协同庆钱庄旧址,山西省","景德镇御窑厂遗址,江西省","燊海井,四川省","杏花村汾酒作坊,山西省","同仁堂药店,北京市","荣宝斋,北京市","瑞蚨祥旧址,北京市","钧台钧窑遗址,河南省","长沙铜官窑遗址,湖南省","故宫九龙壁,北京市","棠樾石牌坊群,安徽省","许国石坊,安徽省","隆昌石牌坊群,四川省","北海九龙壁,北京市","大同九龙壁,山西省","万荣飞云楼,山西省","单县百狮坊,山东省","单县百寿坊,山东省","襄阳绿影壁,湖北省","黄鹤楼,湖北省","岳阳楼,湖南省","滕王阁,江西省","蓬莱阁,山东省","醉翁亭,安徽省","爱晚亭,湖南省","陶然亭,北京市","沧浪亭,江苏省","甲秀楼,贵州省","大观楼,云南省","颐和园,北京市","北海及团城,北京市","拙政园,江苏省","留园,江苏省","狮子林,江苏省","个园,江苏省","何园,江苏省","豫园,上海市","清晖园,广东省","余荫山房,广东省","安济桥（赵州桥）,河北省","卢沟桥,北京市","广济桥（湘子桥）,广东省","洛阳桥,福建省","安平桥（五里桥）,福建省","宝带桥,江苏省","五亭桥,江苏省","泰顺廊桥,浙江省","程阳永济桥,广西壮族自治区","泸定桥,四川省","都江堰,四川省","灵渠,广西壮族自治区","郑国渠首遗址,陕西省","它山堰,浙江省","木兰陂,福建省","芍陂（安丰塘）,安徽省","京杭大运河,跨省市","洪泽湖大堤,江苏省","通济堰,浙江省","新疆坎儿井,新疆维吾尔自治区","趵突泉,山东省","虎跑泉,浙江省","龙井泉,浙江省","难老泉,山西省","月牙泉,甘肃省","蝴蝶泉,云南省","惠山泉,江苏省","华清池,陕西省","嘉兴南湖,浙江省","扬州瘦西湖,江苏省","万里长城,北京市","平遥古城,山西省","西安城墙,陕西省","南京城墙,江苏省","登封观星台,河南省","北京古观象台,北京市","天一阁,浙江省","皇史宬,北京市","临海古城墙,浙江省","寿县古城墙,安徽省","承德避暑山庄,河北省","布达拉宫,西藏自治区","大明宫遗址,陕西省","未央宫遗址,陕西省","建章宫遗址,陕西省","华清宫遗址,陕西省","兴庆宫遗址,陕西省","二里头宫殿遗址,河南省","殷墟宫殿宗庙遗址,河南省","隋唐洛阳城宫城遗址,河南省","明故宫遗址,江苏省","盘龙城宫殿遗址,湖北省","元大都宫殿遗址,北京市","太平天国忠王府,江苏省","太平天国侍王府,浙江省","伊犁将军府,新疆维吾尔自治区","元上都遗址,内蒙古自治区","成都明蜀王陵,四川省","晋祠（唐叔虞祠）,山西省","大同代王府遗址,山西省"];
+  const buildingCategoryMap = new Map();
+  const catGroups = [{ name:"城垣城楼",items:["山海关","嘉峪关","南京城墙（明城墙）","西安城墙（明城墙）","平遥城墙","居庸关","雁门关","正阳门（前门）","剑门关","娘子关"] },{ name:"宫殿府邸",items:["故宫","沈阳故宫","恭王府及花园","曲阜孔府","圆明园遗址","雍和宫","醇亲王府","牟氏庄园","孚王府","郑王府","承德避暑山庄","布达拉宫","大明宫遗址","未央宫遗址","建章宫遗址","华清宫遗址","兴庆宫遗址","二里头宫殿遗址","殷墟宫殿宗庙遗址","隋唐洛阳城宫城遗址","明故宫遗址","盘龙城宫殿遗址","元大都宫殿遗址","太平天国忠王府","太平天国侍王府","伊犁将军府","元上都遗址","成都明蜀王陵","晋祠（唐叔虞祠）","大同代王府遗址"] },{ name:"宅邸民居",items:["福建土楼","王家大院","乔家大院","宏村古建筑群","西递村古建筑群","开平碉楼与村落","乌镇","丽江古城","凤凰古城","皇城相府"] },{ name:"衙署官邸",items:["直隶总督署","两江总督署","内乡县衙","平遥县衙","霍州署","淮安府衙","南阳府衙","伊犁将军府","绥远将军衙署","江宁织造署旧址"] },{ name:"学堂书院",items:["岳麓书院","白鹿洞书院","嵩阳书院","应天书院","石鼓书院","东林书院","鹅湖书院","白鹭洲书院","国子监","万松书院"] },{ name:"驿站会馆",items:["盂城驿","鸡鸣驿城","社旗山陕会馆","聊城山陕会馆","开封山陕甘会馆","亳州山陕会馆（花戏楼）","自贡西秦会馆","重庆湖广会馆","北京湖广会馆","天津广东会馆"] },{ name:"店铺作坊",items:["日昇昌旧址","协同庆钱庄旧址","景德镇御窑厂遗址","燊海井","杏花村汾酒作坊","同仁堂药店","荣宝斋","瑞蚨祥旧址","钧台钧窑遗址","长沙铜官窑遗址"] },{ name:"牌坊影壁",items:["故宫九龙壁","棠樾石牌坊群","许国石坊","隆昌石牌坊群","北海九龙壁","大同九龙壁","万荣飞云楼","单县百狮坊","单县百寿坊","襄阳绿影壁"] },{ name:"亭台楼阙",items:["黄鹤楼","岳阳楼","滕王阁","蓬莱阁","醉翁亭","爱晚亭","陶然亭","沧浪亭","甲秀楼","大观楼"] },{ name:"苑囿园林",items:["颐和园","北海及团城","拙政园","留园","狮子林","个园","何园","豫园","清晖园","余荫山房"] },{ name:"桥涵码头",items:["安济桥（赵州桥）","卢沟桥","广济桥（湘子桥）","洛阳桥","安平桥（五里桥）","宝带桥","五亭桥","泰顺廊桥","程阳永济桥","泸定桥"] },{ name:"堤坝渠堰",items:["都江堰","灵渠","郑国渠首遗址","它山堰","木兰陂","芍陂（安丰塘）","京杭大运河","洪泽湖大堤","通济堰","新疆坎儿井"] },{ name:"池塘井泉",items:["趵突泉","虎跑泉","龙井泉","难老泉","月牙泉","蝴蝶泉","惠山泉","华清池","嘉兴南湖","扬州瘦西湖"] },{ name:"综合性建筑群",items:["万里长城","平遥古城","西安城墙","南京城墙","登封观星台","北京古观象台","天一阁","皇史宬","临海古城墙","寿县古城墙"] }];
+  for (let g of catGroups) for (let item of g.items) buildingCategoryMap.set(item, g.name);
+  function guessCategory(name) { let n=name; if(n.includes("城墙")||n.includes("城楼")||n.includes("关")||n.includes("城垣")||n.includes("古城墙")||n.includes("长城")||n.includes("堡")||n.includes("卫城")) return "城垣城楼"; if(n.includes("宫")||n.includes("殿")||n.includes("府邸")||n.includes("王府")||n.includes("皇城")) return "宫殿府邸"; if(n.includes("宅")||n.includes("居")||n.includes("民居")||n.includes("大院")||n.includes("土楼")||n.includes("旧居")) return "宅邸民居"; if(n.includes("衙")||n.includes("署")||n.includes("官邸")||n.includes("府衙")||n.includes("总督")) return "衙署官邸"; if(n.includes("书院")||n.includes("学堂")||n.includes("文庙")||n.includes("国子监")) return "学堂书院"; if(n.includes("会馆")||n.includes("驿")) return "驿站会馆"; if(n.includes("作坊")||n.includes("钱庄")||n.includes("当铺")||n.includes("酒坊")) return "店铺作坊"; if(n.includes("牌坊")||n.includes("影壁")||n.includes("牌楼")||n.includes("九龙壁")) return "牌坊影壁"; if(n.includes("楼")||n.includes("亭")||n.includes("台")||n.includes("阙")||n.includes("鼓楼")||n.includes("钟楼")) return "亭台楼阙"; if(n.includes("园")||n.includes("苑")||n.includes("囿")||n.includes("林")) return "苑囿园林"; if(n.includes("桥")||n.includes("码头")||n.includes("渡")) return "桥涵码头"; if(n.includes("堰")||n.includes("渠")||n.includes("堤")||n.includes("坝")||n.includes("运河")||n.includes("坎儿井")) return "堤坝渠堰"; if(n.includes("泉")||n.includes("井")||n.includes("池")||n.includes("湖")) return "池塘井泉"; return "综合性建筑群"; }
+  const provinceBuildings = new Map();
+  function addBuilding(province, name) { if (!provinceBuildings.has(province)) provinceBuildings.set(province, new Set()); provinceBuildings.get(province).add(name); }
+  for (let e of excelData1) { let [n,p] = e.split(','); if(n&&p) addBuilding(p.trim(), n.trim()); }
+  for (let e of excelData2) { let [n,p] = e.split(','); if(n&&p) { if(p==='跨省市') p='北京市'; addBuilding(p.trim(), n.trim()); } }
+  const provinceCategoriesMap = new Map();
+  for (let [province, set] of provinceBuildings.entries()) {
+    const cm = new Map(); for (let cat of categories) cm.set(cat, []);
+    for (let b of set) { let cat = buildingCategoryMap.get(b) || guessCategory(b); if(!cm.has(cat)) cm.set(cat,[]); cm.get(cat).push(b); }
+    for (let cat of categories) if(cm.has(cat)) cm.get(cat).sort();
+    provinceCategoriesMap.set(province, cm);
+  }
+  const provinceList = []; for (let [p, set] of provinceBuildings.entries()) provinceList.push({ name: p, value: set.size });
+  provinceList.sort((a,b)=>b.value - a.value);
+  const chartData = provinceList.map(p => ({ name: p.name, value: p.value }));
+  const palaceData = [];
+  for (let [p, cm] of provinceCategoriesMap.entries()) { const palaces = cm.get("宫殿府邸") || []; if(palaces.length) palaceData.push({ name: p, value: palaces.length, buildings: palaces }); }
+  palaceData.sort((a,b)=>b.value - a.value);
+  
+  function renderBuildingDetail(provinceName) {
+    const cm = provinceCategoriesMap.get(provinceName);
+    if (!cm) return;
+    let html = `<div class="province-stat">🏯 ${provinceName} · 古建筑总数：${provinceBuildings.get(provinceName).size} 处</div>`;
+    for (let cat of categories) {
+      const buildings = cm.get(cat) || [];
+      if (buildings.length === 0) continue;
+      html += `<div class="category-group"><div class="category-name">📌 ${cat}</div><div class="building-items">${buildings.map(b => `<a class="building-tag" href="${window.getBuildingLink(b)}" target="_self">${b}</a>`).join('')}</div></div>`;
+    }
+    document.getElementById("buildingDetail").innerHTML = html;
+  }
+  
+  function getChartOption(data, isBig = false) {
+    return { tooltip: { trigger: "axis", axisPointer: { type: "shadow" }, backgroundColor: "rgba(250,245,235,0.96)", borderColor: "#c8a87c", textStyle: { color: "#4e3e2e" } }, grid: { left: "10%", top: 15, right: "3%", bottom: 15, containLabel: true }, xAxis: { type: "value", name: "建筑数量 (处)", nameTextStyle: { fontSize: 10 }, axisLabel: { fontSize: 10 } }, yAxis: { type: "category", data: data.map(p=>p.name), axisLabel: { fontSize: 10, fontWeight: "bold" } }, dataZoom: isBig ? [{ type: "slider", yAxisIndex: 0, start: 0, end: 100 }, { type: "inside", yAxisIndex: 0 }] : [{ type: "slider", yAxisIndex: 0, start: 0, end: 35 }, { type: "inside", yAxisIndex: 0 }], series: [{ name: "古建筑数量", type: "bar", barWidth: "55%", data: data.map(p=>p.value), itemStyle: { borderRadius: [0,4,4,0], color: new echarts.graphic.LinearGradient(0,0,1,0,[{offset:0,color:"#d49a6a"},{offset:1,color:"#e8bc8e"}]) }, label: { show: true, position: "right", fontSize: 10, color: "#5c3c2a" } }] };
+  }
+
+  window.addEventListener("load", () => {
+    positionAllImages(); setTimeout(positionAllImages, 80); setTimeout(positionAllImages, 200);
+    animateSequentialAppearance(); setTimeout(() => document.getElementById("scrollImg").classList.add("show"), 200);
+    const chartDom = document.getElementById("nationalStats"); const smallChart = echarts.init(chartDom); smallChart.setOption(getChartOption(chartData, false));
+    const pieDom = document.getElementById("palacePieChart"); const pieChart = echarts.init(pieDom);
+    pieChart.setOption({ tooltip: { trigger: "item", backgroundColor: "rgba(250,245,235,0.96)", borderColor: "#c8a87c", textStyle: { color: "#4e3e2e" } }, series: [{ name: "宫殿数量", type: "pie", radius: "55%", center: ["50%", "50%"], data: palaceData.map(p => ({ name: p.name, value: p.value })), label: { show: true, formatter: "{b}: {d}%", fontSize: 10 }, emphasis: { scale: true }, itemStyle: { borderRadius: 8, borderColor: "#fff", borderWidth: 2, color: params => { const colors = ["#d49a6a","#e8bc8e","#c28b5c","#b57a48","#a56e3e","#956234","#85562a","#754a20"]; return colors[params.dataIndex % colors.length]; } } }] });
+    const modal = document.getElementById("chartModal"); const closeBtn = document.getElementById("chartModalClose"); const bigChartDom = document.getElementById("bigChart"); let bigChart = null;
+    function showModal() { modal.style.display = "flex"; setTimeout(() => { if (!bigChart) { bigChart = echarts.init(bigChartDom); const bigOpt = getChartOption(chartData, true); bigChart.setOption(bigOpt); bigChart.off('click'); bigChart.on('click', (params) => { if (params.componentType === 'series') renderBuildingDetail(params.name); }); } bigChart.resize(); if (provinceList.length) renderBuildingDetail(provinceList[0].name); bigChart.dispatchAction({ type: 'showTip', seriesIndex: 0, name: provinceList[0].name }); }, 50); }
+    chartDom.addEventListener("click", showModal); closeBtn.addEventListener("click", () => { modal.style.display = "none"; }); modal.addEventListener("click", (e) => { if (e.target === modal) modal.style.display = "none"; });
+    const pieModal = document.getElementById("pieModal"); const pieModalClose = document.getElementById("pieModalCloseBtn"); const pieModalTitle = document.getElementById("pieModalTitle"); const pieModalBody = document.getElementById("pieModalBody");
+    pieChart.on("click", (params) => { const pd = palaceData.find(p => p.name === params.name); if (pd) { pieModalTitle.innerText = `🏰 ${pd.name} · 宫殿府邸建筑列表（共${pd.buildings.length}处）`; pieModalBody.innerHTML = `<div class="building-list">${pd.buildings.map(b => `<a class="building-item-link" href="${window.getPieBuildingLink(b)}" target="_self">🏛️ ${b}</a>`).join('')}</div>`; pieModal.style.display = "flex"; } });
+    pieModalClose.addEventListener("click", () => { pieModal.style.display = "none"; }); pieModal.addEventListener("click", (e) => { if (e.target === pieModal) pieModal.style.display = "none"; });
+    window.addEventListener("resize", () => { smallChart.resize(); pieChart.resize(); if (bigChart && modal.style.display === "flex") bigChart.resize(); });
+
+    // ========== 新增：点击图表标题跳转到 tu.html ==========
+    const barTitle = document.querySelector(".card-bar .chart-card h5");
+    if (barTitle) {
+      barTitle.style.cursor = "pointer";
+      barTitle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        window.location.href = "tu.html";
+      });
+    }
+    const pieTitle = document.querySelector(".card-pie .chart-card h5");
+    if (pieTitle) {
+      pieTitle.style.cursor = "pointer";
+      pieTitle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        window.location.href = "tu.html";
+      });
+    }
+    // ====================================================
+  });
+  window.addEventListener("pageshow", (e) => { if (e.persisted) { imagesMeta.forEach((i) => i.element.classList.remove("visible")); positionAllImages(); animateSequentialAppearance(); document.getElementById("scrollImg").classList.remove("show"); setTimeout(() => document.getElementById("scrollImg").classList.add("show"), 200); } });
+  if (document.fonts) document.fonts.ready.then(() => setTimeout(positionAllImages, 80));
+  setTimeout(positionAllImages, 300);
+  document.getElementById("centerLink").onclick = () => (window.location.href = "ai.html");
+</script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>石埂杜氏宗祠 · 容县清代宗祠 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">石埂杜氏宗祠 · 容县清代宗祠</h1>
+      <img
+        src="images/shigengdushizongci.jpg"
+        alt="广西容县石埂杜氏宗祠"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>石埂杜氏 · 京兆遗风</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">石埂杜氏宗祠</span
+              >位于广西壮族自治区玉林市容县石埂村，是当地杜氏族人祭祀祖先、凝聚家族的重要场所。容县素有“千年古州”“贵妃故里”之誉，唐贞观元年（627年）铜州改称容州，因境内有大容山而得名，距今已逾1300年[reference:0]。杜氏宗祠始建于清代，是容县地区保存较完整的清代宗祠建筑之一。
+            </p>
+            <p>
+              祠堂不仅是安放祖先牌位的地方，更是杜氏宗族大事的见证地与聚居地。杜氏族人希望通过宗祠的修建与维护，培养光宗耀祖的人才，提升本族的声望和地位[reference:1]。石埂杜氏宗祠以其严谨的建筑布局、精美的木雕石刻，成为研究桂东南清代宗祠建筑艺术与宗族制度的珍贵实物。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">清代</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">容县石埂村</span> 坐落
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">杜氏宗族</span> 祖源地
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                杜氏宗族的修谱建祠活动绵延至今，祠堂建筑承载了数百年宗族记忆。
+              </li>
+              <li>
+                <i class="fas fa-leaf"></i>
+                宗祠选址注重风水格局，与周边山水形胜相融，体现了客家人与粤桂本土族群的营建智慧。
+              </li>
+              <li>
+                <i class="fas fa-gavel"></i>
+                容县文物资源丰富，拥有全国重点文物保护单位经略台真武阁，自治区重点文物保护单位4处8个点及县级保护单位14处[reference:2]，杜氏宗祠为其县域宗祠文化遗存的重要缩影。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “容县历史悠久，文化遗产丰富。夏威夏国璋别墅、容县图书馆旧址……等11处近代建筑。”
+              —— 容县文化遗产概况
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 玉林市容县 · 清代宗祠 ·
+              地方文物保护单位
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-dove"></i>
+            <h3>宗法遗存 · 族脉流芳</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              石埂杜氏宗祠承载着京兆杜氏一脉的家族荣光。杜氏为容县望族之一，在十里大南村、石埂村等地均有祠堂分布，族人遍布十里、灵山等乡镇，并常有外省宗亲联谊互动[reference:3]。祠堂既是祭祖的圣洁空间，也是开展传统礼仪、节庆活动、编修族谱的教化场所。
+            </p>
+            <p>
+              宗祠建筑为砖木结构，青砖灰瓦，脊饰庄重，室内梁枋精雕细刻，彩绘栩栩如生，是广西清中期祠堂建筑工艺的典型代表。祠堂内部陈设神龛、匾额、楹联，保留着历代杜氏先贤功名匾额，彰显家族显赫。祠前广场可供举办舞龙舞狮、祭祖聚餐等活动，凝聚宗族情感、弘扬优良家风。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-pen-fancy"></i>
+                宗祠保存清代石碑数通，记录了历代修建始末与族人捐资名册，是研究容县地方史的珍贵文献。
+              </li>
+              <li>
+                <i class="fas fa-users"></i>
+                杜氏宗亲组织定期开展祭祖联谊，开展传承家风、助学济困等公益事务。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                宗祠周围古树葱茏，与清幽的村落环境共同构成生态与文化交融的乡愁图景。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              多年来，杜氏族人自发捐款对祠堂进行了多次检修，修复屋顶梁架、重油彩绘并清理周边环境[reference:4]。未来，石埂杜氏宗祠将继续在乡村振兴和传统村落保护中发挥文化遗产的社会教育功能，让更多人触摸岭南宗祠的厚重底蕴。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 清代宗族建筑 · 容县名胜 ·
+              桂南宗祠文化体验地
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《容县志》《容县文化遗产概况》、容县地方志办公室档案、杜氏宗亲联谊史料
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

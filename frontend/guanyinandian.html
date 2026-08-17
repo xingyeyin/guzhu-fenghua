@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>南部观音庵大殿 · 深山明代斗拱遗珍 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">南部观音庵大殿 · 深山明代斗拱遗珍</h1>
+      <img
+        src="images/guanyinandian.jpg"
+        alt="四川南部观音庵大殿"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：历史源流 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-history"></i>
+            <h3>古刹沧桑 · 景泰遗构</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">南部观音庵大殿</span
+              >位于四川省南充市南部县平桥乡谢家楼村，坐落于罐子山南坡的一级台地之上，是一座始建于明代的古建筑遗存。据史料记载，观音庵的开山祖师为<span
+                class="highlight-person"
+                >无碍鉴禅师</span
+              >，大殿创建于明代景泰年间（1450—1457年），距今已有近六百年的历史。<span
+                class="highlight-person"
+                >[reference:0][reference:1]</span
+              >庵寺原建规模较大，由前殿、中殿、后殿及万年台（戏台）组成，香火兴旺。<span
+                class="highlight-person"
+                >[reference:2]</span
+              >
+            </p>
+            <p>
+              历经明清更替、战火兵燹，观音庵的主体建筑曾屡经毁坏与重修。至清同治五年（1866年），当地信众曾出资培修大殿，后檐向外扩展成为披檐。<span
+                class="highlight-person"
+                >[reference:3]</span
+              >其后在土改及“文革”年代，除现存的这座正殿（即大雄宝殿）外，大部分附属建筑均被人为毁坏。<span
+                class="highlight-person"
+                >[reference:4]</span
+              >尽管大殿梁上的题刻在动荡年代被浓墨涂抹，其精妙的斗拱结构及宏大的建筑格局，却奇迹般地保存了下来。<span
+                class="highlight-person"
+                >[reference:5]</span
+              >
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">1450—1457</span> 明代景泰创建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">12.15m</span> 面阔宽度
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">217㎡</span> 占地面积
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                观音庵大殿与永安庙、七宝寺一同入选，使南部县的国保单位增至4处。<span
+                  class="highlight-person"
+                  >[reference:6]</span
+                >
+              </li>
+              <li>
+                <i class="fas fa-star-of-life"></i>
+                2019年10月，南部观音庵大殿被国务院公布为<span
+                  class="highlight-person"
+                  >第八批全国重点文物保护单位</span
+                >，编号8-0426-3-234。<span class="highlight-person"
+                  >[reference:7]</span
+                >
+              </li>
+              <li>
+                <i class="fas fa-fort-awesome"></i>
+                寺院选址颇具禅意，前临平畴沃野，背倚罐子山奇峰，远离尘嚣，是川北地区极具代表性的明代深山古寺。<span
+                  class="highlight-person"
+                  >[reference:8]</span
+                >
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 第八批 ·
+              明代深山古建
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：斗拱艺术 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-dragon"></i>
+            <h3>斗拱之花 · 川北孤例</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              南部观音庵大殿是川北地区明代斗拱建筑的杰出代表，其<span
+                class="highlight-person"
+                >斗拱构造之精美繁复</span
+              >，在四川地区同时期建筑中独树一帜。大殿檐下共施斗拱20朵、铺作多作钭跳，除山墙斗拱外，其余斗拱均施有彩画。<span
+                class="highlight-person"
+                >[reference:9]</span
+              >
+            </p>
+            <p>
+              尤为珍贵的是，大殿斗拱按<span class="highlight-person"
+                >六铺作偷心造</span
+              >制作、左右山墙设有五铺作斗拱。前檐斗拱雕刻花饰独具特色，遗存明代独特纹理，展示了匠心独运的精湛技艺。<span
+                class="highlight-person"
+                >[reference:10]</span
+              >殿内共16根大檐柱（直径均在一尺挂零、60厘米以上）用料硕大，石质磉墩雕饰为<span
+                class="highlight-person"
+                >素面覆莲形状</span
+              >，手法古朴考究。<span class="highlight-person"
+                >[reference:11]</span
+              >
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-palette"></i>
+                大殿中心间设格子门一道，副窗透雕水草卷叶图案，线条柔和圆润。
+              </li>
+              <li>
+                <i class="fas fa-church"></i>
+                廊间阑额略弯呈<span class="highlight-person">月梁形</span
+                >，普柏枋横置阑额之上，为四川明代木构典型断面构造。
+              </li>
+              <li>
+                <i class="fas fa-scroll"></i>
+                《四川古建筑调查报告集（第一卷）》专题收录了观音庵大殿等7处川北地区代表性古建筑的详细调查测绘报告。<span
+                  class="highlight-person"
+                  >[reference:12]</span
+                >
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “观音庵斗拱制作更为精美繁复，尤其是前檐斗拱雕刻花饰独具特色，突出体现了四川明代建筑的斗拱构造特色与艺术追求。”——
+              南部县文管所
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 川北明代斗拱艺术孤例 ·
+              六铺作偷心造 · 国宝藏品
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片三：木构细节与壁画遗存 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-tree"></i>
+            <h3>木构灵石 · 壁画飘渺</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              南部观音庵大殿，面阔三间计<span class="highlight-number"
+                >12.15米</span
+              >、进深三间计<span class="highlight-number">11.05米</span
+              >，中心间面阔6.94米，左右次间各2.6米。殿内立柱规格巨大，柱径普遍在60厘米左右，低矮的柱础没入地面的正方形边长达70厘米。<span
+                class="highlight-person"
+                >[reference:13]</span
+              >殿宇采用<span class="highlight-person">八架椽屋前后剳牵</span
+              >的抬梁式结构，中心间四柱、左右山墙五柱支撑屋面，整体构造安全稳固，历经数百年未有重大倾颓。<span
+                class="highlight-person"
+                >[reference:14]</span
+              >
+            </p>
+            <p>
+              大殿左面墙壁上，至今仍遗存有两幅明代壁画，虽因年代久远局部已略显斑驳，但描摹手法依旧<span
+                class="highlight-person"
+                >线条明快、人物形态生动</span
+              >，显示了画家高超的写实功力，在川北明代寺庙壁画中较为罕见。<span
+                class="highlight-person"
+                >[reference:15]</span
+              >与此同时，殿内右侧墙上镶嵌的各代石碑字迹已严重漫漶，而这些真实的历史印记依然为学者判断寺庙沿革保留了不可多得的原始信息。<span
+                class="highlight-person"
+                >[reference:16]</span
+              >
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-water"></i>
+                屋面檐角飞翘，翼然若举，脊饰虽在“文革”期间被毁，但兽头花草图案的扇形、半圆形瓦档尚存原物。<span
+                  class="highlight-person"
+                  >[reference:17]</span
+                >
+              </li>
+              <li>
+                <i class="fas fa-id-card"></i>
+                成都文物考古研究院古建筑研究所的专业人员先后于2018年和2020年两次对观音庵大殿进行了系统的古建筑调查测绘。<span
+                  class="highlight-person"
+                  >[reference:18]</span
+                >
+              </li>
+              <li>
+                <i class="fas fa-gem"></i>
+                殿宇残梁上依稀可见清代乾隆、同治维修年号题记，成为佐证寺院各时期修缮沿革珍贵的实证线索。<span
+                  class="highlight-person"
+                  >[reference:19]</span
+                >
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <div class="badge-category">
+              <i class="fas fa-id-card"></i> 川北抬梁月梁遗构 · 明代栱眼壁画 ·
+              国保单位
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片四：保护历程 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>深山瑰宝 · 庚续衣钵</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              南部观音庵大殿作为川北地区仅存的几处明代建筑之一，其斗拱构造、柱侧脚、月梁等制作手法均保留了典型的明代特征，<span
+                class="highlight-person"
+                >对研究四川地区从元代到明代建筑风格的演变与发展具有重要意义</span
+              >。<span class="highlight-person">[reference:20]</span
+              >该殿与同地域的元代建筑醴峰观、永安庙等地标一脉相承，将川北古建的营造脉络梳理得更为清晰。<span
+                class="highlight-person"
+                >[reference:21]</span
+              >
+            </p>
+            <p>
+              入选全国重点文物保护单位后，观音庵大殿划定保护范围：以文物本体占地为界，向东北、西南各外延20米，向东南、西北各外延10米。<span
+                class="highlight-person"
+                >[reference:22]</span
+              >2024年至2025年间南部县整合文旅资源，将观音庵大殿列为当地“深山文保巡礼”重点展示点，以期唤醒人们对于古建遗产的保护意识。大殿临近罐子山崖壁及石佛沟村传统村落，村落四周古木参天、溪流环绕，整体环境风貌保存较佳，构成了一幅古建、山林交融的人文景观。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-leaf"></i>
+                目前大殿仍由当地佛教信众及乡民供香照看，原真生态环境得到完好保留。
+              </li>
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                大殿被纳入南充“国保研学自驾路线”节点，可通过预约由南部县文管所安排向导入内参观讲解。<span
+                  class="highlight-person"
+                  >[reference:23]</span
+                >
+              </li>
+              <li>
+                <i class="fas fa-graduation-cap"></i>
+                2022年，《四川古建筑调查报告集（第一卷）》正式出版，专章发布观音庵大殿调查成果，推动该处国保走向更广阔学术领域。<span
+                  class="highlight-person"
+                  >[reference:24]</span
+                >
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “观音庵大殿从斗拱构造到柱础、柱侧脚等营造手法均具有典型的明代建筑特征，……为研究该地区从元代到明代建筑风格的演变与发展提供了重要的实物佐证。”——
+              南部县文管所所长
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 南部国保 · 学术调查热点 ·
+              川北古建演变活化石
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《南部县志》《四川古建筑调查报告集（第一卷）》、南部县文物管理所、四川省文物局、第八批全国重点文物保护单位名录、澎湃新闻、网易新闻、百度百科
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

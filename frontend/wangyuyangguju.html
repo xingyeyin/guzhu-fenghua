@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>王渔洋故居 · 一代诗宗旧居 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">王渔洋故居</h1>
+      <img
+        src="images/wangyuyangguju.jpg"
+        alt="王渔洋故居"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-landmark"></i>
+            <h3>一代诗宗 · 齐鲁名宦</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              王渔洋故居位于山东省淄博市桓台县新城镇，是清代著名诗人、刑部尚书<span
+                class="highlight-person"
+                >王士禛（号渔洋山人）</span
+              >的故居。始建于明万历年间，原为王士禛曾祖王之垣所建，后经多次扩建，形成占地约1.5万平方米的庞大建筑群。故居现存明清建筑八十余间，包括<strong>“长春园”“信古堂”“双松书屋”“宸翰堂”</strong>等主要院落，是鲁中地区现存规模最大、保存最完整的明清官员宅邸之一。2019年被公布为第八批全国重点文物保护单位。
+            </p>
+            <p>
+              王士禛（1634—1711），清初诗坛领袖，倡“神韵说”，主盟诗坛五十年。故居内珍藏其手稿、印章、砚台等文物，以及康熙帝御赐“信古斋”匾额。建筑集官宅、园林、书院于一体，展现了明清士大夫的生活空间与文化追求。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">明·万历</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">80余间</span> 现存建筑
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">神韵说</span> 发源地
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                正厅“宸翰堂”面阔五间，硬山顶，檐下悬康熙御笔“信古斋”匾额，为镇宅之宝。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                宅东“长春园”为王氏藏书楼遗址，曾藏有《池北偶谈》《带经堂集》等书版，现辟为王渔洋纪念馆。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                清代学者盛赞：“渔洋先生，一代正宗。其宅第之精雅，亦足见其风流。”
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “秋来何处最消魂，残照西风白下门。他日差池春燕影，只今憔悴晚烟痕。”
+              —— 王士禛《秋柳》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 齐鲁名宦宅第 ·
+              王渔洋纪念馆
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>宅园合一 · 官宦风范</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              王渔洋故居布局遵循明代官宅规制，中轴线上依次为大门、仪门、大厅、内宅，两侧对称布置厢房、书房、花园。建筑装饰以木雕、砖雕见长，槅扇门裙板雕有“渔樵耕读”“梅兰竹菊”等图案，格调清雅。后院“双松书屋”庭院内有古松两株，相传为王士禛手植，至今苍劲。
+            </p>
+            <p>
+              2006—2010年，国家文物局拨款对故居进行了全面修缮，恢复了长春园假山、荷池，并建立了王渔洋生平陈列展。馆藏文物包括王士禛画像、手书诗稿、五方御赐印章等，其中《手镜》石刻尤为珍贵，内容为其为官家训。每年农历三月，故居举办“渔洋文化节”，诗会与祭祀活动吸引众多学者参与。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-puzzle-piece"></i>
+                “信古堂”东次间保留有清代地炕，为北方冬季取暖设施实例。
+              </li>
+              <li>
+                <i class="fas fa-mountain"></i>
+                后花园“石帆亭”为王氏读书处，亭旁立有太湖石，玲珑剔透。
+              </li>
+              <li>
+                <i class="fas fa-book-open"></i>
+                2019年故居完成数字化展示工程，可线上浏览三维全景与珍贵文物高清图。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，王渔洋故居不仅是全国重点文物保护单位，更是齐鲁廉政教育基地。游人漫步青砖灰瓦之间，可遥想“一代诗宗”的书香与风骨。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 明清官宅典范 · 文学圣地 ·
+              廉政教育展厅
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《新城县志》《王渔洋年谱》《桓台文物志》、王渔洋故居管理处、国家文物局第八批国保档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+        const toggleBtn = document.getElementById("mobileToggle"),
+          navMenu = document.getElementById("navMenu");
+        if (toggleBtn && navMenu && !window._menuHooked) {
+          toggleBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            navMenu.classList.toggle("active");
+            const icon = toggleBtn.querySelector("i");
+            if (icon)
+              icon.classList = navMenu.classList.contains("active")
+                ? "fas fa-times"
+                : "fas fa-bars";
+          });
+          window._menuHooked = true;
+        }
+        document.querySelectorAll(".nav-menu a").forEach((link) => {
+          if (link.getAttribute("href") === "ditu.html")
+            link.classList.add("active");
+        });
+      })();
+    </script>
+  </body>
+</html>

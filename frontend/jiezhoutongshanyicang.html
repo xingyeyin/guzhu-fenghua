@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>解州同善义仓 · 清代粮仓建筑 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 统一模板样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">解州同善义仓</h1>
+      <img
+        src="images/jiezhoutongshanyicang.jpg"
+        alt="解州同善义仓"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-warehouse"></i>
+            <h3>清代仓廒 · 赈济遗珍</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              解州同善义仓位于山西省运城市盐湖区解州镇，始建于清代，是晋南地区保存较为完整的民间赈灾粮仓建筑。义仓坐北朝南，为四合院式建筑群，现存仓房、管理房、山门及围墙等建筑，整体布局严谨，是研究清代仓储制度、慈善事业及粮仓建筑形制的重要实物。
+            </p>
+            <p>
+              据清光绪《解州志》载：“同善义仓，在州治西，清同治年间由乡绅捐资创建，积谷备荒，以济贫民。仓廒三座，每座五间，可储粮数千石。”
+              义仓采用“前厅后仓”的布局，仓房高大宽阔，墙体厚实，地面铺设防潮砖，梁架采用“抬梁式”结构，屋面设气窗以通风防霉。仓房面阔五间，进深二间，硬山顶，青砖灰瓦，朴素坚固。门额嵌“同善义仓”石匾，字迹端庄。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">清同治</span> 年间建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">仓房三座</span> 十五间
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">放赈</span> 百年
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                解州是关公故里，清代盐商云集，同善义仓由盐商与乡绅捐资共建，体现了“以商养善”的传统。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                义仓建成后，年年积谷，岁岁放赈，光绪三年大旱时开仓赈济灾民，活人无数，深得民心。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                抗日战争时期，义仓曾为抗日军队储粮中转站，为前线提供了物资保障，新中国成立后改为粮库，现为山西省文物保护单位。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “同善义仓，同治间建，积谷备荒，岁饥则发，惠及桑梓，义声远播。”——清光绪《解州志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 山西省文物保护单位 · 清代仓储建筑 ·
+              慈善救济遗存
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-palette"></i>
+            <h3>仓廒形制 · 碑铭记善</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              同善义仓的仓房建筑具有鲜明的山西粮仓特色。墙体厚达1米，采用砖石混合砌筑，坚固保温隔热。地面高出庭院约半米，下设通气孔，木地板架空铺设，有效防潮。大梁粗壮，屋顶设活动天窗，便于通风翻晒。仓门为厚木板，外包铁皮，门闩粗重。仓廒外廊柱间设木栅栏，既防鼠患，又便于通风。整座义仓设计科学，功能完备，是清代民间仓储建筑的典范。
+            </p>
+            <p>
+              院内现存清碑3通，其中同治十三年《创建同善义仓碑记》详细记载了建仓缘由、捐资名录、仓规制度及放赈章程，是研究清代慈善史的重要文献。光绪三年《赈济灾民碑》记录了当年大旱时开仓放赈的详细情况，碑阴刻有受赈村落和灾民人数。山门左右原设石狮、旗杆，现仅存基址。院内古槐一株，树龄约150年，枝叶繁茂。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                仓房屋顶设计气窗和烟囱式通风口，利用热压原理自然通风，防止粮食霉变，设计科学。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                民国年间，义仓曾多次修缮，现存梁架上保留有民国九年、二十五年两次重修墨书题记。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                院内古槐一株，树龄约150年，夏季浓荫蔽日，树下曾为放赈施粥之所。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              2018年，盐湖区文物部门对同善义仓进行了全面修缮，加固了墙体，更换了腐朽的梁椽，恢复了屋顶通风设施，并安装了消防安防系统。现义仓内设有“解州慈善文化展”，展示清代仓规、斗斛、赈灾文书等实物，免费向公众开放，成为弘扬传统慈善精神的教育基地。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 清代仓廒 · 慈善遗珍 · 盐商义举 ·
+              解州文化地标
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《解州志》《山西古建筑》《运城文物志》、盐湖区文物局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

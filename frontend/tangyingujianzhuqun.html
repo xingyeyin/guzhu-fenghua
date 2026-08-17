@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>棠阴古建筑群 · 明清赣东民居 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 统一模板样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">棠阴古建筑群</h1>
+      <img
+        src="images/tangyingujianzhuqun.jpg"
+        alt="棠阴古建筑群"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-home"></i>
+            <h3>棠阴古镇 · 明清民居</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              棠阴古建筑群位于江西省抚州市宜黄县棠阴镇，是明清时期赣东地区保存较为完整的古建筑群。古镇始建于宋代，明清时因夏布贸易而繁荣，吴、罗、符等大族兴建了大量祠堂、庙宇、民居、商铺，现存古建筑百余处，其中以“吴家大院”“罗家大屋”“八府君祠”“承恩坊”等最为著名。建筑风格融合徽派与赣派特色，砖木结构，马头墙高耸，木雕、石雕精美。棠阴素有“小小宜黄县，大大棠阴镇”之称，是研究明清江南市镇经济和乡土建筑的宝库。
+            </p>
+            <p>
+              据《宜黄县志》及吴氏族谱记载，棠阴吴氏于宋代迁居，明清时期以夏布贸易发家，捐资建祠修桥。吴家大院建于清乾隆年间，三进五开间，砖雕门楼，梁架粗壮，木雕繁复。八府君祠为明代建筑，保存有明代彩绘壁画。镇中书坊、石桥、古井遍布。2019年，棠阴镇入选“江西省历史文化名镇”。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">明清</span> 鼎盛
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">百余处</span> 古建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">夏布商埠</span> 遗存
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                棠阴古建筑群是赣东地区现存规模最大、保存最完整的明清古建筑群，有“赣东第一古镇”之誉。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                明代戏曲家汤显祖曾游棠阴，题诗“棠阴夏布甲天下，市井繁华赛姑苏”。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                抗日战争时期，棠阴曾作为浙东抗战后方，古建筑群为战时医院、学校所用，现为江西省文物保护单位。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “棠阴古镇，明清宅第，栉比鳞次，雕梁画栋，为宜黄巨镇。”——清同治《宜黄县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 江西省文物保护单位 · 明清古建筑群 ·
+              夏布商埠活化石
+            </div>
+          </div>
+        </div>
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-palette"></i>
+            <h3>砖木精雕 · 商镇遗风</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              棠阴古建筑群装饰以砖雕和木雕见长。吴家大院门楼砖雕“双狮滚球”“八仙过海”，层次丰富，刀法细腻。厅堂内梁枋、雀替、花板雕刻“渔樵耕读”“福禄寿喜”。八府君祠保存有明代“麒麟送子”石雕。承恩坊为明代石牌坊，额枋浮雕龙凤。镇上青石巷道纵横，古井、古桥点缀其间。
+            </p>
+            <p>
+              近年来，宜黄县对棠阴古建筑群进行了保护性修缮，恢复老街风貌。镇内设有棠阴夏布文化馆，展示传统织布工艺。游客漫步古街，可欣赏赣派民居，品尝棠阴“霉豆腐”等特产，感受“夏布之乡”的昔日繁华。免费向公众开放。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                吴家大院“百寿图”木雕，刻有一百个不同“寿”字，为清代木雕精品。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                清代太平军曾驻棠阴，部分建筑被焚，后由商贾捐资重建。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                镇中古樟多株，树龄约五百年，浓荫覆地。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，棠阴古建筑群与宜黄曹山寺、谭纶墓等串联成宜黄历史旅游线，吸引众多古建爱好者。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 明清古建 · 砖木三雕 · 商埠文化 ·
+              免费参观
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《宜黄县志》《江西古建筑》《抚州文物志》、宜黄县文物局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

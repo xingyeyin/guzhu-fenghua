@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>大颠祖师塔 · 舌镜奇观 · 唐代佛教传播史证 · 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">大颠祖师塔 · 舌镜奇观</h1>
+      <img
+        src="images/placeholder.jpg"
+        alt="广东汕头潮阳大颠祖师塔"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-tower-cell"></i>
+            <h3>钟形古塔 · 唐代遗珍</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">大颠祖师塔</span>，别称<span
+                class="highlight-person"
+                >“舌镜塔”</span
+              >，位于广东省汕头市潮阳区铜盂镇河陇村<span
+                class="highlight-person"
+                >灵山寺</span
+              >后侧，是唐代高僧、中原禅宗第九世祖大颠禅师的墓塔，也是潮汕地区现存最古老、最完整的墓塔。塔始建于唐长庆四年（824年），距今已逾1200年，是研究唐代建筑、石刻艺术与佛教传播的珍贵实物。
+            </p>
+            <p>
+              大颠祖师塔为生身舍利塔，梵文称“窣堵波塔”。该塔在建筑形制上极为罕见，归类为<span
+                class="highlight-person"
+                >钟形墓塔</span
+              >，外观酷似一口倒扣的巨钟，塔顶浑圆，无塔刹，由78块花岗石砌筑而成，塔高2.8米，塔身最大直径1.8米。[reference:0]
+            </p>
+            <p>
+              塔身正面有仰莲座承托的方形神龛，龛内刻有<span
+                class="highlight-person"
+                >“大颠祖师塔”</span
+              >五字。基座为八角束腰形须弥座，四周雕刻飞龙走兽及花卉图案，虽久经风化，仍能看出典型的唐代石刻风格。[reference:1]塔前还附有石刻香炉1座、烛台1对，刻凿简朴，似为同时代所作。[reference:2]整座塔安稳地安放在圆形台基之上，稳重古朴，庄严肃穆。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">公元824年</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">2.8m</span> 塔高
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">1.8m</span> 最大直径
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                2019年10月7日，大颠祖师塔被国务院公布为<span
+                  class="highlight-person"
+                  >第八批全国重点文物保护单位</span
+                >，编号8-0402-3-205。[reference:3]
+              </li>
+              <li>
+                <i class="fas fa-church"></i>
+                该塔是全国罕见的唐代钟形墓塔，亦称“舌镜塔”，为潮汕地区四大名刹灵山寺“八景”之一。[reference:4]
+              </li>
+              <li>
+                <i class="fas fa-mask"></i>
+                塔历经唐、宋、元、明、清至今，屡经修缮而主体完好，对研究唐代墓塔形制与岩土工程具有极高的实物价值。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “唐末有发其窣堵而葺之者，骨髀尽化，惟舌根尚存如生，复瘗之，号瘗舌冢。宋至道中，乡人又发现之，惟古镜一圆而已。乃叠石藏之如故。”
+              —— 明隆庆《潮阳县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 潮汕八景之一 ·
+              唐代墓塔与佛教传播史实证
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-pray"></i>
+            <h3>禅宗法脉 · 舌镜传奇</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">大颠祖师</span
+              >（732—824年），俗姓陈（一说姓杨），法号宝通，祖籍河南颍川，诞生于潮阳。唐大历年间拜海潮古刹（潮阳西岩）惠照和尚为师，贞元七年（791年）创建灵山禅院。[reference:5]大颠祖师学识渊博，著有《般若波罗密多心经释义》《金刚经释义》，并手抄《金刚经》1500卷、《法华经》《维摩诘经》各30部，史载其与唐代大文豪韩愈交往深厚，韩愈于元和十四年（819年）赴袁州任刺史时，特意到灵山寺向大颠告别并赠官服，后人在赠衣处建“留衣亭”以作纪念。[reference:6]
+            </p>
+            <p>
+              据明隆庆《潮阳县志》记载，唐末曾有人开塔修缮，发现祖师遗骸已全化为空，仅舌根尚在且如生，遂重新瘗埋，故得名<span
+                class="highlight-person"
+                >“瘗舌冢”</span
+              >。宋至道年间（995—997年），乡人再次开塔，舌根亦已化尽，仅见古镜一面，于是叠石如初藏归，民间从此称之为<span
+                class="highlight-person"
+                >“舌镜塔”</span
+              >。[reference:7]
+            </p>
+            <p>
+              一千二百年来，这座古塔见证了禅宗在岭南地区的传承，也成为灵山寺朝圣之路上的精神坐标。1962年7月，广东省人民委员会公布其为省级文物保护单位；2019年升格为全国重点文物保护单位。[reference:8][reference:9]近年来，文物部门对塔体及周边环境进行了常态化监测与保护性修复，确保这座千年祖塔继续屹立于岭南大地。如今，大颠祖师塔作为灵山寺重要朝圣地，全年免费对外开放，香客与游客可在此瞻仰唐代石刻遗风、聆听“留衣亭”韩愈与大颠的文化交往故事，感受潮汕深厚的禅茶与民俗文化。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-tree"></i>
+                塔四周古木参天，环境静谧，灵山寺内现存历代碑刻十余方，与古塔相互辉映。
+              </li>
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                当地文物保护部门定期开展“唐代石刻拓印”“禅宗祖庭文化行”等研学活动，让青少年近距离接触国保文物。
+              </li>
+              <li>
+                <i class="fas fa-water"></i>
+                灵山寺至今每年农历二月十九、六月十九、九月十九举办观音诞及祖师纪念法会，塔前香火不断，信众络绎不绝。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              大颠祖师塔于1962年首次被列为省级文物保护单位，2019年正式入选<span
+                class="highlight-person"
+                >全国重点文物保护单位</span
+              >名录，与潮海关旧址、中央红色交通线旧址等同批入选，成为汕头历史文化名城的重要地标。<br />
+              2023年，广东启动“粤东文化遗产数字化工程”，大颠祖师塔被纳入三维扫描与虚拟修复研究，未来将通过线上平台向全球展示塔体结构与石刻细节。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 潮汕禅宗祖庭 · 全国重点文保 ·
+              全年开放免费参访
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《潮阳县志》《广东文物古迹大观》《岭南佛教史》、汕头市文化广电旅游体育局档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

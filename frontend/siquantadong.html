@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes"
+    />
+    <title>古筑风华 · 寺观塔幢 | 梵音袅袅 古刹千年</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ========== 终极压制 彻底消除导航下拉 ========== */
+      .nav-menu {
+        position: static !important;
+        max-height: none !important;
+        overflow: visible !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+      }
+      .nav-menu ul {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+      }
+      @media (max-width: 9999px) {
+        .nav-menu {
+          position: static !important;
+          max-height: none !important;
+          overflow: visible !important;
+        }
+        .nav-menu ul {
+          flex-direction: row !important;
+        }
+      }
+
+      /* ===== 页面布局 ===== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-image: url("images/home-bg.jpg");
+        background-size: cover;
+        background-position: center center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        font-family: "Noto Serif SC", "Times New Roman", serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .city-wall-layout {
+        display: flex;
+        align-items: flex-start;
+        min-height: 100vh;
+        padding-top: 100px;
+        padding-left: 0px;
+        padding-right: 20px;
+        background: transparent !important;
+        flex-wrap: wrap;
+      }
+
+      .left-section {
+        position: relative;
+        width: 500px;
+        height: auto;
+        min-height: 85vh;
+        flex-shrink: 0;
+        background: transparent !important;
+      }
+
+      /* 主圆 */
+      .main-circle-11 {
+        position: absolute;
+        left: -10px;
+        bottom: -10px;
+        width: 850px;
+        height: 830px;
+        cursor: pointer;
+        background: transparent !important;
+        transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        will-change: transform;
+      }
+      .main-circle-11:hover {
+        transform: translateY(-5px);
+      }
+      .main-circle-11 img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      /* 六个小细节圆 */
+      .small-circle-11-1,
+      .small-circle-11-2,
+      .small-circle-11-3,
+      .small-circle-11-4,
+      .small-circle-11-5,
+      .small-circle-11-6 {
+        position: absolute;
+        border-radius: 50%;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        will-change: transform;
+      }
+      .small-circle-11-1:hover,
+      .small-circle-11-2:hover,
+      .small-circle-11-3:hover,
+      .small-circle-11-4:hover,
+      .small-circle-11-5:hover,
+      .small-circle-11-6:hover {
+        transform: translateY(-5px);
+      }
+      .small-circle-11-1 {
+        width: 200px;
+        height: 210px;
+        top: -38px;
+        left: 10px;
+      }
+      .small-circle-11-2 {
+        width: 200px;
+        height: 210px;
+        top: -30px;
+        left: 170px;
+      }
+      .small-circle-11-3 {
+        width: 200px;
+        height: 210px;
+        top: 45px;
+        left: 330px;
+      }
+      .small-circle-11-4 {
+        width: 200px;
+        height: 220px;
+        top: 160px;
+        left: 438px;
+      }
+      .small-circle-11-5 {
+        width: 200px;
+        height: 225px;
+        top: 320px;
+        left: 465px;
+      }
+      .small-circle-11-6 {
+        width: 215px;
+        height: 235px;
+        top: 477px;
+        left: 430px;
+      }
+      .small-circle-11-1 img,
+      .small-circle-11-2 img,
+      .small-circle-11-3 img,
+      .small-circle-11-4 img,
+      .small-circle-11-5 img,
+      .small-circle-11-6 img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .right-section {
+        flex: 1;
+        padding-top: 10px;
+        background: transparent !important;
+        margin-bottom: 40px;
+        position: relative;
+        left: 60px;
+        top: -40px;
+      }
+
+      .section-title {
+        font-size: 40px;
+        font-family: "Ma Shan Zheng", cursive;
+        border-left: 5px solid #bc7a3a;
+        padding-left: 12px;
+        margin: 0 20px 8px 0;
+        color: #2c1a0c;
+        margin-left: -200px;
+        margin-top: -40px;
+      }
+
+      .section-desc {
+        font-size: 26px;
+        line-height: 1.5;
+        margin: 0 20px 20px 0;
+        color: #956c42;
+        max-width: 90%;
+        margin-left: -100px;
+      }
+
+      .pyramid-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0px;
+      }
+      .pyramid-row {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      /* 卡片样式 */
+      .card-11-1,
+      .card-11-2,
+      .card-11-3,
+      .card-11-4,
+      .card-11-5,
+      .card-11-6,
+      .card-11-7,
+      .card-11-8,
+      .card-11-9,
+      .card-11-10 {
+        width: 150px;
+        text-align: center;
+        cursor: pointer;
+        background: transparent;
+        transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        border-radius: 16px;
+        padding: 6px 4px;
+        will-change: transform;
+      }
+      .card-11-1:hover,
+      .card-11-2:hover,
+      .card-11-3:hover,
+      .card-11-4:hover,
+      .card-11-5:hover,
+      .card-11-6:hover,
+      .card-11-7:hover,
+      .card-11-8:hover,
+      .card-11-9:hover,
+      .card-11-10:hover {
+        transform: translateY(-5px);
+      }
+      .card-11-1 img,
+      .card-11-2 img,
+      .card-11-3 img,
+      .card-11-4 img,
+      .card-11-5 img,
+      .card-11-6 img,
+      .card-11-7 img,
+      .card-11-8 img,
+      .card-11-9 img,
+      .card-11-10 img {
+        width: 100%;
+        height: 90px;
+        object-fit: contain;
+        pointer-events: none;
+      }
+      .card-name {
+        font-size: 18px;
+        font-weight: bold;
+        margin-top: 5px;
+        color: #65452e;
+        line-height: 1.3;
+      }
+      .card-subtitle {
+        font-size: 15px;
+        color: #74563b;
+        margin-top: 2px;
+      }
+
+      /* ========= 寺观塔幢浮窗：棕褐禅意色调 ========= */
+      .temple-tooltip {
+        position: fixed;
+        z-index: 10000;
+        max-width: 340px;
+        min-width: 260px;
+        background: rgba(55, 45, 35, 0.95);
+        backdrop-filter: blur(12px);
+        border-radius: 24px;
+        padding: 14px 18px;
+        box-shadow:
+          0 12px 24px rgba(0, 0, 0, 0.3),
+          0 0 0 1px rgba(180, 150, 100, 0.4);
+        border-left: 4px solid #b87a3a;
+        color: #f5e6d3;
+        font-family: "Noto Serif SC", serif;
+        transition:
+          opacity 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1),
+          visibility 0s linear 0.22s;
+        pointer-events: none;
+        visibility: hidden;
+        opacity: 0;
+        will-change: opacity, visibility;
+      }
+      .temple-tooltip.visible {
+        visibility: visible;
+        opacity: 1;
+        transition:
+          opacity 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1),
+          visibility 0s linear 0s;
+      }
+      .temple-tooltip .tooltip-title {
+        font-family: "Ma Shan Zheng", cursive;
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+        border-bottom: 2px dashed #d9a066;
+        display: inline-block;
+        padding-right: 12px;
+        letter-spacing: 1px;
+        color: #ffdcad;
+      }
+      .temple-tooltip .tooltip-list {
+        list-style: none;
+        margin: 8px 0 0 0;
+        padding-left: 0;
+      }
+      .temple-tooltip .tooltip-list li {
+        margin-bottom: 8px;
+        font-size: 0.85rem;
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        color: #eedfcb;
+      }
+      .temple-tooltip .tooltip-list li i {
+        margin-top: 3px;
+        font-size: 0.8rem;
+        color: #e6bc7a;
+        width: 20px;
+        text-align: center;
+      }
+      .temple-tooltip .sub-detail {
+        margin: 6px 0 0 20px;
+        font-size: 0.8rem;
+        border-left: 2px solid #d9a066;
+        padding-left: 10px;
+        color: #e6cd9e;
+      }
+
+      @media (max-width: 780px) {
+        .temple-tooltip {
+          max-width: 270px;
+          padding: 10px 14px;
+        }
+        .tooltip-list li {
+          font-size: 0.75rem;
+        }
+      }
+
+      /* 响应式布局 */
+      @media (max-width: 1100px) {
+        .city-wall-layout {
+          flex-direction: column;
+          padding-left: 15px;
+          padding-right: 15px;
+        }
+        .left-section {
+          width: 100%;
+          min-height: 580px;
+          margin-bottom: 20px;
+        }
+        .main-circle-11 {
+          width: 650px;
+          height: 650px;
+          left: -30px;
+          bottom: -20px;
+        }
+        .small-circle-11-1,
+        .small-circle-11-2,
+        .small-circle-11-3,
+        .small-circle-11-4,
+        .small-circle-11-5,
+        .small-circle-11-6 {
+          transform: scale(0.85);
+          transform-origin: top left;
+        }
+        .right-section {
+          padding-top: 20px;
+          width: 100%;
+          left: 0;
+          top: 0;
+        }
+        .section-title,
+        .section-desc {
+          margin-left: 0;
+          margin-right: 10px;
+        }
+      }
+      @media (max-width: 780px) {
+        .main-circle-11 {
+          width: 550px;
+          height: 550px;
+          left: -20px;
+        }
+        .small-circle-11-1 {
+          width: 150px;
+          height: 150px;
+          top: 20px;
+          left: 10px;
+        }
+        .small-circle-11-2 {
+          width: 150px;
+          height: 150px;
+          top: 100px;
+          left: 130px;
+        }
+        .small-circle-11-3 {
+          width: 150px;
+          height: 150px;
+          top: 150px;
+          left: 250px;
+        }
+        .small-circle-11-4 {
+          width: 150px;
+          height: 150px;
+          top: 250px;
+          left: 330px;
+        }
+        .small-circle-11-5 {
+          width: 150px;
+          height: 150px;
+          top: 370px;
+          left: 380px;
+        }
+        .small-circle-11-6 {
+          width: 160px;
+          height: 160px;
+          top: 490px;
+          left: 370px;
+        }
+        .card-11-1,
+        .card-11-2,
+        .card-11-3,
+        .card-11-4,
+        .card-11-5,
+        .card-11-6,
+        .card-11-7,
+        .card-11-8,
+        .card-11-9,
+        .card-11-10 {
+          width: 105px;
+        }
+        .card-11-1 img,
+        .card-11-2 img,
+        .card-11-3 img,
+        .card-11-4 img,
+        .card-11-5 img,
+        .card-11-6 img,
+        .card-11-7 img,
+        .card-11-8 img,
+        .card-11-9 img,
+        .card-11-10 img {
+          height: 75px;
+        }
+        .pyramid-row {
+          gap: 8px;
+        }
+        .right-section {
+          left: 0;
+          top: 0;
+        }
+      }
+      @media (max-width: 580px) {
+        .main-circle-11 {
+          width: 440px;
+          height: 440px;
+        }
+        .small-circle-11-1 {
+          width: 110px;
+          height: 110px;
+        }
+        .small-circle-11-2 {
+          width: 110px;
+          height: 110px;
+          top: 70px;
+          left: 100px;
+        }
+        .small-circle-11-3 {
+          width: 110px;
+          height: 110px;
+          top: 110px;
+          left: 185px;
+        }
+        .small-circle-11-4 {
+          width: 110px;
+          height: 110px;
+          top: 180px;
+          left: 245px;
+        }
+        .small-circle-11-5 {
+          width: 110px;
+          height: 110px;
+          top: 270px;
+          left: 285px;
+        }
+        .small-circle-11-6 {
+          width: 120px;
+          height: 120px;
+          top: 370px;
+          left: 275px;
+        }
+        .section-title {
+          font-size: 22px;
+        }
+        .section-desc {
+          font-size: 12px;
+        }
+        .card-11-1,
+        .card-11-2,
+        .card-11-3,
+        .card-11-4,
+        .card-11-5,
+        .card-11-6,
+        .card-11-7,
+        .card-11-8,
+        .card-11-9,
+        .card-11-10 {
+          width: 88px;
+        }
+        .card-11-1 img,
+        .card-11-2 img,
+        .card-11-3 img,
+        .card-11-4 img,
+        .card-11-5 img,
+        .card-11-6 img,
+        .card-11-7 img,
+        .card-11-8 img,
+        .card-11-9 img,
+        .card-11-10 img {
+          height: 65px;
+        }
+        .card-name {
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="nav-link active">建筑分布</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <div class="city-wall-layout">
+      <div class="left-section">
+        <!-- 主圆：少林寺意象 -->
+        <div class="main-circle-11" data-name="少林寺">
+          <img
+            src="images/main-circle-10.png"
+            alt="寺观塔幢主图"
+            onerror="
+              this.onerror = null;
+              this.src = 'https://picsum.photos/id/104/800/600';
+            "
+          />
+        </div>
+        <!-- 六个细节圆 -->
+        <div class="small-circle-11-1" data-name="山门台基须弥座">
+          <img
+            src="images/small-circle-11-1.png"
+            alt="山门台基"
+            onerror="this.src = 'https://picsum.photos/id/260/200/200'"
+          />
+        </div>
+        <div class="small-circle-11-2" data-name="寺院青砖铺地">
+          <img
+            src="images/small-circle-11-2.png"
+            alt="青砖铺地"
+            onerror="this.src = 'https://picsum.photos/id/261/200/200'"
+          />
+        </div>
+        <div class="small-circle-11-3" data-name="大殿木构梁柱">
+          <img
+            src="images/small-circle-11-3.png"
+            alt="大殿木构"
+            onerror="this.src = 'https://picsum.photos/id/262/200/200'"
+          />
+        </div>
+        <div class="small-circle-11-4" data-name="大殿屋顶瓦面">
+          <img
+            src="images/small-circle-11-4.png"
+            alt="屋顶瓦面"
+            onerror="this.src = 'https://picsum.photos/id/263/200/200'"
+          />
+        </div>
+        <div class="small-circle-11-5" data-name="寺院围栏与石阶">
+          <img
+            src="images/small-circle-11-5.png"
+            alt="围栏石阶"
+            onerror="this.src = 'https://picsum.photos/id/264/200/200'"
+          />
+        </div>
+        <div class="small-circle-11-6" data-name="少林寺专属禅意细节">
+          <img
+            src="images/small-circle-11-6.png"
+            alt="禅意细节"
+            onerror="this.src = 'https://picsum.photos/id/265/200/200'"
+          />
+        </div>
+      </div>
+
+      <div class="right-section">
+        <h2 class="section-title">寺观塔幢</h2>
+        <p class="section-desc">寺观塔幢，梵音袅袅。轻触探寻。</p>
+        <div class="pyramid-container">
+          <!-- 第一行 -->
+          <div class="pyramid-row">
+            <div class="card-11-1" data-name="少林寺">
+              <img
+                src="images/building-11-01.png"
+                alt="少林寺"
+                onerror="this.src = 'https://picsum.photos/id/210/150/90'"
+              />
+              <div class="card-name">少林寺</div>
+              <div class="card-subtitle">禅宗祖庭</div>
+            </div>
+          </div>
+          <!-- 第二行 -->
+          <div class="pyramid-row">
+            <div class="card-11-2" data-name="白马寺">
+              <img
+                src="images/building-11-02.png"
+                alt="白马寺"
+                onerror="this.src = 'https://picsum.photos/id/211/150/90'"
+              />
+              <div class="card-name">白马寺</div>
+              <div class="card-subtitle">释源祖庭</div>
+            </div>
+            <div class="card-11-3" data-name="大雁塔">
+              <img
+                src="images/building-11-03.png"
+                alt="大雁塔"
+                onerror="this.src = 'https://picsum.photos/id/212/150/90'"
+              />
+              <div class="card-name">大雁塔</div>
+              <div class="card-subtitle">雁塔题名</div>
+            </div>
+          </div>
+          <!-- 第三行 -->
+          <div class="pyramid-row">
+            <div class="card-11-4" data-name="应县木塔">
+              <img
+                src="images/building-11-04.png"
+                alt="应县木塔"
+                onerror="this.src = 'https://picsum.photos/id/213/150/90'"
+              />
+              <div class="card-name">应县木塔</div>
+              <div class="card-subtitle">世界奇塔</div>
+            </div>
+            <div class="card-11-5" data-name="悬空寺">
+              <img
+                src="images/building-11-05.png"
+                alt="悬空寺"
+                onerror="this.src = 'https://picsum.photos/id/214/150/90'"
+              />
+              <div class="card-name">悬空寺</div>
+              <div class="card-subtitle">悬空仙阁</div>
+            </div>
+            <div class="card-11-6" data-name="永乐宫">
+              <img
+                src="images/building-11-06.png"
+                alt="永乐宫"
+                onerror="this.src = 'https://picsum.photos/id/215/150/90'"
+              />
+              <div class="card-name">永乐宫</div>
+              <div class="card-subtitle">壁画瑰宝</div>
+            </div>
+          </div>
+          <!-- 第四行 -->
+          <div class="pyramid-row">
+            <div class="card-11-7" data-name="布达拉宫">
+              <img
+                src="images/building-11-07.png"
+                alt="布达拉宫"
+                onerror="this.src = 'https://picsum.photos/id/216/150/90'"
+              />
+              <div class="card-name">布达拉宫</div>
+              <div class="card-subtitle">雪域圣殿</div>
+            </div>
+            <div class="card-11-8" data-name="崇圣寺三塔">
+              <img
+                src="images/building-11-08.png"
+                alt="崇圣寺三塔"
+                onerror="this.src = 'https://picsum.photos/id/217/150/90'"
+              />
+              <div class="card-name">崇圣寺三塔</div>
+              <div class="card-subtitle">佛都胜迹</div>
+            </div>
+            <div class="card-11-9" data-name="寒山寺">
+              <img
+                src="images/building-11-09.png"
+                alt="寒山寺"
+                onerror="this.src = 'https://picsum.photos/id/218/150/90'"
+              />
+              <div class="card-name">寒山寺</div>
+              <div class="card-subtitle">夜半钟声</div>
+            </div>
+            <div class="card-11-10" data-name="武当山太和宫">
+              <img
+                src="images/building-11-10.png"
+                alt="太和宫"
+                onerror="this.src = 'https://picsum.photos/id/219/150/90'"
+              />
+              <div class="card-name">武当山太和宫</div>
+              <div class="card-subtitle">紫霄天柱</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ========= 少林寺手绘细节标注清单 =========
+      const templeDetails = [
+        {
+          // 1. 山门台基须弥座部分
+          title: "🏛️ 山门台基须弥座部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-cube"></i> <strong>主体材质</strong>：青灰石质基座，整体色调沉稳古朴，石质粗糙厚重，自带天然斑驳石纹肌理</li>
+                    <li><i class="fas fa-border-all"></i> <strong>石缝</strong>：深灰色素灰勾缝，衔接紧实严密，基座边角棱角钝化，有常年风雨侵蚀的浅褐痕迹</li>
+                    <li><i class="fas fa-water"></i> <strong>风化纹理</strong>：石面呈哑光磨砂质感，表层附着深浅不一的尘垢，缝隙间滋生暗绿青苔与杂草</li>
+                    <li><i class="fas fa-feather-alt"></i> <strong>特殊细节</strong>：基座边缘雕刻简约莲纹、回纹，线条简练质朴，无繁复雕琢，尽显禅意古建厚重感</li>
+                </ul>
+            `,
+        },
+        {
+          // 2. 寺院青砖铺地部分
+          title: "🧱 寺院青砖铺地部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-th-large"></i> <strong>材质</strong>：古法青灰方砖铺筑，砖体质地密实，色调深浅错落，带着古朴旧韵</li>
+                    <li><i class="fas fa-hand-peace"></i> <strong>纹理</strong>：砖面经岁月踩踏与风雨冲刷，表面温润光滑，边缘棱角磨平，砖缝间长出细碎青草</li>
+                    <li><i class="fas fa-puzzle-piece"></i> <strong>构造细节</strong>：地面平整舒展，砖块错缝铺设，横竖纹路规整，整体略带自然坡度，利于排水，尽显古刹朴实质感</li>
+                </ul>
+            `,
+        },
+        {
+          // 3. 大殿木构梁柱部分
+          title: "🌲 大殿木构梁柱部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-tree"></i> <strong>梁柱</strong>：深褐色实木立柱与横梁，木纹粗犷清晰，漆色暗沉复古，表层有轻微剥落、风化痕迹</li>
+                    <li><i class="fas fa-layer-group"></i> <strong>斗拱</strong>：简约仿古斗拱层层叠架，无华丽彩绘，以原木色、深棕为主，榫卯结构精巧，边角磨损自然</li>
+                    <li><i class="fas fa-window-maximize"></i> <strong>门窗檐枋</strong>：朱红木质门窗搭配原木檐枋，门窗雕有简约莲纹、如意纹，木构沉稳厚重，凸显禅院肃穆感</li>
+                </ul>
+            `,
+        },
+        {
+          // 4. 大殿屋顶瓦面部分
+          title: "🏯 大殿屋顶瓦面部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-church"></i> <strong>材质</strong>：青灰色筒板瓦，釉色哑光质朴，无鲜亮色泽，整体色调素雅沉静</li>
+                    <li><i class="fas fa-charging-station"></i> <strong>纹理</strong>：瓦垄排列整齐，瓦当、滴水雕刻简约莲纹、兽纹，瓦面附着浅灰尘渍，带着岁月沧桑感</li>
+                    <li><i class="fas fa-dragon"></i> <strong>屋脊檐角</strong>：正脊简洁大气，饰有简约兽饰、宝瓶，檐角平缓舒展，无夸张翘角，线条沉稳内敛</li>
+                </ul>
+            `,
+        },
+        {
+          // 5. 寺院围栏与石阶部分
+          title: "⛰️ 寺院围栏与石阶部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-fence"></i> <strong>石质围栏</strong>：青石雕花围栏，栏板雕刻简约缠枝莲、祥云纹，望柱造型方正，石面粗糙有风化痕迹</li>
+                    <li><i class="fas fa-stairs"></i> <strong>丹陛石阶</strong>：青灰条石砌筑台阶，踏步厚实平整，表面光滑温润，边角磨损圆润，层级对称规整</li>
+                    <li><i class="fas fa-chart-line"></i> <strong>构造细节</strong>：围栏与石阶沿大殿对称排布，衔接自然，材质厚重，契合寺院古朴庄重的礼制布局</li>
+                </ul>
+            `,
+        },
+        {
+          // 6. 少林寺专属禅意细节
+          title: "🏮 少林寺专属禅意细节",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-sign"></i> <strong>山门牌匾</strong>：黑底金字“少林寺”牌匾，字体苍劲浑厚，金边略有褪色，尽显千年古刹人文底蕴</li>
+                    <li><i class="fas fa-frog"></i> <strong>佛龛香炉</strong>：殿外石质香炉、木质佛龛，造型简约古朴，香炉留有焚香痕迹，禅意氛围感拉满</li>
+                    <li><i class="fas fa-palette"></i> <strong>配色特点</strong>：青瓦、褐木、灰石、朱红门窗相互映衬，色调素雅沉稳，摒弃华丽装饰，尽显禅宗寺院清净肃穆的古韵</li>
+                </ul>
+                <div class="sub-detail"><i class="fas fa-om"></i> 少林寺：禅武合一，千年祖庭</div>
+            `,
+        },
+      ];
+
+      // 创建浮窗元素
+      const tooltipDiv = document.createElement("div");
+      tooltipDiv.className = "temple-tooltip";
+      tooltipDiv.id = "templeDetailTooltip";
+      document.body.appendChild(tooltipDiv);
+
+      // 获取六个细节圆
+      const templeSmallCircles = [
+        document.querySelector(".small-circle-11-1"),
+        document.querySelector(".small-circle-11-2"),
+        document.querySelector(".small-circle-11-3"),
+        document.querySelector(".small-circle-11-4"),
+        document.querySelector(".small-circle-11-5"),
+        document.querySelector(".small-circle-11-6"),
+      ].filter((el) => el !== null);
+
+      let activeIndex = -1;
+      let hideTimeout = null;
+
+      function showTooltip(event, index) {
+        if (activeIndex === index && tooltipDiv.classList.contains("visible"))
+          return;
+        const info = templeDetails[index];
+        if (!info) return;
+        tooltipDiv.innerHTML = `
+            <div class="tooltip-title"><i class="fas fa-pray"></i> ${info.title}</div>
+            ${info.content}
+            <div style="margin-top:8px; font-size:0.7rem; text-align:right; opacity:0.8;"><i class="fas fa-bell"></i> 寺观塔幢 · 梵音千年</div>
+        `;
+        let left = event.clientX + 20;
+        let top = event.clientY + 15;
+        const rect = tooltipDiv.getBoundingClientRect();
+        const winWidth = window.innerWidth;
+        const winHeight = window.innerHeight;
+        if (left + rect.width > winWidth - 10)
+          left = event.clientX - rect.width - 10;
+        if (top + rect.height > winHeight - 10)
+          top = event.clientY - rect.height - 10;
+        if (left < 5) left = 8;
+        if (top < 5) top = 8;
+        tooltipDiv.style.left = left + "px";
+        tooltipDiv.style.top = top + "px";
+        tooltipDiv.classList.add("visible");
+        activeIndex = index;
+      }
+
+      function hideTooltip() {
+        tooltipDiv.classList.remove("visible");
+        activeIndex = -1;
+      }
+
+      templeSmallCircles.forEach((circle, idx) => {
+        if (!circle) return;
+        circle.addEventListener("mouseenter", (e) => {
+          if (hideTimeout) clearTimeout(hideTimeout);
+          showTooltip(e, idx);
+        });
+        circle.addEventListener("mousemove", (e) => {
+          if (tooltipDiv.classList.contains("visible") && activeIndex === idx) {
+            let left = e.clientX + 20;
+            let top = e.clientY + 15;
+            const rect = tooltipDiv.getBoundingClientRect();
+            const winWidth = window.innerWidth,
+              winHeight = window.innerHeight;
+            if (left + rect.width > winWidth - 10)
+              left = e.clientX - rect.width - 10;
+            if (top + rect.height > winHeight - 10)
+              top = e.clientY - rect.height - 10;
+            if (left < 5) left = 8;
+            if (top < 5) top = 8;
+            requestAnimationFrame(() => {
+              tooltipDiv.style.left = left + "px";
+              tooltipDiv.style.top = top + "px";
+            });
+          }
+        });
+        circle.addEventListener("mouseleave", () => {
+          hideTimeout = setTimeout(() => hideTooltip(), 150);
+        });
+        circle.addEventListener("touchstart", (e) => {
+          e.preventDefault();
+          if (hideTimeout) clearTimeout(hideTimeout);
+          showTooltip(e, idx);
+          setTimeout(() => hideTooltip(), 3000);
+        });
+      });
+
+      // 建筑跳转映射
+      const nameToFileTemple = {
+        少林寺: "shaolinsi",
+        白马寺: "baimasi",
+        大雁塔: "dayanta",
+        应县木塔: "yingxianmuta",
+        悬空寺: "xuankongsi",
+        永乐宫: "yonglegong",
+        布达拉宫: "budalagong",
+        崇圣寺三塔: "chongshengsanta",
+        寒山寺: "hanshansi",
+        武当山太和宫: "wudangshantaihegong",
+      };
+
+      function navigateToBuilding(name) {
+        if (name && nameToFileTemple[name]) {
+          window.location.href = `${nameToFileTemple[name]}.html`;
+        } else if (name) {
+          alert(`「${name}」详情页正在诵经筹备中，敬请期待。`);
+        }
+      }
+
+      const clickableElements = document.querySelectorAll(
+        ".main-circle-11, .small-circle-11-1, .small-circle-11-2, .small-circle-11-3, .small-circle-11-4, .small-circle-11-5, .small-circle-11-6, .card-11-1, .card-11-2, .card-11-3, .card-11-4, .card-11-5, .card-11-6, .card-11-7, .card-11-8, .card-11-9, .card-11-10",
+      );
+      clickableElements.forEach((el) => {
+        if (el.hasClickListener) return;
+        el.hasClickListener = true;
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          let name = el.getAttribute("data-name");
+          if (!name) {
+            const nameDiv = el.querySelector(".card-name");
+            if (nameDiv) name = nameDiv.innerText.trim();
+          }
+          if (name) navigateToBuilding(name);
+        });
+      });
+      const mainTemple = document.querySelector(".main-circle-11");
+      if (mainTemple && !mainTemple.hasAttribute("data-name"))
+        mainTemple.setAttribute("data-name", "少林寺");
+    </script>
+  </body>
+</html>

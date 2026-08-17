@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>贺州江氏客家围屋 · 广西第一围 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">贺州江氏客家围屋 · 广西第一围</h1>
+      <img
+        src="images/jiangshikejiaweiwu.jpg"
+        alt="广西贺州江氏客家围屋"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-fort-awesome"></i>
+            <h3>岭南围屋 · 百年江氏</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">贺州江氏客家围屋</span
+              >位于广西壮族自治区贺州市八步区莲塘镇仁冲村，俗称<span
+                class="highlight-person"
+                >“大江屋”</span
+              >，初建于清乾隆末年，为江氏族人最早的祖屋，清光绪十一年（1885年）由<span
+                class="highlight-person"
+                >江海清</span
+              >牵头重建，历时八年落成，距今已逾140年[reference:0]。江海清在1885年中法战争镇南关大捷中立下战功，晋升为三品朝官，出任云南省盐检道台，受赏巨额白银及“万宝来朝”牌匾，返乡后倾力建造了这座宏大的围屋[reference:1]。
+            </p>
+            <p>
+              江氏客家围屋坐东北朝西南，占地面积23亩，建筑面积6038.12平方米[reference:2][reference:3]。围屋以正堂为中轴对称布置，呈<span
+                class="highlight-person"
+                >“四堂六厢四横二列一围”</span
+              >布局，规整清晰、错落有致[reference:4]。“四堂”为前堂屋、中堂屋、上堂屋、后堂屋，逐进递升，表达“步步高升”之意；“四横”是在中轴堂屋两侧各设两列纵向横屋，南北对称；“一围”是主体建筑外侧一圈围墙，前院作禾坪与晒场之用，南侧设二层南门楼为主入口。全屋楼上楼下相互连通，又可通过特制门闩相互关闭，外人入内如进迷宫，无人指点则无法走出[reference:5]。围屋选址布局合理，排水、防御系统周密，是广西客家民居围屋的典型代表[reference:6]。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">清光绪十一年</span> 重建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">23亩</span> 占地
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">南国围城</span> 美誉
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                被誉为<span class="highlight-person">“广西第一围”</span>和<span
+                  class="highlight-person"
+                  >“江南紫禁城”</span
+                >，与福建客家土楼并称为中国客家民居传统建筑的杰出代表[reference:7]。
+              </li>
+              <li>
+                <i class="fas fa-shield-alt"></i>
+                四周筑有高约3米厚的围墙，走廊转角设72处枪眼，配以特制的防御门闩，防御功能极强[reference:8]。
+              </li>
+              <li>
+                <i class="fas fa-gem"></i>
+                正门悬挂<span class="highlight-person">“淮阳第”</span
+                >匾额，左右嵌“淮阳源远，世代流芳”楹联，体现了客家人迁地不忘本、宗族聚合一处的精神内核[reference:9]。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “围屋庭院深几许，四横六纵最玄机；门前厅后宜歌舞，风情万种让客迷。”——
+              民间流传
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 广西第一围 ·
+              国家3A级旅游景区
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <h3>匠心木雕 · 家风绵延</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              贺州江氏客家围屋以<span class="highlight-person">木雕工艺</span
+              >名扬四方。屋檐、回廊、屏风、梁柱等处精雕细刻，麒麟、龙凤、雀鸟、花草等栩栩如生，历经岁月沧桑，难掩昔日的金粉光辉[reference:10]。围屋兼具客家、岭南、广府、中原、徽派等<span
+                class="highlight-number"
+                >5种建筑风格</span
+              >，是中国民居多元文化融合的杰出范例[reference:11]。
+            </p>
+            <p>
+              2007年，贺州市将江氏客家围屋纳入<span class="highlight-person"
+                >贺州客家生态博物馆</span
+              >范畴，设客家服饰、人文、农具等展厅，活态展示客家人居住、生产、节庆、文艺等方面的习俗风貌[reference:12]。2019年10月，被国务院列为<span
+                class="highlight-person"
+                >第八批全国重点文物保护单位</span
+              >，编号8-0416-3-219[reference:13]。2023年，仁冲村以围屋为文化引擎，启动<span
+                class="highlight-person"
+                >“田园围屋”农文旅项目</span
+              >，带动村民发展休闲农业、乡村旅游，开设客家美食体验馆、客家歌舞表演区等[reference:14]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-tree"></i>
+                围屋后院有八角水井一口，名为“寿星井”，百余年来从未干涸，饮此井水的族人中八九十岁高龄者颇多，最长寿者达103岁[reference:15]。
+              </li>
+              <li>
+                <i class="fas fa-heart"></i>
+                每年农历八月初八为江氏家族团聚日，远在加拿大、新加坡等地的族人会返回围屋，摆长桌宴祭祖联谊，传承江氏家规和醇厚家风[reference:16]。
+              </li>
+              <li>
+                <i class="fas fa-video"></i>
+                《围屋里的女人》等多部影视作品曾在此取景拍摄，围屋已成为海内外客家人寻根的重要精神坐标与影视文旅基地[reference:17]。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              今天，这座被誉为“广西第一围”的江氏客家围屋仍由江氏后裔居住管理，历经三度大规模修缮维护。游客来到围屋，可以看到依旧鲜活的门楼、天井、神龛，品尝地道的酿菜、客家红门肉，感受延续百年的浓郁客家风情。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 全国重点文保 · 客家生态博物馆 ·
+              国家3A级旅游景区
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《贺州市文物志》《江氏族谱》、贺州市八步区文物管理所档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

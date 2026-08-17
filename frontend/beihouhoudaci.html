@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>北侯侯大祠 · 琼北侯氏宗祠 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">北侯侯大祠 · 琼北侯氏宗祠</h1>
+      <img
+        src="images/beihouhoudaci.jpg"
+        alt="北侯侯大祠（海南侯氏宗祠·宣德第）"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>千年祖源 · 京兆遗风</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">北侯侯大祠</span> （一名“侯氏大宗祠”），坐落于海南省澄迈县北侯村，是海南侯氏宗族的重要祖源祭祀重地[reference:0] 。侯姓历史悠远，上溯至晋侯缗，后子孙以“侯”为氏，发祥于上谷、京兆一带。明末清初，侯氏先祖多人自福建、广东等地渡琼，选择澄迈县北侯村开基立业，承继中原耕读之风，代有文人商贾，逐渐成为当地望族。
+            </p>
+            <p>
+              为追怀祖德、凝聚亲族，侯氏族人遂于北侯村中择吉地兴建大型祠堂，以“侯大祠”命名——既彰显“大”字所代表的宗族庄严、兼济一方之意，也表明该祠在琼北侯氏支系中的统领地位。自此，北侯村及周边澄迈境内侯氏宗亲均以此祠为宗族中心，形成了完整祭祖、编修族谱、举办族务的聚落样貌。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">清初</span> 兴建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">迁徙澄迈</span> 定居立业
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">村落宗祠</span> 一大重地
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-tree"></i>
+                宗祠选址结合风水形胜，背靠青山，面朝沃野，整体方位经过历代匠人反复推敲，以“丁财两旺、文运延绵”为宗旨。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                门额“侯大祠”三字端庄遒劲，两侧墙体以火山岩和青砖叠砌，留有精美的铁线灰塑;梁架额枋上的木雕花板、雀替、异形斗拱，技艺朴素淳厚。
+              </li>
+              <li>
+                <i class="fas fa-scroll"></i>
+                族中长期保存有乾隆、嘉庆年间修纂的《侯氏族谱》以及多通清代碑记，详细刊载了宗祠历代重修与地产文契，是研究琼北宗族史的珍贵文献。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “宗祠是一姓之根脉，亦为一族之魂魄。北侯侯大祠历三百年风雨而梁柱不倾，昭示后世勿忘先人筚路蓝缕之功。” —— 侯氏宗亲联谊碑记
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 琼北侯氏宗亲祖地 · 县级文物保护 · 海南乡土宗祠文化标本
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-hand-sparkles"></i>
+            <h3>火山石韵 · 民俗活态</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              北侯侯大祠保留了清代琼北古祠堂的建筑典范，为三进两天井院落布局——包括大门厅、祖堂和享殿，两侧设廊庑、配房以及社厢。柱础多采用玄武岩雕琢，立柱上部为木质金柱，梁架采取穿斗与抬梁结合做法，檐角翼然高翘。祠堂建筑多用澄迈本地产的黑色火山岩垒砌墙脚，上层以灰砖空斗砌、白灰沟缝，和岛上多雨潮湿环境极为契合，也是澄迈县火山岩古村落的精彩片段[reference:1] 。
+            </p>
+            <p>
+              宗祠内常年开展祭祖仪礼、乡村庙会、书院讲读等活动。每年以清明、冬至为中心的祀典，雷打不动，远近侯氏子孙纷纷回归，敬陈香烛，用古朴的海南“八音”奏乐，传承敬天法祖之德。侯氏家族还以祠堂为依托，设立“侯氏德教基金”，鼓励澄迈籍后代求学上进，延续书香文脉。澄迈县第三次文物普查将北侯侯大祠正式登录，并名列不可移动文物，近年来村人集体多次捐资修葺，使古建筑本体重焕昔日精魂。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-home"></i>
+                祠前古榕、古井相映成趣，与火山岩铺就的小巷铺装共同构成富有琼北乡土气息的历史空间。
+              </li>
+              <li>
+                <i class="fas fa-users"></i>
+                宗亲理事会定期举办族谱续编、晒谱节、传统中式婚礼以及农耕文化展览，活化利用古祠堂的公共空间。
+              </li>
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                依托北侯侯大祠与周边侯家大院（宣德第）联动，澄迈县正积极推动宗祠文化研学游和非遗手工艺展演，让古建在乡村振兴中持续发光。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              北侯侯大祠凝聚着数百年琼北侯氏的血脉乡愁和历史纵深，是澄迈乡土记忆的珍贵载体。如今祠堂与村史馆、火山岩古民居群共同构成了澄迈不可多得的“民俗文化廊道”，继续张开臂膀接纳四方游子。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 火山岩宗祠典范 · 清代琼北建筑菁华 · 免费开放乡村圣地
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《澄迈县志》《侯氏族谱》、澄迈县第三次全国文物普查报告、侯氏宗亲联谊资料
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

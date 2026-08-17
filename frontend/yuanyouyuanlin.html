@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+    <title>古筑风华 · 苑囿园林 | 山水之间 诗画栖居</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========== 终极压制 彻底消除导航下拉 ========== */
+        .nav-menu {
+            position: static !important;
+            max-height: none !important;
+            overflow: visible !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            backdrop-filter: none !important;
+        }
+        .nav-menu ul {
+            display: flex !important;
+            flex-direction: row !important;
+            flex-wrap: wrap !important;
+        }
+        @media (max-width: 9999px) {
+            .nav-menu {
+                position: static !important;
+                max-height: none !important;
+                overflow: visible !important;
+            }
+            .nav-menu ul {
+                flex-direction: row !important;
+            }
+        }
+
+        /* ===== 页面布局 ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-image: url("images/home-bg.jpg");
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            font-family: "Noto Serif SC", "Times New Roman", serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .city-wall-layout {
+            display: flex;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding-top: 100px;
+            padding-left: 0px;
+            padding-right: 20px;
+            background: transparent !important;
+            flex-wrap: wrap;
+        }
+
+        .left-section {
+            position: relative;
+            width: 500px;
+            height: auto;
+            min-height: 85vh;
+            flex-shrink: 0;
+            background: transparent !important;
+        }
+
+        /* 主圆 */
+        .main-circle-12 {
+            position: absolute;
+            left: -10px;
+            bottom: -10px;
+            width: 850px;
+            height: 830px;
+            cursor: pointer;
+            background: transparent !important;
+            transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            will-change: transform;
+        }
+        .main-circle-12:hover {
+            transform: translateY(-5px);
+        }
+        .main-circle-12 img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* 六个小细节圆 */
+        .small-circle-12-1, .small-circle-12-2, .small-circle-12-3,
+        .small-circle-12-4, .small-circle-12-5, .small-circle-12-6 {
+            position: absolute;
+            border-radius: 50%;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            will-change: transform;
+        }
+        .small-circle-12-1:hover, .small-circle-12-2:hover, .small-circle-12-3:hover,
+        .small-circle-12-4:hover, .small-circle-12-5:hover, .small-circle-12-6:hover {
+            transform: translateY(-5px);
+        }
+        .small-circle-12-1 { width: 200px; height: 210px; top: -38px; left: 10px; }
+        .small-circle-12-2 { width: 200px; height: 210px; top: -30px; left: 170px; }
+        .small-circle-12-3 { width: 200px; height: 210px; top: 45px; left: 330px; }
+        .small-circle-12-4 { width: 200px; height: 220px; top: 160px; left: 438px; }
+        .small-circle-12-5 { width: 200px; height: 225px; top: 320px; left: 465px; }
+        .small-circle-12-6 { width: 215px; height: 235px; top: 477px; left: 430px; }
+        .small-circle-12-1 img, .small-circle-12-2 img, .small-circle-12-3 img,
+        .small-circle-12-4 img, .small-circle-12-5 img, .small-circle-12-6 img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .right-section {
+            flex: 1;
+            padding-top: 10px;
+            background: transparent !important;
+            margin-bottom: 40px;
+            position: relative;
+            left: 60px; 
+            top: -40px; 
+        }
+
+        .section-title {
+            font-size: 40px;
+            font-family: "Ma Shan Zheng", cursive;
+            border-left: 5px solid #bc7a3a;
+            padding-left: 12px;
+            margin: 0 20px 8px 0;
+            color: #2c1a0c;
+            margin-left: -200px;
+            margin-top: -40px;
+        }
+
+        .section-desc {
+            font-size: 26px;
+            line-height: 1.5;
+            margin: 0 20px 20px 0;
+            color: #956c42;
+            max-width: 90%;
+            margin-left: -100px;
+        }
+
+        .pyramid-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0px;
+        }
+        .pyramid-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* 卡片样式 */
+        .card-12-1, .card-12-2, .card-12-3, .card-12-4, .card-12-5,
+        .card-12-6, .card-12-7, .card-12-8, .card-12-9, .card-12-10 {
+            width: 150px;
+            text-align: center;
+            cursor: pointer;
+            background: transparent;
+            transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border-radius: 16px;
+            padding: 6px 4px;
+            will-change: transform;
+        }
+        .card-12-1:hover, .card-12-2:hover, .card-12-3:hover, .card-12-4:hover, .card-12-5:hover,
+        .card-12-6:hover, .card-12-7:hover, .card-12-8:hover, .card-12-9:hover, .card-12-10:hover {
+            transform: translateY(-5px);
+        }
+        .card-12-1 img, .card-12-2 img, .card-12-3 img, .card-12-4 img, .card-12-5 img,
+        .card-12-6 img, .card-12-7 img, .card-12-8 img, .card-12-9 img, .card-12-10 img {
+            width: 100%;
+            height: 90px;
+            object-fit: contain;
+            pointer-events: none;
+        }
+        .card-name {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 5px;
+            color: #65452e;
+            line-height: 1.3;
+        }
+        .card-subtitle {
+            font-size: 15px;
+            color: #74563b;
+            margin-top: 2px;
+        }
+
+        /* ========= 苑囿园林浮窗：清雅青绿基调 ========= */
+        .garden-tooltip {
+            position: fixed;
+            z-index: 10000;
+            max-width: 340px;
+            min-width: 260px;
+            background: rgba(50, 70, 55, 0.94);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 14px 18px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(140, 180, 120, 0.4);
+            border-left: 4px solid #8bc06a;
+            color: #f2f0e0;
+            font-family: 'Noto Serif SC', serif;
+            transition: opacity 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1), visibility 0s linear 0.22s;
+            pointer-events: none;
+            visibility: hidden;
+            opacity: 0;
+            will-change: opacity, visibility;
+        }
+        .garden-tooltip.visible {
+            visibility: visible;
+            opacity: 1;
+            transition: opacity 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1), visibility 0s linear 0s;
+        }
+        .garden-tooltip .tooltip-title {
+            font-family: 'Ma Shan Zheng', cursive;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            border-bottom: 2px dashed #b8d99a;
+            display: inline-block;
+            padding-right: 12px;
+            letter-spacing: 1px;
+            color: #eaffc4;
+        }
+        .garden-tooltip .tooltip-list {
+            list-style: none;
+            margin: 8px 0 0 0;
+            padding-left: 0;
+        }
+        .garden-tooltip .tooltip-list li {
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            display: flex;
+            gap: 8px;
+            align-items: flex-start;
+            color: #e8efd8;
+        }
+        .garden-tooltip .tooltip-list li i {
+            margin-top: 3px;
+            font-size: 0.8rem;
+            color: #cfe6af;
+            width: 20px;
+            text-align: center;
+        }
+        .garden-tooltip .sub-detail {
+            margin: 6px 0 0 20px;
+            font-size: 0.8rem;
+            border-left: 2px solid #b8d99a;
+            padding-left: 10px;
+            color: #e0efc4;
+        }
+
+        @media (max-width: 780px) {
+            .garden-tooltip { max-width: 270px; padding: 10px 14px; }
+            .tooltip-list li { font-size: 0.75rem; }
+        }
+
+        /* 响应式布局 */
+        @media (max-width: 1100px) {
+            .city-wall-layout { flex-direction: column; padding-left: 15px; padding-right: 15px; }
+            .left-section { width: 100%; min-height: 580px; margin-bottom: 20px; }
+            .main-circle-12 { width: 650px; height: 650px; left: -30px; bottom: -20px; }
+            .small-circle-12-1, .small-circle-12-2, .small-circle-12-3,
+            .small-circle-12-4, .small-circle-12-5, .small-circle-12-6 { transform: scale(0.85); transform-origin: top left; }
+            .right-section { padding-top: 20px; width: 100%; left:0; top:0; }
+            .section-title, .section-desc { margin-left: 0; margin-right: 10px; }
+        }
+        @media (max-width: 780px) {
+            .main-circle-12 { width: 550px; height: 550px; left: -20px; }
+            .small-circle-12-1 { width: 150px; height: 150px; top: 20px; left: 10px; }
+            .small-circle-12-2 { width: 150px; height: 150px; top: 100px; left: 130px; }
+            .small-circle-12-3 { width: 150px; height: 150px; top: 150px; left: 250px; }
+            .small-circle-12-4 { width: 150px; height: 150px; top: 250px; left: 330px; }
+            .small-circle-12-5 { width: 150px; height: 150px; top: 370px; left: 380px; }
+            .small-circle-12-6 { width: 160px; height: 160px; top: 490px; left: 370px; }
+            .card-12-1, .card-12-2, .card-12-3, .card-12-4, .card-12-5,
+            .card-12-6, .card-12-7, .card-12-8, .card-12-9, .card-12-10 { width: 105px; }
+            .card-12-1 img, .card-12-2 img, .card-12-3 img, .card-12-4 img, .card-12-5 img,
+            .card-12-6 img, .card-12-7 img, .card-12-8 img, .card-12-9 img, .card-12-10 img { height: 75px; }
+            .pyramid-row { gap: 8px; }
+            .right-section { left:0; top:0; }
+        }
+        @media (max-width: 580px) {
+            .main-circle-12 { width: 440px; height: 440px; }
+            .small-circle-12-1 { width: 110px; height: 110px; }
+            .small-circle-12-2 { width: 110px; height: 110px; top: 70px; left: 100px; }
+            .small-circle-12-3 { width: 110px; height: 110px; top: 110px; left: 185px; }
+            .small-circle-12-4 { width: 110px; height: 110px; top: 180px; left: 245px; }
+            .small-circle-12-5 { width: 110px; height: 110px; top: 270px; left: 285px; }
+            .small-circle-12-6 { width: 120px; height: 120px; top: 370px; left: 275px; }
+            .section-title { font-size: 22px; }
+            .section-desc { font-size: 12px; }
+            .card-12-1, .card-12-2, .card-12-3, .card-12-4, .card-12-5,
+            .card-12-6, .card-12-7, .card-12-8, .card-12-9, .card-12-10 { width: 88px; }
+            .card-12-1 img, .card-12-2 img, .card-12-3 img, .card-12-4 img, .card-12-5 img,
+            .card-12-6 img, .card-12-7 img, .card-12-8 img, .card-12-9 img, .card-12-10 img { height: 65px; }
+            .card-name { font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="index.html">首页</a></li>
+                <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+                <li><a href="guji.html">古籍</a></li>
+                <li><a href="ditu.html">建筑分布</a></li>
+                <li><a href="gerenzhongxin.html"><i class="far fa-user-circle"></i> 个人中心</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<div class="city-wall-layout">
+    <div class="left-section">
+        <!-- 主圆：颐和园佛香阁意象 -->
+        <div class="main-circle-12" data-name="颐和园">
+            <img src="images/main-circle-12.png" alt="苑囿园林主图" onerror="this.onerror=null; this.src='https://picsum.photos/id/104/800/600';">
+        </div>
+        <!-- 六个细节圆 -->
+        <div class="small-circle-12-1" data-name="佛香阁主体建筑"><img src="images/small-circle-12-1.png" alt="佛香阁" onerror="this.src='https://picsum.photos/id/270/200/200';"></div>
+        <div class="small-circle-12-2" data-name="排云殿建筑群"><img src="images/small-circle-12-2.png" alt="排云殿" onerror="this.src='https://picsum.photos/id/271/200/200';"></div>
+        <div class="small-circle-12-3" data-name="昆明湖堤岸与石桥"><img src="images/small-circle-12-3.png" alt="十七孔桥" onerror="this.src='https://picsum.photos/id/272/200/200';"></div>
+        <div class="small-circle-12-4" data-name="长廊彩绘与廊架"><img src="images/small-circle-12-4.png" alt="长廊" onerror="this.src='https://picsum.photos/id/273/200/200';"></div>
+        <div class="small-circle-12-5" data-name="仁寿殿宫门与殿宇"><img src="images/small-circle-12-5.png" alt="仁寿殿" onerror="this.src='https://picsum.photos/id/274/200/200';"></div>
+        <div class="small-circle-12-6" data-name="颐和园专属园林细节"><img src="images/small-circle-12-6.png" alt="园林意趣" onerror="this.src='https://picsum.photos/id/275/200/200';"></div>
+    </div>
+
+    <div class="right-section">
+        <h2 class="section-title">苑囿园林</h2>
+        <p class="section-desc">苑囿园林，山水清音。轻触探寻。</p>
+        <div class="pyramid-container">
+            <!-- 第一行 -->
+            <div class="pyramid-row"><div class="card-12-1" data-name="颐和园"><img src="images/building-12-01.png" alt="颐和园" onerror="this.src='https://picsum.photos/id/220/150/90';"><div class="card-name">颐和园</div><div class="card-subtitle">皇家园林</div></div></div>
+            <!-- 第二行 -->
+            <div class="pyramid-row">
+                <div class="card-12-2" data-name="北海及团城"><img src="images/building-12-02.png" alt="北海" onerror="this.src='https://picsum.photos/id/221/150/90';"><div class="card-name">北海及团城</div><div class="card-subtitle">太液池韵</div></div>
+                <div class="card-12-3" data-name="拙政园"><img src="images/building-12-03.png" alt="拙政园" onerror="this.src='https://picsum.photos/id/222/150/90';"><div class="card-name">拙政园</div><div class="card-subtitle">江南名园</div></div>
+            </div>
+            <!-- 第三行 -->
+            <div class="pyramid-row">
+                <div class="card-12-4" data-name="留园"><img src="images/building-12-04.png" alt="留园" onerror="this.src='https://picsum.photos/id/223/150/90';"><div class="card-name">留园</div><div class="card-subtitle">吴下名园</div></div>
+                <div class="card-12-5" data-name="狮子林"><img src="images/building-12-05.png" alt="狮子林" onerror="this.src='https://picsum.photos/id/224/150/90';"><div class="card-name">狮子林</div><div class="card-subtitle">假山王国</div></div>
+                <div class="card-12-6" data-name="个园"><img src="images/building-12-06.png" alt="个园" onerror="this.src='https://picsum.photos/id/225/150/90';"><div class="card-name">个园</div><div class="card-subtitle">四季假山</div></div>
+            </div>
+            <!-- 第四行 -->
+            <div class="pyramid-row">
+                <div class="card-12-7" data-name="何园"><img src="images/building-12-07.png" alt="何园" onerror="this.src='https://picsum.photos/id/226/150/90';"><div class="card-name">何园</div><div class="card-subtitle">晚清第一园</div></div>
+                <div class="card-12-8" data-name="豫园"><img src="images/building-12-08.png" alt="豫园" onerror="this.src='https://picsum.photos/id/227/150/90';"><div class="card-name">豫园</div><div class="card-subtitle">海上名园</div></div>
+                <div class="card-12-9" data-name="清晖园"><img src="images/building-12-09.png" alt="清晖园" onerror="this.src='https://picsum.photos/id/228/150/90';"><div class="card-name">清晖园</div><div class="card-subtitle">岭南风韵</div></div>
+                <div class="card-12-10" data-name="余荫山房"><img src="images/building-12-10.png" alt="余荫山房" onerror="this.src='https://picsum.photos/id/229/150/90';"><div class="card-name">余荫山房</div><div class="card-subtitle">小巧玲珑</div></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ========= 颐和园手绘细节标注清单（全新替换，其他均不变） =========
+    const gardenDetails = [
+        {   // 1. 佛香阁主体建筑部分
+            title: "🏯 佛香阁主体建筑部分",
+            content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-columns"></i> <strong>主体材质</strong>：朱红立柱配深绿额枋、明黄琉璃瓦，青灰条石基座，木构砖石相融，漆面温润、琉璃釉面莹润，自带皇家气韵。</li>
+                    <li><i class="fas fa-dove"></i> <strong>木作屋顶</strong>：重檐攒尖顶瓦垄整齐，檐角瑞兽轮廓清晰；梁枋绘龙纹云纹和玺彩画，色彩明艳，带轻微岁月褪色痕迹。</li>
+                    <li><i class="fas fa-mountain"></i> <strong>基座质感</strong>：青石台边角风化圆润，石阶留有磨痕，石缝间点缀细碎苔藓杂草，古朴沧桑感十足。</li>
+                </ul>
+            `
+        },
+        {   // 2. 排云殿建筑群部分
+            title: "⛩️ 排云殿建筑群部分",
+            content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-layer-group"></i> <strong>整体结构</strong>：依山势层叠排布，殿宇高低错落、布局对称，歇山与硬山顶搭配，尽显皇家园林规整礼制。</li>
+                    <li><i class="fas fa-archway"></i> <strong>材质构造</strong>：朱红宫墙搭配黄绿琉璃瓦，殿宇由抄手游廊相连，廊间设美人靠，木窗冰裂纹棂格精巧雅致。</li>
+                    <li><i class="fas fa-clock"></i> <strong>岁月质感</strong>：宫墙带风化斑驳水痕，琉璃瓦色泽微有不均，木构漆面自然磨损，自带古建温润岁月韵味。</li>
+                </ul>
+            `
+        },
+        {   // 3. 昆明湖堤岸与石桥部分
+            title: "🌊 昆明湖堤岸与石桥部分",
+            content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-bridge"></i> <strong>造型构造</strong>：十七孔桥汉白玉筑造，半圆桥洞规整，桥栏石狮姿态灵动，桥身横卧湖面，与水中倒影相映成趣。</li>
+                    <li><i class="fas fa-water"></i> <strong>材质细节</strong>：青灰条石堤岸经湖水冲刷温润细腻，石桥栏板雕刻祥云瑞兽，石缝间滋生水草与青苔。</li>
+                    <li><i class="fas fa-leaf"></i> <strong>风化痕迹</strong>：桥身石面有水蚀纹路，石狮棱角风化柔和，桥洞内壁留有湖水浸渍水渍，温婉又有沧桑感。</li>
+                </ul>
+            `
+        },
+        {   // 4. 长廊彩绘与廊架部分
+            title: "🎨 长廊彩绘与廊架部分",
+            content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-tree"></i> <strong>主体材质</strong>：通体朱红木质廊架，立柱、梁枋与廊顶一体成型，朱红配墨绿漆面沉稳厚重，木质结构坚实稳固。</li>
+                    <li><i class="fas fa-paintbrush"></i> <strong>彩绘纹理</strong>：廊间彩绘以山水花鸟、人物故事为主，画幅独立精致，色彩层次丰富，局部略有自然褪色。</li>
+                    <li><i class="fas fa-road"></i> <strong>整体构造</strong>：长廊沿湖蜿蜒延伸，串联四座观景亭，内设休憩座椅，线条柔和流畅，与湖山景色完美相融。</li>
+                </ul>
+            `
+        },
+        {   // 5. 仁寿殿宫门与殿宇部分
+            title: "👑 仁寿殿宫门与殿宇部分",
+            content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-door-open"></i> <strong>主体材质</strong>：朱红木质宫门配鎏金门钉、铜质门环，殿宇红柱黄瓦，汉白玉基座承托，材质华贵大气。</li>
+                    <li><i class="fas fa-building"></i> <strong>建筑构造</strong>：歇山顶檐角飞翘，檐下斗拱精巧繁复；大门门钉排布规整，门楣匾额端庄古朴，形制庄重威严。</li>
+                    <li><i class="fas fa-gem"></i> <strong>风化质感</strong>：木门漆面轻微剥落，门钉光泽内敛，汉白玉基座经水蚀风化，石面温润细腻，古韵十足。</li>
+                </ul>
+            `
+        },
+        {   // 6. 颐和园专属园林细节
+            title: "🌿 颐和园专属园林细节",
+            content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-charging-station"></i> <strong>山水肌理</strong>：万寿山松柏层叠茂密，昆明湖碧波澄澈，山水环抱建筑群，融合皇家恢弘与自然灵秀。</li>
+                    <li><i class="fas fa-garden"></i> <strong>园林景致</strong>：园内散落太湖石假山，石体圆润覆有苔藓蕨类；青石板园路留有岁月踩踏磨痕，氛围闲适清幽。</li>
+                    <li><i class="fas fa-palette"></i> <strong>整体配色</strong>：以朱红、明黄、青灰为基底，搭配松柏苍绿、湖水碧色、晴空浅蓝，层次丰富，兼具皇家雍容与江南清雅。</li>
+                </ul>
+            `
+        }
+    ];
+
+    // 创建浮窗元素
+    const tooltipDiv = document.createElement('div');
+    tooltipDiv.className = 'garden-tooltip';
+    tooltipDiv.id = 'gardenDetailTooltip';
+    document.body.appendChild(tooltipDiv);
+
+    // 获取六个细节圆
+    const gardenSmallCircles = [
+        document.querySelector('.small-circle-12-1'),
+        document.querySelector('.small-circle-12-2'),
+        document.querySelector('.small-circle-12-3'),
+        document.querySelector('.small-circle-12-4'),
+        document.querySelector('.small-circle-12-5'),
+        document.querySelector('.small-circle-12-6')
+    ].filter(el => el !== null);
+
+    let activeIndex = -1;
+    let hideTimeout = null;
+
+    function showTooltip(event, index) {
+        if (activeIndex === index && tooltipDiv.classList.contains('visible')) return;
+        const info = gardenDetails[index];
+        if (!info) return;
+        tooltipDiv.innerHTML = `
+            <div class="tooltip-title"><i class="fas fa-tree"></i> ${info.title}</div>
+            ${info.content}
+            <div style="margin-top:8px; font-size:0.7rem; text-align:right; opacity:0.8;"><i class="fas fa-feather-alt"></i> 苑囿园林 · 诗画栖居</div>
+        `;
+        let left = event.clientX + 20;
+        let top = event.clientY + 15;
+        const rect = tooltipDiv.getBoundingClientRect();
+        const winWidth = window.innerWidth;
+        const winHeight = window.innerHeight;
+        if (left + rect.width > winWidth - 10) left = event.clientX - rect.width - 10;
+        if (top + rect.height > winHeight - 10) top = event.clientY - rect.height - 10;
+        if (left < 5) left = 8;
+        if (top < 5) top = 8;
+        tooltipDiv.style.left = left + 'px';
+        tooltipDiv.style.top = top + 'px';
+        tooltipDiv.classList.add('visible');
+        activeIndex = index;
+    }
+
+    function hideTooltip() {
+        tooltipDiv.classList.remove('visible');
+        activeIndex = -1;
+    }
+
+    gardenSmallCircles.forEach((circle, idx) => {
+        if (!circle) return;
+        circle.addEventListener('mouseenter', (e) => {
+            if (hideTimeout) clearTimeout(hideTimeout);
+            showTooltip(e, idx);
+        });
+        circle.addEventListener('mousemove', (e) => {
+            if (tooltipDiv.classList.contains('visible') && activeIndex === idx) {
+                let left = e.clientX + 20;
+                let top = e.clientY + 15;
+                const rect = tooltipDiv.getBoundingClientRect();
+                const winWidth = window.innerWidth, winHeight = window.innerHeight;
+                if (left + rect.width > winWidth - 10) left = e.clientX - rect.width - 10;
+                if (top + rect.height > winHeight - 10) top = e.clientY - rect.height - 10;
+                if (left < 5) left = 8; if (top < 5) top = 8;
+                requestAnimationFrame(() => {
+                    tooltipDiv.style.left = left + 'px';
+                    tooltipDiv.style.top = top + 'px';
+                });
+            }
+        });
+        circle.addEventListener('mouseleave', () => {
+            hideTimeout = setTimeout(() => hideTooltip(), 150);
+        });
+        circle.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            if (hideTimeout) clearTimeout(hideTimeout);
+            showTooltip(e, idx);
+            setTimeout(() => hideTooltip(), 3000);
+        });
+    });
+
+    // 建筑跳转映射
+    const nameToFileGarden = {
+        "颐和园": "yiheyuan",
+        "北海及团城": "beihai",
+        "拙政园": "zhuozhengyuan",
+        "留园": "liuyuan",
+        "狮子林": "shizilin",
+        "个园": "geyuan",
+        "何园": "heyuan",
+        "豫园": "yuyuan",
+        "清晖园": "qinghuiyuan",
+        "余荫山房": "yuyinshanfang"
+    };
+
+    function navigateToBuilding(name) {
+        if (name && nameToFileGarden[name]) {
+            window.location.href = `${nameToFileGarden[name]}.html`;
+        } else if (name) {
+            alert(`「${name}」详情页正在园林深处筹备，敬请期待。`);
+        }
+    }
+
+    const clickableElements = document.querySelectorAll('.main-circle-12, .small-circle-12-1, .small-circle-12-2, .small-circle-12-3, .small-circle-12-4, .small-circle-12-5, .small-circle-12-6, .card-12-1, .card-12-2, .card-12-3, .card-12-4, .card-12-5, .card-12-6, .card-12-7, .card-12-8, .card-12-9, .card-12-10');
+    clickableElements.forEach(el => {
+        if (el.hasClickListener) return;
+        el.hasClickListener = true;
+        el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            let name = el.getAttribute('data-name');
+            if (!name) {
+                const nameDiv = el.querySelector('.card-name');
+                if (nameDiv) name = nameDiv.innerText.trim();
+            }
+            if (name) navigateToBuilding(name);
+        });
+    });
+    const mainGarden = document.querySelector('.main-circle-12');
+    if (mainGarden && !mainGarden.hasAttribute('data-name')) mainGarden.setAttribute('data-name', '颐和园');
+</script>
+</body>
+</html>

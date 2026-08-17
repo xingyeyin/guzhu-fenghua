@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>兰溪通洲桥 · 清代石拱桥 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 统一模板样式（与之前完全一致） */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">兰溪通洲桥</h1>
+      <img
+        src="images/lanxitongzhouqiao.jpg"
+        alt="兰溪通洲桥"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-bridge"></i>
+            <h3>梅溪长虹 · 清代石桥</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              通洲桥位于浙江省金华市兰溪市梅江镇，横跨梅溪，始建于清代，是浙中地区保存较为完好的五孔石拱桥。桥东西走向，全长约90米，桥面宽约5米，中孔净跨约12米。桥体用青石砌筑，拱券采用纵联分节并列砌置法，造型古朴雄浑，气势如虹。通洲桥是古代兰溪通往浦江、义乌的交通要冲，对研究浙中清代桥梁工程和水陆交通具有重要价值。
+            </p>
+            <p>
+              据清光绪《兰溪县志》及民国《浦江县志》记载，通洲桥始建于清嘉庆年间，由两岸乡绅捐资建造，取“贯通洲渚”之意，故名。同治年间毁于洪水，光绪二年（1876年）重建，现存为光绪重建之桥。桥面两侧设石栏杆，望柱雕覆莲、石狮，形态生动。中孔拱券顶部嵌石匾一方，楷书“通洲桥”三字。桥身南北两端存有清代《重建通洲桥碑记》两通，记载了建桥及重修事宜。桥下梅溪水清流急，两岸绿树成荫，一派田园风光。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">清光绪</span> 二年重建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">五孔石拱</span> 长90米
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">兰浦要津</span>
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                通洲桥是浙中地区现存最长、保存最完好的清代五孔石拱桥，桥体雄伟，被誉为“梅溪第一桥”。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                清代文人倪望銮曾赋诗：“通洲石桥跨梅溪，五孔长虹映碧漪。多少行人从此过，不须争渡问东西。”
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                抗日战争时期，桥体曾被日军企图炸毁，当地民众誓死保护，桥身至今留有弹痕，现为浙江省文物保护单位。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “通洲桥，在梅江上，五孔穹起，为兰浦要道，同治间毁于水，光绪初重建。”——清光绪《兰溪县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 浙江省文物保护单位 · 清代石拱桥 ·
+              兰溪胜迹
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-palette"></i>
+            <h3>石构智慧 · 乡愁寄托</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              通洲桥最具特色的是拱券上精细的石雕和桥体构造。中孔拱券龙门石上浮雕“吸水兽”，怒目圆睁，獠牙外露，传说能镇水护桥。桥墩迎水面设分水尖，尖端上雕刻兽头，憨态可掬。桥面青石铺砌，中央留有独轮车辙深痕，见证了数百年交通的繁忙。桥栏望柱共计60根，柱头雕覆莲者居多，两端望柱雕石狮，形态各异，其中东端石狮怀抱幼狮，憨态可掬。栏板浮雕花卉、如意云纹，部分栏板刻有“福”“寿”字样。
+            </p>
+            <p>
+              桥头现存清代石狮一对，造型雄健。桥北端建有两层阁楼——通洲阁，民国时期重修，与古桥形成高低错落，为过往行人休憩之所。2008年，兰溪市文物部门对通洲桥进行了全面修缮，加固了墩台，补配了残损的栏板望柱，清理了桥身附生植被，安装了桥面照明及航道警示设施。如今，通洲桥已辟为步行桥，禁止机动车通行，成为市民休闲散步、游客寻访古迹的佳处。桥畔立有文物保护碑和介绍牌，每当夕阳西下，桥影倒映水中，与两岸古朴的民居共同构成一幅祥和的水乡画卷。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                拱券采用“纵联分节并列砌置”法，相邻拱石之间用铁榫固定，结构稳固，历经百余年仍完好如初。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                民国三年（1914年），梅溪洪水再次冲毁部分桥基，当地乡绅募资修缮，加固了桥墩，至今留有民国题记。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                桥畔古樟一株，树龄约三百年，枝繁叶茂，与古桥相伴，树下常聚老人闲聊对弈。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，通洲桥作为梅江镇的标志性建筑，与周边的古宅、庙宇、老樟树等共同构成“梅溪古韵”的别样景致，吸引着越来越多的游客前来感受浙中水乡的古朴风情。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 清代石拱桥 · 梅溪长虹 · 乡愁记忆
+              · 免费参观
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《兰溪县志》《浙江古桥》《金华文物志》、兰溪市文物局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

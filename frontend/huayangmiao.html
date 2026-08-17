@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>户县化羊庙东岳献殿 · 西安现存唯一元代木构 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">户县化羊庙东岳献殿 · 秦岭深处的元代木构</h1>
+      <img
+        src="images/huayangmiao.jpg"
+        alt="化羊庙东岳献殿"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：古刹春秋篇 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-history"></i>
+            <h3>古刹春秋 · 东岳行宫</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              化羊庙，又称东岳庙、化羊宫、天齐庙，因坐落于风景秀丽的<span
+                class="highlight-person"
+                >化羊峪口</span
+              >而得名。它东依鸡头山，西傍牛首山，南靠秦岭重峦，北眺百里秦川，古人曾有“<span
+                class="highlight-person"
+                >吾户山水之胜，兹地为最</span
+              >”的赞叹[reference:0]。
+            </p>
+            <p>
+              其作为道教东岳大帝（泰山神）的行宫，历史最早可追溯至北宋真宗时期，传说宋真宗因无子嗣，受“关中第一状元”杨砺奏荐，向东岳大帝祈祷求子，得子后为报神恩，特赐书“东岳天齐仁圣帝”并制成万岁牌放于庙中，自此该庙香火益盛，历代扩展[reference:1]。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">元</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">9座</span> 殿宇
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">国保</span> 第八批
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-tree"></i>
+                <strong>宋代遗珍</strong
+                >：殿内供奉的宋真宗御赐“万岁牌”为镇庙之宝，相传因牌上刻有圣旨，曾有“<span
+                  class="highlight-person"
+                  >雀不落</span
+                >”的奇异传闻。
+              </li>
+              <li>
+                <i class="fas fa-scroll"></i>
+                <strong>重要碑石</strong>：庙内保存的元代<span
+                  class="highlight-person"
+                  >蒙汉文圣旨碑</span
+                >（令旨之碑），高2.37米，上部为蒙文、下部为汉文，是研究元代历史与民族关系的重要实物[reference:2]。
+              </li>
+              <li>
+                <i class="fas fa-city"></i>
+                <strong>规模鼎盛</strong
+                >：古时庙宇规模宏大，殿宇曾多达百余间，沿山势错落分布，虽经历岁月更迭，依然保留着明清时期的建筑格局[reference:3]。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “终南仙境名闻天下，东岳灵祠福庇一方。” —— 清代·东岳献殿木刻楹联
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 道教圣地 · 东岳泰山行宫 ·
+              第八批全国重点文物保护单位
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：元代遗构与营造匠心 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-trowel"></i>
+            <h3>元代遗构 · 关中孤珍</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              东岳献殿作为庙宇的正殿，<span class="highlight-person"
+                >是西安地区现存唯一保存完整的元代木结构建筑</span
+              >，堪称“元代活化石”[reference:4]。其<span class="highlight-person"
+                >面阔五间六楹</span
+              >，进深6米，单檐<span class="highlight-person">庑殿顶</span
+              >上覆捏花琉璃脊，青布瓦屋面，整体造型既继承了宋构的雄浑，又展现了北方建筑的古朴刚劲[reference:5]。
+            </p>
+            <p>
+              殿身<span class="highlight-person">檐下施平身出两跳五彩斗拱</span
+              >，斗拱硕大疏朗，构造粗犷有力。殿内梁架采用<span
+                class="highlight-person"
+                >彻上明造</span
+              >做法，所有屋架毫无遮掩，构件末加刻意雕琢，多为自然弯曲的圆木，梁栿两端支点使用驼峰及捧节令拱，充分体现了元代“<span
+                class="highlight-person"
+                >因地制宜、大材小用</span
+              >”的结构设计思想，展现了那个时代独特的建筑美学[reference:6]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-palette"></i>
+                <strong>梁架彩画</strong
+                >：殿内梁架遍施彩画，虽历经数百年风雨略显斑驳，但残存图案仍可辨认出云纹的舒展，古朴典雅，证实了明清重修时的再次妆彩。
+              </li>
+              <li>
+                <i class="fas fa-crown"></i>
+                <strong>皇家规格</strong
+                >：庑殿顶是中国古代屋顶中的最高等级，通常用于皇家建筑与宫观庙宇，化羊庙使用此形制，足见它在道教体系中的崇高地位[reference:7]。
+              </li>
+              <li>
+                <i class="fas fa-gem"></i>
+                <strong>侧脚升起</strong>：外檐各柱保持明显的古制“<span
+                  class="highlight-person"
+                  >侧脚</span
+                >”与“<span class="highlight-person">生起</span
+                >”，使整体轮廓稳重典雅，属典型的元代遗存大木构建筑[reference:8]。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              1988年当地对大殿进行了一次全面整修，让这座孤存的元代木构重焕生机[reference:9]。目前，保护、管理、使用计划已提上日程，将进一步统筹推进文物周边环境整治与文旅融合，使这座珍稀元代遗存能够长久留存在秦岭山麓[reference:10]。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 西安现存唯一元代木构 · 五间六楹
+              · 单檐庑殿顶
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《户县志》、《陕西省文物志》、《鄠邑区文物志》、陕西省文物局公开档案等。
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

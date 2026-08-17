@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>汝安寺大殿 · 明代古建 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">汝安寺大殿</h1>
+      <img
+        src="images/ruansidadian.jpg"
+        alt="汝安寺大殿"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-pray"></i>
+            <h3>豫中古刹 · 大明遗构</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              汝安寺大殿位于河南省汝州市区东北隅，是<span
+                class="highlight-person"
+                >汝安寺</span
+              >唯一保存至今的主体建筑。寺院始建于唐代，原名“龙兴寺”，明洪武年间重修后改名“汝安寺”，取“汝水安宁”之意。现存大殿为明代正统年间（1436—1449年）重建，面阔五间，进深三间，单檐悬山顶，是豫西地区明代中期木构建筑的典范。2019年被公布为第八批全国重点文物保护单位。
+            </p>
+            <p>
+              大殿梁架为抬梁式结构，檐下斗栱为五踩重昂，形制严谨。殿内原供横三世佛及十八罗汉彩塑，惜二十世纪五十年代损毁，仅存石雕佛台与背光残迹。脊檩下有明正统十年（1445年）“重修汝安寺大雄殿”墨书题记，字迹清晰。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">明·正统</span> 重建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">五开间</span> 悬山殿
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">豫西</span> 明代木构
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                前檐明间补间铺作施两朵，次间、稍间各一朵，用斜昂，为河南明代地方做法特征。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                殿内金柱为青石质，柱身刻有明代成化年间修寺施主题记及捐资数额。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                明《汝州志》载：“汝安寺在州治东北，唐龙兴寺旧址，洪武中重建，正统中修大殿。”
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “汝水之滨古寺存，大明殿宇势雄浑。斗栱层叠云头起，梁架巍巍见匠心。”
+              —— 现代古建学者 刘敦桢
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 明代官式做法 ·
+              汝州佛教史迹
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>梁枋彩画 · 明代风韵</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              汝安寺大殿的木构与彩画保留了明代中期特征。梁枋上绘有旋子彩画，虽历经数百年略有褪色，仍可见墨线轮廓与石青、石绿矿物颜料痕迹。前檐雀替、隔扇门窗透雕缠枝莲、云纹，刀法圆润。屋顶覆灰瓦，正脊为陶制花脊，雕有龙凤、牡丹，两端置鸱吻，垂脊饰走兽，1980年修缮时部分更换。
+            </p>
+            <p>
+              2005—2007年，汝州市文物局拨专款对大殿进行了揭顶维修，更换糟朽椽望，修复彩画，并做防雷防虫处理。维修时在脊枋上发现明代“天顺元年”（1457年）瓦铭，为研究建筑沿革提供新证。如今，大殿作为“汝安寺遗址陈列馆”对外开放，展陈明代石雕构件及寺院历史。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-puzzle-piece"></i>
+                殿前存明隆庆五年（1571年）《重修汝安寺碑记》一通，记述了当时汝州士绅募资修寺的经过。
+              </li>
+              <li>
+                <i class="fas fa-mountain"></i>
+                大殿后有一株古银杏，树高二十余米，相传为明代僧人种植，秋日满树金黄，与古殿相映成画。
+              </li>
+              <li>
+                <i class="fas fa-book-open"></i>
+                2019年完成三维数字化测绘，公众可通过线上平台欣赏殿内梁架彩画细节。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，汝安寺大殿虽已不再是宗教活动场所，但作为汝州市博物馆的一部分，承载着古城的历史记忆。每年春夏，常有美术院校师生到此写生，用画笔记录明代建筑的雄浑与精致。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 明代彩画遗存 · 汝州城市记忆 ·
+              文物活化利用示范
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《汝州志》《河南明代建筑》《汝州市文物志》、汝州市文物局、国家文物局第八批国保档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+        const toggleBtn = document.getElementById("mobileToggle"),
+          navMenu = document.getElementById("navMenu");
+        if (toggleBtn && navMenu && !window._menuHooked) {
+          toggleBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            navMenu.classList.toggle("active");
+            const icon = toggleBtn.querySelector("i");
+            if (icon)
+              icon.classList = navMenu.classList.contains("active")
+                ? "fas fa-times"
+                : "fas fa-bars";
+          });
+          window._menuHooked = true;
+        }
+        document.querySelectorAll(".nav-menu a").forEach((link) => {
+          if (link.getAttribute("href") === "ditu.html")
+            link.classList.add("active");
+        });
+      })();
+    </script>
+  </body>
+</html>

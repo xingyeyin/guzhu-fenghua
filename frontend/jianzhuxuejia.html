@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes" />
+  <title>古筑风华 · 建筑学家 | 群星谱</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+      <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-image: url("images/home2-bg.jpg") !important;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: scroll;
+      background-position: center 50%;
+      background-color: #2a241e;
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* 半透明柔光层 */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.2);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .navbar {
+      background: transparent !important;
+      backdrop-filter: none;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+    }
+
+    .portraits-stage {
+      position: relative;
+      width: 100%;
+      min-height: 360vh;
+      margin-top: 90px;
+      z-index: 10;
+    }
+
+    .person-card {
+      position: absolute;
+      cursor: pointer;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      transition: transform 0.2s ease;
+    }
+    .person-card:hover {
+      transform: scale(1.05);
+      filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.2));
+    }
+
+    .person-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    .person-tip {
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      background: rgba(245, 235, 210, 0.96);
+      backdrop-filter: blur(4px);
+      border: 1px solid #c8aa7a;
+      border-radius: 28px;
+      padding: 6px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #4e3e2e;
+      white-space: nowrap;
+      font-family: "Noto Serif SC", serif;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.25s ease-in-out;
+      z-index: 200;
+      pointer-events: none;
+    }
+    .person-card:hover .person-tip {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(-50%) translateY(-20px);
+    }
+
+    /* 移动端人物卡片缩放 */
+    @media (max-width: 768px) {
+      .person-card {
+        transform: scale(0.7);
+        transform-origin: center center;
+      }
+      .person-tip {
+        font-size: 11px;
+        padding: 4px 10px;
+        white-space: nowrap;
+      }
+    }
+    @media (max-width: 550px) {
+      .person-card {
+        transform: scale(0.55);
+        transform-origin: center center;
+      }
+      .person-tip {
+        font-size: 10px;
+        padding: 3px 8px;
+      }
+    }
+
+    /* 导航栏移动端适配（与首页完全一致：横向滚动，不折叠） */
+    @media screen and (max-width: 860px) {
+      .nav-container {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        padding: 0.5rem 1rem;
+      }
+      .nav-menu {
+        position: static;
+        width: auto;
+        background: transparent;
+        backdrop-filter: none;
+        max-height: none;
+        overflow: visible;
+        border-radius: 0;
+        box-shadow: none;
+        transition: none;
+      }
+      .nav-menu.active {
+        max-height: none;
+      }
+      .nav-menu ul {
+        flex-direction: row;
+        padding: 0;
+        gap: 0.8rem;
+      }
+      .nav-menu li a {
+        font-size: 0.85rem;
+        white-space: nowrap;
+        color: #000000;
+      }
+      .menu-toggle {
+        display: none !important;
+      }
+      .logo .calligraphy {
+        font-size: 2.0rem;
+        letter-spacing: 3px;
+        flex-shrink: 0;
+      }
+    }
+
+    @media screen and (max-width: 680px) {
+      .logo .calligraphy {
+        font-size: 1.6rem;
+        letter-spacing: 2px;
+      }
+      .nav-menu li a {
+        font-size: 0.75rem;
+      }
+    }
+
+    /* 隐藏首页相关元素 */
+    .page-content, .canvas-container, .scroll-note, .genealogy-scroll,
+    .masters-grid, .home-layout, .circle-container, .surround-img, .scroll-wrap {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar transparent">
+    <div class="nav-container">
+      <div class="logo">
+        <a href="index.html" class="calligraphy">古筑风华</a>
+      </div>
+      <nav class="nav-menu" id="navMenu">
+        <ul>
+          <li><a href="index.html" class="nav-link" id="nav-home">首页</a></li>
+          <li><a href="jianzhuxuejia.html" class="nav-link" id="nav-architect">建筑学家</a></li>
+          <li><a href="guji.html" class="nav-link" id="nav-book">古籍</a></li>
+          <li><a href="ditu.html" class="nav-link" id="nav-map">建筑分布</a></li>
+          <li><a href="gerenzhongxin.html" class="nav-link" id="nav-user"><i class="far fa-user-circle"></i> 个人中心</a></li>
+        </ul>
+      </nav>
+      <div class="menu-toggle" id="mobileToggle">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </header>
+·
+  <div class="portraits-stage">
+    <!-- ========= 按朝代排序（从早到晚，上→下） ========= -->
+    
+    <!-- 1. 春秋：鲁班 -->
+    <div class="person-card" style="left: 57%; top: -2%; width: 200px; height: 180px;" data-page="luban.html">
+      <img class="person-img" src="images/luban.png" alt="姬旦" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23ddd2b6\'/%3E%3Ctext x=\'50\' y=\'58\' font-size=\'36\' text-anchor=\'middle\' fill=\'%239b6e3e\' dy=\'.3em\'%3E🏺%3C/text%3E%3C/svg%3E'">
+      <div class="person-tip">鲁班 · 春秋</div>
+    </div>
+    <!-- 2. 北魏：李冲 -->
+    <div class="person-card" style="left: 40%; top: -1%; width: 200px; height: 200px;" data-page="lichong.html">
+      <img class="person-img" src="images/lichong.png" alt="李冲" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23ddd2b6\'/%3E%3Ctext x=\'50\' y=\'58\' font-size=\'36\' text-anchor=\'middle\' fill=\'%239b6e3e\' dy=\'.3em\'%3E🏛%3C/text%3E%3C/svg%3E'">
+      <div class="person-tip">李冲 · 北魏</div>
+    </div>
+     <!-- 3. 东晋：谢道韫 -->
+    <div class="person-card" style="left: 20%; top: 1%; width: 210px; height: 210px;" data-page="xiedaoyun.html">
+      <img class="person-img" src="images/xiedaoyun.png" alt="谢道韫" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23ddd2b6\'/%3E%3Ctext x=\'50\' y=\'58\' font-size=\'36\' text-anchor=\'middle\' fill=\'%239b6e3e\' dy=\'.3em\'%3E🌊%3C/text%3E%3C/svg%3E'">
+      <div class="person-tip">谢道韫 · 东晋</div>
+    </div>
+
+     <!-- 4. 隋：宇文恺 -->
+    <div class="person-card" style="left: 28%; top: 1%; width: 270px; height: 270px;" data-page="yuwenkai.html">
+      <img class="person-img" src="images/yuwenkai.png" alt="宇文恺" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23ddd2b6\'/%3E%3Ctext x=\'50\' y=\'58\' font-size=\'36\' text-anchor=\'middle\' fill=\'%239b6e3e\' dy=\'.3em\'%3E🏯%3C/text%3E%3C/svg%3E'">
+      <div class="person-tip">宇文恺 · 隋</div>
+    </div>
+
+
+    <!-- 5. 北魏：李春 -->
+    <div class="person-card" style="left: 47%; top: 2%; width: 250px; height: 300px;" data-page="jiangshaoyou.html">
+      <img class="person-img" src="images/lichun.png" alt="蒋少游" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23ddd2b6\'/%3E%3Ctext x=\'50\' y=\'58\' font-size=\'36\' text-anchor=\'middle\' fill=\'%239b6e3e\' dy=\'.3em\'%3E🎨%3C/text%3E%3C/svg%3E'">
+      <div class="person-tip">蒋少游 · 北魏</div>
+    </div>
+
+    
+    <!-- 6. 唐：阎立德 -->
+    <div class="person-card" style="left: 68%; top: 6%; width: 250px; height: 350px;" data-page="yanlide.html">
+      <img class="person-img" src="images/yanlide.png" alt="阎立德" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23ddd2b6\'/%3E%3Ctext x=\'50\' y=\'58\' font-size=\'36\' text-anchor=\'middle\' fill=\'%239b6e3e\' dy=\'.3em\'%3E🏔%3C/text%3E%3C/svg%3E'">
+      <div class="person-tip">阎立德 · 唐</div>
+    </div>
+
+
+
+    <!-- 7. 北宋：喻皓（北宋） -->
+    <div class="person-card" style="left: 50%; top: 9%; width: 280px; height: 390px;" data-page="yuhao.html">
+      <img class="person-img" src="images/yuhao.png" alt="喻皓" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23ddd2b6\'/%3E%3Ctext x=\'50\' y=\'58\' font-size=\'36\' text-anchor=\'middle\' fill=\'%239b6e3e\' dy=\'.3em\'%3E📜%3C/text%3E%3C/svg%3E'">
+      <div class="person-tip">喻皓 · 北宋</div>
+    </div>
+    
+
+    <!-- 8. 北宋：lijie（北宋） -->
+    <div class="person-card" style="left: 27%; top: 13%; width: 330px; height: 390px;" data-page="lijie.html">
+      <img class="person-img" src="images/lijie.png" alt="李诫" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23ddd2b6\'/%3E%3Ctext x=\'50\' y=\'58\' font-size=\'36\' text-anchor=\'middle\' fill=\'%239b6e3e\' dy=\'.3em\'%3E📜%3C/text%3E%3C/svg%3E'">
+      <div class="person-tip">李诫 · 北宋</div>
+    </div>
+    
+
+    <!-- 9. 元：刘秉忠 -->
+    <div class="person-card" style="left: 12%; top: 20%; width: 410px; height: 480px;" data-page="liubingzhong.html">
+      <img class="person-img" src="images/liubingzhong.png" alt="刘秉忠" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23ddd2b6\'/%3E%3Ctext x=\'50\' y=\'58\' font-size=\'36\' text-anchor=\'middle\' fill=\'%239b6e3e\' dy=\'.3em\'%3E🏙%3C/text%3E%3C/svg%3E'">
+      <div class="person-tip">刘秉忠 · 元</div>
+    </div>
+
+   <!-- 10. 也黑迭儿丁（元）-->
+    <div class="person-card" style="left: 30%; top: 27%; width: 250px; height: 500px;" data-page="yehei.html">
+      <img class="person-img" src="images/yehei.png" alt="蒯祥" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23ddd2b6\'/%3E%3Ctext x=\'50\' y=\'58\' font-size=\'36\' text-anchor=\'middle\' fill=\'%239b6e3e\' dy=\'.3em\'%3E🐉%3C/text%3E%3C/svg%3E'">
+      <div class="person-tip">也黑迭儿丁 · 元</div>
+    </div>
+
+  <!-- 11. 蔡信（明)-->
+    <div class="person-card" style="left: 44%; top: 33%; width: 250px; height: 550px;" data-page="caixin.html">
+      <img class="person-img" src="images/caixin.png" alt="蒯祥" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23ddd2b6\'/%3E%3Ctext x=\'50\' y=\'58\' font-size=\'36\' text-anchor=\'middle\' fill=\'%239b6e3e\' dy=\'.3em\'%3E🐉%3C/text%3E%3C/svg%3E'">
+      <div class="person-tip">蔡信 · 明</div>
+    </div>
+   <!-- 12. 蒯义（明） -->
+    <div class="person-card" style="left: 58%; top: 24%; width: 350px; height: 500px;" data-page="kuaiyi.html">
+      <img class="person-img" src="images/kuaiyi.png" alt="蒯义" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23ddd2b6\'/%3E%3Ctext x=\'50\' y=\'58\' font-size=\'36\' text-anchor=\'middle\' fill=\'%239b6e3e\' dy=\'.3em\'%3E🐉%3C/text%3E%3C/svg%3E'">
+      <div class="person-tip">蒯义 · 明</div>
+    </div>
+
+    <!-- 13. 明：蒯祥 -->
+    <div class="person-card" style="left: 68%; top: 35%; width: 440px; height: 550px;" data-page="kuaixiang.html">
+      <img class="person-img" src="images/kuaixiang.png" alt="蒯祥" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23ddd2b6\'/%3E%3Ctext x=\'50\' y=\'58\' font-size=\'36\' text-anchor=\'middle\' fill=\'%239b6e3e\' dy=\'.3em\'%3E🐉%3C/text%3E%3C/svg%3E'">
+      <div class="person-tip">蒯祥 · 明</div>
+    </div>
+
+    <!-- 14. 明：徐杲 -->
+    <div class="person-card" style="left: 42%; top: 48%; width: 530px; height: 530px;" data-page="xugao.html">
+      <img class="person-img" src="images/xugao.png" alt="徐杲" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23ddd2b6\'/%3E%3Ctext x=\'50\' y=\'58\' font-size=\'36\' text-anchor=\'middle\' fill=\'%239b6e3e\' dy=\'.3em\'%3E🏛️%3C/text%3E%3C/svg%3E'">
+      <div class="person-tip">徐杲 · 明</div>
+    </div>
+
+   <!-- 15. 贺盛瑞（明） -->
+    <div class="person-card" style="left: 18%; top: 50%; width: 550px; height: 600px;" data-page="heshengrui.html">
+      <img class="person-img" src="images/heshengrui.png" alt="贺盛瑞" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23ddd2b6\'/%3E%3Ctext x=\'50\' y=\'58\' font-size=\'36\' text-anchor=\'middle\' fill=\'%239b6e3e\' dy=\'.3em\'%3E🏛️%3C/text%3E%3C/svg%3E'">
+      <div class="person-tip">贺盛瑞 · 明</div>
+    </div>
+
+    <!-- 16. 梁九（清） -->
+    <div class="person-card" style="left: 56%; top: 53%; width: 650px; height: 650px;" data-page="liangjiu.html">
+      <img class="person-img" src="images/liangjiu.png" alt="雷思齐" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23ddd2b6\'/%3E%3Ctext x=\'50\' y=\'58\' font-size=\'36\' text-anchor=\'middle\' fill=\'%239b6e3e\' dy=\'.3em\'%3E⚡%3C/text%3E%3C/svg%3E'">
+      <div class="person-tip">梁九 · 清</div>
+    </div>
+
+    <!-- 17. 清：雷思齐 -->
+    <div class="person-card" style="left: 24%; top: 61%; width: 830px; height: 830px;" data-page="leisiqi.html">
+      <img class="person-img" src="images/leisiqi.png" alt="雷思齐" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23ddd2b6\'/%3E%3Ctext x=\'50\' y=\'58\' font-size=\'36\' text-anchor=\'middle\' fill=\'%239b6e3e\' dy=\'.3em\'%3E⚡%3C/text%3E%3C/svg%3E'">
+      <div class="person-tip">雷思齐 · 清</div>
+    </div>
+    <!-- 18. 清：样式雷 -->
+    <div class="person-card" style="left: -7%; top: 68%; width: 850px; height: 850px;" data-page="yangshilei.html">
+      <img class="person-img" src="images/yangshilei.png" alt="样式雷" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 100 100\'%3E%3Crect width=\'100\' height=\'100\' fill=\'%23ddd2b6\'/%3E%3Ctext x=\'50\' y=\'58\' font-size=\'36\' text-anchor=\'middle\' fill=\'%239b6e3e\' dy=\'.3em\'%3E👑%3C/text%3E%3C/svg%3E'">
+      <div class="person-tip">样式雷 · 清</div>
+    </div>
+
+    
+</div>
+
+  <script>
+    (function () {
+      // 强制导航栏高亮：只高亮“建筑学家”
+      const allNavLinks = document.querySelectorAll(".nav-menu .nav-link");
+      allNavLinks.forEach(link => link.classList.remove("active"));
+      const architectLink = document.querySelector("#nav-architect");
+      if (architectLink) architectLink.classList.add("active");
+
+      let fixCount = 0;
+      const fixActive = () => {
+        const currentActive = document.querySelectorAll(".nav-menu .nav-link.active");
+        if (currentActive.length !== 1 || !currentActive[0]?.id === "nav-architect") {
+          allNavLinks.forEach(link => link.classList.remove("active"));
+          if (architectLink) architectLink.classList.add("active");
+        }
+        fixCount++;
+        if (fixCount < 10) setTimeout(fixActive, 200);
+      };
+      fixActive();
+
+      // 移动端菜单折叠
+      const toggleBtn = document.getElementById("mobileToggle");
+      const navMenu = document.getElementById("navMenu");
+      if (toggleBtn && navMenu && !window._navMobileFixed) {
+        window._navMobileFixed = true;
+        toggleBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          navMenu.classList.toggle("active");
+          const icon = toggleBtn.querySelector("i");
+          if (icon) {
+            if (navMenu.classList.contains("active")) {
+              icon.classList.remove("fa-bars");
+              icon.classList.add("fa-times");
+            } else {
+              icon.classList.remove("fa-times");
+              icon.classList.add("fa-bars");
+            }
+          }
+        });
+        const mobileLinks = navMenu.querySelectorAll("a");
+        mobileLinks.forEach(link => {
+          link.addEventListener("click", () => {
+            if (window.innerWidth <= 768 && navMenu.classList.contains("active")) {
+              navMenu.classList.remove("active");
+              const icon = toggleBtn.querySelector("i");
+              if (icon) {
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+              }
+            }
+          });
+        });
+        window.addEventListener("resize", function () {
+          if (window.innerWidth > 768 && navMenu.classList.contains("active")) {
+            navMenu.classList.remove("active");
+            const icon = toggleBtn.querySelector("i");
+            if (icon) {
+              icon.classList.remove("fa-times");
+              icon.classList.add("fa-bars");
+            }
+          }
+        });
+      }
+
+      // 人物卡片点击跳转
+      const allCards = document.querySelectorAll(".person-card");
+      allCards.forEach(card => {
+        const target = card.getAttribute("data-page");
+        if (target) {
+          card.removeEventListener("click", card._clickHandler);
+          const handler = (e) => {
+            e.stopPropagation();
+            window.location.href = target;
+          };
+          card.addEventListener("click", handler);
+          card._clickHandler = handler;
+        }
+      });
+
+      console.log("建筑学家长卷已加载 | 共计 " + allCards.length + " 位人物 | 背景垂直偏移可在 CSS 中调整 background-position 的 Y 值");
+    })();
+  </script>
+</body>
+</html>

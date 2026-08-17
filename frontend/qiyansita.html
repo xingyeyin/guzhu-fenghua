@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>栖岩寺塔林 · 唐至清高僧墓塔群 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 同样复制清泉寺样式（此处省略，实际使用时粘贴完整样式） */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">栖岩寺塔林</h1>
+      <img
+        src="images/placeholder.jpg"
+        alt="栖岩寺塔林"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-tower-cell"></i>
+            <h3>千载塔林 · 高僧永驻</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              栖岩寺塔林位于山西省永济市蒲州镇栖岩寺遗址内，现存唐、宋、元、明、清历代高僧墓塔数十座，是晋西南地区规模最大、延续时间最长的僧侣墓塔群。栖岩寺始建于北周，初名“灵居寺”，隋唐时期鼎盛，历代高僧辈出，圆寂后建塔于寺西山坡，渐成塔林。
+            </p>
+            <p>
+              塔林内塔型多样，有方形、圆形、六角形、八角形，材质分为砖塔、石塔，高者逾5米，低者仅2米。其中唐代石塔雕刻细腻，塔身浮雕佛像、力士；金元砖塔造型古朴，部分塔檐仿木构砖雕斗拱。据清乾隆《蒲州府志》载：“栖岩寺塔林，自唐至清，不下百座，为河东名胜。”
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">唐至清</span> 历代
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">40+</span> 座现存
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">塔型丰富</span> 遗珍
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                栖岩寺历史上高僧辈出，隋代高僧昙延、唐代高僧道杰、五代永明延寿等均曾驻锡于此，塔林即为他们及后世住持的归葬之地。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                金代“栖岩寺塔林记”碑详细记录了塔林的形成与历代修缮，碑文由书法家赵秉文书丹，书法价值极高。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                抗日战争时期塔林部分毁坏，1980年代文物部门进行清理加固，现为山西省文物保护单位，并列入第八批全国重点文物保护单位古建筑类。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “栖岩寺塔林，自唐迄清，累代修营，塔貌各异，古意森然，为蒲坂第一名胜。”——《永济县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 历代僧塔典范 ·
+              晋南古塔群落
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-pray"></i>
+            <h3>古塔遗韵 · 雕刻精华</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              栖岩寺塔林最珍贵的是唐代石塔与金代砖雕塔。其中一座唐咸通年间石塔，塔身镌刻《佛顶尊胜陀罗尼经》及高僧生平，书法遒劲，佛像衣纹流畅，实为唐代石刻艺术精品。另一座金大定年间砖塔，塔身镶嵌二十四孝故事砖雕，生活气息浓郁，为研究金代民俗的重要材料。
+            </p>
+            <p>
+              塔林周边环境清幽，背倚中条山，南眺黄河，近观蒲州古城遗址，远山近塔，苍茫古意。近年永济市对塔林实施了安防工程，安装了监测系统，并修建了参观步道。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                唐代石塔的须弥座束腰处浮雕伎乐天、舞狮，姿态生动，为河东地区唐代石刻代表。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                元代墓塔上刻有“栖岩寺第五十三代住持”铭文，为研究寺院法脉传承提供了直接证据。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                塔林间散落明清僧人墓碑十余通，部分由当时名宦撰写，兼具历史与书法价值。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              2021年，栖岩寺塔林完成数字化三维扫描，建立了高精度文物档案。现作为永济市“大唐蒲州”文旅线路的重要节点，每年吸引大量古塔爱好者和历史学者前来考察。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 唐至清墓塔序列 · 石刻砖雕宝库 ·
+              中条山访古秘境
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《蒲州府志》《永济县志》《山西古塔》、永济市文物局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

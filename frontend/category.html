@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>古筑风华 · 城垣城楼</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* ========================== 背景图 100% 显示 ========================== */
+      body {
+        background-image: url("images/home-bg.jpg") !important;
+        background-repeat: no-repeat !important;
+        background-position: center center !important;
+        background-attachment: fixed !important;
+        background-size: cover !important;
+        font-family: "Noto Serif SC", serif;
+        height: 100vh;
+        overflow: hidden; /* 禁止滚动，一屏显示 */
+        background-color: transparent !important;
+      }
+
+      /* 导航 */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        background: transparent !important;
+      }
+      .logo {
+        font-family: "Ma Shan Zheng", cursive;
+        font-size: 32px;
+        color: #2c1a0c;
+        text-decoration: none;
+      }
+      .nav-links {
+        display: flex;
+        gap: 25px;
+        list-style: none;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: #2c1a0c;
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      /* 布局 */
+      .container {
+        display: flex;
+        align-items: flex-start;
+        height: 100vh;
+        padding-top: 70px;
+        padding-left: 0px;
+        padding-right: 20px;
+        background: transparent !important;
+      }
+
+      /* ====================== 左侧区域 —— 完全不动你的设置 ====================== */
+      .left-section {
+        position: relative;
+        width: 500px;
+        height: 100vh;
+        flex-shrink: 0;
+        background: transparent !important;
+      }
+
+      /* ---------------- 主图 —— 完全不动 ---------------- */
+      .main-circle {
+        position: absolute;
+        left: -10px;
+        bottom: -10px;
+        width: 800px;
+        height: 800px;
+        cursor: pointer;
+        background: transparent !important;
+      }
+      .main-circle img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      /* ---------------- 6 个小圆 —— 完全不动 ---------------- */
+      .small-circle-1 {
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        top: 40px;
+        left: 10px;
+        border-radius: 50%;
+        overflow: hidden;
+        cursor: pointer;
+      }
+      .small-circle-2 {
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        top: 129px;
+        left: 178px;
+        border-radius: 50%;
+        overflow: hidden;
+        cursor: pointer;
+      }
+      .small-circle-3 {
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        top: 190px;
+        left: 330px;
+        border-radius: 50%;
+        overflow: hidden;
+        cursor: pointer;
+      }
+      .small-circle-4 {
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        top: 315px;
+        left: 440px;
+        border-radius: 50%;
+        overflow: hidden;
+        cursor: pointer;
+      }
+      .small-circle-5 {
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        top: 470px;
+        left: 490px;
+        border-radius: 50%;
+        overflow: hidden;
+        cursor: pointer;
+      }
+      .small-circle-6 {
+        position: absolute;
+        width: 215px;
+        height: 215px;
+        top: 635px;
+        left: 475px;
+        border-radius: 50%;
+        overflow: hidden;
+        cursor: pointer;
+      }
+      .small-circle-1 img,
+      .small-circle-2 img,
+      .small-circle-3 img,
+      .small-circle-4 img,
+      .small-circle-5 img,
+      .small-circle-6 img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* ====================== 右侧：10个建筑 每个独立可控制 ====================== */
+      .right-section {
+        flex: 1;
+        padding-top: 10px;
+        background: transparent !important;
+      }
+      .section-title {
+        font-size: 28px;
+        font-family: "Ma Shan Zheng", cursive;
+        border-left: 5px solid #bc7a3a;
+        padding-left: 12px;
+        margin-bottom: 5px;
+      }
+      .section-desc {
+        font-size: 13px;
+        line-height: 1.3;
+        margin-bottom: 10px;
+      }
+
+      /* 布局容器不动 */
+      .pyramid-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .pyramid-row {
+        display: flex;
+        justify-content: center;
+      }
+
+      /* ====================== 右侧 10 张图 —— 每个都能独立设置 ====================== */
+      /* 卡片 1 */
+      .card-1 {
+        width: 130px;
+        text-align: center;
+        cursor: pointer;
+        margin: 0 10px 5px 10px;
+      }
+      .card-1 img {
+        width: 100%;
+        height: 95px;
+        object-fit: contain;
+      }
+
+      /* 卡片 2 */
+      .card-2 {
+        width: 130px;
+        text-align: center;
+        cursor: pointer;
+        margin: 0 10px 5px 10px;
+      }
+      .card-2 img {
+        width: 100%;
+        height: 95px;
+        object-fit: contain;
+      }
+
+      /* 卡片 3 */
+      .card-3 {
+        width: 130px;
+        text-align: center;
+        cursor: pointer;
+        margin: 0 10px 5px 10px;
+      }
+      .card-3 img {
+        width: 100%;
+        height: 95px;
+        object-fit: contain;
+      }
+
+      /* 卡片 4 */
+      .card-4 {
+        width: 130px;
+        text-align: center;
+        cursor: pointer;
+        margin: 0 10px 5px 10px;
+      }
+      .card-4 img {
+        width: 100%;
+        height: 95px;
+        object-fit: contain;
+      }
+
+      /* 卡片 5 */
+      .card-5 {
+        width: 130px;
+        text-align: center;
+        cursor: pointer;
+        margin: 0 10px 5px 10px;
+      }
+      .card-5 img {
+        width: 100%;
+        height: 95px;
+        object-fit: contain;
+      }
+
+      /* 卡片 6 */
+      .card-6 {
+        width: 130px;
+        text-align: center;
+        cursor: pointer;
+        margin: 0 10px 5px 10px;
+      }
+      .card-6 img {
+        width: 100%;
+        height: 95px;
+        object-fit: contain;
+      }
+
+      /* 卡片 7 */
+      .card-7 {
+        width: 130px;
+        text-align: center;
+        cursor: pointer;
+        margin: 0 10px 5px 10px;
+      }
+      .card-7 img {
+        width: 100%;
+        height: 95px;
+        object-fit: contain;
+      }
+
+      /* 卡片 8 */
+      .card-8 {
+        width: 130px;
+        text-align: center;
+        cursor: pointer;
+        margin: 0 10px 5px 10px;
+      }
+      .card-8 img {
+        width: 100%;
+        height: 95px;
+        object-fit: contain;
+      }
+
+      /* 卡片 9 */
+      .card-9 {
+        width: 130px;
+        text-align: center;
+        cursor: pointer;
+        margin: 0 10px 5px 10px;
+      }
+      .card-9 img {
+        width: 100%;
+        height: 95px;
+        object-fit: contain;
+      }
+
+      /* 卡片 10 */
+      .card-10 {
+        width: 130px;
+        text-align: center;
+        cursor: pointer;
+        margin: 0 10px 5px 10px;
+      }
+      .card-10 img {
+        width: 100%;
+        height: 95px;
+        object-fit: contain;
+      }
+
+      /* 文字样式 */
+      .card-name {
+        font-size: 13px;
+        font-weight: bold;
+        margin-top: 3px;
+      }
+      .card-subtitle {
+        font-size: 11px;
+        color: #777;
+      }
+
+      /* 全局透明 */
+      * {
+        background: transparent !important;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <a href="index.html" class="logo">古筑风华</a>
+      <ul class="nav-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+        <li><a href="guji.html">古籍</a></li>
+        <li><a href="ditu.html" class="nav-link active">建筑分布</a></li>
+        <li><a href="gerenzhongxin.html">个人中心</a></li>
+      </ul>
+    </header>
+
+    <div class="container">
+      <div class="left-section">
+        <!-- 主图 —— 完全不动 -->
+        <div class="main-circle" data-name="山海关">
+          <img src="images/main-guan.png" />
+        </div>
+
+        <!-- 6个小圆 —— 完全不动 -->
+        <div class="small-circle-1" data-name="檐角飞云">
+          <img src="images/detail-01.png" />
+        </div>
+        <div class="small-circle-2" data-name="斗拱层叠">
+          <img src="images/detail-02.png" />
+        </div>
+        <div class="small-circle-3" data-name="脊兽祥瑞">
+          <img src="images/detail-03.png" />
+        </div>
+        <div class="small-circle-4" data-name="窗棂花影">
+          <img src="images/detail-04.png" />
+        </div>
+        <div class="small-circle-5" data-name="石础苍劲">
+          <img src="images/detail-05.png" />
+        </div>
+        <div class="small-circle-6" data-name="匾额鎏金">
+          <img src="images/detail-06.png" />
+        </div>
+      </div>
+
+      <div class="right-section">
+        <h2 class="section-title">城垣城楼</h2>
+        <p class="section-desc">汇聚中华十大关隘城楼，一览千年营造技艺。</p>
+
+        <div class="pyramid-container">
+          <div class="pyramid-row">
+            <div class="card-1" data-name="山海关">
+              <img src="images/building-01.png" />
+              <div class="card-name">山海关</div>
+              <div class="card-subtitle">天下第一关</div>
+            </div>
+          </div>
+
+          <div class="pyramid-row">
+            <div class="card-2" data-name="嘉峪关">
+              <img src="images/building-02.png" />
+              <div class="card-name">嘉峪关</div>
+            </div>
+            <div class="card-3" data-name="南京城墙">
+              <img src="images/building-03.png" />
+              <div class="card-name">南京城墙</div>
+            </div>
+          </div>
+
+          <div class="pyramid-row">
+            <div class="card-4" data-name="西安城墙">
+              <img src="images/building-04.png" />
+              <div class="card-name">西安城墙</div>
+            </div>
+            <div class="card-5" data-name="平遥古城">
+              <img src="images/building-05.png" />
+              <div class="card-name">平遥古城</div>
+            </div>
+            <div class="card-6" data-name="居庸关">
+              <img src="images/building-06.png" />
+              <div class="card-name">居庸关</div>
+            </div>
+          </div>
+
+          <div class="pyramid-row">
+            <div class="card-7" data-name="雁门关">
+              <img src="images/building-07.png" />
+              <div class="card-name">雁门关</div>
+            </div>
+            <div class="card-8" data-name="正阳门">
+              <img src="images/building-08.png" />
+              <div class="card-name">正阳门</div>
+            </div>
+            <div class="card-9" data-name="剑门关">
+              <img src="images/building-09.png" />
+              <div class="card-name">剑门关</div>
+            </div>
+            <div class="card-10" data-name="娘子关">
+              <img src="images/building-10.png" />
+              <div class="card-name">娘子关</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // 点击跳转
+      document
+        .querySelectorAll(
+          ".main-circle, .small-circle-1, .small-circle-2, .small-circle-3, .small-circle-4, .small-circle-5, .small-circle-6, .card-1, .card-2, .card-3, .card-4, .card-5, .card-6, .card-7, .card-8, .card-9, .card-10",
+        )
+        .forEach((item) => {
+          item.addEventListener("click", () => {
+            const name = item.getAttribute("data-name");
+            if (name) {
+              location.href = `building.html?name=${encodeURIComponent(name)}`;
+            }
+          });
+        });
+    </script>
+  </body>
+</html>

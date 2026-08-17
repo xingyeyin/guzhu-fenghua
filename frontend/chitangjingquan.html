@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes"
+    />
+    <title>古筑风华 · 池塘井泉 | 清泉灵秀 水韵诗心</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ========== 终极压制 彻底消除导航下拉 ========== */
+      .nav-menu {
+        position: static !important;
+        max-height: none !important;
+        overflow: visible !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+      }
+      .nav-menu ul {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+      }
+      @media (max-width: 9999px) {
+        .nav-menu {
+          position: static !important;
+          max-height: none !important;
+          overflow: visible !important;
+        }
+        .nav-menu ul {
+          flex-direction: row !important;
+        }
+      }
+
+      /* ===== 页面布局 ===== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-image: url("images/home-bg.jpg");
+        background-size: cover;
+        background-position: center center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        font-family: "Noto Serif SC", "Times New Roman", serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .city-wall-layout {
+        display: flex;
+        align-items: flex-start;
+        min-height: 100vh;
+        padding-top: 100px;
+        padding-left: 0px;
+        padding-right: 20px;
+        background: transparent !important;
+        flex-wrap: wrap;
+      }
+
+      .left-section {
+        position: relative;
+        width: 500px;
+        height: auto;
+        min-height: 85vh;
+        flex-shrink: 0;
+        background: transparent !important;
+      }
+
+      /* 主圆 */
+      .main-circle-15 {
+        position: absolute;
+        left: -10px;
+        bottom: -10px;
+        width: 850px;
+        height: 830px;
+        cursor: pointer;
+        background: transparent !important;
+        transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        will-change: transform;
+      }
+      .main-circle-15:hover {
+        transform: translateY(-5px);
+      }
+      .main-circle-15 img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      /* 六个小细节圆 */
+      .small-circle-15-1,
+      .small-circle-15-2,
+      .small-circle-15-3,
+      .small-circle-15-4,
+      .small-circle-15-5,
+      .small-circle-15-6 {
+        position: absolute;
+        border-radius: 50%;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        will-change: transform;
+      }
+      .small-circle-15-1:hover,
+      .small-circle-15-2:hover,
+      .small-circle-15-3:hover,
+      .small-circle-15-4:hover,
+      .small-circle-15-5:hover,
+      .small-circle-15-6:hover {
+        transform: translateY(-5px);
+      }
+      .small-circle-15-1 {
+        width: 200px;
+        height: 210px;
+        top: -38px;
+        left: 10px;
+      }
+      .small-circle-15-2 {
+        width: 200px;
+        height: 210px;
+        top: -30px;
+        left: 170px;
+      }
+      .small-circle-15-3 {
+        width: 200px;
+        height: 210px;
+        top: 45px;
+        left: 330px;
+      }
+      .small-circle-15-4 {
+        width: 200px;
+        height: 220px;
+        top: 160px;
+        left: 438px;
+      }
+      .small-circle-15-5 {
+        width: 200px;
+        height: 225px;
+        top: 320px;
+        left: 465px;
+      }
+      .small-circle-15-6 {
+        width: 215px;
+        height: 235px;
+        top: 477px;
+        left: 430px;
+      }
+      .small-circle-15-1 img,
+      .small-circle-15-2 img,
+      .small-circle-15-3 img,
+      .small-circle-15-4 img,
+      .small-circle-15-5 img,
+      .small-circle-15-6 img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .right-section {
+        flex: 1;
+        padding-top: 10px;
+        background: transparent !important;
+        margin-bottom: 40px;
+        position: relative;
+        left: 60px;
+        top: -40px;
+      }
+
+      .section-title {
+        font-size: 40px;
+        font-family: "Ma Shan Zheng", cursive;
+        border-left: 5px solid #bc7a3a;
+        padding-left: 12px;
+        margin: 0 20px 8px 0;
+        color: #2c1a0c;
+        margin-left: -200px;
+        margin-top: -40px;
+      }
+
+      .section-desc {
+        font-size: 26px;
+        line-height: 1.5;
+        margin: 0 20px 20px 0;
+        color: #956c42;
+        max-width: 90%;
+        margin-left: -100px;
+      }
+
+      .pyramid-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0px;
+      }
+      .pyramid-row {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      /* 卡片样式 */
+      .card-15-1,
+      .card-15-2,
+      .card-15-3,
+      .card-15-4,
+      .card-15-5,
+      .card-15-6,
+      .card-15-7,
+      .card-15-8,
+      .card-15-9,
+      .card-15-10 {
+        width: 150px;
+        text-align: center;
+        cursor: pointer;
+        background: transparent;
+        transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        border-radius: 16px;
+        padding: 6px 4px;
+        will-change: transform;
+      }
+      .card-15-1:hover,
+      .card-15-2:hover,
+      .card-15-3:hover,
+      .card-15-4:hover,
+      .card-15-5:hover,
+      .card-15-6:hover,
+      .card-15-7:hover,
+      .card-15-8:hover,
+      .card-15-9:hover,
+      .card-15-10:hover {
+        transform: translateY(-5px);
+      }
+      .card-15-1 img,
+      .card-15-2 img,
+      .card-15-3 img,
+      .card-15-4 img,
+      .card-15-5 img,
+      .card-15-6 img,
+      .card-15-7 img,
+      .card-15-8 img,
+      .card-15-9 img,
+      .card-15-10 img {
+        width: 100%;
+        height: 90px;
+        object-fit: contain;
+        pointer-events: none;
+      }
+      /* 单独放大第一个卡片（趵突泉）的图片到原来的120% */
+      .card-15-1 img {
+        transform: scale(1.2);
+        transform-origin: center center;
+        transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      }
+      /* 悬停时保持放大效果且不与父级上浮冲突 */
+      .card-15-1:hover img {
+        transform: scale(1.2);
+      }
+      .card-name {
+        font-size: 18px;
+        font-weight: bold;
+        margin-top: 5px;
+        color: #65452e;
+        line-height: 1.3;
+      }
+      .card-subtitle {
+        font-size: 15px;
+        color: #74563b;
+        margin-top: 2px;
+      }
+
+      /* ========= 池塘井泉浮窗：清蓝水韵色调 ========= */
+      .spring-tooltip {
+        position: fixed;
+        z-index: 10000;
+        max-width: 340px;
+        min-width: 260px;
+        background: rgba(70, 100, 110, 0.92);
+        backdrop-filter: blur(12px);
+        border-radius: 24px;
+        padding: 14px 18px;
+        box-shadow:
+          0 8px 20px rgba(0, 0, 0, 0.2),
+          0 0 0 1px rgba(130, 180, 190, 0.4);
+        border-left: 4px solid #6db8c4;
+        color: #eef7fa;
+        font-family: "Noto Serif SC", serif;
+        transition:
+          opacity 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1),
+          visibility 0s linear 0.22s;
+        pointer-events: none;
+        visibility: hidden;
+        opacity: 0;
+        will-change: opacity, visibility;
+      }
+      .spring-tooltip.visible {
+        visibility: visible;
+        opacity: 1;
+        transition:
+          opacity 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1),
+          visibility 0s linear 0s;
+      }
+      .spring-tooltip .tooltip-title {
+        font-family: "Ma Shan Zheng", cursive;
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+        border-bottom: 2px dashed #aad0da;
+        display: inline-block;
+        padding-right: 12px;
+        letter-spacing: 1px;
+        color: #d4f7ff;
+      }
+      .spring-tooltip .tooltip-list {
+        list-style: none;
+        margin: 8px 0 0 0;
+        padding-left: 0;
+      }
+      .spring-tooltip .tooltip-list li {
+        margin-bottom: 8px;
+        font-size: 0.85rem;
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        color: #e0f0f5;
+      }
+      .spring-tooltip .tooltip-list li i {
+        margin-top: 3px;
+        font-size: 0.8rem;
+        color: #b0e0e8;
+        width: 20px;
+        text-align: center;
+      }
+      .spring-tooltip .sub-detail {
+        margin: 6px 0 0 20px;
+        font-size: 0.8rem;
+        border-left: 2px solid #aad0da;
+        padding-left: 10px;
+        color: #ceeef5;
+      }
+
+      @media (max-width: 780px) {
+        .spring-tooltip {
+          max-width: 270px;
+          padding: 10px 14px;
+        }
+        .tooltip-list li {
+          font-size: 0.75rem;
+        }
+      }
+
+      /* 响应式布局 */
+      @media (max-width: 1100px) {
+        .city-wall-layout {
+          flex-direction: column;
+          padding-left: 15px;
+          padding-right: 15px;
+        }
+        .left-section {
+          width: 100%;
+          min-height: 580px;
+          margin-bottom: 20px;
+        }
+        .main-circle-15 {
+          width: 650px;
+          height: 650px;
+          left: -30px;
+          bottom: -20px;
+        }
+        .small-circle-15-1,
+        .small-circle-15-2,
+        .small-circle-15-3,
+        .small-circle-15-4,
+        .small-circle-15-5,
+        .small-circle-15-6 {
+          transform: scale(0.85);
+          transform-origin: top left;
+        }
+        .right-section {
+          padding-top: 20px;
+          width: 100%;
+          left: 0;
+          top: 0;
+        }
+        .section-title,
+        .section-desc {
+          margin-left: 0;
+          margin-right: 10px;
+        }
+      }
+      @media (max-width: 780px) {
+        .main-circle-15 {
+          width: 550px;
+          height: 550px;
+          left: -20px;
+        }
+        .small-circle-15-1 {
+          width: 150px;
+          height: 150px;
+          top: 20px;
+          left: 10px;
+        }
+        .small-circle-15-2 {
+          width: 150px;
+          height: 150px;
+          top: 100px;
+          left: 130px;
+        }
+        .small-circle-15-3 {
+          width: 150px;
+          height: 150px;
+          top: 150px;
+          left: 250px;
+        }
+        .small-circle-15-4 {
+          width: 150px;
+          height: 150px;
+          top: 250px;
+          left: 330px;
+        }
+        .small-circle-15-5 {
+          width: 150px;
+          height: 150px;
+          top: 370px;
+          left: 380px;
+        }
+        .small-circle-15-6 {
+          width: 160px;
+          height: 160px;
+          top: 490px;
+          left: 370px;
+        }
+        .card-15-1,
+        .card-15-2,
+        .card-15-3,
+        .card-15-4,
+        .card-15-5,
+        .card-15-6,
+        .card-15-7,
+        .card-15-8,
+        .card-15-9,
+        .card-15-10 {
+          width: 105px;
+        }
+        .card-15-1 img,
+        .card-15-2 img,
+        .card-15-3 img,
+        .card-15-4 img,
+        .card-15-5 img,
+        .card-15-6 img,
+        .card-15-7 img,
+        .card-15-8 img,
+        .card-15-9 img,
+        .card-15-10 img {
+          height: 75px;
+        }
+        .pyramid-row {
+          gap: 8px;
+        }
+        .right-section {
+          left: 0;
+          top: 0;
+        }
+      }
+      @media (max-width: 580px) {
+        .main-circle-15 {
+          width: 440px;
+          height: 440px;
+        }
+        .small-circle-15-1 {
+          width: 110px;
+          height: 110px;
+        }
+        .small-circle-15-2 {
+          width: 110px;
+          height: 110px;
+          top: 70px;
+          left: 100px;
+        }
+        .small-circle-15-3 {
+          width: 110px;
+          height: 110px;
+          top: 110px;
+          left: 185px;
+        }
+        .small-circle-15-4 {
+          width: 110px;
+          height: 110px;
+          top: 180px;
+          left: 245px;
+        }
+        .small-circle-15-5 {
+          width: 110px;
+          height: 110px;
+          top: 270px;
+          left: 285px;
+        }
+        .small-circle-15-6 {
+          width: 120px;
+          height: 120px;
+          top: 370px;
+          left: 275px;
+        }
+        .section-title {
+          font-size: 22px;
+        }
+        .section-desc {
+          font-size: 12px;
+        }
+        .card-15-1,
+        .card-15-2,
+        .card-15-3,
+        .card-15-4,
+        .card-15-5,
+        .card-15-6,
+        .card-15-7,
+        .card-15-8,
+        .card-15-9,
+        .card-15-10 {
+          width: 88px;
+        }
+        .card-15-1 img,
+        .card-15-2 img,
+        .card-15-3 img,
+        .card-15-4 img,
+        .card-15-5 img,
+        .card-15-6 img,
+        .card-15-7 img,
+        .card-15-8 img,
+        .card-15-9 img,
+        .card-15-10 img {
+          height: 65px;
+        }
+        .card-name {
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="nav-link active">建筑分布</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <div class="city-wall-layout">
+      <div class="left-section">
+        <!-- 主圆：趵突泉意象 -->
+        <div class="main-circle-15" data-name="趵突泉">
+          <img
+            src="images/main-circle-15.png"
+            alt="池塘井泉主图"
+            onerror="
+              this.onerror = null;
+              this.src = 'https://picsum.photos/id/104/800/600';
+            "
+          />
+        </div>
+        <!-- 六个细节圆 -->
+        <div class="small-circle-15-1" data-name="三股泉眼核心">
+          <img
+            src="images/small-circle-15-1.png"
+            alt="三股泉眼"
+            onerror="this.src = 'https://picsum.photos/id/300/200/200'"
+          />
+        </div>
+        <div class="small-circle-15-2" data-name="泉池石岸围砌">
+          <img
+            src="images/small-circle-15-2.png"
+            alt="石岸围砌"
+            onerror="this.src = 'https://picsum.photos/id/301/200/200'"
+          />
+        </div>
+        <div class="small-circle-15-3" data-name="观澜亭古建木构">
+          <img
+            src="images/small-circle-15-3.png"
+            alt="观澜亭"
+            onerror="this.src = 'https://picsum.photos/id/302/200/200'"
+          />
+        </div>
+        <div class="small-circle-15-4" data-name="亭顶灰瓦檐角">
+          <img
+            src="images/small-circle-15-4.png"
+            alt="灰瓦檐角"
+            onerror="this.src = 'https://picsum.photos/id/303/200/200'"
+          />
+        </div>
+        <div class="small-circle-15-5" data-name="泉边石栏台阶">
+          <img
+            src="images/small-circle-15-5.png"
+            alt="石栏台阶"
+            onerror="this.src = 'https://picsum.photos/id/304/200/200'"
+          />
+        </div>
+        <div class="small-circle-15-6" data-name="趵突泉专属名泉细节">
+          <img
+            src="images/small-circle-15-6.png"
+            alt="名泉细节"
+            onerror="this.src = 'https://picsum.photos/id/305/200/200'"
+          />
+        </div>
+      </div>
+
+      <div class="right-section">
+        <h2 class="section-title">池塘井泉</h2>
+        <p class="section-desc">
+          池塘井泉，清灵秀润。汇聚天下名泉，润泽千年。轻触探寻。
+        </p>
+        <div class="pyramid-container">
+          <!-- 第一行：趵突泉（图片已单独放大120%） -->
+          <div class="pyramid-row">
+            <div class="card-15-1" data-name="趵突泉">
+              <img
+                src="images/building-15-01.png"
+                alt="趵突泉"
+                onerror="this.src = 'https://picsum.photos/id/250/150/90'"
+              />
+              <div class="card-name">趵突泉</div>
+              <div class="card-subtitle">天下第一泉</div>
+            </div>
+          </div>
+          <!-- 第二行 -->
+          <div class="pyramid-row">
+            <div class="card-15-2" data-name="虎跑泉">
+              <img
+                src="images/building-15-02.png"
+                alt="虎跑泉"
+                onerror="this.src = 'https://picsum.photos/id/251/150/90'"
+              />
+              <div class="card-name">虎跑泉</div>
+              <div class="card-subtitle">龙井虎跑</div>
+            </div>
+            <div class="card-15-3" data-name="龙井泉">
+              <img
+                src="images/building-15-03.png"
+                alt="龙井泉"
+                onerror="this.src = 'https://picsum.photos/id/252/150/90'"
+              />
+              <div class="card-name">龙井泉</div>
+              <div class="card-subtitle">西湖龙井</div>
+            </div>
+          </div>
+          <!-- 第三行 -->
+          <div class="pyramid-row">
+            <div class="card-15-4" data-name="难老泉">
+              <img
+                src="images/building-15-04.png"
+                alt="难老泉"
+                onerror="this.src = 'https://picsum.photos/id/253/150/90'"
+              />
+              <div class="card-name">难老泉</div>
+              <div class="card-subtitle">晋祠名泉</div>
+            </div>
+            <div class="card-15-5" data-name="月牙泉">
+              <img
+                src="images/building-15-05.png"
+                alt="月牙泉"
+                onerror="this.src = 'https://picsum.photos/id/254/150/90'"
+              />
+              <div class="card-name">月牙泉</div>
+              <div class="card-subtitle">沙漠第一泉</div>
+            </div>
+            <div class="card-15-6" data-name="蝴蝶泉">
+              <img
+                src="images/building-15-06.png"
+                alt="蝴蝶泉"
+                onerror="this.src = 'https://picsum.photos/id/255/150/90'"
+              />
+              <div class="card-name">蝴蝶泉</div>
+              <div class="card-subtitle">彩蝶翩跹</div>
+            </div>
+          </div>
+          <!-- 第四行 -->
+          <div class="pyramid-row">
+            <div class="card-15-7" data-name="惠山泉">
+              <img
+                src="images/building-15-07.png"
+                alt="惠山泉"
+                onerror="this.src = 'https://picsum.photos/id/256/150/90'"
+              />
+              <div class="card-name">惠山泉</div>
+              <div class="card-subtitle">天下第二泉</div>
+            </div>
+            <div class="card-15-8" data-name="华清池">
+              <img
+                src="images/building-15-08.png"
+                alt="华清池"
+                onerror="this.src = 'https://picsum.photos/id/257/150/90'"
+              />
+              <div class="card-name">华清池</div>
+              <div class="card-subtitle">温泉汤池</div>
+            </div>
+            <div class="card-15-9" data-name="嘉兴南湖">
+              <img
+                src="images/building-15-09.png"
+                alt="嘉兴南湖"
+                onerror="this.src = 'https://picsum.photos/id/258/150/90'"
+              />
+              <div class="card-name">嘉兴南湖</div>
+              <div class="card-subtitle">红船启航</div>
+            </div>
+            <div class="card-15-10" data-name="扬州瘦西湖">
+              <img
+                src="images/building-15-10.png"
+                alt="扬州瘦西湖"
+                onerror="this.src = 'https://picsum.photos/id/259/150/90'"
+              />
+              <div class="card-name">扬州瘦西湖</div>
+              <div class="card-subtitle">园林之盛</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ========= 趵突泉手绘细节标注清单 =========
+      const springDetails = [
+        {
+          // 1. 三股泉眼核心部分
+          title: "💧 三股泉眼核心部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-water"></i> <strong>主体水态</strong>：三股清泉自地底喷涌，水柱圆润饱满，水花晶莹剔透，水色清冽透蓝</li>
+                    <li><i class="fas fa-gem"></i> <strong>水质肌理</strong>：泉水澄澈见底，水面泛细碎波光，涌水处翻起细密白泡，灵动鲜活</li>
+                    <li><i class="fas fa-leaf"></i> <strong>水痕细节</strong>：泉周石面常年湿润，附着浅绿水苔，水渍晕染自然，尽显清泉灵秀</li>
+                    <li><i class="fas fa-music"></i> <strong>特殊形态</strong>：三股水势均衡，昼夜喷涌不息，水花轻扬，声如隐雷，意境清雅</li>
+                </ul>
+            `,
+        },
+        {
+          // 2. 泉池石岸围砌部分
+          title: "⛰️ 泉池石岸围砌部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-cube"></i> <strong>材质</strong>：青灰条石与块石砌筑池岸，石质古朴厚重，表面温润光滑</li>
+                    <li><i class="fas fa-hand-peace"></i> <strong>纹理</strong>：石面经泉水浸润泛浅灰包浆，边角圆润磨损，石缝间生嫩绿青苔</li>
+                    <li><i class="fas fa-puzzle-piece"></i> <strong>构造细节</strong>：方形规整泉池，岸线平直流畅，石块咬合紧密，整体沉稳雅致</li>
+                </ul>
+            `,
+        },
+        {
+          // 3. 观澜亭古建木构部分
+          title: "🏛️ 观澜亭古建木构部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-tree"></i> <strong>梁柱</strong>：赭红木质立柱，木纹细腻柔和，漆色温润带淡淡岁月质感</li>
+                    <li><i class="fas fa-archway"></i> <strong>顶檐</strong>：灰瓦覆顶，飞檐轻盈微翘，檐角线条流畅，亭身简约古朴</li>
+                    <li><i class="fas fa-window-maximize"></i> <strong>门窗</strong>：木质棂格窗扇，样式简洁通透，木色沉稳，与泉景相映成趣</li>
+                </ul>
+            `,
+        },
+        {
+          // 4. 亭顶灰瓦檐角部分
+          title: "🏯 亭顶灰瓦檐角部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-church"></i> <strong>材质</strong>：青灰色传统小瓦铺顶，瓦面细腻哑光，色泽古朴沉静</li>
+                    <li><i class="fas fa-charging-station"></i> <strong>纹理</strong>：瓦垄排列整齐，瓦当简约素雅，檐角微微上翘，造型轻灵秀美</li>
+                    <li><i class="fas fa-cloud"></i> <strong>风化质感</strong>：瓦面略带浅灰尘迹，边缘轻微风化，尽显古亭岁月韵味</li>
+                </ul>
+            `,
+        },
+        {
+          // 5. 泉边石栏台阶部分
+          title: "⚖️ 泉边石栏台阶部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-fence"></i> <strong>石栏</strong>：青石雕凿护栏，栏板简约无繁饰，柱头圆润古朴，线条柔和</li>
+                    <li><i class="fas fa-stairs"></i> <strong>台阶</strong>：青石踏步紧邻泉池，台面光滑温润，因常年踩踏略显包浆</li>
+                    <li><i class="fas fa-chart-line"></i> <strong>构造细节</strong>：栏阶沿池环绕，布局规整对称，方便观泉赏景，实用雅致</li>
+                </ul>
+            `,
+        },
+        {
+          // 6. 趵突泉专属名泉细节
+          title: "🏮 趵突泉专属名泉细节",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-gavel"></i> <strong>泉碑题刻</strong>：“趵突泉”古石碑矗立池边，字体遒劲，碑身浅褐带风化痕迹</li>
+                    <li><i class="fas fa-cloud-sun"></i> <strong>水景意境</strong>：泉水四季恒温，冬日水汽氤氲，泉边草木青翠，水石相映成趣</li>
+                    <li><i class="fas fa-palette"></i> <strong>配色特点</strong>：清蓝泉水、青灰石岸、赭红古亭、翠绿草木，色调清雅灵秀，尽显泉城名泉的温润诗意</li>
+                </ul>
+                <div class="sub-detail"><i class="fas fa-feather-alt"></i> 趵突泉：云雾润蒸，天下奇观</div>
+            `,
+        },
+      ];
+
+      // 创建浮窗元素
+      const tooltipDiv = document.createElement("div");
+      tooltipDiv.className = "spring-tooltip";
+      tooltipDiv.id = "springDetailTooltip";
+      document.body.appendChild(tooltipDiv);
+
+      // 获取六个细节圆
+      const springSmallCircles = [
+        document.querySelector(".small-circle-15-1"),
+        document.querySelector(".small-circle-15-2"),
+        document.querySelector(".small-circle-15-3"),
+        document.querySelector(".small-circle-15-4"),
+        document.querySelector(".small-circle-15-5"),
+        document.querySelector(".small-circle-15-6"),
+      ].filter((el) => el !== null);
+
+      let activeIndex = -1;
+      let hideTimeout = null;
+
+      function showTooltip(event, index) {
+        if (activeIndex === index && tooltipDiv.classList.contains("visible"))
+          return;
+        const info = springDetails[index];
+        if (!info) return;
+        tooltipDiv.innerHTML = `
+            <div class="tooltip-title"><i class="fas fa-fan"></i> ${info.title}</div>
+            ${info.content}
+            <div style="margin-top:8px; font-size:0.7rem; text-align:right; opacity:0.8;"><i class="fas fa-feather-alt"></i> 池塘井泉 · 水韵诗心</div>
+        `;
+        let left = event.clientX + 20;
+        let top = event.clientY + 15;
+        const rect = tooltipDiv.getBoundingClientRect();
+        const winWidth = window.innerWidth;
+        const winHeight = window.innerHeight;
+        if (left + rect.width > winWidth - 10)
+          left = event.clientX - rect.width - 10;
+        if (top + rect.height > winHeight - 10)
+          top = event.clientY - rect.height - 10;
+        if (left < 5) left = 8;
+        if (top < 5) top = 8;
+        tooltipDiv.style.left = left + "px";
+        tooltipDiv.style.top = top + "px";
+        tooltipDiv.classList.add("visible");
+        activeIndex = index;
+      }
+
+      function hideTooltip() {
+        tooltipDiv.classList.remove("visible");
+        activeIndex = -1;
+      }
+
+      springSmallCircles.forEach((circle, idx) => {
+        if (!circle) return;
+        circle.addEventListener("mouseenter", (e) => {
+          if (hideTimeout) clearTimeout(hideTimeout);
+          showTooltip(e, idx);
+        });
+        circle.addEventListener("mousemove", (e) => {
+          if (tooltipDiv.classList.contains("visible") && activeIndex === idx) {
+            let left = e.clientX + 20;
+            let top = e.clientY + 15;
+            const rect = tooltipDiv.getBoundingClientRect();
+            const winWidth = window.innerWidth,
+              winHeight = window.innerHeight;
+            if (left + rect.width > winWidth - 10)
+              left = e.clientX - rect.width - 10;
+            if (top + rect.height > winHeight - 10)
+              top = e.clientY - rect.height - 10;
+            if (left < 5) left = 8;
+            if (top < 5) top = 8;
+            requestAnimationFrame(() => {
+              tooltipDiv.style.left = left + "px";
+              tooltipDiv.style.top = top + "px";
+            });
+          }
+        });
+        circle.addEventListener("mouseleave", () => {
+          hideTimeout = setTimeout(() => hideTooltip(), 150);
+        });
+        circle.addEventListener("touchstart", (e) => {
+          e.preventDefault();
+          if (hideTimeout) clearTimeout(hideTimeout);
+          showTooltip(e, idx);
+          setTimeout(() => hideTooltip(), 3000);
+        });
+      });
+
+      // 建筑跳转映射
+      const nameToFileSpring = {
+        趵突泉: "baotuquan",
+        虎跑泉: "hupaoquan",
+        龙井泉: "longjingquan",
+        难老泉: "nanlaoquan",
+        月牙泉: "yueyaquan",
+        蝴蝶泉: "hudiequan",
+        惠山泉: "huishanquan",
+        华清池: "huaqingchi",
+        嘉兴南湖: "jiaxingnanhu",
+        扬州瘦西湖: "yangzhoushouxihu",
+      };
+
+      function navigateToBuilding(name) {
+        if (name && nameToFileSpring[name]) {
+          window.location.href = `${nameToFileSpring[name]}.html`;
+        } else if (name) {
+          alert(`「${name}」详情页正在泉畔筹备，敬请期待。`);
+        }
+      }
+
+      const clickableElements = document.querySelectorAll(
+        ".main-circle-15, .small-circle-15-1, .small-circle-15-2, .small-circle-15-3, .small-circle-15-4, .small-circle-15-5, .small-circle-15-6, .card-15-1, .card-15-2, .card-15-3, .card-15-4, .card-15-5, .card-15-6, .card-15-7, .card-15-8, .card-15-9, .card-15-10",
+      );
+      clickableElements.forEach((el) => {
+        if (el.hasClickListener) return;
+        el.hasClickListener = true;
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          let name = el.getAttribute("data-name");
+          if (!name) {
+            const nameDiv = el.querySelector(".card-name");
+            if (nameDiv) name = nameDiv.innerText.trim();
+          }
+          if (name) navigateToBuilding(name);
+        });
+      });
+      const mainSpring = document.querySelector(".main-circle-15");
+      if (mainSpring && !mainSpring.hasAttribute("data-name"))
+        mainSpring.setAttribute("data-name", "趵突泉");
+    </script>
+  </body>
+</html>

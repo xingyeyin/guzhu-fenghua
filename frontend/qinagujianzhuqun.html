@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>期纳古建筑群 · 滇西明代木构遗珍 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">期纳古建筑群 · 滇西明代木构遗珍</h1>
+      <img
+        src="images/qinagujianzhuqun.jpg"
+        alt="云南永胜期纳古建筑群"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：千年古镇与国保认定 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-history"></i>
+            <h3>边屯名镇 · 国保殊荣</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">期纳古建筑群</span
+              >位于云南省丽江市永胜县期纳镇，分布于<span
+                class="highlight-person"
+                >清水、街西、文凤</span
+              >三个传统村落之中，总建筑面积约<span class="highlight-number"
+                >4556平方米</span
+              >。期纳镇地处滇川藏交通要道，自古以来便是南诏、大理国通往内地的咽喉。明代朝廷在此设立<span
+                class="highlight-person"
+                >清水驿</span
+              >官道驿站，并实施“寓兵于农，移民屯边”政策，大批中原移民定居于此，使这片土地成为中原汉文化与边疆少数民族文化交融的重要前沿。[reference:1]
+            </p>
+            <p>
+              2003年，瑞光寺和东岳庙等核心建筑以“清水古建筑群”的名称率先被公布为第六批云南省级文物保护单位。2019年10月7日，经过长达16年的申报历程，期纳古建筑群最终被国务院公布为<span
+                class="highlight-person"
+                >第八批全国重点文物保护单位</span
+              >，编号<span class="highlight-number">8-0443-3-246</span
+              >，成为丽江市唯一入选该批次的文物单位。[reference:2][reference:3]
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">4556㎡</span> 建筑面积
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">9处</span> 文物点
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">明代</span> 木构为主
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>2019年10月7日，被国务院公布为<span
+                  class="highlight-person"
+                  >第八批全国重点文物保护单位</span
+                >。
+              </li>
+              <li>
+                <i class="fas fa-map-marker-alt"></i
+                >分布于清水、街西、文凤三个村委会，其中<span
+                  class="highlight-person"
+                  >清水村</span
+                >为全国首批“中国传统村落”和“中国历史文化名村”。[reference:4]
+              </li>
+              <li>
+                <i class="fas fa-book-open"></i>集中保存了较多有<span
+                  class="highlight-person"
+                  >明确纪年的明代木结构建筑遗存</span
+                >，在边地云南极为罕见，堪称滇西的“明清古建筑博物馆”。[reference:5][reference:6]
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “期纳古建筑群隐于闹市，却见证了丽江打破各地土司割据称雄的局面，也见证了丽江土地改革的变迁，见证了丽江历史的发展。”——
+              云南文旅新闻
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 第八批国保 ·
+              中国历史文化名村
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：九处文物点——明清遗构的全景图卷 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>九处遗构 · 七明两清</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              期纳古建筑群由<span class="highlight-number"
+                >9处文物建筑及附属物组成</span
+              >，其中7处为明代木结构古建筑（瑞光寺、宝月寺、黄家宗祠、阮家大院、阮家宗祠、阮家佛堂、袁家宗祠），1处为清朝建筑（东岳庙），1处为清至民国时期建筑（何家大院）。[reference:7]
+            </p>
+            <p>具体构成如下：</p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-temple"></i
+                ><strong>瑞光寺</strong
+                >：位于清水村委会，建于明崇祯七年（1634年），为永胜八大寺庙之一，建筑面积343.95㎡，斗拱、梁柱等建筑形式具有典型的明代特征，是古建筑群中规格最高的寺庙建筑。[reference:8]
+              </li>
+              <li>
+                <i class="fas fa-pray"></i
+                ><strong>宝月寺</strong
+                >：位于街西村委会，明代木结构古建筑，大殿木结构保存有大面积完整的明代彩绘，弥足珍贵。[reference:9]
+              </li>
+              <li>
+                <i class="fas fa-church"></i
+                ><strong>东岳庙</strong
+                >：始建于清乾隆年间，是保存较完整的一处道教场所，由牌坊、藏经楼、大殿、关帝庙组成，牌坊为重檐歇山顶，施七踩三翘品字斗拱，雕工精美。[reference:10]
+              </li>
+              <li>
+                <i class="fas fa-home"></i
+                ><strong>阮家大院</strong
+                >：位于清水村委会街南村，四合院传统民居格局，现存过厅为明代崇祯时期建筑，建筑面积701.42㎡，为古建筑群中体量最大的建筑之一。[reference:11]
+              </li>
+              <li>
+                <i class="fas fa-landmark"></i
+                ><strong>阮家宗祠</strong>：历史最为久远，建于明<span
+                  class="highlight-person"
+                  >永乐二年（1404年）</span
+                >，距今逾600年，是研究明代移民文化的重要实证。[reference:12][reference:13]
+              </li>
+              <li>
+                <i class="fas fa-gem"></i
+                ><strong>何家大院</strong
+                >：位于文凤村委会果园村，完整保留了一进两院的传统“三坊一照壁”民居格局，木雕、石雕、砖雕、灰塑、彩绘等工艺保存完整，堪称“小型民间建筑工艺博物馆”。[reference:14]
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 九处文物点 · 七明两清 ·
+              涵盖寺、庙、祠、宅
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片三：明代木构营造技艺 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-dharmachakra"></i>
+            <h3>明代木构 · 雕梁画栋</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              期纳古建筑群中的7处明代建筑完整保留了<span
+                class="highlight-person"
+                >明代原始构架</span
+              >。明间多为抬梁式（五架梁），前后出单步梁，五架梁和三架梁之间用雕花柁墩支承，三架梁上用雕花柁墩支托脊檩。梁架用材粗大恢弘，雕花技术精湛，糅合了中原主流建筑法与西南边地本土偏好。[reference:15]
+            </p>
+            <p>
+              <span class="highlight-person">彩画遗存</span
+              >是期纳古建筑群最具辨识度的艺术精华。瑞光寺、宝月寺、东岳庙大殿木结构还保存有大面积完整的明代和清代彩绘。瑞光寺明间板壁上绘有5幅佛教人物造像，线条流畅，造型优美，尤其难得。[reference:16]东岳庙跨院砖雕、枋间瑞兽与斗拱层层出挑，质朴中尽显明代营造的极简气度。何家大院从照壁、门楼到天井围廊，处处摆满精细绝伦的木雕石刻，被视为“藏在深山的小型建筑工艺博物馆”。[reference:17]
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-palette"></i
+                >瑞光寺、宝月寺、东岳庙均保存大面积完整明清彩绘，瑞光寺5幅佛教人物造像尤为珍贵。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i
+                >梁架用材粗大恢弘，融合中原主流建筑法与西南边地本土偏好。
+              </li>
+              <li>
+                <i class="fas fa-trowel"></i
+                >抬梁与穿斗结合的大木结构精严坚固，雕花柁墩与彩画主题体现出内地工艺在滇西的完整传承。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              期纳古建筑群集中保存了较多的有明确纪年的明代木结构建筑遗存，是研究明代“寓兵于农，移民屯边”历史、研究内地汉文化在边疆少数民族地区传播与融合的重要实物资料，具有非常高的历史价值、科学价值和艺术价值。[reference:18]
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-id-card"></i> 明代抬梁构架 · 雕花柁墩 · 罕见彩画
+              · 木雕化石群
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片四：保护修缮与活化利用 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>科学修缮 · 数字新生</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              随着入选全国重点文物保护单位，期纳古建筑群的系统性保护进入全新阶段。
+              <span class="highlight-person">消防工程</span
+              >先行，2024年10月启动了含消防水系统、消防电器系统在内的整体消防工程招标，预算金额约742.85万元，其后又投入668万元深化设备安装；[reference:19][reference:20]
+              <span class="highlight-person">建筑本体修缮</span
+              >聚焦阮家佛堂与阮家大院，2025年7月批复209.86万元专项修缮资金，中标方大理国光古建园林有限公司以206万元成交价对两处文物实施基础、木构架、屋面及小木作装修等全方位修复；[reference:21][reference:22]
+              同时，<span class="highlight-person">数字化保护利用</span
+              >一期工程以162.8万元启动，通过3D激光扫描、数字测绘为9处建筑建立高精度档案库，让木雕彩画和存世题记获得高保真永久保存。[reference:23]
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-fire-extinguisher"></i
+                >2024年，启动期纳古建筑群消防系统建设，含消防水系统、消防电器系统、灭火器系统等；2025年消防工程持续推进，预算668余万元。[reference:24][reference:25]
+              </li>
+              <li>
+                <i class="fas fa-trowel"></i
+                >2025年7月，阮家佛堂、阮家大院保护修缮项目启动，预算金额209.86万元，工期120日历天。[reference:26]
+              </li>
+              <li>
+                <i class="fas fa-database"></i
+                >同年，“不可移动文物数字化保护与利用（一期）”以162.8万元成交，将全面建立9处文物建筑的数字档案库。[reference:27]
+              </li>
+              <li>
+                <i class="fas fa-chalkboard-user"></i
+                >与云南大学、昆明理工大学合作，将期纳古建筑群列为“滇西文化遗产保护教学实践基地”，让青年学子在一线传承古建营造智慧。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “聚焦传承创新，依托数字化保护利用与线上云展览……真正让文物‘活起来’。”——
+              永胜县文管所
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 1483万元修缮消防投资 ·
+              数字化保护 · 文旅非遗共融
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《永胜县志》、国家文物局第八批全国重点文物保护单位名录、永胜县人民政府官方网站、云南省文物局档案、云南文旅新闻网
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

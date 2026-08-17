@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>七宝寺 · 川东北规模最大的古书院建筑群 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">七宝寺 · 川东北规模最大的古书院建筑群</h1>
+      <img
+        src="images/qibaosi.jpg"
+        alt="四川南充七宝寺"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：佛寺源流与建筑格局 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-history"></i>
+            <h3>佛寺源流 · 建筑格局</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">七宝寺</span
+              >位于四川省南充市嘉陵区七宝寺镇藏珠山上，又名<span
+                class="highlight-person"
+                >“龙台院”、“七宝禅林”</span
+              >，寺前西溪河三面环绕，被誉为<span class="highlight-person"
+                >“果西名胜”</span
+              >。始建年代已无从考证，现存建筑主体为明正德十三年（1518年）重建遗存[reference:1]。清康熙、乾隆年间多次增修，完整保存了明清两代古建筑群格局[reference:2]。
+            </p>
+            <p>
+              七宝寺占地面积<span class="highlight-number">14260平方米</span
+              >，建筑面积约<span class="highlight-number">4000平方米</span
+              >[reference:3]。建筑群依山势而建，坐北向南，采用传统的均衡对称方式布局，沿中轴线自南向北依次分布有牌坊、山门、前殿、大殿、文昌楼、奎星楼、南池书院等建筑，再以厢房、廊庑等相连接，形成封闭性较强的四合院式建筑群[reference:4]。三部分建筑分不同时期修建而成：前部为两进四合院建筑，中部为两进四合院建筑的文昌楼、奎星楼，后部为南池书院[reference:5]。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">14260m²</span> 占地面积
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">4000m²</span> 建筑面积
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">川东北最大</span> 古书院建筑群
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                南充地区现存有确切纪年的明代木构建筑数量非常有限，而七宝寺现存大殿有明正德十三年（1518年）重建题记及重建石刻碑[reference:6]。
+              </li>
+              <li>
+                <i class="fas fa-church"></i>
+                七宝寺曾是西南地区大部分属地佛教戒律院，凡高僧犯戒则押送此寺受律[reference:7]。
+              </li>
+              <li>
+                <i class="fas fa-star-of-life"></i>
+                寺名来源有二：一说因藏珠山洞穴中藏有“佛家七宝”而得名；另一说山峰环抱如七宝攒聚，故称七宝寺[reference:8]。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “七宝寺占地及建筑规模宏大，保存较为完整。佛教文化与儒家文化相融合在川东北片区独具特色。”——
+              四川省文物专家组
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 第八批 ·
+              川东北最大古书院建筑群
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：书院文脉 · 南池书院与人才培养 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-graduation-cap"></i>
+            <h3>书院文脉 · 名士摇篮</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">南池书院</span
+              >坐于七宝寺建筑群后部院落，始建于清乾隆七年（1742年），由进士王灏捐资兴建，占地面积2600平方米，建筑面积达1800平方米，是现存面积最大的清代建筑[reference:9]。依山势分为上下两层，共讲堂、宿舍等47间[reference:10]。
+            </p>
+            <p>
+              南池书院在川东北办学长达<span class="highlight-number"
+                >270余年</span
+              >，延续至今[reference:11]。1912年，廪生何淦候在此创办七宝寺高级小学；1948年，乡绅捐资创办私立南池中学。从这里走出了一大批科学家、革命家，培养出包括3位中国科学院院士在内的众多杰出人才，成为川东北重要的人才摇篮[reference:12][reference:13]。自清末以来，南池书院一脉读书声延续至今。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                1911年，张澜在南充创办新学时，廪生何淦候积极响应，扩建南池书院校舍，更名为“金宝乡高级小学”[reference:14]。
+              </li>
+              <li>
+                <i class="fas fa-landmark"></i>
+                七宝寺是川东北地区规模最大的古书院建筑群，具有典型的代表性及较深的影响力，反映了儒家文化在川东北区域的传播和兴盛[reference:15][reference:16]。
+              </li>
+              <li>
+                <i class="fas fa-book"></i>
+                新中国成立后，南池中学几经更名分合，2002年成立四川省南充市七宝寺中学，成为南充市办学历史最为悠久的学校[reference:17]。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 川东北最大古书院群 ·
+              南充办学之最 · 科教兴邦基地
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片三：红色丰碑 · 革命石洞与崖墓印记 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-fist-raised"></i>
+            <h3>红色丰碑 · 革命印记</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              七宝寺不仅是宗教圣地和文教中心，也是川东北<span
+                class="highlight-person"
+                >重要的革命根据地</span
+              >。藏珠山腰的“神仙洞”汉代崖墓是早期中共党员在川北开展隐蔽斗争的首选场所。
+            </p>
+            <p>
+              1928年，共产党员苏俊在神仙洞建立了<span class="highlight-person"
+                >中共地下党果州西区支部</span
+              >，南充中心县委多次在此召开秘密会议。这里见证了四川地区早期革命火种的燎原之势。2019年，七宝寺入选第八批国保，红色基因所在的神仙洞与古建一起成为革命文物遗产[reference:19][reference:20]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-gem"></i>
+                崖壁上揭取东汉崖墓数座，出土汉代陶俑等重要文物，再现嘉陵江流域的汉墓分布与汉俑风格[reference:21]。
+              </li>
+              <li>
+                <i class="fas fa-church"></i>
+                1928年在此成立早期支部，至1949年迎接解放，前后二十余年间为川东北革命高潮作出了巨大贡献。
+              </li>
+              <li>
+                <i class="fas fa-crown"></i>
+                七宝寺东汉崖墓作为20世纪30年代地下党秘密活动的场所，具有其他建筑不具备的红色教育基地的作用[reference:22]。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “七宝寺东汉崖墓作为上世纪30年代地下党秘密活动的场所，具有其他建筑不具备的红色教育基地的作用。”——
+              第八批国保专家评议
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 川东北革命堡垒 · 红色教育基地 ·
+              嘉陵区第一个国保单位
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片四：明清建筑群 · 木构技艺精粹 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-dharmachakra"></i>
+            <h4>明清建筑群 · 木构精粹</h4>
+          </div>
+          <div class="card-body">
+            <p>
+              七宝寺木牌坊立于山门前5米处，四柱三门重檐歇山式顶，抬梁式梁架，檐下施斗拱铺作十九朵。通高7米，面阔8.94米，青石素面基座，现为川东北极为罕见的木牌坊代表[reference:23]。山门始建于清乾隆十八年（1753年），单檐歇山式屋顶，面阔五开间17.35米，进深6.41米。正脊下悬木匾“七宝庄严”，为清人杜伯宣所书[reference:24]。
+            </p>
+            <p>
+              前殿（四大天王殿）建于清康熙四十七年（1708年），木结构穿斗式屋架，悬山式屋顶，与正殿相距5米[reference:25]。大殿建于明正德十三年（1518年），素面石质台基，木结构抬梁式屋架，单檐歇山式屋顶，面阔五开间21.42米，进深8.8米，是七宝寺建筑群的主体[reference:26][reference:27]。文昌楼建于清康熙六十一年（1722年），木构一楼一底建筑，穿逗式屋架，面阔五开间21.75米，与大殿相距3米[reference:28]。奎星楼同文昌楼风格，依山而建，与文昌楼形成高低错落的建筑轮廓[reference:29]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-tree"></i>
+                藏珠山上古树参天，茂林修竹，古建筑群在山间若隐若现，自然与古建和谐统一，构成远离尘嚣的僻静环境。
+              </li>
+              <li>
+                <i class="fas fa-scroll"></i>
+                左面墙壁上嵌藏云南布政使罗方撰写的《重修龙台院记》及当地工匠镌刻的“七宝禅林”碑记，题刻保存完好[reference:31]。
+              </li>
+              <li>
+                <i class="fas fa-gem"></i>
+                梁架结构体现明代建筑特征和川东北地域工艺，为四川古建筑从官式体系向地方化风格演变的典型代表[reference:32]。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “七宝寺在梁架结构等方面的营造手法，充分体现了明代建筑所拥有的时代特征，同时体现出浓郁的川东北地域特色。”
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 明正德抬梁大殿 · 清初穿斗殿厢 ·
+              乾隆四合院书院群
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《南充县志》《七宝寺志》、嘉陵区文物管理所、第八批全国重点文物保护单位名录、南充市人民政府官网
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

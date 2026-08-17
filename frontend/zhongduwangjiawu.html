@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>中都王家大屋 · 赣东清代大宅 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 (导航栏、容器基础) -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 本页面独有样式 —— 与长椿寺保持一致的细腻卡片风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，完全复用首页结构，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">中都王家大屋</h1>
+      <img
+        src="images/zhongduwangjiawu.jpg"
+        alt="中都王家大屋 · 赣派深宅大院"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：历史源流与家族记忆 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-landmark"></i>
+            <h3>汀水之畔 · 王氏望族</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              中都王家大屋坐落在江西省上饶市铅山县<span class="highlight-person"
+                >中洲镇</span
+              >（古称“中都”），始建于清乾隆年间，是当地名门<span
+                class="highlight-person"
+                >王氏家族</span
+              >历经三代营建的巨宅。大屋坐北朝南，占地上千平方米，融赣东民居之精粹与徽派装饰于一体，素有“赣东第一宅院”之誉。王氏先祖以茶贸起家，富甲一方，后致力儒学，族中出过多位举人、贡生，大屋亦成为铅山地区清代乡绅文化的实物见证。
+            </p>
+            <p>
+              整座建筑群由主院、偏院、书塾、花园及防御碉楼组成，现存主体结构完整，为第八批全国重点文物保护单位。其梁架、槅扇、雀替雕刻精美，尤以“百福图”木雕槅窗和戏曲人物浮雕最为罕见，展现了清代中期江南民间雕刻艺术的巅峰水准。
+            </p>
+
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">清·乾隆</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">2000+㎡</span> 占地面积
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">赣东</span> 宗族典范
+              </div>
+            </div>
+
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-genealogical-tree"></i>
+                七进院落，中轴对称，设“敦睦堂”为家族议事核心，悬挂清代状元亲题匾额。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                清代诗人蒋士铨曾游历于此，盛赞“飞甍压水云，画栋藏诗书”，大屋东南角尚存“漱石山房”书房遗址。
+              </li>
+              <li>
+                <i class="fas fa-shield-alt"></i>
+                院墙四角设青石枪眼与更楼，兼具居住与防御功能，反映出闽浙赣交界地带清代大户自保的历史背景。
+              </li>
+            </ul>
+
+            <div class="quote-touch">
+              “中都王宅，规制宏敞，梁栋雕刻不下百工，观其窗棂槅扇，如入锦绣洞天。”
+              ——《铅山县志·古迹卷》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 赣派建筑代表作 ·
+              清代乡绅文化遗存
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：营造技艺与艺术遗珍 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>雕甍画栋 · 百工遗韵</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              王家大屋的木雕、石雕、砖雕“三绝”闻名江南。正厅<span
+                class="highlight-person"
+                >“敦睦堂”</span
+              >面阔五间，抬梁穿斗混合式梁架，月梁、驼峰、雀替满雕卷草、云纹与戏曲故事。其中一对方形石柱础刻有“鲤鱼跃龙门”深浮雕，线条遒劲，栩栩如生。二进院内的“百寿花窗”用整块樟木透雕一百个不同字体的“寿”字，工艺之精令当代匠人叹服。
+            </p>
+            <p>
+              大屋还保存有清中晚期楹联、匾额十余方，其中“进士及第”匾为道光年间王氏后人王廷桢所立。地面铺以青砖与红砂岩条石，天井四周设青石导水沟，体现了赣东北地区成熟的排水智慧。2015年文物部门对屋面、梁架进行抢救性修缮，还原了碧瓦朱甍的昔日风貌。
+            </p>
+
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-puzzle-piece"></i>
+                “百福图”槅扇门：全堂共计六十余扇，每一扇槅心镂雕蝙蝠、铜钱、祥云，寓意“福在眼前”，为江南民居槅扇之冠。
+              </li>
+              <li>
+                <i class="fas fa-mountain"></i>
+                大屋后花园存有假山、明代石狮及六角古井一口，井圈刻“雍正壬子年重修”，至今泉水丰沛。
+              </li>
+              <li>
+                <i class="fas fa-book-open"></i>
+                2020年数字化保护成果显示，大屋内保留清代民俗器物、匾额、族谱残本200余件，现由当地文保所珍藏。
+              </li>
+            </ul>
+
+            <hr class="card-divider" />
+            <p>
+              每年清明，王氏后裔仍会在大屋中厅举行祭祖仪式，延续着“耕读传家”的祖训。如今，中都王家大屋已成为研究明清时期赣东北社会结构、家族制度与建筑技艺的活态标本，并融入“古村落古建筑数字博物馆”展示项目，游客可通过全景漫游感受深宅大院的历史温度。
+            </p>
+
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 清代木雕宝库 · 防御性民居孤例 ·
+              江西铅山必访古建
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《铅山县志》《江西古建筑丛书》、江西省文物局档案、全国重点文物保护单位记录（第八批）
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        // 确保返回地图链接正确
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+        // 移动端菜单交互 (与全局main.js协同, 但再次确保)
+        const toggleBtn = document.getElementById("mobileToggle");
+        const navMenu = document.getElementById("navMenu");
+        if (toggleBtn && navMenu) {
+          // 避免重复事件，仅在未初始化时添加（已经由main.js处理，但无妨）
+          if (!toggleBtn.hasListener) {
+            toggleBtn.addEventListener("click", function (e) {
+              e.stopPropagation();
+              navMenu.classList.toggle("active");
+              const icon = toggleBtn.querySelector("i");
+              if (icon) {
+                if (navMenu.classList.contains("active")) {
+                  icon.classList.remove("fa-bars");
+                  icon.classList.add("fa-times");
+                } else {
+                  icon.classList.remove("fa-times");
+                  icon.classList.add("fa-bars");
+                }
+              }
+            });
+            toggleBtn.hasListener = true;
+          }
+        }
+        // 高亮地图导航（当前页面）
+        const currentPath = window.location.pathname.split("/").pop();
+        const navLinks = document.querySelectorAll(".nav-menu .nav-link");
+        if (navLinks.length) {
+          navLinks.forEach((link) => {
+            const href = link.getAttribute("href");
+            if (href === "ditu.html") link.classList.add("active");
+          });
+        } else {
+          // 兼容通用选择器
+          document.querySelectorAll(".nav-menu a").forEach((link) => {
+            if (link.getAttribute("href") === "ditu.html")
+              link.classList.add("active");
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

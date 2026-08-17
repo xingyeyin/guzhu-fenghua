@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes"
+    />
+    <title>古筑风华 · 店铺作坊 | 商贾百工 市井风华</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ========== 终极压制 彻底消除导航下拉 ========== */
+      .nav-menu {
+        position: static !important;
+        max-height: none !important;
+        overflow: visible !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+      }
+      .nav-menu ul {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+      }
+      @media (max-width: 9999px) {
+        .nav-menu {
+          position: static !important;
+          max-height: none !important;
+          overflow: visible !important;
+        }
+        .nav-menu ul {
+          flex-direction: row !important;
+        }
+      }
+
+      /* ===== 页面布局 ===== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-image: url("images/home-bg.jpg");
+        background-size: cover;
+        background-position: center center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        font-family: "Noto Serif SC", "Times New Roman", serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .city-wall-layout {
+        display: flex;
+        align-items: flex-start;
+        min-height: 100vh;
+        padding-top: 100px;
+        padding-left: 0px;
+        padding-right: 20px;
+        background: transparent !important;
+        flex-wrap: wrap;
+      }
+
+      .left-section {
+        position: relative;
+        width: 500px;
+        height: auto;
+        min-height: 85vh;
+        flex-shrink: 0;
+        background: transparent !important;
+      }
+
+      /* 主圆 */
+      .main-circle-8 {
+        position: absolute;
+        left: -10px;
+        bottom: -10px;
+        width: 850px;
+        height: 830px;
+        cursor: pointer;
+        background: transparent !important;
+        transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        will-change: transform;
+      }
+      .main-circle-8:hover {
+        transform: translateY(-5px);
+      }
+      .main-circle-8 img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      /* 六个小细节圆 */
+      .small-circle-8-1,
+      .small-circle-8-2,
+      .small-circle-8-3,
+      .small-circle-8-4,
+      .small-circle-8-5,
+      .small-circle-8-6 {
+        position: absolute;
+        border-radius: 50%;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        will-change: transform;
+      }
+      .small-circle-8-1:hover,
+      .small-circle-8-2:hover,
+      .small-circle-8-3:hover,
+      .small-circle-8-4:hover,
+      .small-circle-8-5:hover,
+      .small-circle-8-6:hover {
+        transform: translateY(-5px);
+      }
+      .small-circle-8-1 {
+        width: 200px;
+        height: 210px;
+        top: -38px;
+        left: 10px;
+      }
+      .small-circle-8-2 {
+        width: 200px;
+        height: 210px;
+        top: -30px;
+        left: 170px;
+      }
+      .small-circle-8-3 {
+        width: 200px;
+        height: 210px;
+        top: 45px;
+        left: 330px;
+      }
+      .small-circle-8-4 {
+        width: 200px;
+        height: 220px;
+        top: 160px;
+        left: 438px;
+      }
+      .small-circle-8-5 {
+        width: 200px;
+        height: 225px;
+        top: 320px;
+        left: 465px;
+      }
+      .small-circle-8-6 {
+        width: 215px;
+        height: 235px;
+        top: 477px;
+        left: 430px;
+      }
+      .small-circle-8-1 img,
+      .small-circle-8-2 img,
+      .small-circle-8-3 img,
+      .small-circle-8-4 img,
+      .small-circle-8-5 img,
+      .small-circle-8-6 img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .right-section {
+        flex: 1;
+        padding-top: 10px;
+        background: transparent !important;
+        margin-bottom: 40px;
+        position: relative;
+        left: 60px;
+        top: -40px;
+      }
+
+      .section-title {
+        font-size: 40px;
+        font-family: "Ma Shan Zheng", cursive;
+        border-left: 5px solid #bc7a3a;
+        padding-left: 12px;
+        margin: 0 20px 8px 0;
+        color: #2c1a0c;
+        margin-left: -200px;
+        margin-top: -40px;
+      }
+
+      .section-desc {
+        font-size: 26px;
+        line-height: 1.5;
+        margin: 0 20px 20px 0;
+        color: #956c42;
+        max-width: 90%;
+        margin-left: -100px;
+      }
+
+      .pyramid-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0px;
+      }
+      .pyramid-row {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      /* 卡片样式 */
+      .card-8-1,
+      .card-8-2,
+      .card-8-3,
+      .card-8-4,
+      .card-8-5,
+      .card-8-6,
+      .card-8-7,
+      .card-8-8,
+      .card-8-9,
+      .card-8-10 {
+        width: 150px;
+        text-align: center;
+        cursor: pointer;
+        background: transparent;
+        transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        border-radius: 16px;
+        padding: 6px 4px;
+        will-change: transform;
+      }
+      .card-8-1:hover,
+      .card-8-2:hover,
+      .card-8-3:hover,
+      .card-8-4:hover,
+      .card-8-5:hover,
+      .card-8-6:hover,
+      .card-8-7:hover,
+      .card-8-8:hover,
+      .card-8-9:hover,
+      .card-8-10:hover {
+        transform: translateY(-5px);
+      }
+      .card-8-1 img,
+      .card-8-2 img,
+      .card-8-3 img,
+      .card-8-4 img,
+      .card-8-5 img,
+      .card-8-6 img,
+      .card-8-7 img,
+      .card-8-8 img,
+      .card-8-9 img,
+      .card-8-10 img {
+        width: 100%;
+        height: 90px;
+        object-fit: contain;
+        pointer-events: none;
+      }
+      .card-name {
+        font-size: 18px;
+        font-weight: bold;
+        margin-top: 5px;
+        color: #65452e;
+        line-height: 1.3;
+      }
+      .card-subtitle {
+        font-size: 15px;
+        color: #74563b;
+        margin-top: 2px;
+      }
+
+      /* ========= 店铺作坊浮窗：暖褐商业色调，沉稳内敛 ========= */
+      .shop-tooltip {
+        position: fixed;
+        z-index: 10000;
+        max-width: 340px;
+        min-width: 260px;
+        background: rgba(60, 45, 35, 0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 24px;
+        padding: 14px 18px;
+        box-shadow:
+          0 8px 20px rgba(0, 0, 0, 0.3),
+          0 0 0 1px rgba(200, 165, 120, 0.4);
+        border-left: 4px solid #c28a4a;
+        color: #f5ecdc;
+        font-family: "Noto Serif SC", serif;
+        transition:
+          opacity 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1),
+          visibility 0s linear 0.22s;
+        pointer-events: none;
+        visibility: hidden;
+        opacity: 0;
+        will-change: opacity, visibility;
+      }
+      .shop-tooltip.visible {
+        visibility: visible;
+        opacity: 1;
+        transition:
+          opacity 0.2s cubic-bezier(0.2, 0.9, 0.4, 1.1),
+          visibility 0s linear 0s;
+      }
+      .shop-tooltip .tooltip-title {
+        font-family: "Ma Shan Zheng", cursive;
+        font-size: 1.2rem;
+        margin-bottom: 10px;
+        border-bottom: 2px dashed #e0b076;
+        display: inline-block;
+        padding-right: 12px;
+        letter-spacing: 1px;
+        color: #ffe6be;
+      }
+      .shop-tooltip .tooltip-list {
+        list-style: none;
+        margin: 8px 0 0 0;
+        padding-left: 0;
+      }
+      .shop-tooltip .tooltip-list li {
+        margin-bottom: 8px;
+        font-size: 0.85rem;
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        color: #f0e2ce;
+      }
+      .shop-tooltip .tooltip-list li i {
+        margin-top: 3px;
+        font-size: 0.8rem;
+        color: #e6bc7a;
+        width: 20px;
+        text-align: center;
+      }
+      .shop-tooltip .sub-detail {
+        margin: 6px 0 0 20px;
+        font-size: 0.8rem;
+        border-left: 2px solid #e0b076;
+        padding-left: 10px;
+        color: #ecdaad;
+      }
+
+      @media (max-width: 780px) {
+        .shop-tooltip {
+          max-width: 270px;
+          padding: 10px 14px;
+        }
+        .tooltip-list li {
+          font-size: 0.75rem;
+        }
+      }
+
+      /* 响应式布局 */
+      @media (max-width: 1100px) {
+        .city-wall-layout {
+          flex-direction: column;
+          padding-left: 15px;
+          padding-right: 15px;
+        }
+        .left-section {
+          width: 100%;
+          min-height: 580px;
+          margin-bottom: 20px;
+        }
+        .main-circle-8 {
+          width: 650px;
+          height: 650px;
+          left: -30px;
+          bottom: -20px;
+        }
+        .small-circle-8-1,
+        .small-circle-8-2,
+        .small-circle-8-3,
+        .small-circle-8-4,
+        .small-circle-8-5,
+        .small-circle-8-6 {
+          transform: scale(0.85);
+          transform-origin: top left;
+        }
+        .right-section {
+          padding-top: 20px;
+          width: 100%;
+          left: 0;
+          top: 0;
+        }
+        .section-title,
+        .section-desc {
+          margin-left: 0;
+          margin-right: 10px;
+        }
+      }
+      @media (max-width: 780px) {
+        .main-circle-8 {
+          width: 550px;
+          height: 550px;
+          left: -20px;
+        }
+        .small-circle-8-1 {
+          width: 150px;
+          height: 150px;
+          top: 20px;
+          left: 10px;
+        }
+        .small-circle-8-2 {
+          width: 150px;
+          height: 150px;
+          top: 100px;
+          left: 130px;
+        }
+        .small-circle-8-3 {
+          width: 150px;
+          height: 150px;
+          top: 150px;
+          left: 250px;
+        }
+        .small-circle-8-4 {
+          width: 150px;
+          height: 150px;
+          top: 250px;
+          left: 330px;
+        }
+        .small-circle-8-5 {
+          width: 150px;
+          height: 150px;
+          top: 370px;
+          left: 380px;
+        }
+        .small-circle-8-6 {
+          width: 160px;
+          height: 160px;
+          top: 490px;
+          left: 370px;
+        }
+        .card-8-1,
+        .card-8-2,
+        .card-8-3,
+        .card-8-4,
+        .card-8-5,
+        .card-8-6,
+        .card-8-7,
+        .card-8-8,
+        .card-8-9,
+        .card-8-10 {
+          width: 105px;
+        }
+        .card-8-1 img,
+        .card-8-2 img,
+        .card-8-3 img,
+        .card-8-4 img,
+        .card-8-5 img,
+        .card-8-6 img,
+        .card-8-7 img,
+        .card-8-8 img,
+        .card-8-9 img,
+        .card-8-10 img {
+          height: 75px;
+        }
+        .pyramid-row {
+          gap: 8px;
+        }
+        .right-section {
+          left: 0;
+          top: 0;
+        }
+      }
+      @media (max-width: 580px) {
+        .main-circle-8 {
+          width: 440px;
+          height: 440px;
+        }
+        .small-circle-8-1 {
+          width: 110px;
+          height: 110px;
+        }
+        .small-circle-8-2 {
+          width: 110px;
+          height: 110px;
+          top: 70px;
+          left: 100px;
+        }
+        .small-circle-8-3 {
+          width: 110px;
+          height: 110px;
+          top: 110px;
+          left: 185px;
+        }
+        .small-circle-8-4 {
+          width: 110px;
+          height: 110px;
+          top: 180px;
+          left: 245px;
+        }
+        .small-circle-8-5 {
+          width: 110px;
+          height: 110px;
+          top: 270px;
+          left: 285px;
+        }
+        .small-circle-8-6 {
+          width: 120px;
+          height: 120px;
+          top: 370px;
+          left: 275px;
+        }
+        .section-title {
+          font-size: 22px;
+        }
+        .section-desc {
+          font-size: 12px;
+        }
+        .card-8-1,
+        .card-8-2,
+        .card-8-3,
+        .card-8-4,
+        .card-8-5,
+        .card-8-6,
+        .card-8-7,
+        .card-8-8,
+        .card-8-9,
+        .card-8-10 {
+          width: 88px;
+        }
+        .card-8-1 img,
+        .card-8-2 img,
+        .card-8-3 img,
+        .card-8-4 img,
+        .card-8-5 img,
+        .card-8-6 img,
+        .card-8-7 img,
+        .card-8-8 img,
+        .card-8-9 img,
+        .card-8-10 img {
+          height: 65px;
+        }
+        .card-name {
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="nav-link active">建筑分布</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <div class="city-wall-layout">
+      <div class="left-section">
+        <!-- 主圆：日昇昌旧址意象 -->
+        <div class="main-circle-8" data-name="日昇昌旧址">
+          <img
+            src="images/main-circle-8.png"
+            alt="店铺作坊主图"
+            onerror="
+              this.onerror = null;
+              this.src = 'https://picsum.photos/id/104/800/600';
+            "
+          />
+        </div>
+        <!-- 六个细节圆 -->
+        <div class="small-circle-8-1" data-name="基座墙裙">
+          <img
+            src="images/small-circle-8-1.png"
+            alt="基座墙裙"
+            onerror="this.src = 'https://picsum.photos/id/230/200/200'"
+          />
+        </div>
+        <div class="small-circle-8-2" data-name="院落地面">
+          <img
+            src="images/small-circle-8-2.png"
+            alt="院落地面"
+            onerror="this.src = 'https://picsum.photos/id/231/200/200'"
+          />
+        </div>
+        <div class="small-circle-8-3" data-name="厅堂木构">
+          <img
+            src="images/small-circle-8-3.png"
+            alt="厅堂木构"
+            onerror="this.src = 'https://picsum.photos/id/232/200/200'"
+          />
+        </div>
+        <div class="small-circle-8-4" data-name="屋顶瓦作">
+          <img
+            src="images/small-circle-8-4.png"
+            alt="屋顶瓦作"
+            onerror="this.src = 'https://picsum.photos/id/233/200/200'"
+          />
+        </div>
+        <div class="small-circle-8-5" data-name="院落围合结构">
+          <img
+            src="images/small-circle-8-5.png"
+            alt="院落围合"
+            onerror="this.src = 'https://picsum.photos/id/234/200/200'"
+          />
+        </div>
+        <div class="small-circle-8-6" data-name="票号专属特色">
+          <img
+            src="images/small-circle-8-6.png"
+            alt="票号专属"
+            onerror="this.src = 'https://picsum.photos/id/235/200/200'"
+          />
+        </div>
+      </div>
+
+      <div class="right-section">
+        <h2 class="section-title">店铺作坊</h2>
+        <p class="section-desc">
+          票号钱庄，窑火作坊。汇聚商贾百工智慧。轻触建筑，探寻市井繁华。
+        </p>
+        <div class="pyramid-container">
+          <!-- 第一行 -->
+          <div class="pyramid-row">
+            <div class="card-8-1" data-name="日昇昌旧址">
+              <img
+                src="images/building-8-01.png"
+                alt="日昇昌旧址"
+                onerror="this.src = 'https://picsum.photos/id/170/150/90'"
+              />
+              <div class="card-name">日昇昌旧址</div>
+              <div class="card-subtitle">第一票号</div>
+            </div>
+          </div>
+          <!-- 第二行 -->
+          <div class="pyramid-row">
+            <div class="card-8-2" data-name="协同庆钱庄旧址">
+              <img
+                src="images/building-8-02.png"
+                alt="协同庆钱庄"
+                onerror="this.src = 'https://picsum.photos/id/171/150/90'"
+              />
+              <div class="card-name">协同庆钱庄旧址</div>
+              <div class="card-subtitle">地下金库</div>
+            </div>
+            <div class="card-8-3" data-name="御窑厂遗址">
+              <img
+                src="images/building-8-03.png"
+                alt="御窑厂"
+                onerror="this.src = 'https://picsum.photos/id/172/150/90'"
+              />
+              <div class="card-name">御窑厂遗址</div>
+              <div class="card-subtitle">千年瓷都</div>
+            </div>
+          </div>
+          <!-- 第三行 -->
+          <div class="pyramid-row">
+            <div class="card-8-4" data-name="燊海井">
+              <img
+                src="images/building-8-04.png"
+                alt="燊海井"
+                onerror="this.src = 'https://picsum.photos/id/173/150/90'"
+              />
+              <div class="card-name">燊海井</div>
+              <div class="card-subtitle">盐井活化石</div>
+            </div>
+            <div class="card-8-5" data-name="杏花村汾酒作坊">
+              <img
+                src="images/building-8-05.png"
+                alt="杏花村汾酒作坊"
+                onerror="this.src = 'https://picsum.photos/id/174/150/90'"
+              />
+              <div class="card-name">杏花村汾酒作坊</div>
+              <div class="card-subtitle">酒都古酿</div>
+            </div>
+            <div class="card-8-6" data-name="同仁堂药店">
+              <img
+                src="images/building-8-06.png"
+                alt="同仁堂药店"
+                onerror="this.src = 'https://picsum.photos/id/175/150/90'"
+              />
+              <div class="card-name">同仁堂药店</div>
+              <div class="card-subtitle">百年御药</div>
+            </div>
+          </div>
+          <!-- 第四行 -->
+          <div class="pyramid-row">
+            <div class="card-8-7" data-name="荣宝斋">
+              <img
+                src="images/building-8-07.png"
+                alt="荣宝斋"
+                onerror="this.src = 'https://picsum.photos/id/176/150/90'"
+              />
+              <div class="card-name">荣宝斋</div>
+              <div class="card-subtitle">文房翰墨</div>
+            </div>
+            <div class="card-8-8" data-name="瑞蚨祥旧址">
+              <img
+                src="images/building-8-08.png"
+                alt="瑞蚨祥旧址"
+                onerror="this.src = 'https://picsum.photos/id/177/150/90'"
+              />
+              <div class="card-name">瑞蚨祥旧址</div>
+              <div class="card-subtitle">绸缎庄王</div>
+            </div>
+            <div class="card-8-9" data-name="钧台钧窑遗址">
+              <img
+                src="images/building-8-09.png"
+                alt="钧台钧窑遗址"
+                onerror="this.src = 'https://picsum.photos/id/178/150/90'"
+              />
+              <div class="card-name">钧台钧窑遗址</div>
+              <div class="card-subtitle">钧瓷之源</div>
+            </div>
+            <div class="card-8-10" data-name="长沙铜官窑遗址">
+              <img
+                src="images/building-8-10.png"
+                alt="长沙铜官窑"
+                onerror="this.src = 'https://picsum.photos/id/179/150/90'"
+              />
+              <div class="card-name">长沙铜官窑遗址</div>
+              <div class="card-subtitle">彩瓷鼻祖</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ========= 日昇昌旧址手绘细节标注清单 =========
+      const shopDetails = [
+        {
+          // 1. 基座墙裙部分
+          title: "🏦 基座墙裙部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-cube"></i> <strong>主体材质</strong>：青条石墙基，色调青灰厚重，石面质地粗糙紧实，自带天然石材肌理</li>
+                    <li><i class="fas fa-border-all"></i> <strong>石缝</strong>：深灰水泥勾缝紧密平整，石基边角圆润磨损，附着浅黄岁月土渍</li>
+                    <li><i class="fas fa-water"></i> <strong>风化纹理</strong>：石面哑光无光泽，表层轻微风化泛白，墙裙缝隙滋生浅绿青苔</li>
+                    <li><i class="fas fa-chart-line"></i> <strong>特殊细节</strong>：石基线条笔直硬朗，与青砖墙体衔接规整，尽显票号建筑沉稳质感</li>
+                </ul>
+            `,
+        },
+        {
+          // 2. 院落地面部分
+          title: "⛱️ 院落地面部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-square"></i> <strong>材质</strong>：古法青砖铺地，砖面密实厚重，整体青灰素净，尽显古朴质感</li>
+                    <li><i class="fas fa-hand-peace"></i> <strong>纹理</strong>：砖块经百年踩踏，表面温润光滑，边缘棱角轻微磨圆，砖面浅淡磨痕遍布</li>
+                    <li><i class="fas fa-puzzle-piece"></i> <strong>构造细节</strong>：方正院落平地铺砌，地面微斜便于排水，砖块排布整齐，线条平直规整</li>
+                </ul>
+            `,
+        },
+        {
+          // 3. 厅堂木构部分
+          title: "🏛️ 厅堂木构部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-tree"></i> <strong>梁柱</strong>：深棕实木梁柱，木纹清晰粗犷，漆色暗沉温润，局部漆面自然剥落老旧</li>
+                    <li><i class="fas fa-layer-group"></i> <strong>斗拱</strong>：形制简约小巧，无繁复彩画，木构件咬合紧密，衔接处磨损自然</li>
+                    <li><i class="fas fa-window-maximize"></i> <strong>门窗槛墙</strong>：木质格扇门窗，棂格简洁雅致，木色沉稳，青砖槛墙质朴厚重</li>
+                </ul>
+            `,
+        },
+        {
+          // 4. 屋顶瓦作部分
+          title: "🏯 屋顶瓦作部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-church"></i> <strong>材质</strong>：青灰筒板瓦，色调哑光素雅，陶瓦质地厚实，无艳丽釉色</li>
+                    <li><i class="fas fa-charging-station"></i> <strong>纹理</strong>：瓦垄整齐排列，素面瓦当简洁，瓦面覆薄尘，瓦缝间长有细碎杂草</li>
+                    <li><i class="fas fa-dragon"></i> <strong>屋脊檐角</strong>：青砖砌就平直屋脊，檐角平缓微翘，无繁复雕饰，造型低调古朴</li>
+                </ul>
+            `,
+        },
+        {
+          // 5. 院落围合结构部分
+          title: "🏘️ 院落围合结构部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-fence"></i> <strong>青砖院墙</strong>：高大青砖墙围合，砌筑工整密实，墙体厚重挺拔，安防感十足</li>
+                    <li><i class="fas fa-stairs"></i> <strong>青石台阶</strong>：院内台阶规整平缓，石面光滑，边角磨损自然，踏步线条利落</li>
+                    <li><i class="fas fa-chart-line"></i> <strong>院落格局</strong>：中轴对称布局，院落递进规整，空间方正，尽显晋商宅院规制</li>
+                </ul>
+            `,
+        },
+        {
+          // 6. 票号专属特色细节
+          title: "💰 票号专属特色细节",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-clipboard-list"></i> <strong>票号柜台</strong>：老式实木柜台厚重古朴，木质深沉，是票号核心营业标识</li>
+                    <li><i class="fas fa-coins"></i> <strong>商贾纹样</strong>：门窗、影壁刻有钱币、回纹、祥云纹样，暗含招财纳福寓意</li>
+                    <li><i class="fas fa-palette"></i> <strong>配色特点</strong>：青灰砖瓦、深褐木构、素青石基，色调沉稳内敛，尽显晋商票号厚重气韵</li>
+                </ul>
+                <div class="sub-detail"><i class="fas fa-exchange-alt"></i> 日昇昌：汇通天下，晋商之魂</div>
+            `,
+        },
+      ];
+
+      // 创建浮窗元素
+      const tooltipDiv = document.createElement("div");
+      tooltipDiv.className = "shop-tooltip";
+      tooltipDiv.id = "shopDetailTooltip";
+      document.body.appendChild(tooltipDiv);
+
+      // 获取六个细节圆
+      const shopSmallCircles = [
+        document.querySelector(".small-circle-8-1"),
+        document.querySelector(".small-circle-8-2"),
+        document.querySelector(".small-circle-8-3"),
+        document.querySelector(".small-circle-8-4"),
+        document.querySelector(".small-circle-8-5"),
+        document.querySelector(".small-circle-8-6"),
+      ].filter((el) => el !== null);
+
+      let activeIndex = -1;
+      let hideTimeout = null;
+
+      function showTooltip(event, index) {
+        if (activeIndex === index && tooltipDiv.classList.contains("visible"))
+          return;
+        const info = shopDetails[index];
+        if (!info) return;
+        tooltipDiv.innerHTML = `
+            <div class="tooltip-title"><i class="fas fa-store"></i> ${info.title}</div>
+            ${info.content}
+            <div style="margin-top:8px; font-size:0.7rem; text-align:right; opacity:0.8;"><i class="fas fa-coins"></i> 店铺作坊 · 百工智慧</div>
+        `;
+        let left = event.clientX + 20;
+        let top = event.clientY + 15;
+        const rect = tooltipDiv.getBoundingClientRect();
+        const winWidth = window.innerWidth;
+        const winHeight = window.innerHeight;
+        if (left + rect.width > winWidth - 10)
+          left = event.clientX - rect.width - 10;
+        if (top + rect.height > winHeight - 10)
+          top = event.clientY - rect.height - 10;
+        if (left < 5) left = 8;
+        if (top < 5) top = 8;
+        tooltipDiv.style.left = left + "px";
+        tooltipDiv.style.top = top + "px";
+        tooltipDiv.classList.add("visible");
+        activeIndex = index;
+      }
+
+      function hideTooltip() {
+        tooltipDiv.classList.remove("visible");
+        activeIndex = -1;
+      }
+
+      shopSmallCircles.forEach((circle, idx) => {
+        if (!circle) return;
+        circle.addEventListener("mouseenter", (e) => {
+          if (hideTimeout) clearTimeout(hideTimeout);
+          showTooltip(e, idx);
+        });
+        circle.addEventListener("mousemove", (e) => {
+          if (tooltipDiv.classList.contains("visible") && activeIndex === idx) {
+            let left = e.clientX + 20;
+            let top = e.clientY + 15;
+            const rect = tooltipDiv.getBoundingClientRect();
+            const winWidth = window.innerWidth,
+              winHeight = window.innerHeight;
+            if (left + rect.width > winWidth - 10)
+              left = e.clientX - rect.width - 10;
+            if (top + rect.height > winHeight - 10)
+              top = e.clientY - rect.height - 10;
+            if (left < 5) left = 8;
+            if (top < 5) top = 8;
+            requestAnimationFrame(() => {
+              tooltipDiv.style.left = left + "px";
+              tooltipDiv.style.top = top + "px";
+            });
+          }
+        });
+        circle.addEventListener("mouseleave", () => {
+          hideTimeout = setTimeout(() => hideTooltip(), 150);
+        });
+        circle.addEventListener("touchstart", (e) => {
+          e.preventDefault();
+          if (hideTimeout) clearTimeout(hideTimeout);
+          showTooltip(e, idx);
+          setTimeout(() => hideTooltip(), 3000);
+        });
+      });
+
+      // 建筑跳转映射
+      const nameToFileShop = {
+        日昇昌旧址: "rishengchang",
+        协同庆钱庄旧址: "xietongqing",
+        御窑厂遗址: "jingdezhenyuyao",
+        燊海井: "shenhaijing",
+        杏花村汾酒作坊: "xinghuacunfenjiu",
+        同仁堂药店: "tongrentang",
+        荣宝斋: "rongbaozhai",
+        瑞蚨祥旧址: "ruifuxiang",
+        钧台钧窑遗址: "juntaijunyao",
+        长沙铜官窑遗址: "changshayao",
+      };
+
+      function navigateToBuilding(name) {
+        if (name && nameToFileShop[name]) {
+          window.location.href = `${nameToFileShop[name]}.html`;
+        } else if (name) {
+          alert(`「${name}」详情页正在工坊中筹备，敬请期待。`);
+        }
+      }
+
+      const clickableElements = document.querySelectorAll(
+        ".main-circle-8, .small-circle-8-1, .small-circle-8-2, .small-circle-8-3, .small-circle-8-4, .small-circle-8-5, .small-circle-8-6, .card-8-1, .card-8-2, .card-8-3, .card-8-4, .card-8-5, .card-8-6, .card-8-7, .card-8-8, .card-8-9, .card-8-10",
+      );
+      clickableElements.forEach((el) => {
+        if (el.hasClickListener) return;
+        el.hasClickListener = true;
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          let name = el.getAttribute("data-name");
+          if (!name) {
+            const nameDiv = el.querySelector(".card-name");
+            if (nameDiv) name = nameDiv.innerText.trim();
+          }
+          if (name) navigateToBuilding(name);
+        });
+      });
+      const mainShop = document.querySelector(".main-circle-8");
+      if (mainShop && !mainShop.hasAttribute("data-name"))
+        mainShop.setAttribute("data-name", "日昇昌旧址");
+    </script>
+  </body>
+</html>

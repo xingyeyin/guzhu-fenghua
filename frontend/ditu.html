@@ -1,0 +1,3942 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>古筑风华 · 第八批国保古建筑分布 | 全国重点文保</title>
+    <!-- 字体与图标库 -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Leaflet 地图核心 -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-image: url("/images/home-bg.jpg");
+        background-size: cover;
+        background-position: center center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        font-family: "Noto Serif SC", "Times New Roman", serif;
+        overflow-y: auto; /* 允许页面整体滚动，但左侧面板内容完全可见无需单独下拉 */
+      }
+
+      /* ----- 透明导航栏 ----- */
+      .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: transparent;
+        z-index: 1000;
+      }
+
+      .nav-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 1rem 2.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .logo .calligraphy {
+        font-family: "Ma Shan Zheng", "华文行书", "Xingkai SC", cursive;
+        font-size: 2.8rem;
+        font-weight: 400;
+        color: #000000;
+        text-decoration: none;
+        letter-spacing: 6px;
+        transition: opacity 0.2s;
+        text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
+        display: inline-block;
+        transform: rotate(-0.8deg);
+      }
+
+      .logo .calligraphy:hover {
+        opacity: 0.85;
+      }
+
+      .nav-menu ul {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+        align-items: center;
+      }
+
+      .nav-menu li a {
+        font-family: "Noto Serif SC", sans-serif;
+        font-size: 1.05rem;
+        font-weight: 500;
+        color: #000000;
+        text-decoration: none;
+        padding: 0.5rem 0;
+        transition: all 0.2s ease;
+      }
+
+      .nav-menu li a i {
+        margin-right: 6px;
+        color: #000000;
+      }
+
+      .nav-menu li a:hover {
+        opacity: 0.7;
+        border-bottom: 2px solid #000000;
+        padding-bottom: 0.3rem;
+      }
+
+      .nav-menu li a.active {
+        border-bottom: 2px solid #000000;
+        font-weight: 600;
+      }
+
+      .menu-toggle {
+        display: none;
+        font-size: 1.8rem;
+        color: #000000;
+        cursor: pointer;
+      }
+
+      /* ----- 左右分离布局，左侧面板固定视口高度，内部滚动 ----- */
+      .map-main {
+        padding-top: 100px;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .split-layout {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.5rem;
+        margin: 0 2rem 1.5rem 2rem;
+        height: calc(
+          100vh - 120px
+        ); /* 固定高度，使左侧面板和地图都在视口内，无需全页滚动 */
+        min-height: 600px;
+      }
+
+      /* 左侧面板 — 固定高度，内容完全可见，内部列表滚动 */
+      .sidebar-panel {
+        flex: 0 0 300px;
+        width: 300px;
+        background: transparent;
+        backdrop-filter: none;
+        border-radius: 28px;
+        font-family: "Noto Serif SC", serif;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        overflow: visible; /* 整体不滚动 */
+      }
+
+      /* 右侧地图容器，同样填满高度 */
+      .map-card {
+        flex: 1;
+        min-width: 0;
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.25);
+        border: 1px solid rgba(230, 200, 150, 0.6);
+        background: rgba(200, 180, 140, 0.1);
+        position: relative;
+        height: 100%;
+      }
+
+      .map-container {
+        width: 100%;
+        height: 100%;
+        background: #e9e2d4;
+      }
+      #map {
+        width: 100%;
+        height: 100%;
+        background: #dad3c4;
+      }
+
+      /* 左侧面板内部布局：紧凑，让所有区块都在可视范围内，仅列表滚动 */
+      .panel-header {
+        padding: 8px 0 10px 0;
+        border-bottom: 1px solid rgba(200, 170, 110, 0.7);
+        margin-bottom: 8px;
+        flex-shrink: 0;
+      }
+      .panel-header h2 {
+        font-size: 1.3rem;
+        color: #2c241a;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        text-shadow: 0 1px 2px rgba(255, 245, 220, 0.8);
+      }
+      .panel-header p {
+        font-size: 0.7rem;
+        color: #7a5a38;
+        margin-top: 4px;
+      }
+      .search-box {
+        padding: 6px 0 8px 0;
+        border-bottom: 1px solid rgba(200, 170, 110, 0.4);
+        flex-shrink: 0;
+      }
+      .search-box input {
+        width: 100%;
+        padding: 6px 12px;
+        border: 1px solid rgba(160, 130, 80, 0.7);
+        border-radius: 40px;
+        font-size: 0.75rem;
+        background: rgba(255, 252, 245, 0.5);
+        outline: none;
+        font-family: inherit;
+        color: #2e241a;
+      }
+      .province-list {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        padding: 6px 0;
+        border-bottom: 1px solid rgba(200, 170, 110, 0.4);
+        max-height: 200px; /* 限制高度，内部滚动 */
+      }
+      .province-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 6px 12px;
+        margin: 2px 0px;
+        border-radius: 40px;
+        background: transparent;
+        cursor: pointer;
+        transition: 0.2s;
+        border-left: 3px solid transparent;
+        color: #2c241a;
+      }
+      .province-item:hover {
+        background: rgba(200, 170, 120, 0.2);
+        transform: translateX(3px);
+        border-left-color: #c6a15b;
+      }
+      .province-item.active {
+        background: rgba(180, 140, 90, 0.25);
+        border-left-color: #b8860b;
+        font-weight: 500;
+      }
+      .province-name {
+        font-size: 0.8rem;
+        font-weight: 500;
+      }
+      .province-count {
+        background: rgba(100, 70, 40, 0.4);
+        padding: 2px 8px;
+        border-radius: 30px;
+        font-size: 0.65rem;
+      }
+      .reset-btn {
+        margin: 10px 0 8px;
+        background: transparent;
+        border: 1px solid rgba(160, 125, 75, 0.8);
+        padding: 6px;
+        border-radius: 40px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-size: 0.75rem;
+        width: 100%;
+        color: #3e2a1f;
+        flex-shrink: 0;
+      }
+      .reset-btn:hover {
+        background: rgba(180, 140, 90, 0.25);
+        border-color: #b8860b;
+      }
+      .stats {
+        text-align: center;
+        font-size: 0.65rem;
+        padding: 6px 0;
+        color: #3e2a1f;
+        background: transparent;
+        border-top: 1px solid rgba(200, 170, 110, 0.4);
+        border-bottom: 1px solid rgba(200, 170, 110, 0.4);
+        margin: 6px 0;
+        flex-shrink: 0;
+      }
+      .building-list-section {
+        padding: 6px 0;
+        flex: 1 1 auto;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+      .building-list-title {
+        font-weight: bold;
+        color: #8b5a2b;
+        margin-bottom: 6px;
+        font-size: 0.8rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .building-list {
+        list-style: none;
+        padding-left: 0;
+        margin: 0;
+        overflow-y: auto;
+        flex: 1;
+        max-height: 160px;
+      }
+      .building-list li {
+        padding: 6px 10px;
+        margin-bottom: 6px;
+        background: rgba(255, 250, 235, 0.5);
+        border-radius: 20px;
+        cursor: pointer;
+        transition: 0.2s;
+        border-left: 3px solid #dbb87a;
+        font-size: 0.75rem;
+        backdrop-filter: blur(2px);
+      }
+      .building-list li:hover {
+        background: rgba(210, 175, 115, 0.5);
+        transform: translateX(3px);
+      }
+      .building-list .building-dynasty {
+        font-size: 0.65rem;
+        color: #8b6946;
+        margin-left: 6px;
+      }
+
+      /* 地图右下角审图号 */
+      .map-attribution {
+        position: absolute;
+        bottom: 12px;
+        right: 12px;
+        background: rgba(0, 0, 0, 0.65);
+        backdrop-filter: blur(4px);
+        color: #f0ede6;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.65rem;
+        font-family: "Noto Serif SC", monospace;
+        z-index: 400;
+        pointer-events: none;
+        border: 1px solid rgba(220, 190, 120, 0.5);
+        text-align: left;
+      }
+      .leaflet-tooltip {
+        background: rgba(30, 25, 20, 0.85);
+        color: #fff5e8;
+        border-radius: 6px;
+        font-family: "Noto Serif SC", serif;
+      }
+      .map-footer {
+        text-align: center;
+        padding: 0.5rem 1rem;
+        font-size: 0.65rem;
+        color: #2e241a;
+        background: rgba(245, 240, 225, 0.4);
+        backdrop-filter: blur(8px);
+        width: 100%;
+        border-top: 1px solid rgba(200, 170, 110, 0.3);
+        margin-top: 0.5rem;
+      }
+
+      /* 响应式：小屏时左右上下排列，但仍保持内部滚动 */
+      @media screen and (max-width: 900px) {
+        .split-layout {
+          flex-direction: column;
+          height: auto;
+          margin: 1rem;
+        }
+        .sidebar-panel {
+          width: 100%;
+          height: auto;
+          max-height: 45vh;
+        }
+        .map-card {
+          height: 55vh;
+        }
+        .province-list {
+          max-height: 150px;
+        }
+        .building-list {
+          max-height: 120px;
+        }
+      }
+      @media screen and (max-width: 768px) {
+        .nav-container {
+          padding: 0.8rem 1.5rem;
+        }
+        .logo .calligraphy {
+          font-size: 2rem;
+        }
+        .menu-toggle {
+          display: block;
+        }
+        .nav-menu {
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: 100%;
+          background: rgba(255, 255, 255, 0.96);
+          backdrop-filter: blur(10px);
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height 0.3s ease-out;
+          border-radius: 0 0 12px 12px;
+        }
+        .nav-menu.active {
+          max-height: 320px;
+        }
+        .nav-menu ul {
+          flex-direction: column;
+          padding: 1rem 0;
+          gap: 1rem;
+        }
+        .map-main {
+          padding-top: 80px;
+        }
+        .split-layout {
+          margin: 0.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html" class="nav-link">首页</a></li>
+            <li><a href="jianzhuxuejia.html" class="nav-link">建筑学家</a></li>
+            <li><a href="guji.html" class="nav-link">古籍</a></li>
+            <li><a href="ditu.html" class="nav-link active">建筑分布</a></li>
+            <li>
+              <a href="gerenzhongxin.html" class="nav-link"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <main class="map-main">
+      <div class="split-layout">
+        <!-- 左侧面板：高度自适应视口，内部列表滚动 -->
+        <div class="sidebar-panel">
+          <div class="panel-header">
+            <h2><i class="fas fa-map-marked-alt"></i> 营造寻踪 · 省域遗珍</h2>
+            <p>全国重点文物保护单位 · 古建筑类(共390处)</p>
+          </div>
+          <div class="search-box">
+            <input
+              type="text"
+              id="provinceSearch"
+              placeholder="🔍 按省份筛选 ..."
+            />
+          </div>
+          <div class="province-list" id="provinceList"></div>
+          <button class="reset-btn" id="resetBtn">
+            <i class="fas fa-globe-asia"></i> 重置 · 遍览华夏
+          </button>
+          <div class="stats" id="stats"></div>
+          <div
+            class="building-list-section"
+            id="buildingListSection"
+            style="display: none"
+          >
+            <div class="building-list-title">
+              <i class="fas fa-landmark"></i> 此间营造名录
+            </div>
+            <ul class="building-list" id="buildingList"></ul>
+          </div>
+        </div>
+        <!-- 右侧地图容器 -->
+        <div class="map-card">
+          <div class="map-container"><div id="map"></div></div>
+          <div class="map-attribution">
+            <div>审图号：GS(2025)1508号</div>
+            <div>地图来源：国家地理信息公共服务平台(天地图)https://www.tianditu.gov.cn/</div>
+            <div style="font-size: 0.6rem">符合公开地图内容表示规范</div>
+          </div>
+        </div>
+      </div>
+      <div class="map-footer">
+        <i class="fas fa-chopsticks"></i> 数据源自全国重点文物保护单位 ·
+        古建筑类 | 天地图 · 尺素山河
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        // 移动端导航
+        const toggleBtn = document.getElementById("mobileToggle");
+        const navMenu = document.getElementById("navMenu");
+        if (toggleBtn && navMenu) {
+          toggleBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            navMenu.classList.toggle("active");
+            const icon = toggleBtn.querySelector("i");
+            if (icon) {
+              if (navMenu.classList.contains("active")) {
+                icon.classList.remove("fa-bars");
+                icon.classList.add("fa-times");
+              } else {
+                icon.classList.remove("fa-times");
+                icon.classList.add("fa-bars");
+              }
+            }
+          });
+          navMenu.querySelectorAll("a").forEach((link) =>
+            link.addEventListener("click", () => {
+              if (
+                window.innerWidth <= 768 &&
+                navMenu.classList.contains("active")
+              ) {
+                navMenu.classList.remove("active");
+                const icon = toggleBtn.querySelector("i");
+                if (icon)
+                  (icon.classList.remove("fa-times"),
+                    icon.classList.add("fa-bars"));
+              }
+            }),
+          );
+          window.addEventListener("resize", () => {
+            if (
+              window.innerWidth > 768 &&
+              navMenu.classList.contains("active")
+            ) {
+              navMenu.classList.remove("active");
+              const icon = toggleBtn.querySelector("i");
+              if (icon)
+                (icon.classList.remove("fa-times"),
+                  icon.classList.add("fa-bars"));
+            }
+          });
+        }
+
+        const sitesData = [
+          {
+            name: "明北京城城墙遗存",
+            dynasty: "明",
+            province: "北京市",
+            lng: 116.3962,
+            lat: 39.9125,
+            url: "buildings/明北京城城墙遗存.html",
+          },
+          {
+            name: "琉璃河大桥",
+            dynasty: "明",
+            province: "北京市",
+            lng: 116.1186,
+            lat: 39.5994,
+            url: "buildings/琉璃河大桥.html",
+          },
+          {
+            name: "克勤郡王府",
+            dynasty: "清",
+            province: "北京市",
+            lng: 116.3701,
+            lat: 39.9364,
+            url: "buildings/克勤郡王府.html",
+          },
+          {
+            name: "张家口堡",
+            dynasty: "汉至清",
+            province: "河北省",
+            lng: 114.8731,
+            lat: 40.8262,
+            url: "buildings/张家口堡.html",
+          },
+          {
+            name: "灵寿石牌坊",
+            dynasty: "明",
+            province: "河北省",
+            lng: 114.3865,
+            lat: 38.3091,
+            url: "buildings/灵寿石牌坊.html",
+          },
+          {
+            name: "蔚州古城墙",
+            dynasty: "明",
+            province: "河北省",
+            lng: 114.5702,
+            lat: 39.8428,
+            url: "buildings/蔚州古城墙.html",
+          },
+          {
+            name: "永平府城墙",
+            dynasty: "明",
+            province: "河北省",
+            lng: 118.8601,
+            lat: 39.8765,
+            url: "buildings/永平府城墙.html",
+          },
+          {
+            name: "下胡良桥",
+            dynasty: "明",
+            province: "河北省",
+            lng: 116.0452,
+            lat: 39.4406,
+            url: "buildings/下胡良桥.html",
+          },
+          {
+            name: "滏阳河西八闸",
+            dynasty: "明",
+            province: "河北省",
+            lng: 114.5103,
+            lat: 36.7551,
+            url: "buildings/滏阳河西八闸.html",
+          },
+          {
+            name: "保定钟楼",
+            dynasty: "明",
+            province: "河北省",
+            lng: 115.4756,
+            lat: 38.8742,
+            url: "buildings/保定钟楼.html",
+          },
+          {
+            name: "正定城墙",
+            dynasty: "明",
+            province: "河北省",
+            lng: 114.5663,
+            lat: 38.1341,
+            url: "buildings/正定城墙.html",
+          },
+          {
+            name: "方顺桥",
+            dynasty: "明至清",
+            province: "河北省",
+            lng: 115.2721,
+            lat: 38.8329,
+            url: "buildings/方顺桥.html",
+          },
+          {
+            name: "登瀛桥",
+            dynasty: "明至清",
+            province: "河北省",
+            lng: 116.8324,
+            lat: 38.0281,
+            url: "buildings/登瀛桥.html",
+          },
+          {
+            name: "洗马林城墙",
+            dynasty: "明至清",
+            province: "河北省",
+            lng: 114.2571,
+            lat: 40.9012,
+            url: "buildings/洗马林城墙.html",
+          },
+          {
+            name: "井陉旧城城墙",
+            dynasty: "明至清",
+            province: "河北省",
+            lng: 114.1322,
+            lat: 37.9485,
+            url: "buildings/井陉旧城城墙.html",
+          },
+          {
+            name: "衡水安济桥",
+            dynasty: "清",
+            province: "河北省",
+            lng: 115.7198,
+            lat: 37.7236,
+            url: "buildings/衡水安济桥.html",
+          },
+          {
+            name: "淮军公所",
+            dynasty: "清",
+            province: "河北省",
+            lng: 115.4801,
+            lat: 38.8684,
+            url: "buildings/淮军公所.html",
+          },
+          {
+            name: "清河道署",
+            dynasty: "清",
+            province: "河北省",
+            lng: 115.4785,
+            lat: 38.8702,
+            url: "buildings/清河道署.html",
+          },
+          {
+            name: "深州盈亿义仓",
+            dynasty: "清",
+            province: "河北省",
+            lng: 115.5604,
+            lat: 38.0205,
+            url: "buildings/深州盈亿义仓.html",
+          },
+          {
+            name: "襄垣永惠桥",
+            dynasty: "金",
+            province: "山西省",
+            lng: 113.0556,
+            lat: 36.5234,
+            url: "buildings/襄垣永惠桥.html",
+          },
+          {
+            name: "隰县鼓楼",
+            dynasty: "明",
+            province: "山西省",
+            lng: 111.1732,
+            lat: 36.6948,
+            url: "buildings/隰县鼓楼.html",
+          },
+          {
+            name: "唱经楼",
+            dynasty: "明至清",
+            province: "山西省",
+            lng: 112.5504,
+            lat: 37.8735,
+            url: "buildings/唱经楼.html",
+          },
+          {
+            name: "石四牌坊和木四牌坊",
+            dynasty: "明至清",
+            province: "山西省",
+            lng: 111.7131,
+            lat: 35.7405,
+            url: "buildings/石四牌坊和木四牌坊.html",
+          },
+          {
+            name: "平遥惠济桥",
+            dynasty: "清",
+            province: "山西省",
+            lng: 112.1709,
+            lat: 37.191,
+            url: "buildings/平遥惠济桥.html",
+          },
+          {
+            name: "雷履泰旧居",
+            dynasty: "清",
+            province: "山西省",
+            lng: 112.1812,
+            lat: 37.1901,
+            url: "buildings/雷履泰旧居.html",
+          },
+          {
+            name: "平遥市楼",
+            dynasty: "清",
+            province: "山西省",
+            lng: 112.1821,
+            lat: 37.192,
+            url: "buildings/平遥市楼.html",
+          },
+          {
+            name: "南樊石牌坊及碑亭",
+            dynasty: "清",
+            province: "山西省",
+            lng: 111.6258,
+            lat: 35.4758,
+            url: "buildings/南樊石牌坊及碑亭.html",
+          },
+          {
+            name: "乔寺碑楼",
+            dynasty: "清",
+            province: "山西省",
+            lng: 111.5827,
+            lat: 35.5186,
+            url: "buildings/乔寺碑楼.html",
+          },
+          {
+            name: "郭家庄仇氏石牌坊及碑亭",
+            dynasty: "清",
+            province: "山西省",
+            lng: 111.2349,
+            lat: 35.3598,
+            url: "buildings/郭家庄仇氏石牌坊及碑亭.html",
+          },
+          {
+            name: "冠山书院",
+            dynasty: "清",
+            province: "山西省",
+            lng: 113.6381,
+            lat: 37.8136,
+            url: "buildings/冠山书院.html",
+          },
+          {
+            name: "闫景李家大院",
+            dynasty: "清至民国",
+            province: "山西省",
+            lng: 110.8281,
+            lat: 35.4481,
+            url: "buildings/闫景李家大院.html",
+          },
+          {
+            name: "奈曼蒙古王府",
+            dynasty: "清",
+            province: "内蒙古自治区",
+            lng: 120.6407,
+            lat: 42.8469,
+            url: "buildings/奈曼蒙古王府.html",
+          },
+          {
+            name: "四子王旗王府",
+            dynasty: "清",
+            province: "内蒙古自治区",
+            lng: 111.6829,
+            lat: 41.5289,
+            url: "buildings/四子王旗王府.html",
+          },
+          {
+            name: "银冈书院",
+            dynasty: "清",
+            province: "辽宁省",
+            lng: 123.8459,
+            lat: 42.3011,
+            url: "buildings/银冈书院.html",
+          },
+          {
+            name: "延吉边务督办公署旧址",
+            dynasty: "清",
+            province: "吉林省",
+            lng: 129.5073,
+            lat: 42.8998,
+            url: "buildings/延吉边务督办公署旧址.html",
+          },
+          {
+            name: "乌拉街清代建筑群",
+            dynasty: "清",
+            province: "吉林省",
+            lng: 126.4261,
+            lat: 44.1485,
+            url: "buildings/乌拉街清代建筑群.html",
+          },
+          {
+            name: "瑷珲新城遗址",
+            dynasty: "清",
+            province: "黑龙江省",
+            lng: 127.4912,
+            lat: 50.2705,
+            url: "buildings/瑷珲新城遗址.html",
+          },
+          {
+            name: "上海古城墙",
+            dynasty: "明",
+            province: "上海市",
+            lng: 121.4901,
+            lat: 31.2302,
+            url: "buildings/上海古城墙.html",
+          },
+          {
+            name: "豫园",
+            dynasty: "明至清",
+            province: "上海市",
+            lng: 121.4885,
+            lat: 31.2278,
+            url: "buildings/豫园.html",
+          },
+          {
+            name: "南京城墙",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 118.7815,
+            lat: 32.0442,
+            url: "buildings/南京城墙.html",
+          },
+          {
+            name: "聚宝门(中华门)",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 118.7782,
+            lat: 32.0196,
+            url: "buildings/聚宝门(中华门).html",
+          },
+          {
+            name: "石城门",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 118.7549,
+            lat: 32.048,
+            url: "buildings/石城门.html",
+          },
+          {
+            name: "神策门",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 118.8008,
+            lat: 32.0924,
+            url: "buildings/神策门.html",
+          },
+          {
+            name: "清凉门",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 118.7475,
+            lat: 32.0582,
+            url: "buildings/清凉门.html",
+          },
+          {
+            name: "朝阳门",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 118.8241,
+            lat: 32.0605,
+            url: "buildings/朝阳门.html",
+          },
+          {
+            name: "仪凤门",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 118.7581,
+            lat: 32.0777,
+            url: "buildings/仪凤门.html",
+          },
+          {
+            name: "玄武门",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 118.7934,
+            lat: 32.0698,
+            url: "buildings/玄武门.html",
+          },
+          {
+            name: "中山门",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 118.8313,
+            lat: 32.0456,
+            url: "buildings/中山门.html",
+          },
+          {
+            name: "太平门",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 118.8159,
+            lat: 32.0801,
+            url: "buildings/太平门.html",
+          },
+          {
+            name: "金川门",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 118.7702,
+            lat: 32.0943,
+            url: "buildings/金川门.html",
+          },
+          {
+            name: "尧化门",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 118.9254,
+            lat: 32.144,
+            url: "buildings/尧化门.html",
+          },
+          {
+            name: "仙鹤门",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 118.9329,
+            lat: 32.1085,
+            url: "buildings/仙鹤门.html",
+          },
+          {
+            name: "麒麟门",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 118.975,
+            lat: 32.0856,
+            url: "buildings/麒麟门.html",
+          },
+          {
+            name: "沧波门",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 118.9112,
+            lat: 32.0367,
+            url: "buildings/沧波门.html",
+          },
+          {
+            name: "高桥门",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 118.8756,
+            lat: 32.0155,
+            url: "buildings/高桥门.html",
+          },
+          {
+            name: "上方门",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 118.8561,
+            lat: 32.0106,
+            url: "buildings/上方门.html",
+          },
+          {
+            name: "夹岗门",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 118.8303,
+            lat: 32.0024,
+            url: "buildings/夹岗门.html",
+          },
+          {
+            name: "通济门",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 118.7981,
+            lat: 32.0132,
+            url: "buildings/通济门.html",
+          },
+          {
+            name: "东水关",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 118.8059,
+            lat: 32.0205,
+            url: "buildings/东水关.html",
+          },
+          {
+            name: "西水关",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 118.7514,
+            lat: 32.0393,
+            url: "buildings/西水关.html",
+          },
+          {
+            name: "武定桥",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 118.785,
+            lat: 32.0184,
+            url: "buildings/武定桥.html",
+          },
+          {
+            name: "文德桥",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 118.7778,
+            lat: 32.0236,
+            url: "buildings/文德桥.html",
+          },
+          {
+            name: "八卦桥和河西桥",
+            dynasty: "宋",
+            province: "浙江省",
+            lng: 120.6524,
+            lat: 27.779,
+            url: "buildings/八卦桥和河西桥.html",
+          },
+          {
+            name: "西山桥",
+            dynasty: "南宋",
+            province: "浙江省",
+            lng: 119.2851,
+            lat: 29.4885,
+            url: "buildings/西山桥.html",
+          },
+          {
+            name: "金昭牌坊、宪台牌坊",
+            dynasty: "明",
+            province: "浙江省",
+            lng: 120.6969,
+            lat: 28.1764,
+            url: "buildings/金昭牌坊、宪台牌坊.html",
+          },
+          {
+            name: "七家厅",
+            dynasty: "明",
+            province: "浙江省",
+            lng: 119.6528,
+            lat: 29.1183,
+            url: "buildings/七家厅.html",
+          },
+          {
+            name: "台州府城墙",
+            dynasty: "唐至清",
+            province: "浙江省",
+            lng: 121.1276,
+            lat: 28.8608,
+            url: "buildings/台州府城墙.html",
+          },
+          {
+            name: "马上桥花厅",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.2961,
+            lat: 29.2694,
+            url: "buildings/马上桥花厅.html",
+          },
+          {
+            name: "玉山古茶场",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.4749,
+            lat: 28.9988,
+            url: "buildings/玉山古茶场.html",
+          },
+          {
+            name: "处州府城墙",
+            dynasty: "明",
+            province: "浙江省",
+            lng: 119.9252,
+            lat: 28.4542,
+            url: "buildings/处州府城墙.html",
+          },
+          {
+            name: "石门洞摩崖题刻",
+            dynasty: "南朝至民国",
+            province: "浙江省",
+            lng: 120.2361,
+            lat: 28.1974,
+            url: "buildings/石门洞摩崖题刻.html",
+          },
+          {
+            name: "南明山摩崖题刻",
+            dynasty: "晋至民国",
+            province: "浙江省",
+            lng: 119.9173,
+            lat: 28.4436,
+            url: "buildings/南明山摩崖题刻.html",
+          },
+          {
+            name: "它山堰",
+            dynasty: "唐",
+            province: "浙江省",
+            lng: 121.3762,
+            lat: 29.7955,
+            url: "buildings/它山堰.html",
+          },
+          {
+            name: "鱼鳞石塘",
+            dynasty: "明至清",
+            province: "浙江省",
+            lng: 120.484,
+            lat: 30.4137,
+            url: "buildings/鱼鳞石塘.html",
+          },
+          {
+            name: "嘉兴文生修道院",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.4962,
+            lat: 30.7532,
+            url: "buildings/嘉兴文生修道院.html",
+          },
+          {
+            name: "嘉兴天主教堂",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.4934,
+            lat: 30.7505,
+            url: "buildings/嘉兴天主教堂.html",
+          },
+          {
+            name: "双魁巷",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.4889,
+            lat: 30.7582,
+            url: "buildings/双魁巷.html",
+          },
+          {
+            name: "蒲华故居",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.4852,
+            lat: 30.7557,
+            url: "buildings/蒲华故居.html",
+          },
+          {
+            name: "沈钧儒故居",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.4816,
+            lat: 30.7571,
+            url: "buildings/沈钧儒故居.html",
+          },
+          {
+            name: "朱生豪故居",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.4858,
+            lat: 30.7544,
+            url: "buildings/朱生豪故居.html",
+          },
+          {
+            name: "汪胡桢故居",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.4833,
+            lat: 30.756,
+            url: "buildings/汪胡桢故居.html",
+          },
+          {
+            name: "褚辅成故居",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.488,
+            lat: 30.7537,
+            url: "buildings/褚辅成故居.html",
+          },
+          {
+            name: "陆费逵故居",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.4902,
+            lat: 30.7523,
+            url: "buildings/陆费逵故居.html",
+          },
+          {
+            name: "张元济故居",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.4824,
+            lat: 30.7595,
+            url: "buildings/张元济故居.html",
+          },
+          {
+            name: "茅盾故居",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.4923,
+            lat: 30.6388,
+            url: "buildings/茅盾故居.html",
+          },
+          {
+            name: "丰子恺故居",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.4659,
+            lat: 30.6193,
+            url: "buildings/丰子恺故居.html",
+          },
+          {
+            name: "徐志摩故居",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.6961,
+            lat: 30.5246,
+            url: "buildings/徐志摩故居.html",
+          },
+          {
+            name: "金庸故居",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.6878,
+            lat: 30.5171,
+            url: "buildings/金庸故居.html",
+          },
+          {
+            name: "王国维故居",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.674,
+            lat: 30.5103,
+            url: "buildings/王国维故居.html",
+          },
+          {
+            name: "陈省身故居",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.4804,
+            lat: 30.7602,
+            url: "buildings/陈省身故居.html",
+          },
+          {
+            name: "朱彝尊故居",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.4769,
+            lat: 30.7624,
+            url: "buildings/朱彝尊故居.html",
+          },
+          {
+            name: "钱君匋故居",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.4515,
+            lat: 30.6056,
+            url: "buildings/钱君匋故居.html",
+          },
+          {
+            name: "吴镇故居",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.915,
+            lat: 30.8381,
+            url: "buildings/吴镇故居.html",
+          },
+          {
+            name: "张宗祥故居",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.6671,
+            lat: 30.5137,
+            url: "buildings/张宗祥故居.html",
+          },
+          {
+            name: "陈梦家故居",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.6708,
+            lat: 30.5162,
+            url: "buildings/陈梦家故居.html",
+          },
+          {
+            name: "吴世昌故居",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.6634,
+            lat: 30.5095,
+            url: "buildings/吴世昌故居.html",
+          },
+          {
+            name: "徐邦达故居",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.6579,
+            lat: 30.505,
+            url: "buildings/徐邦达故居.html",
+          },
+          {
+            name: "黄燮清故居",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.6523,
+            lat: 30.4984,
+            url: "buildings/黄燮清故居.html",
+          },
+          {
+            name: "蒋百里故居",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.6468,
+            lat: 30.4935,
+            url: "buildings/蒋百里故居.html",
+          },
+          {
+            name: "张乐平故居",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.6414,
+            lat: 30.4892,
+            url: "buildings/张乐平故居.html",
+          },
+          {
+            name: "吴昌硕故居",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 119.6862,
+            lat: 30.6158,
+            url: "buildings/吴昌硕故居.html",
+          },
+          {
+            name: "绍兴东浦古镇",
+            dynasty: "明至清",
+            province: "浙江省",
+            lng: 120.5255,
+            lat: 30.0256,
+            url: "buildings/绍兴东浦古镇.html",
+          },
+          {
+            name: "绍兴斗门古镇",
+            dynasty: "明至清",
+            province: "浙江省",
+            lng: 120.5921,
+            lat: 30.0721,
+            url: "buildings/绍兴斗门古镇.html",
+          },
+          {
+            name: "绍兴安昌古镇",
+            dynasty: "明至清",
+            province: "浙江省",
+            lng: 120.4972,
+            lat: 30.1385,
+            url: "buildings/绍兴安昌古镇.html",
+          },
+          {
+            name: "绍兴柯桥古镇",
+            dynasty: "明至清",
+            province: "浙江省",
+            lng: 120.4679,
+            lat: 30.0899,
+            url: "buildings/绍兴柯桥古镇.html",
+          },
+          {
+            name: "绍兴钱清古镇",
+            dynasty: "明至清",
+            province: "浙江省",
+            lng: 120.4162,
+            lat: 30.1167,
+            url: "buildings/绍兴钱清古镇.html",
+          },
+          {
+            name: "绍兴杨汛桥古镇",
+            dynasty: "明至清",
+            province: "浙江省",
+            lng: 120.3636,
+            lat: 30.1636,
+            url: "buildings/绍兴杨汛桥古镇.html",
+          },
+          {
+            name: "绍兴马鞍古镇",
+            dynasty: "明至清",
+            province: "浙江省",
+            lng: 120.5713,
+            lat: 30.1952,
+            url: "buildings/绍兴马鞍古镇.html",
+          },
+          {
+            name: "绍兴齐贤古镇",
+            dynasty: "明至清",
+            province: "浙江省",
+            lng: 120.4818,
+            lat: 30.1861,
+            url: "buildings/绍兴齐贤古镇.html",
+          },
+          {
+            name: "绍兴福全古镇",
+            dynasty: "明至清",
+            province: "浙江省",
+            lng: 120.5134,
+            lat: 29.9773,
+            url: "buildings/绍兴福全古镇.html",
+          },
+          {
+            name: "绍兴兰亭古镇",
+            dynasty: "明至清",
+            province: "浙江省",
+            lng: 120.491,
+            lat: 29.9396,
+            url: "buildings/绍兴兰亭古镇.html",
+          },
+          {
+            name: "绍兴漓渚古镇",
+            dynasty: "明至清",
+            province: "浙江省",
+            lng: 120.4355,
+            lat: 29.9134,
+            url: "buildings/绍兴漓渚古镇.html",
+          },
+          {
+            name: "绍兴平水古镇",
+            dynasty: "明至清",
+            province: "浙江省",
+            lng: 120.5861,
+            lat: 29.8682,
+            url: "buildings/绍兴平水古镇.html",
+          },
+          {
+            name: "绍兴王坛古镇",
+            dynasty: "明至清",
+            province: "浙江省",
+            lng: 120.6282,
+            lat: 29.7855,
+            url: "buildings/绍兴王坛古镇.html",
+          },
+          {
+            name: "绍兴稽东古镇",
+            dynasty: "明至清",
+            province: "浙江省",
+            lng: 120.6729,
+            lat: 29.7268,
+            url: "buildings/绍兴稽东古镇.html",
+          },
+          {
+            name: "绍兴富盛古镇",
+            dynasty: "明至清",
+            province: "浙江省",
+            lng: 120.6568,
+            lat: 29.9546,
+            url: "buildings/绍兴富盛古镇.html",
+          },
+          {
+            name: "绍兴陶堰古镇",
+            dynasty: "明至清",
+            province: "浙江省",
+            lng: 120.6914,
+            lat: 30.0193,
+            url: "buildings/绍兴陶堰古镇.html",
+          },
+          {
+            name: "绍兴孙端古镇",
+            dynasty: "明至清",
+            province: "浙江省",
+            lng: 120.7402,
+            lat: 30.0701,
+            url: "buildings/绍兴孙端古镇.html",
+          },
+          {
+            name: "绍兴马山古镇",
+            dynasty: "明至清",
+            province: "浙江省",
+            lng: 120.617,
+            lat: 30.0984,
+            url: "buildings/绍兴马山古镇.html",
+          },
+          {
+            name: "绍兴皋埠古镇",
+            dynasty: "明至清",
+            province: "浙江省",
+            lng: 120.6336,
+            lat: 30.0377,
+            url: "buildings/绍兴皋埠古镇.html",
+          },
+          {
+            name: "黄山登山古道及古建筑",
+            dynasty: "唐至民国",
+            province: "安徽省",
+            lng: 118.1716,
+            lat: 30.1444,
+            url: "buildings/黄山登山古道及古建筑.html",
+          },
+          {
+            name: "程大位故居",
+            dynasty: "明",
+            province: "安徽省",
+            lng: 118.3144,
+            lat: 29.7273,
+            url: "buildings/程大位故居.html",
+          },
+          {
+            name: "黄村进士第",
+            dynasty: "明",
+            province: "安徽省",
+            lng: 118.1913,
+            lat: 29.7692,
+            url: "buildings/黄村进士第.html",
+          },
+          {
+            name: "南屏村古建筑群",
+            dynasty: "明至清",
+            province: "安徽省",
+            lng: 117.9329,
+            lat: 29.9184,
+            url: "buildings/南屏村古建筑群.html",
+          },
+          {
+            name: "关麓村古建筑群",
+            dynasty: "明至清",
+            province: "安徽省",
+            lng: 117.9051,
+            lat: 29.9335,
+            url: "buildings/关麓村古建筑群.html",
+          },
+          {
+            name: "屏山村古建筑群",
+            dynasty: "明至清",
+            province: "安徽省",
+            lng: 117.9515,
+            lat: 29.9256,
+            url: "buildings/屏山村古建筑群.html",
+          },
+          {
+            name: "宏村古建筑群",
+            dynasty: "明至清",
+            province: "安徽省",
+            lng: 117.967,
+            lat: 30.1128,
+            url: "buildings/宏村古建筑群.html",
+          },
+          {
+            name: "西递村古建筑群",
+            dynasty: "明至清",
+            province: "安徽省",
+            lng: 117.9462,
+            lat: 30.0085,
+            url: "buildings/西递村古建筑群.html",
+          },
+          {
+            name: "呈坎村古建筑群",
+            dynasty: "明至清",
+            province: "安徽省",
+            lng: 118.2261,
+            lat: 29.8501,
+            url: "buildings/呈坎村古建筑群.html",
+          },
+          {
+            name: "棠樾村古建筑群",
+            dynasty: "明至清",
+            province: "安徽省",
+            lng: 118.3004,
+            lat: 29.8764,
+            url: "buildings/棠樾村古建筑群.html",
+          },
+          {
+            name: "许村古建筑群",
+            dynasty: "明至民国",
+            province: "安徽省",
+            lng: 118.2622,
+            lat: 29.897,
+            url: "buildings/许村古建筑群.html",
+          },
+          {
+            name: "竹山书院",
+            dynasty: "清",
+            province: "安徽省",
+            lng: 118.4114,
+            lat: 29.7844,
+            url: "buildings/竹山书院.html",
+          },
+          {
+            name: "黄田村古建筑群",
+            dynasty: "清",
+            province: "安徽省",
+            lng: 118.425,
+            lat: 30.6391,
+            url: "buildings/黄田村古建筑群.html",
+          },
+          {
+            name: "世太史第",
+            dynasty: "清",
+            province: "安徽省",
+            lng: 117.0356,
+            lat: 30.5176,
+            url: "buildings/世太史第.html",
+          },
+          {
+            name: "三坊七巷和朱紫坊建筑群",
+            dynasty: "明至民国",
+            province: "福建省",
+            lng: 119.3051,
+            lat: 26.0833,
+            url: "buildings/三坊七巷和朱紫坊建筑群.html",
+          },
+          {
+            name: "培田村古建筑群",
+            dynasty: "明至清",
+            province: "福建省",
+            lng: 116.7235,
+            lat: 25.6288,
+            url: "buildings/培田村古建筑群.html",
+          },
+          {
+            name: "闽东北廊桥",
+            dynasty: "清",
+            province: "福建省",
+            lng: 119.0262,
+            lat: 26.8152,
+            url: "buildings/闽东北廊桥.html",
+          },
+          {
+            name: "安平桥",
+            dynasty: "宋",
+            province: "福建省",
+            lng: 118.4612,
+            lat: 24.7178,
+            url: "buildings/安平桥.html",
+          },
+          {
+            name: "洛阳桥",
+            dynasty: "宋",
+            province: "福建省",
+            lng: 118.6719,
+            lat: 24.9326,
+            url: "buildings/洛阳桥.html",
+          },
+          {
+            name: "崇武古城",
+            dynasty: "明",
+            province: "福建省",
+            lng: 118.8862,
+            lat: 24.8838,
+            url: "buildings/崇武古城.html",
+          },
+          {
+            name: "清华彩虹桥",
+            dynasty: "宋至清",
+            province: "江西省",
+            lng: 117.8616,
+            lat: 29.3226,
+            url: "buildings/清华彩虹桥.html",
+          },
+          {
+            name: "袁州谯楼",
+            dynasty: "宋至清",
+            province: "江西省",
+            lng: 114.3854,
+            lat: 27.8132,
+            url: "buildings/袁州谯楼.html",
+          },
+          {
+            name: "鹅湖书院",
+            dynasty: "明至清",
+            province: "江西省",
+            lng: 117.7339,
+            lat: 28.3273,
+            url: "buildings/鹅湖书院.html",
+          },
+          {
+            name: "理坑村民居",
+            dynasty: "明至清",
+            province: "江西省",
+            lng: 117.8448,
+            lat: 29.4081,
+            url: "buildings/理坑村民居.html",
+          },
+          {
+            name: "梅关和古驿道",
+            dynasty: "明",
+            province: "江西省",
+            lng: 114.3462,
+            lat: 25.3936,
+            url: "buildings/梅关和古驿道.html",
+          },
+          {
+            name: "陈氏牌坊",
+            dynasty: "明",
+            province: "江西省",
+            lng: 116.273,
+            lat: 28.3775,
+            url: "buildings/陈氏牌坊.html",
+          },
+          {
+            name: "赣州古城墙",
+            dynasty: "宋",
+            province: "江西省",
+            lng: 114.9315,
+            lat: 25.8581,
+            url: "buildings/赣州古城墙.html",
+          },
+          {
+            name: "临沣寨",
+            dynasty: "明至清",
+            province: "河南省",
+            lng: 113.2181,
+            lat: 33.9284,
+            url: "buildings/临沣寨.html",
+          },
+          {
+            name: "密县县衙",
+            dynasty: "清",
+            province: "河南省",
+            lng: 113.3514,
+            lat: 34.5295,
+            url: "buildings/密县县衙.html",
+          },
+          {
+            name: "叶县县衙",
+            dynasty: "明至清",
+            province: "河南省",
+            lng: 113.3583,
+            lat: 33.6256,
+            url: "buildings/叶县县衙.html",
+          },
+          {
+            name: "永济桥",
+            dynasty: "明至清",
+            province: "河南省",
+            lng: 114.9159,
+            lat: 32.0448,
+            url: "buildings/永济桥.html",
+          },
+          {
+            name: "小商桥",
+            dynasty: "宋",
+            province: "河南省",
+            lng: 113.9352,
+            lat: 33.7323,
+            url: "buildings/小商桥.html",
+          },
+          {
+            name: "南阳知府衙门",
+            dynasty: "清",
+            province: "河南省",
+            lng: 112.5334,
+            lat: 33.0171,
+            url: "buildings/南阳知府衙门.html",
+          },
+          {
+            name: "潞泽会馆",
+            dynasty: "清",
+            province: "河南省",
+            lng: 112.466,
+            lat: 34.6227,
+            url: "buildings/潞泽会馆.html",
+          },
+          {
+            name: "洛阳山陕会馆",
+            dynasty: "清",
+            province: "河南省",
+            lng: 112.4569,
+            lat: 34.6166,
+            url: "buildings/洛阳山陕会馆.html",
+          },
+          {
+            name: "开封山陕甘会馆",
+            dynasty: "清",
+            province: "河南省",
+            lng: 114.3566,
+            lat: 34.8026,
+            url: "buildings/开封山陕甘会馆.html",
+          },
+          {
+            name: "康百万庄园",
+            dynasty: "清",
+            province: "河南省",
+            lng: 112.963,
+            lat: 34.7801,
+            url: "buildings/康百万庄园.html",
+          },
+          {
+            name: "商丘古城",
+            dynasty: "明",
+            province: "河南省",
+            lng: 115.6584,
+            lat: 34.3914,
+            url: "buildings/商丘古城.html",
+          },
+          {
+            name: "荆州古城墙",
+            dynasty: "明",
+            province: "湖北省",
+            lng: 112.2506,
+            lat: 30.3437,
+            url: "buildings/荆州古城墙.html",
+          },
+          {
+            name: "襄阳古城墙",
+            dynasty: "明",
+            province: "湖北省",
+            lng: 112.1476,
+            lat: 32.0503,
+            url: "buildings/襄阳古城墙.html",
+          },
+          {
+            name: "恩施土司城旧址",
+            dynasty: "清",
+            province: "湖北省",
+            lng: 109.4713,
+            lat: 30.2997,
+            url: "buildings/恩施土司城旧址.html",
+          },
+          {
+            name: "大水井古建筑群",
+            dynasty: "清",
+            province: "湖北省",
+            lng: 108.9134,
+            lat: 30.4272,
+            url: "buildings/大水井古建筑群.html",
+          },
+          {
+            name: "唐崖土司城址",
+            dynasty: "元至清",
+            province: "湖北省",
+            lng: 109.0112,
+            lat: 29.6883,
+            url: "buildings/唐崖土司城址.html",
+          },
+          {
+            name: "浪口温泉别墅",
+            dynasty: "清",
+            province: "湖北省",
+            lng: 114.0363,
+            lat: 29.484,
+            url: "buildings/浪口温泉别墅.html",
+          },
+          {
+            name: "王明璠府第",
+            dynasty: "清",
+            province: "湖北省",
+            lng: 114.5255,
+            lat: 29.6186,
+            url: "buildings/王明璠府第.html",
+          },
+          {
+            name: "天心阁古城墙",
+            dynasty: "明",
+            province: "湖南省",
+            lng: 112.9334,
+            lat: 28.1818,
+            url: "buildings/天心阁古城墙.html",
+          },
+          {
+            name: "岳阳楼",
+            dynasty: "清",
+            province: "湖南省",
+            lng: 113.0919,
+            lat: 29.3738,
+            url: "buildings/岳阳楼.html",
+          },
+          {
+            name: "张谷英村古建筑群",
+            dynasty: "明至清",
+            province: "湖南省",
+            lng: 113.4568,
+            lat: 29.1582,
+            url: "buildings/张谷英村古建筑群.html",
+          },
+          {
+            name: "上甘棠村古建筑群",
+            dynasty: "明至清",
+            province: "湖南省",
+            lng: 111.3281,
+            lat: 25.1876,
+            url: "buildings/上甘棠村古建筑群.html",
+          },
+          {
+            name: "高椅村古建筑群",
+            dynasty: "明至清",
+            province: "湖南省",
+            lng: 110.1722,
+            lat: 26.8751,
+            url: "buildings/高椅村古建筑群.html",
+          },
+          {
+            name: "芋头侗寨古建筑群",
+            dynasty: "明至清",
+            province: "湖南省",
+            lng: 109.7751,
+            lat: 26.1367,
+            url: "buildings/芋头侗寨古建筑群.html",
+          },
+          {
+            name: "坪坦风雨桥",
+            dynasty: "清",
+            province: "湖南省",
+            lng: 109.7233,
+            lat: 26.1186,
+            url: "buildings/坪坦风雨桥.html",
+          },
+          {
+            name: "宝庆府古城墙",
+            dynasty: "明至清",
+            province: "湖南省",
+            lng: 111.4669,
+            lat: 27.2385,
+            url: "buildings/宝庆府古城墙.html",
+          },
+          {
+            name: "绣衣坊",
+            dynasty: "明",
+            province: "湖南省",
+            lng: 113.6712,
+            lat: 25.5753,
+            url: "buildings/绣衣坊.html",
+          },
+          {
+            name: "大鹏所城",
+            dynasty: "明至清",
+            province: "广东省",
+            lng: 114.4959,
+            lat: 22.5603,
+            url: "buildings/大鹏所城.html",
+          },
+          {
+            name: "南头古城垣",
+            dynasty: "明至清",
+            province: "广东省",
+            lng: 113.9251,
+            lat: 22.544,
+            url: "buildings/南头古城垣.html",
+          },
+          {
+            name: "大万世居",
+            dynasty: "清",
+            province: "广东省",
+            lng: 114.3462,
+            lat: 22.7378,
+            url: "buildings/大万世居.html",
+          },
+          {
+            name: "大田世居",
+            dynasty: "清",
+            province: "广东省",
+            lng: 114.285,
+            lat: 22.7167,
+            url: "buildings/大田世居.html",
+          },
+          {
+            name: "鹤湖新居",
+            dynasty: "清",
+            province: "广东省",
+            lng: 114.2778,
+            lat: 22.7255,
+            url: "buildings/鹤湖新居.html",
+          },
+          {
+            name: "茂盛世居",
+            dynasty: "清",
+            province: "广东省",
+            lng: 114.2634,
+            lat: 22.7041,
+            url: "buildings/茂盛世居.html",
+          },
+          {
+            name: "赖恩爵将军府",
+            dynasty: "清",
+            province: "广东省",
+            lng: 114.4712,
+            lat: 22.5696,
+            url: "buildings/赖恩爵将军府.html",
+          },
+          {
+            name: "刘起龙将军府",
+            dynasty: "清",
+            province: "广东省",
+            lng: 114.4625,
+            lat: 22.577,
+            url: "buildings/刘起龙将军府.html",
+          },
+          {
+            name: "清晖园",
+            dynasty: "清",
+            province: "广东省",
+            lng: 113.2461,
+            lat: 22.8316,
+            url: "buildings/清晖园.html",
+          },
+          {
+            name: "梁园",
+            dynasty: "清",
+            province: "广东省",
+            lng: 113.1234,
+            lat: 23.0284,
+            url: "buildings/梁园.html",
+          },
+          {
+            name: "可园",
+            dynasty: "清",
+            province: "广东省",
+            lng: 113.7506,
+            lat: 22.9336,
+            url: "buildings/可园.html",
+          },
+          {
+            name: "余荫山房",
+            dynasty: "清",
+            province: "广东省",
+            lng: 113.3752,
+            lat: 23.0183,
+            url: "buildings/余荫山房.html",
+          },
+          {
+            name: "沙湾古镇",
+            dynasty: "清",
+            province: "广东省",
+            lng: 113.3569,
+            lat: 22.9295,
+            url: "buildings/沙湾古镇.html",
+          },
+          {
+            name: "江头村、长岗岭村古建筑群",
+            dynasty: "明至民国",
+            province: "广西壮族自治区",
+            lng: 110.3261,
+            lat: 25.4276,
+            url: "buildings/江头村、长岗岭村古建筑群.html",
+          },
+          {
+            name: "燕窝楼",
+            dynasty: "明至清",
+            province: "广西壮族自治区",
+            lng: 111.0622,
+            lat: 25.9383,
+            url: "buildings/燕窝楼.html",
+          },
+          {
+            name: "白帝城",
+            dynasty: "明至清",
+            province: "重庆市",
+            lng: 109.5723,
+            lat: 31.0481,
+            url: "buildings/白帝城.html",
+          },
+          {
+            name: "湖广会馆",
+            dynasty: "清",
+            province: "重庆市",
+            lng: 106.5861,
+            lat: 29.5606,
+            url: "buildings/湖广会馆.html",
+          },
+          {
+            name: "平襄楼",
+            dynasty: "元",
+            province: "四川省",
+            lng: 103.0814,
+            lat: 30.1353,
+            url: "buildings/平襄楼.html",
+          },
+          {
+            name: "日斯满巴碉房",
+            dynasty: "元至明",
+            province: "四川省",
+            lng: 100.9261,
+            lat: 32.0582,
+            url: "buildings/日斯满巴碉房.html",
+          },
+          {
+            name: "旋螺殿",
+            dynasty: "明",
+            province: "四川省",
+            lng: 104.6258,
+            lat: 28.7771,
+            url: "buildings/旋螺殿.html",
+          },
+          {
+            name: "隘口石坊",
+            dynasty: "清",
+            province: "四川省",
+            lng: 104.7345,
+            lat: 28.4538,
+            url: "buildings/隘口石坊.html",
+          },
+          {
+            name: "望江楼古建筑群",
+            dynasty: "清",
+            province: "四川省",
+            lng: 104.0712,
+            lat: 30.6388,
+            url: "buildings/望江楼古建筑群.html",
+          },
+          {
+            name: "洛带会馆",
+            dynasty: "清",
+            province: "四川省",
+            lng: 104.3254,
+            lat: 30.6523,
+            url: "buildings/洛带会馆.html",
+          },
+          {
+            name: "波日桥",
+            dynasty: "清",
+            province: "四川省",
+            lng: 100.2934,
+            lat: 30.9297,
+            url: "buildings/波日桥.html",
+          },
+          {
+            name: "开江牌坊",
+            dynasty: "清",
+            province: "四川省",
+            lng: 107.8612,
+            lat: 31.1168,
+            url: "buildings/开江牌坊.html",
+          },
+          {
+            name: "双堡牌坊",
+            dynasty: "清",
+            province: "四川省",
+            lng: 104.2358,
+            lat: 29.9491,
+            url: "buildings/双堡牌坊.html",
+          },
+          {
+            name: "陈子昂读书台",
+            dynasty: "清",
+            province: "四川省",
+            lng: 105.425,
+            lat: 30.8808,
+            url: "buildings/陈子昂读书台.html",
+          },
+          {
+            name: "宝箴塞",
+            dynasty: "清至民国",
+            province: "四川省",
+            lng: 106.2962,
+            lat: 30.3376,
+            url: "buildings/宝箴塞.html",
+          },
+          {
+            name: "织金古建筑群",
+            dynasty: "元至清",
+            province: "贵州省",
+            lng: 105.7729,
+            lat: 26.7154,
+            url: "buildings/织金古建筑群.html",
+          },
+          {
+            name: "马头寨古建筑群",
+            dynasty: "元至清",
+            province: "贵州省",
+            lng: 106.9914,
+            lat: 26.9186,
+            url: "buildings/马头寨古建筑群.html",
+          },
+          {
+            name: "东山古建筑群",
+            dynasty: "明至清",
+            province: "贵州省",
+            lng: 109.1912,
+            lat: 27.7174,
+            url: "buildings/东山古建筑群.html",
+          },
+          {
+            name: "寨英村古建筑群",
+            dynasty: "明至清",
+            province: "贵州省",
+            lng: 109.2151,
+            lat: 28.0246,
+            url: "buildings/寨英村古建筑群.html",
+          },
+          {
+            name: "思唐古建筑群",
+            dynasty: "明至清",
+            province: "贵州省",
+            lng: 108.2444,
+            lat: 27.9437,
+            url: "buildings/思唐古建筑群.html",
+          },
+          {
+            name: "旧州古建筑群",
+            dynasty: "明至清",
+            province: "贵州省",
+            lng: 107.7129,
+            lat: 26.9062,
+            url: "buildings/旧州古建筑群.html",
+          },
+          {
+            name: "文昌阁、甲秀楼",
+            dynasty: "明",
+            province: "贵州省",
+            lng: 106.7065,
+            lat: 26.6591,
+            url: "buildings/文昌阁、甲秀楼.html",
+          },
+          {
+            name: "葛镜桥",
+            dynasty: "明",
+            province: "贵州省",
+            lng: 107.525,
+            lat: 26.7023,
+            url: "buildings/葛镜桥.html",
+          },
+          {
+            name: "秀山古建筑群",
+            dynasty: "元至民国",
+            province: "云南省",
+            lng: 102.7636,
+            lat: 24.119,
+            url: "buildings/秀山古建筑群.html",
+          },
+          {
+            name: "喜洲白族民居",
+            dynasty: "明至清",
+            province: "云南省",
+            lng: 100.1254,
+            lat: 25.8573,
+            url: "buildings/喜洲白族民居.html",
+          },
+          {
+            name: "石屏古建筑群",
+            dynasty: "元至清",
+            province: "云南省",
+            lng: 102.484,
+            lat: 23.725,
+            url: "buildings/石屏古建筑群.html",
+          },
+          {
+            name: "周城白族民居",
+            dynasty: "明至清",
+            province: "云南省",
+            lng: 100.0859,
+            lat: 25.8936,
+            url: "buildings/周城白族民居.html",
+          },
+          {
+            name: "西安城墙",
+            dynasty: "明",
+            province: "陕西省",
+            lng: 108.945,
+            lat: 34.2631,
+            url: "buildings/西安城墙.html",
+          },
+          {
+            name: "西安钟鼓楼",
+            dynasty: "明",
+            province: "陕西省",
+            lng: 108.9421,
+            lat: 34.269,
+            url: "buildings/西安钟鼓楼.html",
+          },
+          {
+            name: "党家村古建筑群",
+            dynasty: "明至清",
+            province: "陕西省",
+            lng: 110.4514,
+            lat: 35.4972,
+            url: "buildings/党家村古建筑群.html",
+          },
+          {
+            name: "蜀河古镇",
+            dynasty: "明至清",
+            province: "陕西省",
+            lng: 109.4113,
+            lat: 32.8284,
+            url: "buildings/蜀河古镇.html",
+          },
+          {
+            name: "榆林古城",
+            dynasty: "明",
+            province: "陕西省",
+            lng: 109.7415,
+            lat: 38.2973,
+            url: "buildings/榆林古城.html",
+          },
+          {
+            name: "姜氏庄园",
+            dynasty: "清",
+            province: "陕西省",
+            lng: 110.1862,
+            lat: 37.8353,
+            url: "buildings/姜氏庄园.html",
+          },
+          {
+            name: "嘉峪关",
+            dynasty: "明",
+            province: "甘肃省",
+            lng: 98.2796,
+            lat: 39.7741,
+            url: "buildings/嘉峪关.html",
+          },
+          {
+            name: "阳关遗址",
+            dynasty: "汉",
+            province: "甘肃省",
+            lng: 94.1234,
+            lat: 39.842,
+            url: "buildings/阳关遗址.html",
+          },
+          {
+            name: "玉门关遗址",
+            dynasty: "汉",
+            province: "甘肃省",
+            lng: 93.8733,
+            lat: 40.3302,
+            url: "buildings/玉门关遗址.html",
+          },
+          {
+            name: "锁阳城遗址",
+            dynasty: "唐",
+            province: "甘肃省",
+            lng: 96.2162,
+            lat: 40.2496,
+            url: "buildings/锁阳城遗址.html",
+          },
+          {
+            name: "西夏王陵",
+            dynasty: "西夏",
+            province: "宁夏回族自治区",
+            lng: 106.1222,
+            lat: 38.4728,
+            url: "buildings/西夏王陵.html",
+          },
+          {
+            name: "地坛",
+            dynasty: "明至清",
+            province: "北京市",
+            lng: 116.4214,
+            lat: 39.9501,
+            url: "buildings/地坛.html",
+          },
+          {
+            name: "德胜门箭楼",
+            dynasty: "明至清",
+            province: "北京市",
+            lng: 116.3861,
+            lat: 39.9495,
+            url: "buildings/德胜门箭楼.html",
+          },
+          {
+            name: "月坛",
+            dynasty: "明至清",
+            province: "北京市",
+            lng: 116.3416,
+            lat: 39.9183,
+            url: "buildings/月坛.html",
+          },
+          {
+            name: "中南海",
+            dynasty: "明至清",
+            province: "北京市",
+            lng: 116.3812,
+            lat: 39.9166,
+            url: "buildings/中南海.html",
+          },
+          {
+            name: "日坛",
+            dynasty: "明至清",
+            province: "北京市",
+            lng: 116.4458,
+            lat: 39.9145,
+            url: "buildings/日坛.html",
+          },
+          {
+            name: "静明园",
+            dynasty: "清",
+            province: "北京市",
+            lng: 116.1559,
+            lat: 39.9793,
+            url: "buildings/静明园.html",
+          },
+          {
+            name: "健锐营演武厅",
+            dynasty: "清",
+            province: "北京市",
+            lng: 116.183,
+            lat: 39.9681,
+            url: "buildings/健锐营演武厅.html",
+          },
+          {
+            name: "醇亲王府",
+            dynasty: "清",
+            province: "北京市",
+            lng: 116.3672,
+            lat: 39.94,
+            url: "buildings/醇亲王府.html",
+          },
+          {
+            name: "爨底下村古建筑群",
+            dynasty: "清",
+            province: "北京市",
+            lng: 115.6629,
+            lat: 39.9646,
+            url: "buildings/爨底下村古建筑群.html",
+          },
+          {
+            name: "安徽会馆",
+            dynasty: "清",
+            province: "北京市",
+            lng: 116.3605,
+            lat: 39.9255,
+            url: "buildings/安徽会馆.html",
+          },
+          {
+            name: "石家大院",
+            dynasty: "清",
+            province: "天津市",
+            lng: 117.0072,
+            lat: 39.1384,
+            url: "buildings/石家大院.html",
+          },
+          {
+            name: "山海关古城民居",
+            dynasty: "明至清",
+            province: "河北省",
+            lng: 119.761,
+            lat: 40.0134,
+            url: "buildings/山海关古城民居.html",
+          },
+          {
+            name: "井陉古驿道",
+            dynasty: "明至清",
+            province: "河北省",
+            lng: 114.1514,
+            lat: 37.9255,
+            url: "buildings/井陉古驿道.html",
+          },
+          {
+            name: "永济桥",
+            dynasty: "明至清",
+            province: "河北省",
+            lng: 116.05,
+            lat: 39.4437,
+            url: "buildings/永济桥.html",
+          },
+          {
+            name: "西古堡",
+            dynasty: "明至清",
+            province: "河北省",
+            lng: 114.5569,
+            lat: 39.8682,
+            url: "buildings/西古堡.html",
+          },
+          {
+            name: "常平仓",
+            dynasty: "明",
+            province: "河北省",
+            lng: 114.5661,
+            lat: 39.8471,
+            url: "buildings/常平仓.html",
+          },
+          {
+            name: "单桥",
+            dynasty: "明",
+            province: "河北省",
+            lng: 116.1271,
+            lat: 38.1762,
+            url: "buildings/单桥.html",
+          },
+          {
+            name: "弘济桥",
+            dynasty: "明",
+            province: "河北省",
+            lng: 114.4859,
+            lat: 36.763,
+            url: "buildings/弘济桥.html",
+          },
+          {
+            name: "永年城",
+            dynasty: "明",
+            province: "河北省",
+            lng: 114.4723,
+            lat: 36.7591,
+            url: "buildings/永年城.html",
+          },
+          {
+            name: "万全右卫城",
+            dynasty: "明",
+            province: "河北省",
+            lng: 114.7449,
+            lat: 40.8304,
+            url: "buildings/万全右卫城.html",
+          },
+          {
+            name: "金门闸",
+            dynasty: "清",
+            province: "河北省",
+            lng: 116.0728,
+            lat: 39.4186,
+            url: "buildings/金门闸.html",
+          },
+          {
+            name: "汾城古建筑群",
+            dynasty: "金至清",
+            province: "山西省",
+            lng: 111.415,
+            lat: 35.8536,
+            url: "buildings/汾城古建筑群.html",
+          },
+          {
+            name: "碛口古建筑群",
+            dynasty: "明至清",
+            province: "山西省",
+            lng: 110.8161,
+            lat: 37.6403,
+            url: "buildings/碛口古建筑群.html",
+          },
+          {
+            name: "尧陵",
+            dynasty: "明至清",
+            province: "山西省",
+            lng: 111.7309,
+            lat: 36.0923,
+            url: "buildings/尧陵.html",
+          },
+          {
+            name: "中阳楼",
+            dynasty: "明至清",
+            province: "山西省",
+            lng: 111.7629,
+            lat: 37.1397,
+            url: "buildings/中阳楼.html",
+          },
+          {
+            name: "诺尔古建筑群",
+            dynasty: "清",
+            province: "内蒙古自治区",
+            lng: 116.474,
+            lat: 42.1958,
+            url: "buildings/诺尔古建筑群.html",
+          },
+          {
+            name: "僧格林沁王府",
+            dynasty: "清",
+            province: "内蒙古自治区",
+            lng: 122.2555,
+            lat: 43.2184,
+            url: "buildings/僧格林沁王府.html",
+          },
+          {
+            name: "中前所城",
+            dynasty: "明至清",
+            province: "辽宁省",
+            lng: 119.9114,
+            lat: 40.1255,
+            url: "buildings/中前所城.html",
+          },
+          {
+            name: "广宁城",
+            dynasty: "明",
+            province: "辽宁省",
+            lng: 121.7922,
+            lat: 41.5936,
+            url: "buildings/广宁城.html",
+          },
+          {
+            name: "牡丹江边墙",
+            dynasty: "唐至金",
+            province: "黑龙江省",
+            lng: 129.5934,
+            lat: 44.5996,
+            url: "buildings/牡丹江边墙.html",
+          },
+          {
+            name: "洪泽湖大堤",
+            dynasty: "汉至清",
+            province: "江苏省",
+            lng: 118.8712,
+            lat: 33.0753,
+            url: "buildings/洪泽湖大堤.html",
+          },
+          {
+            name: "沧浪亭",
+            dynasty: "元至清",
+            province: "江苏省",
+            lng: 120.6284,
+            lat: 31.2933,
+            url: "buildings/沧浪亭.html",
+          },
+          {
+            name: "太仓石拱桥",
+            dynasty: "元",
+            province: "江苏省",
+            lng: 121.1162,
+            lat: 31.4647,
+            url: "buildings/太仓石拱桥.html",
+          },
+          {
+            name: "盘门",
+            dynasty: "元",
+            province: "江苏省",
+            lng: 120.577,
+            lat: 31.2956,
+            url: "buildings/盘门.html",
+          },
+          {
+            name: "狮子林",
+            dynasty: "元",
+            province: "江苏省",
+            lng: 120.6002,
+            lat: 31.3198,
+            url: "buildings/狮子林.html",
+          },
+          {
+            name: "瞻园",
+            dynasty: "明至清",
+            province: "江苏省",
+            lng: 118.7803,
+            lat: 32.0242,
+            url: "buildings/瞻园.html",
+          },
+          {
+            name: "东林书院",
+            dynasty: "明至清",
+            province: "江苏省",
+            lng: 120.2861,
+            lat: 31.5771,
+            url: "buildings/东林书院.html",
+          },
+          {
+            name: "昭嗣堂",
+            dynasty: "明至清",
+            province: "江苏省",
+            lng: 120.2524,
+            lat: 31.4935,
+            url: "buildings/昭嗣堂.html",
+          },
+          {
+            name: "赵用贤宅",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 120.7402,
+            lat: 31.6437,
+            url: "buildings/赵用贤宅.html",
+          },
+          {
+            name: "张溥宅第",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 121.1251,
+            lat: 31.4582,
+            url: "buildings/张溥宅第.html",
+          },
+          {
+            name: "东山民居",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 120.3559,
+            lat: 31.1136,
+            url: "buildings/东山民居.html",
+          },
+          {
+            name: "艺圃",
+            dynasty: "明",
+            province: "江苏省",
+            lng: 120.613,
+            lat: 31.2912,
+            url: "buildings/艺圃.html",
+          },
+          {
+            name: "全晋会馆",
+            dynasty: "清",
+            province: "江苏省",
+            lng: 120.5913,
+            lat: 31.3256,
+            url: "buildings/全晋会馆.html",
+          },
+          {
+            name: "淮安府衙",
+            dynasty: "清",
+            province: "江苏省",
+            lng: 119.0235,
+            lat: 33.6224,
+            url: "buildings/淮安府衙.html",
+          },
+          {
+            name: "师俭堂",
+            dynasty: "清",
+            province: "江苏省",
+            lng: 120.4958,
+            lat: 31.1695,
+            url: "buildings/师俭堂.html",
+          },
+          {
+            name: "吴氏宅第",
+            dynasty: "清",
+            province: "江苏省",
+            lng: 119.4162,
+            lat: 32.3886,
+            url: "buildings/吴氏宅第.html",
+          },
+          {
+            name: "小盘谷",
+            dynasty: "清",
+            province: "江苏省",
+            lng: 119.4313,
+            lat: 32.3926,
+            url: "buildings/小盘谷.html",
+          },
+          {
+            name: "高邮当铺",
+            dynasty: "清",
+            province: "江苏省",
+            lng: 119.445,
+            lat: 32.7734,
+            url: "buildings/高邮当铺.html",
+          },
+          {
+            name: "甘熙宅第",
+            dynasty: "清",
+            province: "江苏省",
+            lng: 118.7829,
+            lat: 32.0324,
+            url: "buildings/甘熙宅第.html",
+          },
+          {
+            name: "芝堰村建筑群",
+            dynasty: "明至民国",
+            province: "浙江省",
+            lng: 119.4262,
+            lat: 29.2683,
+            url: "buildings/芝堰村建筑群.html",
+          },
+          {
+            name: "芙蓉村古建筑群",
+            dynasty: "明至清",
+            province: "浙江省",
+            lng: 120.6834,
+            lat: 28.2945,
+            url: "buildings/芙蓉村古建筑群.html",
+          },
+          {
+            name: "衢州城墙",
+            dynasty: "明至清",
+            province: "浙江省",
+            lng: 118.8781,
+            lat: 28.9753,
+            url: "buildings/衢州城墙.html",
+          },
+          {
+            name: "安城城墙",
+            dynasty: "明至清",
+            province: "浙江省",
+            lng: 119.6614,
+            lat: 30.6283,
+            url: "buildings/安城城墙.html",
+          },
+          {
+            name: "慈城古建筑群",
+            dynasty: "明至清",
+            province: "浙江省",
+            lng: 121.4413,
+            lat: 29.9791,
+            url: "buildings/慈城古建筑群.html",
+          },
+          {
+            name: "王守仁故居、墓",
+            dynasty: "明",
+            province: "浙江省",
+            lng: 121.0861,
+            lat: 30.0535,
+            url: "buildings/王守仁故居、墓.html",
+          },
+          {
+            name: "青藤书屋、徐渭墓",
+            dynasty: "明",
+            province: "浙江省",
+            lng: 120.5829,
+            lat: 29.9946,
+            url: "buildings/青藤书屋、徐渭墓.html",
+          },
+          {
+            name: "宁海古戏台",
+            dynasty: "清至民国",
+            province: "浙江省",
+            lng: 121.425,
+            lat: 29.2984,
+            url: "buildings/宁海古戏台.html",
+          },
+          {
+            name: "泰顺廊桥",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 119.7424,
+            lat: 27.5297,
+            url: "buildings/泰顺廊桥.html",
+          },
+          {
+            name: "仕水矴步",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 119.7612,
+            lat: 27.4874,
+            url: "buildings/仕水矴步.html",
+          },
+          {
+            name: "崇仁村建筑群",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.763,
+            lat: 29.6181,
+            url: "buildings/崇仁村建筑群.html",
+          },
+          {
+            name: "三卿口制瓷作坊",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 118.5361,
+            lat: 28.5936,
+            url: "buildings/三卿口制瓷作坊.html",
+          },
+          {
+            name: "顺溪古建筑群",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.2733,
+            lat: 27.6364,
+            url: "buildings/顺溪古建筑群.html",
+          },
+          {
+            name: "莫氏庄园",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 121.0162,
+            lat: 30.7135,
+            url: "buildings/莫氏庄园.html",
+          },
+          {
+            name: "祁门古戏台",
+            dynasty: "明至清",
+            province: "安徽省",
+            lng: 117.7151,
+            lat: 29.8586,
+            url: "buildings/祁门古戏台.html",
+          },
+          {
+            name: "江村古建筑群",
+            dynasty: "明至清",
+            province: "安徽省",
+            lng: 118.4875,
+            lat: 30.2964,
+            url: "buildings/江村古建筑群.html",
+          },
+          {
+            name: "查济古建筑群",
+            dynasty: "明至清",
+            province: "安徽省",
+            lng: 118.1367,
+            lat: 30.4928,
+            url: "buildings/查济古建筑群.html",
+          },
+          {
+            name: "黄田村古建筑群",
+            dynasty: "明至清",
+            province: "安徽省",
+            lng: 118.4247,
+            lat: 30.6389,
+            url: "buildings/黄田村古建筑群.html",
+          },
+          {
+            name: "陈村古建筑群",
+            dynasty: "明至清",
+            province: "安徽省",
+            lng: 118.1526,
+            lat: 30.4735,
+            url: "buildings/陈村古建筑群.html",
+          },
+          {
+            name: "金家村古建筑群",
+            dynasty: "明",
+            province: "安徽省",
+            lng: 117.5942,
+            lat: 30.1867,
+            url: "buildings/金家村古建筑群.html",
+          },
+          {
+            name: "严氏宗祠",
+            dynasty: "明",
+            province: "安徽省",
+            lng: 116.9874,
+            lat: 30.1259,
+            url: "buildings/严氏宗祠.html",
+          },
+          {
+            name: "水北街明清建筑",
+            dynasty: "明至清",
+            province: "福建省",
+            lng: 118.5726,
+            lat: 27.8143,
+            url: "buildings/水北街明清建筑.html",
+          },
+          {
+            name: "城郊文庙",
+            dynasty: "明",
+            province: "福建省",
+            lng: 118.3165,
+            lat: 27.0362,
+            url: "buildings/城郊文庙.html",
+          },
+          {
+            name: "考亭书院",
+            dynasty: "明",
+            province: "福建省",
+            lng: 118.1174,
+            lat: 26.5736,
+            url: "buildings/考亭书院.html",
+          },
+          {
+            name: "和平古镇",
+            dynasty: "明至清",
+            province: "福建省",
+            lng: 117.4726,
+            lat: 27.2647,
+            url: "buildings/和平古镇.html",
+          },
+          {
+            name: "邵武文庙",
+            dynasty: "明",
+            province: "福建省",
+            lng: 117.4835,
+            lat: 27.3418,
+            url: "buildings/邵武文庙.html",
+          },
+          {
+            name: "罗源陈氏宗祠",
+            dynasty: "明",
+            province: "福建省",
+            lng: 119.5627,
+            lat: 26.4936,
+            url: "buildings/罗源陈氏宗祠.html",
+          },
+          {
+            name: "德远堂",
+            dynasty: "清",
+            province: "福建省",
+            lng: 117.1193,
+            lat: 24.6157,
+            url: "buildings/德远堂.html",
+          },
+          {
+            name: "林氏义庄",
+            dynasty: "清",
+            province: "福建省",
+            lng: 117.8126,
+            lat: 24.6439,
+            url: "buildings/林氏义庄.html",
+          },
+          {
+            name: "泰山古建筑群",
+            dynasty: "明至清",
+            province: "山东省",
+            lng: 117.1299,
+            lat: 36.2436,
+            url: "buildings/泰山古建筑群.html",
+          },
+          {
+            name: "蒲松龄故宅",
+            dynasty: "清",
+            province: "山东省",
+            lng: 117.8564,
+            lat: 36.7921,
+            url: "buildings/蒲松龄故宅.html",
+          },
+          {
+            name: "保定直隶总督署",
+            dynasty: "清",
+            province: "河北省",
+            lng: 115.4786,
+            lat: 38.8712,
+            url: "buildings/保定直隶总督署.html",
+          },
+          {
+            name: "保定古城墙",
+            dynasty: "明",
+            province: "河北省",
+            lng: 115.4693,
+            lat: 38.8826,
+            url: "buildings/保定古城墙.html",
+          },
+          {
+            name: "鱼木寨",
+            dynasty: "明至清",
+            province: "湖北省",
+            lng: 108.9472,
+            lat: 30.4917,
+            url: "buildings/鱼木寨.html",
+          },
+          {
+            name: "凤凰山古建筑群",
+            dynasty: "清",
+            province: "湖北省",
+            lng: 110.7453,
+            lat: 30.8264,
+            url: "buildings/凤凰山古建筑群.html",
+          },
+          {
+            name: "桃花源古建筑群",
+            dynasty: "明至清",
+            province: "湖南省",
+            lng: 111.4726,
+            lat: 28.8974,
+            url: "buildings/桃花源古建筑群.html",
+          },
+          {
+            name: "洪江古建筑群",
+            dynasty: "明至民国",
+            province: "湖南省",
+            lng: 110.1274,
+            lat: 27.1263,
+            url: "buildings/洪江古建筑群.html",
+          },
+          {
+            name: "余家碑坊",
+            dynasty: "清",
+            province: "湖南省",
+            lng: 111.7362,
+            lat: 29.6471,
+            url: "buildings/余家碑坊.html",
+          },
+          {
+            name: "凤凰古城堡",
+            dynasty: "清",
+            province: "湖南省",
+            lng: 109.6074,
+            lat: 27.9563,
+            url: "buildings/凤凰古城堡.html",
+          },
+          {
+            name: "南社村和塘尾村古建筑群",
+            dynasty: "明至清",
+            province: "广东省",
+            lng: 114.0862,
+            lat: 22.9274,
+            url: "buildings/南社村和塘尾村古建筑群.html",
+          },
+          {
+            name: "道韵楼",
+            dynasty: "明",
+            province: "广东省",
+            lng: 117.1283,
+            lat: 23.7142,
+            url: "buildings/道韵楼.html",
+          },
+          {
+            name: "陈芳家宅",
+            dynasty: "清",
+            province: "广东省",
+            lng: 113.2574,
+            lat: 22.2361,
+            url: "buildings/陈芳家宅.html",
+          },
+          {
+            name: "恭城古建筑群",
+            dynasty: "明至清",
+            province: "广西壮族自治区",
+            lng: 110.8264,
+            lat: 24.8472,
+            url: "buildings/恭城古建筑群.html",
+          },
+          {
+            name: "飞云崖古建筑群",
+            dynasty: "明至清",
+            province: "贵州省",
+            lng: 107.8163,
+            lat: 26.8947,
+            url: "buildings/飞云崖古建筑群.html",
+          },
+          {
+            name: "文昌阁和甲秀楼",
+            dynasty: "明",
+            province: "贵州省",
+            lng: 106.7078,
+            lat: 26.6582,
+            url: "buildings/文昌阁和甲秀楼.html",
+          },
+          {
+            name: "北京湖广会馆",
+            dynasty: "清至民国",
+            province: "北京市",
+            lng: 116.3745,
+            lat: 39.9236,
+            url: "buildings/北京湖广会馆.html",
+          },
+          {
+            name: "邢台清风楼",
+            dynasty: "明",
+            province: "河北省",
+            lng: 114.4923,
+            lat: 37.0624,
+            url: "buildings/邢台清风楼.html",
+          },
+          {
+            name: "原平普济桥",
+            dynasty: "金",
+            province: "山西省",
+            lng: 112.7046,
+            lat: 38.7294,
+            url: "buildings/原平普济桥.html",
+          },
+          {
+            name: "祁县镇河楼",
+            dynasty: "明",
+            province: "山西省",
+            lng: 112.3475,
+            lat: 37.3647,
+            url: "buildings/祁县镇河楼.html",
+          },
+          {
+            name: "大武鼓楼",
+            dynasty: "明",
+            province: "山西省",
+            lng: 111.2463,
+            lat: 37.8372,
+            url: "buildings/大武鼓楼.html",
+          },
+          {
+            name: "大同鼓楼",
+            dynasty: "明",
+            province: "山西省",
+            lng: 113.2947,
+            lat: 40.0964,
+            url: "buildings/大同鼓楼.html",
+          },
+          {
+            name: "董村戏台",
+            dynasty: "明",
+            province: "山西省",
+            lng: 110.4972,
+            lat: 34.8673,
+            url: "buildings/董村戏台.html",
+          },
+          {
+            name: "霍州鼓楼",
+            dynasty: "明清",
+            province: "山西省",
+            lng: 111.7264,
+            lat: 36.5729,
+            url: "buildings/霍州鼓楼.html",
+          },
+          {
+            name: "东姚温牌坊",
+            dynasty: "明清",
+            province: "山西省",
+            lng: 110.4627,
+            lat: 34.8426,
+            url: "buildings/东姚温牌坊.html",
+          },
+          {
+            name: "于成龙故居",
+            dynasty: "清",
+            province: "山西省",
+            lng: 111.2375,
+            lat: 37.8264,
+            url: "buildings/于成龙故居.html",
+          },
+          {
+            name: "阳武朱氏牌楼",
+            dynasty: "清",
+            province: "山西省",
+            lng: 112.6842,
+            lat: 38.7147,
+            url: "buildings/阳武朱氏牌楼.html",
+          },
+          {
+            name: "阮氏双碑楼",
+            dynasty: "清",
+            province: "山西省",
+            lng: 110.7623,
+            lat: 35.5942,
+            url: "buildings/阮氏双碑楼.html",
+          },
+          {
+            name: "解州同善义仓",
+            dynasty: "清",
+            province: "山西省",
+            lng: 110.8974,
+            lat: 35.0472,
+            url: "buildings/解州同善义仓.html",
+          },
+          {
+            name: "曲沃薛家大院",
+            dynasty: "清",
+            province: "山西省",
+            lng: 111.4826,
+            lat: 35.6473,
+            url: "buildings/曲沃薛家大院.html",
+          },
+          {
+            name: "怀覃会馆",
+            dynasty: "清",
+            province: "山西省",
+            lng: 112.8947,
+            lat: 35.4926,
+            url: "buildings/怀覃会馆.html",
+          },
+          {
+            name: "永安石桥",
+            dynasty: "清",
+            province: "辽宁省",
+            lng: 123.3475,
+            lat: 41.8362,
+            url: "buildings/永安石桥.html",
+          },
+          {
+            name: "垂虹桥",
+            dynasty: "元明",
+            province: "江苏省",
+            lng: 120.6374,
+            lat: 31.1742,
+            url: "buildings/垂虹桥.html",
+          },
+          {
+            name: "南京鼓楼",
+            dynasty: "明清",
+            province: "江苏省",
+            lng: 118.7824,
+            lat: 32.0547,
+            url: "buildings/南京鼓楼.html",
+          },
+          {
+            name: "常州唐氏民宅",
+            dynasty: "明至民国",
+            province: "江苏省",
+            lng: 119.9573,
+            lat: 31.7926,
+            url: "buildings/常州唐氏民宅.html",
+          },
+          {
+            name: "荡口华氏老义庄",
+            dynasty: "清",
+            province: "江苏省",
+            lng: 120.5264,
+            lat: 31.5372,
+            url: "buildings/荡口华氏老义庄.html",
+          },
+          {
+            name: "杭州忠义桥",
+            dynasty: "南宋",
+            province: "浙江省",
+            lng: 120.1475,
+            lat: 30.2463,
+            url: "buildings/杭州忠义桥.html",
+          },
+          {
+            name: "南渡广济桥",
+            dynasty: "元、清",
+            province: "浙江省",
+            lng: 121.4726,
+            lat: 29.6374,
+            url: "buildings/南渡广济桥.html",
+          },
+          {
+            name: "詹宝兄弟牌坊",
+            dynasty: "明",
+            province: "浙江省",
+            lng: 119.4826,
+            lat: 28.4673,
+            url: "buildings/詹宝兄弟牌坊.html",
+          },
+          {
+            name: "独山石雕牌坊",
+            dynasty: "明",
+            province: "浙江省",
+            lng: 119.2375,
+            lat: 28.6472,
+            url: "buildings/独山石雕牌坊.html",
+          },
+          {
+            name: "湖州潮音桥",
+            dynasty: "明",
+            province: "浙江省",
+            lng: 120.0974,
+            lat: 30.8627,
+            url: "buildings/湖州潮音桥.html",
+          },
+          {
+            name: "林应麒功德牌坊",
+            dynasty: "明",
+            province: "浙江省",
+            lng: 120.7264,
+            lat: 28.8742,
+            url: "buildings/林应麒功德牌坊.html",
+          },
+          {
+            name: "紫薇山民居",
+            dynasty: "明清",
+            province: "浙江省",
+            lng: 120.2647,
+            lat: 29.2746,
+            url: "buildings/紫薇山民居.html",
+          },
+          {
+            name: "赤岸朱宅建筑群",
+            dynasty: "明至民国",
+            province: "浙江省",
+            lng: 120.0972,
+            lat: 29.3463,
+            url: "buildings/赤岸朱宅建筑群.html",
+          },
+          {
+            name: "厚吴村古建筑群",
+            dynasty: "明至民国",
+            province: "浙江省",
+            lng: 120.1475,
+            lat: 28.8927,
+            url: "buildings/厚吴村古建筑群.html",
+          },
+          {
+            name: "余姚通济桥",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 121.1573,
+            lat: 30.0426,
+            url: "buildings/余姚通济桥.html",
+          },
+          {
+            name: "金清大桥",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 121.4726,
+            lat: 28.4372,
+            url: "buildings/金清大桥.html",
+          },
+          {
+            name: "兰溪通洲桥",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 119.4573,
+            lat: 29.2147,
+            url: "buildings/兰溪通洲桥.html",
+          },
+          {
+            name: "雅端村古建筑群",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.1264,
+            lat: 29.3274,
+            url: "buildings/雅端村古建筑群.html",
+          },
+          {
+            name: "东阳白坦民宅",
+            dynasty: "清",
+            province: "浙江省",
+            lng: 120.2475,
+            lat: 29.2563,
+            url: "buildings/东阳白坦民宅.html",
+          },
+          {
+            name: "池河太平桥",
+            dynasty: "明清",
+            province: "安徽省",
+            lng: 117.6472,
+            lat: 32.5294,
+            url: "buildings/池河太平桥.html",
+          },
+          {
+            name: "屯溪镇海桥",
+            dynasty: "明清",
+            province: "安徽省",
+            lng: 118.3126,
+            lat: 29.7147,
+            url: "buildings/屯溪镇海桥.html",
+          },
+          {
+            name: "花山谜窟",
+            dynasty: "明",
+            province: "安徽省",
+            lng: 118.3573,
+            lat: 29.8126,
+            url: "buildings/花山谜窟.html",
+          },
+          {
+            name: "泾县文昌阁",
+            dynasty: "明",
+            province: "安徽省",
+            lng: 118.2463,
+            lat: 31.4274,
+            url: "buildings/泾县文昌阁.html",
+          },
+          {
+            name: "歙县太平桥",
+            dynasty: "明清",
+            province: "安徽省",
+            lng: 118.3027,
+            lat: 29.8642,
+            url: "buildings/歙县太平桥.html",
+          },
+          {
+            name: "巴慰祖宅",
+            dynasty: "明清",
+            province: "安徽省",
+            lng: 118.3174,
+            lat: 29.8726,
+            url: "buildings/巴慰祖宅.html",
+          },
+          {
+            name: "唐模檀干园",
+            dynasty: "明至民国",
+            province: "安徽省",
+            lng: 118.2742,
+            lat: 29.8374,
+            url: "buildings/唐模檀干园.html",
+          },
+          {
+            name: "休宁登封桥",
+            dynasty: "清",
+            province: "安徽省",
+            lng: 118.1926,
+            lat: 29.7547,
+            url: "buildings/休宁登封桥.html",
+          },
+          {
+            name: "休宁同安堂",
+            dynasty: "清",
+            province: "安徽省",
+            lng: 118.1842,
+            lat: 29.7463,
+            url: "buildings/休宁同安堂.html",
+          },
+          {
+            name: "建瓯值庆桥",
+            dynasty: "明",
+            province: "福建省",
+            lng: 118.3174,
+            lat: 26.9826,
+            url: "buildings/建瓯值庆桥.html",
+          },
+          {
+            name: "安溪土楼",
+            dynasty: "明清",
+            province: "福建省",
+            lng: 118.1726,
+            lat: 25.0647,
+            url: "buildings/安溪土楼.html",
+          },
+          {
+            name: "泉港土坑村古建筑群",
+            dynasty: "清",
+            province: "福建省",
+            lng: 118.9147,
+            lat: 25.1372,
+            url: "buildings/泉港土坑村古建筑群.html",
+          },
+          {
+            name: "坂埔古厝",
+            dynasty: "清",
+            province: "福建省",
+            lng: 118.4627,
+            lat: 24.9473,
+            url: "buildings/坂埔古厝.html",
+          },
+          {
+            name: "永泰庄寨建筑群",
+            dynasty: "清",
+            province: "福建省",
+            lng: 118.8742,
+            lat: 25.8926,
+            url: "buildings/永泰庄寨建筑群.html",
+          },
+          {
+            name: "水美土堡群",
+            dynasty: "清",
+            province: "福建省",
+            lng: 117.7647,
+            lat: 26.4372,
+            url: "buildings/水美土堡群.html",
+          },
+          {
+            name: "福寿沟",
+            dynasty: "北宋",
+            province: "江西省",
+            lng: 114.9347,
+            lat: 25.8593,
+            url: "buildings/福寿沟.html",
+          },
+          {
+            name: "龙南乌石围",
+            dynasty: "明",
+            province: "江西省",
+            lng: 114.7826,
+            lat: 24.9047,
+            url: "buildings/龙南乌石围.html",
+          },
+          {
+            name: "棠阴古建筑群",
+            dynasty: "明清",
+            province: "江西省",
+            lng: 116.2475,
+            lat: 27.6374,
+            url: "buildings/棠阴古建筑群.html",
+          },
+          {
+            name: "浮梁县衙",
+            dynasty: "清",
+            province: "江西省",
+            lng: 117.2842,
+            lat: 29.3726,
+            url: "buildings/浮梁县衙.html",
+          },
+          {
+            name: "玉山考棚",
+            dynasty: "清",
+            province: "江西省",
+            lng: 118.2746,
+            lat: 28.6842,
+            url: "buildings/玉山考棚.html",
+          },
+          {
+            name: "浒湾书坊建筑群",
+            dynasty: "清至民国",
+            province: "江西省",
+            lng: 116.7426,
+            lat: 27.9147,
+            url: "buildings/浒湾书坊建筑群.html",
+          },
+          {
+            name: "王渔洋故居",
+            dynasty: "明至民国",
+            province: "山东省",
+            lng: 118.0974,
+            lat: 36.7926,
+            url: "buildings/王渔洋故居.html",
+          },
+          {
+            name: "龙泉澧河石桥",
+            dynasty: "明",
+            province: "河南省",
+            lng: 113.3472,
+            lat: 33.6147,
+            url: "buildings/龙泉澧河石桥.html",
+          },
+          {
+            name: "大程书院",
+            dynasty: "清",
+            province: "河南省",
+            lng: 114.2375,
+            lat: 34.0526,
+            url: "buildings/大程书院.html",
+          },
+          {
+            name: "龙亭大殿",
+            dynasty: "清",
+            province: "河南省",
+            lng: 114.3547,
+            lat: 34.8042,
+            url: "buildings/龙亭大殿.html",
+          },
+          {
+            name: "怀帮会馆",
+            dynasty: "清",
+            province: "河南省",
+            lng: 113.4726,
+            lat: 34.1673,
+            url: "buildings/怀帮会馆.html",
+          },
+          {
+            name: "花洲书院",
+            dynasty: "清",
+            province: "河南省",
+            lng: 112.0974,
+            lat: 32.6147,
+            url: "buildings/花洲书院.html",
+          },
+          {
+            name: "高罗花屋",
+            dynasty: "清",
+            province: "湖北省",
+            lng: 109.6472,
+            lat: 29.9126,
+            url: "buildings/高罗花屋.html",
+          },
+          {
+            name: "勾蓝瑶寨",
+            dynasty: "明至民国",
+            province: "湖南省",
+            lng: 111.3475,
+            lat: 25.1926,
+            url: "buildings/勾蓝瑶寨.html",
+          },
+          {
+            name: "澧县多安桥",
+            dynasty: "清",
+            province: "湖南省",
+            lng: 111.7264,
+            lat: 29.6547,
+            url: "buildings/澧县多安桥.html",
+          },
+          {
+            name: "溆浦崇实书院",
+            dynasty: "清",
+            province: "湖南省",
+            lng: 110.5742,
+            lat: 27.9126,
+            url: "buildings/溆浦崇实书院.html",
+          },
+          {
+            name: "大埔泰安楼",
+            dynasty: "清",
+            province: "广东省",
+            lng: 116.6974,
+            lat: 24.3463,
+            url: "buildings/大埔泰安楼.html",
+          },
+          {
+            name: "桂林静江府城墙",
+            dynasty: "南宋至明",
+            province: "广西壮族自治区",
+            lng: 110.2947,
+            lat: 25.2874,
+            url: "buildings/桂林静江府城墙.html",
+          },
+          {
+            name: "溪北书院",
+            dynasty: "清",
+            province: "海南省",
+            lng: 110.7426,
+            lat: 19.6147,
+            url: "buildings/溪北书院.html",
+          },
+          {
+            name: "云南提督府旧址",
+            dynasty: "清",
+            province: "云南省",
+            lng: 100.2147,
+            lat: 25.6026,
+            url: "buildings/云南提督府旧址.html",
+          },
+          {
+            name: "南薰桥",
+            dynasty: "清",
+            province: "云南省",
+            lng: 100.5726,
+            lat: 25.8147,
+            url: "buildings/南薰桥.html",
+          },
+          {
+            name: "海口川字闸",
+            dynasty: "清",
+            province: "云南省",
+            lng: 102.6475,
+            lat: 25.0426,
+            url: "buildings/海口川字闸.html",
+          },
+        ];
+        console.log("总建筑数量:", sitesData.length); // 约 500+
+
+        // 天地图配置
+        const TIANDITU_KEY = "b637d821e938a9906772d8acbac04564";
+        const tiandituVec = L.tileLayer(
+          `https://t0.tianditu.gov.cn/vec_w/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=vec&STYLE=default&TILEMATRIXSET=w&FORMAT=tiles&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&tk=${TIANDITU_KEY}`,
+          { attribution: "&copy; 天地图", maxZoom: 18 },
+        );
+        const tiandituCva = L.tileLayer(
+          `https://t0.tianditu.gov.cn/cva_w/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=cva&STYLE=default&TILEMATRIXSET=w&FORMAT=tiles&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&tk=${TIANDITU_KEY}`,
+          { attribution: "&copy; 天地图", maxZoom: 18 },
+        );
+        const map = L.map("map").setView([35.0, 108.0], 5);
+        window.__guzhuMap = map;
+        tiandituVec.addTo(map);
+        tiandituCva.addTo(map);
+        L.control.scale({ metric: true, imperial: false }).addTo(map);
+
+        let markers = [];
+        let currentHighlightProvince = null;
+
+        function updateMarkersRadius() {
+          const zoom = map.getZoom();
+          const baseRadius = 5 + zoom * 0.6;
+          markers.forEach((m) => {
+            if (
+              currentHighlightProvince &&
+              m.siteData.province === currentHighlightProvince
+            )
+              m.setStyle({ radius: baseRadius + 4 });
+            else if (currentHighlightProvince)
+              m.setStyle({ radius: baseRadius * 0.7 });
+            else m.setStyle({ radius: baseRadius });
+          });
+        }
+
+        function createMarkers() {
+          const brightRed = "#e34132";
+          sitesData.forEach((site) => {
+            if (site.lng && site.lat && !isNaN(site.lng) && !isNaN(site.lat)) {
+              const marker = L.circleMarker([site.lat, site.lng], {
+                radius: 7,
+                fillColor: brightRed,
+                color: "#fff",
+                weight: 1.8,
+                fillOpacity: 0.95,
+              });
+              marker.bindTooltip(site.name, { sticky: true, offset: [0, -8] });
+              marker.on("click", () => {
+                if (site.url && site.url !== "")
+                  window.location.href = site.url;
+                else alert(`「${site.name}」详情页正在营造中，敬请期待。`);
+              });
+              marker.siteData = site;
+              markers.push(marker);
+              marker.addTo(map);
+            }
+          });
+          updateMarkersRadius();
+        }
+
+        function highlightProvince(province) {
+          currentHighlightProvince = province;
+          const zoom = map.getZoom();
+          const baseRadius = 5 + zoom * 0.6;
+          markers.forEach((m) => {
+            if (m.siteData.province === province)
+              m.setStyle({
+                radius: baseRadius + 4,
+                fillColor: "#c02216",
+                fillOpacity: 1,
+                weight: 2.2,
+              });
+            else
+              m.setStyle({
+                radius: baseRadius * 0.7,
+                fillColor: "#9b5a42",
+                fillOpacity: 0.6,
+                weight: 1.2,
+              });
+          });
+        }
+        function resetMarkersStyle() {
+          currentHighlightProvince = null;
+          const zoom = map.getZoom();
+          const base = 5 + zoom * 0.6;
+          markers.forEach((m) =>
+            m.setStyle({
+              radius: base,
+              fillColor: "#e34132",
+              fillOpacity: 0.95,
+              weight: 1.8,
+            }),
+          );
+        }
+        function showBuildingList(province) {
+          const buildings = sitesData.filter((s) => s.province === province);
+          const listContainer = document.getElementById("buildingList");
+          const section = document.getElementById("buildingListSection");
+          if (!buildings.length) {
+            section.style.display = "none";
+            return;
+          }
+          section.style.display = "flex";
+          listContainer.innerHTML = buildings
+            .map(
+              (b) =>
+                `<li data-url="${b.url || ""}" data-name="${b.name}"><strong>${b.name}</strong> <span class="building-dynasty">（${b.dynasty || "时期不详"}）</span></li>`,
+            )
+            .join("");
+          document.querySelectorAll("#buildingList li").forEach((li) => {
+            li.addEventListener("click", () => {
+              let url = li.dataset.url,
+                name = li.dataset.name;
+              if (url && url !== "") window.location.href = url;
+              else alert(`「${name}」详情页正在修缮中`);
+            });
+          });
+        }
+        function clearBuildingList() {
+          document.getElementById("buildingListSection").style.display = "none";
+          document.getElementById("buildingList").innerHTML = "";
+        }
+        function resetFilter() {
+          resetMarkersStyle();
+          map.flyTo([35.0, 108.0], 5);
+          clearBuildingList();
+          renderProvinceList();
+        }
+        function getProvinceStats(data) {
+          const stats = new Map();
+          data.forEach((s) =>
+            stats.set(s.province, (stats.get(s.province) || 0) + 1),
+          );
+          return Array.from(stats.entries())
+            .map(([p, c]) => ({ province: p, count: c }))
+            .sort((a, b) => b.count - a.count);
+        }
+        function renderProvinceList() {
+          const searchVal = document
+            .getElementById("provinceSearch")
+            .value.trim()
+            .toLowerCase();
+          let stats = getProvinceStats(sitesData);
+          if (searchVal)
+            stats = stats.filter((p) =>
+              p.province.toLowerCase().includes(searchVal),
+            );
+          const container = document.getElementById("provinceList");
+          container.innerHTML = stats
+            .map(
+              (stat) =>
+                `<div class="province-item ${currentHighlightProvince === stat.province ? "active" : ""}" data-province="${stat.province}"><span class="province-name">${stat.province}</span><span class="province-count">${stat.count}</span></div>`,
+            )
+            .join("");
+          if (stats.length === 0)
+            container.innerHTML =
+              '<div style="padding:20px;text-align:center;">未寻到匹配省份</div>';
+          document.querySelectorAll(".province-item").forEach((el) =>
+            el.addEventListener("click", () => {
+              const p = el.getAttribute("data-province");
+              if (currentHighlightProvince === p) resetFilter();
+              else {
+                highlightProvince(p);
+                const firstWithCoord = sitesData.find(
+                  (s) => s.province === p && s.lng && s.lat,
+                );
+                if (firstWithCoord)
+                  map.flyTo([firstWithCoord.lat, firstWithCoord.lng], 7);
+                showBuildingList(p);
+                renderProvinceList();
+              }
+            }),
+          );
+          const total = sitesData.length;
+          const showing = currentHighlightProvince
+            ? sitesData.filter((s) => s.province === currentHighlightProvince)
+                .length
+            : total;
+          document.getElementById("stats").innerHTML =
+            `🏯 呈现 ${showing} 处古建${currentHighlightProvince ? ` · ${currentHighlightProvince}` : " · 寰宇尽览"}（共${total}处）`;
+        }
+        map.on("zoomend", updateMarkersRadius);
+        createMarkers();
+        renderProvinceList();
+        document
+          .getElementById("provinceSearch")
+          .addEventListener("input", () => renderProvinceList());
+        document
+          .getElementById("resetBtn")
+          .addEventListener("click", resetFilter);
+        window.addEventListener("resize", () =>
+          setTimeout(() => map.invalidateSize(), 200),
+        );
+      })();
+    </script>
+
+    <script>
+      /* ===== 地图状态持久化（后端保存位置）===== */
+      (function () {
+        var API_BASE = (window.location.port === "3001" || window.location.port === "" || window.location.port === "80" || window.location.port === "443")
+          ? window.location.origin + "/api"
+          : "http://localhost:3001/api";
+        var token = localStorage.getItem("token");
+
+        function getMap() {
+          return window.__guzhuMap || null;
+        }
+
+        function restoreMapState() {
+          fetch(API_BASE + "/map/state")
+            .then(function (res) { return res.ok ? res.json() : null; })
+            .then(function (state) {
+              var m = getMap();
+              if (m && state && Array.isArray(state.center) && typeof state.zoom === "number") {
+                m.setView(state.center, state.zoom);
+              }
+            })
+            .catch(function () {});
+        }
+
+        var saveTimer = null;
+        function scheduleSave() {
+          var m = getMap();
+          if (!token || !m) return;
+          clearTimeout(saveTimer);
+          saveTimer = setTimeout(function () {
+            var c = m.getCenter();
+            fetch(API_BASE + "/map/state", {
+              method: "PUT",
+              headers: { "Content-Type": "application/json", Authorization: "Bearer " + token },
+              body: JSON.stringify({ center: [c.lat, c.lng], zoom: m.getZoom(), rotation: 0 })
+            }).catch(function () {});
+          }, 800);
+        }
+
+        function mergeBackendMarkers() {
+          fetch(API_BASE + "/map/markers")
+            .then(function (res) { return res.ok ? res.json() : []; })
+            .then(function (rows) {
+              var m = getMap();
+              if (!m || !Array.isArray(rows)) return;
+              var existing = {};
+              (typeof sitesData !== "undefined" ? sitesData : []).forEach(function (s) { existing[s.name] = true; });
+              rows.forEach(function (row) {
+                if (existing[row.name] || !row.lng || !row.lat) return;
+                existing[row.name] = true;
+                var marker = L.circleMarker([row.lat, row.lng], {
+                  radius: 7, fillColor: "#e34132", color: "#fff", weight: 1.8, fillOpacity: 0.95
+                });
+                marker.bindTooltip(row.name, { sticky: true, offset: [0, -8] });
+                marker.on("click", function () {
+                  if (row.page_url) window.location.href = row.page_url;
+                  else alert("「" + row.name + "」详情页正在营造中，敬请期待。");
+                });
+                marker.siteData = { name: row.name, province: row.province };
+                marker.addTo(m);
+              });
+              if (typeof updateMarkersRadius === "function") updateMarkersRadius();
+            })
+            .catch(function () {});
+        }
+
+        var m = getMap();
+        if (m) {
+          m.on("moveend", scheduleSave);
+          m.on("zoomend", scheduleSave);
+        }
+        restoreMapState();
+        mergeBackendMarkers();
+      })();
+    </script>
+  </body>
+</html>

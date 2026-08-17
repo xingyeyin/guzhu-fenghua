@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>郓城观音寺塔 · 五代古塔 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">郓城观音寺塔</h1>
+      <img
+        src="images/placeholder.jpg"
+        alt="郓城观音寺塔"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-pray"></i>
+            <h3>唐风宋骨 · 古塔凌云</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              郓城观音寺塔位于山东省菏泽市郓城县城区，俗称“唐塔”，始建于五代后唐同光年间（923—926年），为一座八角十三级楼阁式砖塔。塔高约32米，原为观音寺附属建筑，寺院早废，唯塔独存。该塔是鲁西南地区现存最早、体量最大的砖塔之一，对研究五代至北宋时期的建筑风格演变具有重要价值。2019年被公布为第八批全国重点文物保护单位。
+            </p>
+            <p>
+              塔身底层设塔心室，以上各层中空，原有木梯可登临。塔檐叠涩出挑，塔身收分和缓，整体造型浑厚庄重。塔内壁镶嵌宋代石刻数方，记载了历代修缮情况。郓城古为水浒故事核心区域，观音寺塔亦成为当地文化地标。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">五代后唐</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">13层</span> 楼阁式
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">32米</span> 高度
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                塔身第一层南面辟门，门额刻“观音寺塔”三字，为明代嘉靖年间知县赵思诚补刻。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                塔檐仿木构砖雕斗栱，部分残存，展现了五代时期砖仿木构的成熟技艺。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                清光绪《郓城县志》载：“塔在县治东北隅，高十三级，每级悬铃，风至声闻数里。”
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “荒寺斜阳里，孤塔插天半。问僧不知年，唯言后唐建。” ——
+              清·马显祖《郓城八景·唐塔秋风》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 鲁西南最古老砖塔
+              · 菏泽地标
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>千载砖艺 · 劫后重生</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              观音寺塔采用青砖砌筑，灰浆掺有糯米汁，坚固异常。塔身各层均设有券窗，采光通风巧妙。由于历代地震与战火，塔刹及上层檐角略有残损，但主体保存完整。塔身第四层嵌有北宋政和三年（1113年）《重修观音寺塔记》碑，记载了当时修缮规模。
+            </p>
+            <p>
+              1998—2000年，山东省文物局拨款对古塔进行了加固维修，填补了裂缝，修复了部分斗栱，并安装了防雷设施。如今，观音寺塔矗立在郓城宋金河畔，与“水浒好汉城”景区相呼应，成为访古寻幽的热门目的地。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-puzzle-piece"></i>
+                塔底层墙壁上保留有明清文人题诗刻石十余方，其中明代诗人李尧臣手迹尤为珍贵。
+              </li>
+              <li>
+                <i class="fas fa-mountain"></i>
+                塔下有古井一口，名“观音泉”，相传井水可愈眼疾，至今当地老人仍传诵此说。
+              </li>
+              <li>
+                <i class="fas fa-book-open"></i>
+                2021年完成三维数字化扫描，建立了高精度模型，供线上虚拟漫游。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              每年重阳节，郓城百姓有登塔祈福的习俗，古塔之下人流如织，延续着千年民俗。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 五代建筑活化石 · 水浒文化地标 ·
+              省级文物保护单位
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《郓城县志》《山东古塔大全》、郓城县文物管理所、国家文物局第八批国保档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+        const toggleBtn = document.getElementById("mobileToggle"),
+          navMenu = document.getElementById("navMenu");
+        if (toggleBtn && navMenu && !window._menuHooked) {
+          toggleBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            navMenu.classList.toggle("active");
+            const icon = toggleBtn.querySelector("i");
+            if (icon)
+              icon.classList = navMenu.classList.contains("active")
+                ? "fas fa-times"
+                : "fas fa-bars";
+          });
+          window._menuHooked = true;
+        }
+        document.querySelectorAll(".nav-menu a").forEach((link) => {
+          if (link.getAttribute("href") === "ditu.html")
+            link.classList.add("active");
+        });
+      })();
+    </script>
+  </body>
+</html>

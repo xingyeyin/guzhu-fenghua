@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>翁丁佤寨 · 中国最后一个原始部落 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">翁丁佤寨 · 中国最后一个原始部落</h1>
+      <img
+        src="images/wengdingwazhai.jpg"
+        alt="云南沧源翁丁佤寨"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：村落历史与云雾佤寨 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-history"></i>
+            <h3>四百年古寨 · 云雾间的佤族秘境</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">翁丁佤寨</span
+              >位于云南省临沧市沧源佤族自治县勐角傣族彝族拉祜族乡翁丁村，“翁丁”一词源自佤语。翁丁大寨坐北朝南，整个寨子形似一把大椅子，周边有连绵的大山相围[reference:0]。村落建筑风格统一，为全木结构茅草房，分为干栏式和落地式两种。翁丁村民400余年前由杨姓祖先在此建寨，以世袭寨主管理村寨，106户人家全是自原始社会直接过渡到社会主义社会的佤族。村域面积6.3平方千米，寨中共有120项文物，其中105项是传统民居建筑群，15项是历史环境要素[reference:2]。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">400+</span> 年历史
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">6.3</span> 平方千米
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">120项</span> 文物
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-mountain"></i>
+                翁丁大寨坐北朝南，整个寨子形似大椅子，周边有连绵的大山相围[reference:3]。
+              </li>
+              <li>
+                <i class="fas fa-cloud"></i>
+                “翁丁”在佤语中的意思是云雾缭绕的地方，又有高山白云湖之灵秀的意思[reference:4]。
+              </li>
+              <li>
+                <i class="fas fa-crown"></i>
+                400余年前杨姓祖先在此建寨，以世袭寨主管理村寨，106户人家全是自原始社会直接过渡到社会主义社会的佤族。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 中国传统村落 · 中国历史文化名村 ·
+              省级文物保护单位
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：干栏式建筑与竹木茅屋 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-home"></i>
+            <h3>干栏式茅草屋 · 自然栖居的智慧</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              翁丁佤寨的民居为“干栏式竹木楼”，下层堆放杂物或饲养家畜，上层住人。门开五道，大门是鬼门，左边两道门是老年人门和成年人门，右边是青年人门和妇女门。房屋从外形看，远望就像一把把撑开的伞。房屋的四周有竹篱笆围起来，房前屋后种植果树和药材，保留了佤族民居“以自然为本”的建造理念。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-tree"></i>
+                建筑大多为两层杆栏式竹木楼，圆木为骨架，竹板铺地，木板围墙，茅草盖顶，屋檐伸出，既遮阳又挡雨[reference:6]。
+              </li>
+              <li>
+                <i class="fas fa-water"></i>
+                建屋材料均为竹子、木头和草，木柱的顶端保留树杈，用以托梁，横梁上再托细竹子，形成完整的竹木结构体系。
+              </li>
+              <li>
+                <i class="fas fa-gem"></i>
+                房屋从外形看，远望就像一把把撑开的伞，房屋的四周有竹篱笆围起来，房前屋后种植果树和药材。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 干栏式竹木楼 · 全木结构茅草房 ·
+              落地式与干栏式并存
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片三：寨桩 · 人头桩 · 牛头桩 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-dove"></i>
+            <h3>三桩信仰 · 佤族的万物有灵</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              翁丁佤寨的桩有寨桩、女神图腾桩、牛头桩和人头桩四种。功能不同，所处的位置也不一样[reference:8]。进入翁丁寨门不远处就是悬挂着许多牛头骨骸的牛头桩，这里是众神灵的聚集地，牛头桩是佤族村寨的财富象征，挂的是几百年来村寨各种祭祀活动宰掉的牛头骨骸。寨桩在村寨中央的平地上，它既是一个寨子的标志和象征，也是佤族男性生殖崇拜的反映[reference:10]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                牛是佤族的图腾，传说牛曾经救过佤族的祖先，佤族的子孙为了报恩祭奉牛魂[reference:11]。
+              </li>
+              <li>
+                <i class="fas fa-skull"></i>
+                人头桩设在寨脚边上，是翁丁最神秘的“一房三桩”祭祀遗迹。翁丁人良善，早已断了几百年前的“猎人头”旧习。
+              </li>
+              <li>
+                <i class="fas fa-drumstick-bite"></i>
+                寨桩上有苞谷秆，祈求的是粮食丰收，生活丰足。寨桩是由佤族人日常生活器物堆叠成的木塔，共13层[reference:13]。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-id-card"></i> 牛头桩 · 寨心桩 · 人头桩 ·
+              女神图腾桩
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片四：非遗文化 · 木鼓舞与司岗里 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-drum"></i>
+            <h3>非遗瑰宝 · 木鼓与司岗里的回响</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              翁丁村是佤族非物质文化遗产最集中的活态传承地。“佤族木鼓舞”和“司岗里传说”被列入国家级非物质文化遗产代表性项目名录；“翁丁村佤族传统文化保护区”和“佤族木雕制作技艺”被列入省级非物质文化遗产代表性项目名录[reference:14]。木鼓是佤文化的典型代表，佤语称“克罗儿”，在阿佤人心中是最神圣尊贵之物[reference:15]。“司岗里”是佤族的创世史诗，讲述人类从葫芦里诞生的传说，承载着佤族完整的宇宙观和历史记忆[reference:16]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-drumstick-bite"></i>
+                木鼓是佤文化的典型代表，佤族“拉木鼓”是从寨子外森林中砍伐树木，拉入寨中，制作新鼓，更换旧鼓的活动[reference:17]。
+              </li>
+              <li>
+                <i class="fas fa-scroll"></i>
+                木鼓舞2006年被列入国家级非物质文化遗产名录，每逢重大节日，村民便敲响木鼓，男女老少围成圆圈，以粗犷有力的舞姿表达对未来的期望[reference:18]。
+              </li>
+              <li>
+                <i class="fas fa-leaf"></i>
+                “司岗里”是佤族的创世史诗，讲述人类从葫芦里诞生的传说，承载着佤族完整的宇宙观和历史记忆。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “翁丁，火塘重燃的佤族秘境，牛头桩下藏着不灭的司岗里传说。”——
+              Trip.com
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 国家级非遗：木鼓舞 · 司岗里传说
+              · 省级非遗：传统文化保护区
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《沧源县志》、百度百科、香港文汇报、中国传统村落名录、国家文物局档案、南方周末、云南网
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

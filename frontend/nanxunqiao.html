@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>宾川南薰桥 · 红军桥与明代风雨桥 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">南薰桥 · 红军桥与明代风雨桥</h1>
+      <img
+        src="images/nanxunqiao.jpg"
+        alt="宾川南薰桥"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：历史沿革 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-history"></i>
+            <h3>嘉靖始建 · 四百年风雨桥</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">南薰桥</span
+              >位于云南省大理白族自治州宾川县州城镇南门外离娄河（古名钟良溪）上，是一座<span
+                class="highlight-person"
+                >单孔石拱牌楼式风雨桥</span
+              >，距宾川县城金牛镇约10余公里。[reference:0]据《新纂云南通志》记载，南薰桥始建于<span
+                class="highlight-person"
+                >明嘉靖二十三年（公元1544年）</span
+              >，由宾川知州<span class="highlight-person">朱官</span
+              >主持兴建。明代著名文学家<span class="highlight-person"
+                >李元阳</span
+              >嘉靖年间所作《南薰桥记》（《雍正宾川州志》卷十二）详细记载了这一历史。桥名源于先秦古歌《南风歌》“<span
+                class="highlight-person"
+                >南风之薰兮，可以解吾民之愠兮</span
+              >”，体现了古代执政者爱民求治的良苦用心。[reference:1][reference:2]现存桥梁为<span
+                class="highlight-person"
+                >清光绪二十三年（公元1897年）九月黎元熙主持重修</span
+              >，距今已有120余年历史。[reference:3]
+            </p>
+            <p>
+              州城是明、清两代宾川州治所在地，自明弘治七年（1494年）置宾川州起，至1956年宾川县城迁至牛井，州城作为宾川州、县治所长达462年。南薰桥横跨钟良溪，是沟通州城南北的咽喉通道，也是南方丝绸之路和茶马古道的重要驿站。[reference:4]2001年，州城镇被授予<span
+                class="highlight-person"
+                >云南省历史文化名镇</span
+              >，现仍保存有文庙、武庙、南薰桥、钟鼓楼等18处文物古迹。[reference:5]
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">1544</span> 年始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">400+</span> 年历史
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">云南省保</span> 2012年
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i
+                >2012年1月，被云南省人民政府公布为<span class="highlight-person"
+                  >第七批省级重点文物保护单位</span
+                >。[reference:6]
+              </li>
+              <li>
+                <i class="fas fa-leaf"></i>南薰桥是宾川县<span
+                  class="highlight-person"
+                  >建筑时代最早、保存最为完好的古代桥梁</span
+                >，是研究云南明清桥梁建筑史的重要实物资料。[reference:7]
+              </li>
+              <li>
+                <i class="fas fa-timeline"></i
+                >2017年，宾川县州城（含南薰桥、五孔桥）成功申报为<span
+                  class="highlight-person"
+                  >徐霞客游线标志地</span
+                >。[reference:8]
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “嘉靖二十三年正月甲子，宾川知州安庄朱君作桥于城之南门。越三月朔，桥成。明日丙午，州之宾僚士儒合酹于桥，祝爵于侯。其以‘南薰’名桥，侯之惠和，其永于吾土乎！”——
+              《雍正宾川州志》卷十二·李元阳《南薰桥记》[reference:9]
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 云南省重点文物保护单位 ·
+              明代单孔石拱风雨桥 · 徐霞客游线标志地
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：建筑格局与雕梁画栋 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>单孔石拱 · 牌楼式廊桥</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              南薰桥为<span class="highlight-person">单孔石拱牌楼式风雨桥</span
+              >，结构精巧，工艺精湛。[reference:10][reference:11]桥全长<span
+                class="highlight-number"
+                >15.6米</span
+              >，宽<span class="highlight-number">5.16米</span>，高<span
+                class="highlight-number"
+                >3米</span
+              >，孔高7米、宽6米。[reference:12][reference:13]整座桥梁以<span
+                class="highlight-person"
+                >条石为基</span
+              >，上架木瓦牌楼；<span class="highlight-person"
+                >雕梁画栋，檐牙高啄</span
+              >；廊桥卧波，古朴坚美。[reference:14]
+            </p>
+            <p>
+              桥的平面布局分为三个部分：<span class="highlight-person"
+                >桥两端为门亭</span
+              >，内立重修碑记；中间为正亭，两侧设栏杆、坐方，供行人休憩避雨，是风雨桥的典型特征。桥头悬挂“南薰桥”金字红匾，为<span
+                class="highlight-person"
+                >宾川籍老红军赵镕中将</span
+              >1985年在88岁高龄时亲笔题写。[reference:15][reference:16]桥上现存清光绪二十三年（1897年）黎元熙《重修南薰桥碑记》及光绪二十七年（1901年）《捐银钱功德碑》等碑刻。[reference:17]尤为珍贵的是，《重修南薰桥碑记》记载光绪年间重修时将原有木桥易为石拱桥，并建桥亭，此后桥基坚固，历经百余载风雨仍巍然壮观。[reference:18]
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-tree"></i
+                ><span class="highlight-person">结构精巧，工艺精湛</span
+                >——“雕梁画栋，檐牙高啄；廊桥卧波，古朴坚美”，被誉为滇西风雨桥建筑的杰出典范。[reference:19]
+              </li>
+              <li>
+                <i class="fas fa-gem"></i
+                ><span class="highlight-person">桥梁装饰艺术</span
+                >——木石雕刻细腻，线条流畅，古朴坚美，充分体现了明清时期云南边疆地区桥梁建筑的高超技艺。
+              </li>
+              <li>
+                <i class="fas fa-water"></i
+                ><span class="highlight-person">形制独特</span
+                >——牌楼式风雨桥形制在滇西地区较为罕见，兼收中原官式建筑与白族民居装饰手法，是研究西南地区古桥类型的重要实例。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              历史上南薰桥屡经风雨沧桑而坚固如初。改革开放以来，省、州人民政府曾先后两次拨款维修，现保存完好。[reference:20]近年来，宾川县持续加大文物保护力度，将南薰桥纳入红色文化旅游规划和古桥常态化监测体系，守护这一云南桥梁建筑明珠。[reference:21]
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 单孔石拱牌楼式风雨桥 ·
+              赵镕将军题匾 · 明清碑刻群
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片三：红军长征战斗遗址 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-fist-raised"></i>
+            <h3>红军桥 · 滇西最激烈攻坚战</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              南薰桥不仅是一座历史悠久的古桥，更承载着<span
+                class="highlight-person"
+                >光荣的革命传统</span
+              >，因此又被群众亲切地称为“<span class="highlight-person"
+                >红军桥</span
+              >”。<span class="highlight-person">1936年4月20日</span>，<span
+                class="highlight-person"
+                >贺龙、任弼时、肖克、王震</span
+              >率领中国工农红军红二、六军团长征途经宾川。红军到达前，宾川国民党当局成立“宾川县防共保安委员会”，组织1000余人的城防队固守县城，堵死城门，设置重重障碍，企图阻止红军北上。[reference:22][reference:23]
+            </p>
+            <p>
+              1936年4月20日拂晓，<span class="highlight-person"
+                >红二军团四师</span
+              >在州城东南门外集结，经南薰桥抵南门月牙城喊话谈判，希望和平过城。城上守敌假称“听不清”，将红军谈判代表引至城门后，公然开枪开炮，红军谈判代表壮烈牺牲，鲜血染红了南薰桥。[reference:24][reference:25]红军被迫发起攻城战斗。战斗中，<span
+                class="highlight-person"
+                >南薰桥成为红军的掩体和抢救伤员的临时救护所</span
+              >。[reference:26]
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-church"></i
+                ><span class="highlight-person">红军战士血染桥头</span
+                >——红军谈判团参谋长带领5名战士经南薰桥喊话谈判，被守敌枪杀，鲜血遍染南薰桥面，为攻克州城揭开了壮烈序幕。
+              </li>
+              <li>
+                <i class="fas fa-shield-alt"></i
+                ><span class="highlight-person">英勇战斗</span
+                >——红军在攻城时不顾守敌纵火焚烧民房，一面奋力救火保护人民群众生命财产，一面猛烈进攻，最终歼灭守敌。[reference:27]
+              </li>
+              <li>
+                <i class="fas fa-crown"></i
+                ><span class="highlight-person">滇西最激烈攻坚战</span
+                >——州城战役是红二、六军团长征途经滇西时最为激烈的一次攻坚战，持续十余小时，红军以伤亡136人的代价取得战斗胜利，毙敌178人、伤129人、俘300余人。[reference:28][reference:29]
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “州城之役，是红二、六军团在滇西北与反动民团最为激烈的攻坚战。州城一战，打出了红军的军威。”——
+              《红军长征过宾川战斗遗址》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-id-card"></i> 红军桥 · 红军长征过宾川战斗遗址 ·
+              云南省不可移动革命文物
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片四：文保传承与爱国主义教育 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>百年传承 · 爱国主义教育基地</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              南薰桥于1988年5月27日由大理白族自治州人民政府公布为<span
+                class="highlight-person"
+                >州级重点文物保护单位</span
+              >，与周官营红军标语一同列入州保名录。[reference:30][reference:31]1994年12月26日，中共大理州委决定，将南薰桥列为<span
+                class="highlight-person"
+                >州首批爱国主义教育基地</span
+              >。[reference:32][reference:33]2012年1月，云南省人民政府公布南薰桥为<span
+                class="highlight-person"
+                >第七批省级重点文物保护单位</span
+              >。[reference:34]南薰桥及红军长征过宾川旧址还入选了<span
+                class="highlight-person"
+                >云南省第一批不可移动革命文物名录</span
+              >，列入省级革命文物保护名单。[reference:35][reference:36]
+            </p>
+            <p>
+              近年来，宾川县以南薰桥等红色旅游资源为核心，积极打造红色文化旅游线路，组织党员干部、青少年学生到南薰桥开展爱国主义教育、党史学习教育、革命传统现场教学等活动。[reference:37]南薰桥已成为<span
+                class="highlight-person"
+                >研究红军长征历史的重要实物资料</span
+              >和全面展示宾川光荣革命传统的重要窗口。[reference:38]每年都有数千名党员干部、青年学生到此缅怀革命先烈、重温长征精神、接受红色文化洗礼。[reference:39]今日的南薰桥，既是一座四百年古桥，也是一座纪录中国革命征途的不朽丰碑。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-chalkboard-user"></i
+                ><span class="highlight-person">爱国主义教育现场教学基地</span
+                >——每年组织青少年学生、党员干部到此地开展革命传统教育和爱国主义教育，重温红军长征精神。
+              </li>
+              <li>
+                <i class="fas fa-crown"></i
+                ><span class="highlight-person">红色文化旅游核心节点</span
+                >——与周官营红军标语、赵镕将军故居、乔甸新庄红军村等联合打造宾川红色文化旅游线路。[reference:40]
+              </li>
+              <li>
+                <i class="fas fa-dove"></i
+                ><span class="highlight-person">铭记革命历史</span
+                >——在历史实物场景中开展实景式党史学习教育，传承红色基因，讲好宾川红色故事，推进党史学习教育深入持久开展。[reference:41]
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              青山依旧，红军精神永存；碧水长流，古道遗风不绝。南薰桥将继续作为爱国主义教育和滇西古桥文化遗产的双重载体，向后人讲述红军将士英勇顽强、不怕牺牲的革命精神，和古代匠人巧夺天工的建筑智慧，成为滇西大地上永不褪色的红色地标与文化丰碑。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 省级文保 · 州爱国主义教育基地 ·
+              云南省不可移动革命文物
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《宾川州志》《新纂云南通志》《雍正宾川州志》、宾川县人民政府官网、百度百科、大理日报、第八批全国重点文物保护单位名录
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

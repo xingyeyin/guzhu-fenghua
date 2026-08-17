@@ -1,0 +1,942 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes"
+    />
+    <title>古筑风华 · 城垣城楼 | 中华关隘城垣典藏</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ========== 终极压制 彻底消除导航下拉 ========== */
+      .nav-menu {
+        position: static !important;
+        max-height: none !important;
+        overflow: visible !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+      }
+      .nav-menu ul {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
+      }
+      @media (max-width: 9999px) {
+        .nav-menu {
+          position: static !important;
+          max-height: none !important;
+          overflow: visible !important;
+        }
+        .nav-menu ul {
+          flex-direction: row !important;
+        }
+      }
+
+      /* ===== 页面专属布局 ===== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-image: url("images/home-bg.jpg");
+        background-size: cover;
+        background-position: center center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        font-family: "Noto Serif SC", "Times New Roman", serif;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .city-wall-layout {
+        display: flex;
+        align-items: flex-start;
+        min-height: 100vh;
+        padding-top: 100px;
+        padding-left: 0px;
+        padding-right: 20px;
+        background: transparent !important;
+        flex-wrap: wrap;
+      }
+
+      .left-section {
+        position: relative;
+        width: 500px;
+        height: auto;
+        min-height: 85vh;
+        flex-shrink: 0;
+        background: transparent !important;
+      }
+
+      .main-circle {
+        position: absolute;
+        left: -10px;
+        bottom: -10px;
+        width: 850px;
+        height: 830px;
+        cursor: pointer;
+        background: transparent !important;
+        transition:
+          transform 0.2s ease,
+          filter 0.2s ease;
+      }
+      .main-circle:hover {
+        transform: translateY(-5px);
+        filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.12));
+      }
+      .main-circle img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .small-circle-1,
+      .small-circle-2,
+      .small-circle-3,
+      .small-circle-4,
+      .small-circle-5,
+      .small-circle-6 {
+        position: absolute;
+        border-radius: 50%;
+        overflow: hidden;
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          filter 0.2s ease,
+          background 0.2s ease;
+      }
+      .small-circle-1:hover,
+      .small-circle-2:hover,
+      .small-circle-3:hover,
+      .small-circle-4:hover,
+      .small-circle-5:hover,
+      .small-circle-6:hover {
+        transform: translateY(-5px);
+        filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.12));
+        background: rgba(245, 235, 220, 0.3);
+      }
+      .small-circle-1 {
+        width: 200px;
+        height: 210px;
+        top: -38px;
+        left: 10px;
+      }
+      .small-circle-2 {
+        width: 200px;
+        height: 210px;
+        top: -30px;
+        left: 170px;
+      }
+      .small-circle-3 {
+        width: 200px;
+        height: 210px;
+        top: 45px;
+        left: 330px;
+      }
+      .small-circle-4 {
+        width: 200px;
+        height: 220px;
+        top: 160px;
+        left: 438px;
+      }
+      .small-circle-5 {
+        width: 200px;
+        height: 225px;
+        top: 320px;
+        left: 465px;
+      }
+      .small-circle-6 {
+        width: 215px;
+        height: 235px;
+        top: 477px;
+        left: 430px;
+      }
+      .small-circle-1 img,
+      .small-circle-2 img,
+      .small-circle-3 img,
+      .small-circle-4 img,
+      .small-circle-5 img,
+      .small-circle-6 img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .right-section {
+        flex: 1;
+        padding-top: 10px;
+        background: transparent !important;
+        margin-bottom: 40px;
+        position: relative;
+        left: 60px;
+        top: -40px;
+      }
+
+      .section-title {
+        font-size: 40px;
+        font-family: "Ma Shan Zheng", cursive;
+        border-left: 5px solid #bc7a3a;
+        padding-left: 12px;
+        margin: 0 20px 8px 0;
+        color: #2c1a0c;
+        margin-left: -200px;
+        margin-top: -40px;
+      }
+
+      .section-desc {
+        font-size: 26px;
+        line-height: 1.5;
+        margin: 0 20px 20px 0;
+        color: #956c42;
+        max-width: 90%;
+        margin-left: -100px;
+      }
+
+      .pyramid-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0px;
+      }
+      .pyramid-row {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .card-1,
+      .card-2,
+      .card-3,
+      .card-4,
+      .card-5,
+      .card-6,
+      .card-7,
+      .card-8,
+      .card-9,
+      .card-10 {
+        width: 150px;
+        text-align: center;
+        cursor: pointer;
+        background: transparent;
+        transition:
+          transform 0.2s,
+          filter 0.2s;
+        border-radius: 16px;
+        padding: 6px 4px;
+      }
+      .card-1:hover,
+      .card-2:hover,
+      .card-3:hover,
+      .card-4:hover,
+      .card-5:hover,
+      .card-6:hover,
+      .card-7:hover,
+      .card-8:hover,
+      .card-9:hover,
+      .card-10:hover {
+        transform: translateY(-5px);
+        filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.12));
+        background: rgba(245, 235, 220, 0.3);
+        border-radius: 20px;
+      }
+      .card-1 img,
+      .card-2 img,
+      .card-3 img,
+      .card-4 img,
+      .card-5 img,
+      .card-6 img,
+      .card-7 img,
+      .card-8 img,
+      .card-9 img,
+      .card-10 img {
+        width: 100%;
+        height: 90px;
+        object-fit: contain;
+        pointer-events: none;
+      }
+      .card-name {
+        font-size: 18px;
+        font-weight: bold;
+        margin-top: 5px;
+        color: #65452e;
+        line-height: 1.3;
+      }
+      .card-subtitle {
+        font-size: 15px;
+        color: #74563b;
+        margin-top: 2px;
+      }
+
+      .left-section,
+      .right-section,
+      .pyramid-container,
+      .pyramid-row,
+      .main-circle,
+      .small-circle-1,
+      .small-circle-2,
+      .small-circle-3,
+      .small-circle-4,
+      .small-circle-5,
+      .small-circle-6,
+      .card-1,
+      .card-2,
+      .card-3,
+      .card-4,
+      .card-5,
+      .card-6,
+      .card-7,
+      .card-8,
+      .card-9,
+      .card-10 {
+        background: transparent !important;
+      }
+
+      /* ========== 翠色手绘浮窗样式 (山海关细节清单悬浮) ========== */
+      .shanhai-tooltip {
+        position: fixed;
+        z-index: 10000;
+        max-width: 340px;
+        min-width: 260px;
+        background: rgba(50, 75, 45, 0.92);
+        backdrop-filter: blur(12px);
+        border-radius: 28px;
+        padding: 14px 18px;
+        box-shadow:
+          0 15px 30px -10px rgba(20, 35, 5, 0.5),
+          0 0 0 1px rgba(215, 195, 110, 0.5);
+        color: #fff7e8;
+        font-family: "Noto Serif SC", serif;
+        transition:
+          opacity 0.18s ease,
+          visibility 0.18s;
+        pointer-events: none;
+        border-left: 5px solid #e7cf97;
+        line-height: 1.5;
+      }
+      .shanhai-tooltip .tooltip-title {
+        font-family: "Ma Shan Zheng", cursive;
+        font-size: 1.25rem;
+        margin-bottom: 10px;
+        border-bottom: 2px dashed #e9cf8a;
+        display: inline-block;
+        padding-right: 12px;
+        letter-spacing: 1px;
+        color: #fff2cf;
+      }
+      .shanhai-tooltip .tooltip-list {
+        list-style: none;
+        margin: 8px 0 0 0;
+        padding-left: 0;
+      }
+      .shanhai-tooltip .tooltip-list li {
+        margin-bottom: 8px;
+        font-size: 0.85rem;
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+      }
+      .shanhai-tooltip .tooltip-list li i {
+        margin-top: 3px;
+        font-size: 0.8rem;
+        color: #e7d8a3;
+        width: 20px;
+        text-align: center;
+      }
+      .shanhai-tooltip .sub-detail {
+        margin: 6px 0 0 20px;
+        font-size: 0.8rem;
+        border-left: 2px solid #cabf7a;
+        padding-left: 10px;
+        color: #fef1cf;
+      }
+      .shanhai-tooltip .tag-sm {
+        display: inline-block;
+        background: rgba(0, 0, 0, 0.35);
+        border-radius: 20px;
+        padding: 2px 10px;
+        margin: 4px 4px 0 0;
+        font-size: 0.7rem;
+      }
+      @media (max-width: 780px) {
+        .shanhai-tooltip {
+          max-width: 270px;
+          padding: 10px 14px;
+        }
+        .tooltip-list li {
+          font-size: 0.75rem;
+        }
+      }
+
+      /* 响应式原有 */
+      @media (max-width: 1100px) {
+        .city-wall-layout {
+          flex-direction: column;
+          padding-left: 15px;
+          padding-right: 15px;
+        }
+        .left-section {
+          width: 100%;
+          min-height: 580px;
+          margin-bottom: 20px;
+        }
+        .main-circle {
+          width: 650px;
+          height: 650px;
+          left: -30px;
+          bottom: -20px;
+        }
+        .small-circle-1,
+        .small-circle-2,
+        .small-circle-3,
+        .small-circle-4,
+        .small-circle-5,
+        .small-circle-6 {
+          transform: scale(0.85);
+          transform-origin: top left;
+        }
+        .right-section {
+          padding-top: 20px;
+          width: 100%;
+          left: 0;
+          top: 0;
+        }
+        .section-title,
+        .section-desc {
+          margin-left: 0;
+          margin-right: 10px;
+        }
+      }
+      @media (max-width: 780px) {
+        .main-circle {
+          width: 550px;
+          height: 550px;
+          left: -20px;
+        }
+        .small-circle-1 {
+          width: 150px;
+          height: 150px;
+          top: 20px;
+          left: 10px;
+        }
+        .small-circle-2 {
+          width: 150px;
+          height: 150px;
+          top: 100px;
+          left: 130px;
+        }
+        .small-circle-3 {
+          width: 150px;
+          height: 150px;
+          top: 150px;
+          left: 250px;
+        }
+        .small-circle-4 {
+          width: 150px;
+          height: 150px;
+          top: 250px;
+          left: 330px;
+        }
+        .small-circle-5 {
+          width: 150px;
+          height: 150px;
+          top: 370px;
+          left: 380px;
+        }
+        .small-circle-6 {
+          width: 160px;
+          height: 160px;
+          top: 490px;
+          left: 370px;
+        }
+        .card-1,
+        .card-2,
+        .card-3,
+        .card-4,
+        .card-5,
+        .card-6,
+        .card-7,
+        .card-8,
+        .card-9,
+        .card-10 {
+          width: 105px;
+        }
+        .card-1 img,
+        .card-2 img,
+        .card-3 img,
+        .card-4 img,
+        .card-5 img,
+        .card-6 img,
+        .card-7 img,
+        .card-8 img,
+        .card-9 img,
+        .card-10 img {
+          height: 75px;
+        }
+        .pyramid-row {
+          gap: 8px;
+        }
+        .right-section {
+          left: 0;
+          top: 0;
+        }
+      }
+      @media (max-width: 580px) {
+        .main-circle {
+          width: 440px;
+          height: 440px;
+        }
+        .small-circle-1 {
+          width: 110px;
+          height: 110px;
+        }
+        .small-circle-2 {
+          width: 110px;
+          height: 110px;
+          top: 70px;
+          left: 100px;
+        }
+        .small-circle-3 {
+          width: 110px;
+          height: 110px;
+          top: 110px;
+          left: 185px;
+        }
+        .small-circle-4 {
+          width: 110px;
+          height: 110px;
+          top: 180px;
+          left: 245px;
+        }
+        .small-circle-5 {
+          width: 110px;
+          height: 110px;
+          top: 270px;
+          left: 285px;
+        }
+        .small-circle-6 {
+          width: 120px;
+          height: 120px;
+          top: 370px;
+          left: 275px;
+        }
+        .right-section .section-title {
+          font-size: 22px;
+          margin-right: 10px;
+        }
+        .section-desc {
+          font-size: 12px;
+          margin-right: 10px;
+        }
+        .card-1,
+        .card-2,
+        .card-3,
+        .card-4,
+        .card-5,
+        .card-6,
+        .card-7,
+        .card-8,
+        .card-9,
+        .card-10 {
+          width: 88px;
+        }
+        .card-1 img,
+        .card-2 img,
+        .card-3 img,
+        .card-4 img,
+        .card-5 img,
+        .card-6 img,
+        .card-7 img,
+        .card-8 img,
+        .card-9 img,
+        .card-10 img {
+          height: 65px;
+        }
+        .card-name {
+          font-size: 11px;
+        }
+        .pyramid-row {
+          gap: 6px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="nav-link ">建筑分布</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <div class="city-wall-layout">
+      <div class="left-section">
+        <div class="main-circle" data-name="山海关">
+          <img src="images/main-guan.png" alt="山海关主图" />
+        </div>
+        <!-- 六个细节图对应山海关手绘标注清单 -->
+        <div class="small-circle-1" data-name="檐角飞云">
+          <img src="images/detail-01.png" alt="檐角飞云" />
+        </div>
+        <div class="small-circle-2" data-name="斗拱层叠">
+          <img src="images/detail-02.png" alt="斗拱层叠" />
+        </div>
+        <div class="small-circle-3" data-name="脊兽祥瑞">
+          <img src="images/detail-03.png" alt="脊兽祥瑞" />
+        </div>
+        <div class="small-circle-4" data-name="窗棂花影">
+          <img src="images/detail-04.png" alt="窗棂花影" />
+        </div>
+        <div class="small-circle-5" data-name="石础苍劲">
+          <img src="images/detail-05.png" alt="石础苍劲" />
+        </div>
+        <div class="small-circle-6" data-name="匾额鎏金">
+          <img src="images/detail-06.png" alt="匾额鎏金" />
+        </div>
+      </div>
+
+      <div class="right-section">
+        <h2 class="section-title">城垣城楼</h2>
+        <p class="section-desc">
+          汇聚中华十大关隘城楼，一览千年营造技艺。轻触建筑，探索更多传奇。
+        </p>
+        <div class="pyramid-container">
+          <div class="pyramid-row">
+            <div class="card-1" data-name="山海关">
+              <img src="images/building-01.png" alt="山海关" />
+              <div class="card-name">山海关</div>
+              <div class="card-subtitle">天下第一关</div>
+            </div>
+          </div>
+          <div class="pyramid-row">
+            <div class="card-2" data-name="嘉峪关">
+              <img src="images/building-02.png" alt="嘉峪关" />
+              <div class="card-name">嘉峪关</div>
+              <div class="card-subtitle">河西咽喉</div>
+            </div>
+            <div class="card-3" data-name="南京城墙">
+              <img src="images/building-03.png" alt="南京城墙" />
+              <div class="card-name">南京城墙</div>
+              <div class="card-subtitle">世界最长城墙</div>
+            </div>
+          </div>
+          <div class="pyramid-row">
+            <div class="card-4" data-name="西安城墙">
+              <img src="images/building-04.png" alt="西安城墙" />
+              <div class="card-name">西安城墙</div>
+              <div class="card-subtitle">雄伟完整</div>
+            </div>
+            <div class="card-5" data-name="平遥古城">
+              <img src="images/building-05.png" alt="平遥古城" />
+              <div class="card-name">平遥古城</div>
+              <div class="card-subtitle">龟城遗韵</div>
+            </div>
+            <div class="card-6" data-name="居庸关">
+              <img src="images/building-06.png" alt="居庸关" />
+              <div class="card-name">居庸关</div>
+              <div class="card-subtitle">天下第一雄关</div>
+            </div>
+          </div>
+          <div class="pyramid-row">
+            <div class="card-7" data-name="雁门关">
+              <img src="images/building-07.png" alt="雁门关" />
+              <div class="card-name">雁门关</div>
+              <div class="card-subtitle">九塞尊崇</div>
+            </div>
+            <div class="card-8" data-name="正阳门">
+              <img src="images/building-08.png" alt="正阳门" />
+              <div class="card-name">正阳门</div>
+              <div class="card-subtitle">京師国门</div>
+            </div>
+            <div class="card-9" data-name="剑门关">
+              <img src="images/building-09.png" alt="剑门关" />
+              <div class="card-name">剑门关</div>
+              <div class="card-subtitle">蜀道咽喉</div>
+            </div>
+            <div class="card-10" data-name="娘子关">
+              <img src="images/building-10.png" alt="娘子关" />
+              <div class="card-name">娘子关</div>
+              <div class="card-subtitle">长城第九关</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ========= 山海关手绘细节标注清单内容 (六个部分完美匹配六个小圆圈) =========
+      const detailContents = [
+        {
+          // 索引0 -> small-circle-1 城墙砖包部分
+          title: "🏯 城墙砖包部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-cube"></i> <strong>主体材质</strong>：青灰色/土黄色青砖，砖面细微气孔、烧制斑驳感</li>
+                    <li><i class="fas fa-border-all"></i> <strong>砖缝</strong>：细白灰勾缝，局部白灰脱落、发黑，岁月浸染</li>
+                    <li><i class="fas fa-water"></i> <strong>风化纹理</strong>：砖角磨损圆润，浅褐色水渍、青苔附着深浅变化</li>
+                    <li><i class="fas fa-pen-fancy"></i> <strong>特殊细节</strong>：部分砖面刻有模糊文字(年代/地名)，线条浅淡沧桑</li>
+                </ul>
+            `,
+        },
+        {
+          // 1 条石基础部分
+          title: "⛰️ 条石基础部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-mountain"></i> <strong>材质</strong>：浅灰色花岗岩条石，边缘带毛边和古凿痕</li>
+                    <li><i class="fas fa-waveform"></i> <strong>纹理</strong>：表面粗糙，海浪/风化冲刷凹痕，局部长期踩踏光滑</li>
+                    <li><i class="fas fa-puzzle-piece"></i> <strong>构造细节</strong>：条石间燕尾榫咬合，缝隙处铁件加固遗留深色锈痕</li>
+                </ul>
+            `,
+        },
+        {
+          // 2 城楼木构部分
+          title: "🏛️ 城楼木构部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-tree"></i> <strong>梁柱</strong>：深棕/红褐色松木，木纹清晰，红漆剥落露出木胎，细微开裂</li>
+                    <li><i class="fas fa-crown"></i> <strong>斗拱</strong>：层层叠叠复杂结构，残留蓝绿红彩画，边缘磨损发白</li>
+                    <li><i class="fas fa-window-maximize"></i> <strong>门窗/箭窗</strong>：红棕木质窗框，方格窗棂，油漆剥落，边角磕碰痕迹斑驳</li>
+                </ul>
+            `,
+        },
+        {
+          // 3 屋顶瓦面部分
+          title: "🏯 屋顶瓦面部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-tile"></i> <strong>材质</strong>：青灰色筒瓦、板瓦，搭配绿色琉璃瓦剪边</li>
+                    <li><i class="fas fa-charging-station"></i> <strong>纹理</strong>：瓦垄整齐排列，瓦当/滴水有兽面/花纹，表面灰尘青苔深浅交融</li>
+                    <li><i class="fas fa-dragon"></i> <strong>屋脊/吻兽</strong>：线条古朴，风化磨损，色调偏暗黄/灰黑，饱经风霜</li>
+                </ul>
+            `,
+        },
+        {
+          // 4 防御结构部分
+          title: "⚔️ 防御结构部分",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-shield-alt"></i> <strong>垛口/女墙</strong>：青砖砌筑，顶部边缘磨损圆润，砖面风化毛边</li>
+                    <li><i class="fas fa-stairs"></i> <strong>马道/台阶</strong>：条石铺就，踩踏光滑发亮，边缘破损棱角磨圆</li>
+                    <li><i class="fas fa-eye"></i> <strong>射孔/瞭望孔</strong>：边缘发黑磨损，内部阴影深浅变形，防御至臻</li>
+                </ul>
+            `,
+        },
+        {
+          // 5 老龙头专属细节
+          title: "🌊 老龙头 · 入海石城细节",
+          content: `
+                <ul class="tooltip-list">
+                    <li><i class="fas fa-water"></i> <strong>花岗岩</strong>：海浪冲刷水痕、盐渍，颜色深浅不一，粗糙附着物纹理生动</li>
+                    <li><i class="fas fa-wrench"></i> <strong>铁件加固</strong>：铁锭、铁榫嵌缝锈蚀发黑，锈水渗透黄褐色痕迹与石纹融合</li>
+                    <li><i class="fas fa-utensils"></i> <strong>铁锅/海底基础</strong>：锈蚀铁锅遗留深褐色锈迹，与花岗岩肌理交错，见证海防智慧</li>
+                </ul>
+                <div class="sub-detail"><i class="fas fa-anchor"></i> 入海石城“铁锅防浪”遗迹，古代海防独创技法</div>
+            `,
+        },
+      ];
+
+      // 创建tooltip浮层元素
+      const tooltipDiv = document.createElement("div");
+      tooltipDiv.className = "shanhai-tooltip";
+      tooltipDiv.id = "shanhaiDetailTooltip";
+      tooltipDiv.style.display = "none";
+      tooltipDiv.style.opacity = "0";
+      tooltipDiv.style.visibility = "hidden";
+      document.body.appendChild(tooltipDiv);
+
+      // 获取六个细节圆的元素列表
+      const smallCircles = [
+        document.querySelector(".small-circle-1"),
+        document.querySelector(".small-circle-2"),
+        document.querySelector(".small-circle-3"),
+        document.querySelector(".small-circle-4"),
+        document.querySelector(".small-circle-5"),
+        document.querySelector(".small-circle-6"),
+      ].filter((el) => el !== null);
+
+      // 显示浮窗并填充内容
+      function showTooltip(event, index) {
+        if (!tooltipDiv) return;
+        const info = detailContents[index];
+        if (!info) return;
+        // 构造精致HTML
+        const html = `
+            <div class="tooltip-title"><i class="fas fa-paintbrush-fine"></i> ${info.title}</div>
+            ${info.content}
+            <div style="margin-top:8px; font-size:0.7rem; text-align:right; opacity:0.7;"><i class="fas fa-scroll"></i> 手绘细作 · 匠心营造</div>
+        `;
+        tooltipDiv.innerHTML = html;
+        tooltipDiv.style.display = "block";
+        tooltipDiv.style.opacity = "1";
+        tooltipDiv.style.visibility = "visible";
+        // 定位：相对于鼠标坐标偏移 (20px, 15px)
+        let left = event.clientX + 20;
+        let top = event.clientY + 15;
+        // 视口边界校正，防止溢出
+        const rect = tooltipDiv.getBoundingClientRect();
+        const winWidth = window.innerWidth;
+        const winHeight = window.innerHeight;
+        // 预估宽度 (因为刚设置innerHTML, 需要获取实际宽度)
+        requestAnimationFrame(() => {
+          const finalRect = tooltipDiv.getBoundingClientRect();
+          let finalLeft = left;
+          let finalTop = top;
+          if (finalLeft + finalRect.width > winWidth - 10) {
+            finalLeft = event.clientX - finalRect.width - 10;
+          }
+          if (finalTop + finalRect.height > winHeight - 10) {
+            finalTop = event.clientY - finalRect.height - 10;
+          }
+          if (finalLeft < 5) finalLeft = 8;
+          if (finalTop < 5) finalTop = 8;
+          tooltipDiv.style.left = finalLeft + "px";
+          tooltipDiv.style.top = finalTop + "px";
+        });
+        tooltipDiv.style.left = left + "px";
+        tooltipDiv.style.top = top + "px";
+      }
+
+      function hideTooltip() {
+        if (tooltipDiv) {
+          tooltipDiv.style.opacity = "0";
+          tooltipDiv.style.visibility = "hidden";
+          tooltipDiv.style.display = "none";
+        }
+      }
+
+      // 为每个小圆圈绑定鼠标悬浮事件
+      smallCircles.forEach((circle, idx) => {
+        if (!circle) return;
+        circle.addEventListener("mouseenter", (e) => {
+          showTooltip(e, idx);
+        });
+        circle.addEventListener("mousemove", (e) => {
+          // 实时更新位置，跟随鼠标移动，体验更佳
+          if (tooltipDiv.style.visibility === "visible") {
+            let left = e.clientX + 20;
+            let top = e.clientY + 15;
+            const rect = tooltipDiv.getBoundingClientRect();
+            const winWidth = window.innerWidth;
+            const winHeight = window.innerHeight;
+            if (left + rect.width > winWidth - 10)
+              left = e.clientX - rect.width - 10;
+            if (top + rect.height > winHeight - 10)
+              top = e.clientY - rect.height - 10;
+            if (left < 5) left = 8;
+            if (top < 5) top = 8;
+            tooltipDiv.style.left = left + "px";
+            tooltipDiv.style.top = top + "px";
+          }
+        });
+        circle.addEventListener("mouseleave", () => {
+          hideTooltip();
+        });
+        // 移动端兼容: 触摸时短暂显示但不影响点击跳转 (可选taphold)
+        circle.addEventListener("touchstart", (e) => {
+          // 移动端轻触显示3秒后自动隐藏，不干扰原有点击跳转
+          e.preventDefault();
+          showTooltip(e, idx);
+          setTimeout(() => {
+            hideTooltip();
+          }, 2500);
+          // 避免干扰原有点击跳转，不彻底阻止冒泡，再触发一次重定向模拟？
+          // 但为了防止误关闭，让跳转依旧可以执行，此处不阻止事件冒泡，并稍后调用click模拟?
+        });
+        circle.addEventListener("touchend", (e) => {
+          // 不阻止冒泡，使得原来点击事件正常跳转（保留原有功能）
+        });
+      });
+
+      // 原有建筑跳转逻辑保留并增强
+      const nameToFile = {
+        山海关: "shanhaiguan",
+        嘉峪关: "jiayuguan",
+        南京城墙: "nanjingchengqiang",
+        西安城墙: "xianchengqiang",
+        平遥古城: "pingyaogucheng",
+        居庸关: "juyongguan",
+        雁门关: "yanmenguan",
+        正阳门: "zhengyangmen",
+        剑门关: "jianmenguan",
+        娘子关: "niangziguan",
+      };
+
+      const clickable = document.querySelectorAll(
+        ".main-circle, .small-circle-1, .small-circle-2, .small-circle-3, .small-circle-4, .small-circle-5, .small-circle-6, .card-1, .card-2, .card-3, .card-4, .card-5, .card-6, .card-7, .card-8, .card-9, .card-10",
+      );
+      clickable.forEach((el) => {
+        // 为了避免悬浮产生冲突，保留点击事件，移除已有的重复监听(但原有一个内部监听器，我们不覆盖，而是添加一个新监听确保跳转)
+        // 原有页面中已经有跳转脚本，为避免重复，我们将原有script内联部分增强，但我们的代码会重新定义下面的事件。
+        // 为了避免双重跳转，先移除原页面可能绑定的旧事件？原版页面底部有一段跳转逻辑，但是我们目前在新代码里加入了新的监听器，会同时触发两次跳转。
+        // 为了避免冲突，检测并用新监听器取代？但原页面底部script也会运行并绑定事件。为了让跳转唯一，我们要么清理之前的监听再重新绑定。
+        // 因为最终html此处script在底部，覆盖前一个<script> (实际上原页面中没有额外的跳转脚本，提供的代码里最后的<script>只有点击跳转逻辑，而且在那段跳转逻辑会运行。
+        // 为了优雅，我们在新脚本中先解除之前可能绑定的相同元素事件？但之前未绑定，或者我们直接重写跳转逻辑，确保只跳转一次。
+      });
+      // 重写跳转逻辑，确保悬浮不破坏点击
+      function navigateToBuilding(name) {
+        if (name && nameToFile[name]) {
+          window.location.href = `${nameToFile[name]}.html`;
+        } else if (name) {
+          let defaultFile = name.replace(/[^\u4e00-\u9fa5]/g, "").toLowerCase();
+          window.location.href = `${defaultFile}.html`;
+        }
+      }
+      // 绑定所有可点击元素，避免多次跳转，移除原有可能重复监听
+      const allClickTargets = document.querySelectorAll(
+        ".main-circle, .small-circle-1, .small-circle-2, .small-circle-3, .small-circle-4, .small-circle-5, .small-circle-6, .card-1, .card-2, .card-3, .card-4, .card-5, .card-6, .card-7, .card-8, .card-9, .card-10",
+      );
+      allClickTargets.forEach((el) => {
+        // 移除旧的click监听以避免重复 (释放原有潜在的监听器)
+        const oldClick = el.onclick;
+        if (oldClick) el.onclick = null;
+        el.addEventListener("click", (e) => {
+          e.stopPropagation();
+          let name = el.getAttribute("data-name");
+          if (!name) {
+            const nameDiv = el.querySelector(".card-name");
+            if (nameDiv) name = nameDiv.innerText.trim();
+          }
+          if (name && nameToFile[name]) navigateToBuilding(name);
+          else if (name) navigateToBuilding(name);
+        });
+      });
+      // 确保主圆点击亦可
+      const mainCircle = document.querySelector(".main-circle");
+      if (mainCircle && !mainCircle.hasAttribute("data-name"))
+        mainCircle.setAttribute("data-name", "山海关");
+
+      // 移动端菜单适配加固
+      const toggleBtn = document.getElementById("mobileToggle");
+      if (!toggleBtn) {
+        // 如果导航菜单无移动toggle，保持样式完整
+      }
+    </script>
+  </body>
+</html>

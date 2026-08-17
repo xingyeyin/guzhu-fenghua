@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>天祝东大寺 · 全藏区唯一《西游记》壁画｜古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">天祝东大寺 · 全藏区唯一《西游记》壁画</h1>
+      <img
+        src="images/dongdasi.jpg"
+        alt="甘肃天祝东大寺"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：千年古刹与多元信仰 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>千年古刹 · 多元信仰</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">天祝东大寺</span
+              >，藏语称“大通南钦贴桑达古琅”，意为“大通大寺闻思振兴洲”，位于甘肃省武威市天祝藏族自治县赛什斯镇东大寺村，始建于<span
+                class="highlight-person"
+                >明万历四十六年（公元1619年）</span
+              >，距今已逾四百年[reference:0][reference:1]。寺院最早为藏传佛教萨迦派和噶举派寺院，清初在连城<span
+                class="highlight-person"
+                >鲁土司</span
+              >的支持下改宗为<span class="highlight-person">格鲁派</span
+              >，逐步发展成为华锐藏区最具影响力的佛教圣地[reference:2][reference:3]。
+            </p>
+            <p>
+              东大寺集<span class="highlight-person"
+                >汉、藏建筑于一身，融儒、释、道文化为一体</span
+              >，充分体现了汉藏民族融合、多元文化共存的鲜明特征[reference:4]。该寺因地处兰州市永登连城妙因寺以东而得名，北靠莽格勒大山、南朝普贯照山，溪流环绕，群山环抱[reference:5]。鼎盛时期，东大寺建有哲学、续部上院、续部下院、医学院<span
+                class="highlight-person"
+                >四大学院</span
+              >，经堂3座、佛堂99间、僧宅545间，僧侣逾千人，成为天祝地区仅次于天堂寺的第二大寺院[reference:6]。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">1619</span> 年始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">99间</span> 佛堂
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">国保</span> 八批
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                <strong>国保名录</strong
+                >：1993年被公布为甘肃省第五批省级文物保护单位，2019年10月7日入列<span
+                  class="highlight-person"
+                  >第八批全国重点文物保护单位</span
+                >，编号8-0476-3-279[reference:7]。
+              </li>
+              <li>
+                <i class="fas fa-water"></i>
+                <strong>建筑格局</strong>：寺院总体布局为<span
+                  class="highlight-person"
+                  >左、中、右三路</span
+                >，现存鲁家堪布囊欠等15座单体建筑[reference:8]。中路沿中轴线分布山门、左右耳房、左右厢房、过厅楼及大经堂等9座建筑；右路有望河楼、囊欠及前后院厢房等[reference:9]。
+              </li>
+              <li>
+                <i class="fas fa-dove"></i>
+                <strong>高僧驻锡</strong>：清康熙年间，<span
+                  class="highlight-person"
+                  >仓央嘉措</span
+                >路经此地，曾任该寺法台，至今寺内仍珍藏着他用过的法器[reference:10]。五世班禅罗桑益西大师、二世嘉木样大师等也曾到寺讲经传法[reference:11]。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “东大寺集汉、藏建筑于一身，融儒、释、道文化为一体，充分体现了汉藏民族融合，多元文化共存的特征。”——
+              武威日报
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 华锐藏区宗教圣地
+              · 多元文化交融典范
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：镇寺之宝——《西游记》全本壁画 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-palette"></i>
+            <h3>镇寺之宝 · 西游壁画绝响</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              东大寺最具震撼力的瑰宝，当属<span class="highlight-person"
+                >大经堂两侧墙壁上绘制的《西游记》全本壁画</span
+              >。据藏学界考证，这是<span class="highlight-person"
+                >全藏区乃至全国至今发现的唯一大型《西游记》全本壁画</span
+              >，被誉为“藏传佛教寺院壁画中的明珠”[reference:12]。
+            </p>
+            <p>
+              壁画以明代<span class="highlight-person"
+                >《李卓吾先生批评西游记》</span
+              >插图为蓝本，采用中国传统国画技法，以丰富瑰奇的想象、栩栩如生的手法，描绘了唐僧师徒四人西天取经的完整历程[reference:13]。壁画最经典的故事包括<span
+                class="highlight-person"
+                >孙悟空大闹天宫、三打白骨精、火焰山、真假美猴王、盘丝洞</span
+              >等家喻户晓的情节。画师通过云、水、山、石等自然景物巧妙分隔画面，不同情节整体上呈散点式分布，自由、协调地构成整幅连贯的长卷[reference:14]。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-gem"></i>
+                <strong>精美绝伦</strong>：壁画分为东壁和西壁两部分，共绘制<span
+                  class="highlight-person"
+                  >194幅单元画面</span
+                >，人物、场景细腻清晰，虽历经一百七十余载，依旧色彩鲜艳，保存完好[reference:15]。
+              </li>
+              <li>
+                <i class="fas fa-trowel"></i>
+                <strong>浩劫幸存</strong
+                >：在特殊历史时期，寺内僧人为保护这一艺术瑰宝，用草泥将壁画涂抹遮盖，使其在时代浩劫中得以幸存[reference:16]。历经数百年风雨，壁画仍然熠熠生辉，吸引众多美术界和藏学研究领域的学者前来探访。
+              </li>
+              <li>
+                <i class="fas fa-scroll"></i>
+                <strong>昔日珍宝</strong
+                >：据史料记载，上世纪40年代末，寺院尚藏有藏文大藏经《甘珠尔》和《丹珠尔》以及金粉书写的《陀罗尼集》等珍贵经卷[reference:17]。清雍正帝还曾御赐东大寺一套汉文《甘珠尔》和《丹珠尔》，为寺院历史留下了皇家恩荣的见证[reference:18]。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “东大寺的《西游记》壁画是全藏区乃至全国至今发现的唯一大型《西游记》全本壁画。”——
+              武威日报
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 全藏区唯一大型《西游记》壁画 ·
+              清代国画珍品 · 宗教与文学交融绝响
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：甘肃省文物局、武威日报、澎湃新闻、天祝县融媒体中心等。
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

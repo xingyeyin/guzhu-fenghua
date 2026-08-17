@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>揭阳城隍庙 · 潮汕古建明珠 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">揭阳城隍庙 · 明清古建经典</h1>
+      <img
+        src="images/jieyangchenghuangmiao.jpg"
+        alt="广东揭阳城隍庙"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>城隍威灵 · 明清古构</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">揭阳城隍庙</span
+              >位于广东省揭阳市榕城区，始建于明洪武二年（1369年），是当时揭阳县令<span
+                class="highlight-person"
+                >吴志</span
+              >奉旨创建，迄今已有650余年历史。后经明正统、天顺、清康熙、乾隆、光绪历代重修扩建，现存主体建筑为清代风格，是广东省内现存规模最大、保存最完整的城隍庙建筑群，与广州城隍庙、佛山祖庙并称“广东三大庙”。庙宇坐北朝南，占地面积约5000平方米，建筑面积约2000平方米，沿中轴线依次为牌坊、山门、戏台、拜亭、大殿、后殿，两侧设厢房、钟鼓楼、斋堂等，整体布局严谨，气势恢宏。
+            </p>
+            <p>
+              大殿为城隍庙主体建筑，面阔五间，进深三间，重檐歇山顶，黄琉璃瓦覆顶，正脊饰以灰塑“双龙戏珠”“鱼跃龙门”等图案，脊角立有鳌鱼吻。檐下施五踩重昂斗拱，梁枋满绘描金彩画，内容涵盖“八仙过海”“三国演义”等故事。殿内供奉城隍爷及文武判官塑像，神龛精雕九龙盘柱，金碧辉煌。拜亭为八角形，飞檐翘角，亭内悬挂历代官员、信众敬献的匾额楹联，其中清代知县题“威灵显赫”匾尤为珍贵。山门为四柱三间牌坊式，门额镌“城隍庙”三字，石狮雄踞两侧。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">明洪武二年</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">5000㎡</span> 占地面积
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">潮汕古建</span> 瑰宝
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                庙内保存清代碑刻12通，记载了城隍庙历代重修始末及城隍信仰的演变，是研究潮汕历史的重要文献。
+              </li>
+              <li>
+                <i class="fas fa-mask"></i>
+                木雕、石雕、灰塑、嵌瓷“四绝”荟萃，尤以大殿梁架的木雕“狮子滚绣球”和拜亭的嵌瓷“八宝”最为精湛。
+              </li>
+              <li>
+                <i class="fas fa-gavel"></i>
+                2019年，揭阳城隍庙被国务院公布为第八批全国重点文物保护单位，编号8-0383-3-186。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “揭阳城隍庙，规制宏整，雕饰精丽，为潮郡各属城隍庙之冠。” ——
+              清·乾隆《揭阳县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 ·
+              潮汕古建艺术博物馆 · 揭阳古城地标
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-drumstick-bite"></i>
+            <h3>信俗活化 · 庙会盛典</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              揭阳城隍庙自古是潮汕地区城隍信仰的中心。“城隍出巡”是揭阳最盛大的民俗活动之一，每年正月择吉日举行，由城隍爷“坐轿”巡游城区，沿途信众焚香祈福，舞龙、舞狮、英歌舞、潮州大锣鼓等百戏随行，万人空巷。农历五月廿八城隍诞，庙内举行祭拜仪式，信众络绎不绝。庙内戏台每月逢五逢十演出潮剧，名家献艺，热闹非凡。
+            </p>
+            <p>
+              2008年，“揭阳城隍庙会”被列入广东省非物质文化遗产名录。近年来，庙内增设“城隍文化陈列馆”，以图文、实物展示城隍信仰的历史沿革、庙宇建筑特色及民俗活动。研学课程“小小讲解员”与“潮汕古建木雕体验”已开展多期，吸引青少年走近传统文化。2021年，城隍庙完成整体数字化测绘与VR全景展示，游客可在手机端“云游庙宇”，细品木雕彩绘细节。如今，城隍庙免费开放，与揭阳学宫、进贤门、丁氏光禄公祠等古迹串联，成为揭阳古城文化旅游的核心节点。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                景区与中小学合作开展“城隍庙写生课”“潮汕古建研学营”，年接待学生逾万人次。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                庙内古榕树龄逾三百岁，与祈福墙上的红绸相映，许愿池锦鲤嬉戏，是市民休闲纳凉的好去处。
+              </li>
+              <li>
+                <i class="fas fa-drum"></i>
+                每年正月城隍出巡期间，庙前广场举办潮汕非遗文创集市，开展剪纸、手拉壶、糖画等体验项目。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              2023年，揭阳市启动“古城活化”计划，重新修缮了庙前的城隍路商业街，恢复传统骑楼风貌，引入老字号商铺。未来还将结合夜间经济，打造“庙前夜游”光影秀，让古老的城隍庙在新时代焕发新魅力。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 全国重点文保 ·
+              广东省非遗城隍庙会 · 免费开放古城核心景区
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《揭阳县志》《广东古建筑》《潮汕文物志》、揭阳市文物局档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

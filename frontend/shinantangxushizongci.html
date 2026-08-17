@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>石楠塘徐氏宗祠 · 明清祠堂 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 统一模板样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">石楠塘徐氏宗祠</h1>
+      <img
+        src="images/shinantangxushizongci.jpg"
+        alt="石楠塘徐氏宗祠"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>徐氏宗祠 · 明清家庙</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              石楠塘徐氏宗祠位于浙江省金华市武义县履坦镇石楠塘村，始建于明代，清代重修，是浙中地区保存较为完整的宗族祠堂建筑。宗祠坐北朝南，为三进二院式布局，现存门厅、正厅、后厅及左右厢房等建筑，占地面积约800平方米，整体布局严整，木雕精美，是研究明代浙中宗族制度与建筑艺术的重要实物。徐氏为武义望族，历代耕读传家，明清两代科甲绵延，名人辈出。
+            </p>
+            <p>
+              据清光绪《武义县志》及《徐氏宗谱》记载，石楠塘徐氏始祖于南宋迁居此地，明代中叶族裔繁盛，遂建宗祠。该祠始建于明嘉靖年间，清康熙、光绪年间屡有修葺。正厅“敬思堂”面阔三间，进深三间，单檐硬山顶，前廊设卷棚轩，梁架为抬梁式与穿斗式结合，用料精当。厅内悬挂“敬思堂”匾额及“祖德流芳”“派衍东海”等匾，皆为清代原物。堂前设石质月台，青石栏杆雕有莲花望柱。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">明嘉靖</span> 年间建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">三进二院</span> 布局
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">武义望族</span> 宗祠
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                徐氏家族明清两代出过进士4人、举人12人，其中徐砺官至山东按察使，徐师曾为著名理学家。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                明代著名学者、金华府同知郑纲曾撰《石楠塘徐氏祠堂记》，赞“徐氏宗祠，规制崇宏，足为乡族表率”。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                抗日战争时期，宗祠曾作为浙东抗日游击队驻地，为抗战宣传和物资转运发挥了作用，现为浙江省文物保护单位。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “石楠塘徐氏宗祠，明嘉靖建，正厅三楹，门庑周匝，规模冠于乡邑。”——清光绪《武义县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 浙江省文物保护单位 · 明清宗祠 ·
+              徐氏家族史迹
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-palette"></i>
+            <h3>木雕砖刻 · 宗族记忆</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              石楠塘徐氏宗祠建筑装饰精美，木雕、砖雕、石雕俱佳。正厅前廊卷棚顶轩梁雕有缠枝莲、卷草纹，雀替、撑栍雕刻人物故事，有“二十四孝”“渔樵耕读”等题材，刀法细腻，线条流畅。梁枋、檩条、斗拱等构件施有彩绘，虽经数百年仍可见青绿旋子彩画的痕迹。隔扇门窗为“一马三箭”式，裙板浮雕博古、花卉。门厅砖雕门楼，额枋刻“东海遗风”四字，四周雕“凤穿牡丹”“鹤鹿同春”等图案。厅堂地面铺设方砖，气势庄严。
+            </p>
+            <p>
+              宗祠内存有明清碑刻4通，其中明嘉靖三十年《徐氏祠堂碑记》记载了建祠经过及捐资名录，清康熙四十年《重修祠堂碑记》记录了当时修缮情况。祠内还保存有徐氏历代祖宗画像及科举捷报。后厅为享堂，供奉徐氏历代先祖牌位。祠前原有旗杆石数对，现仅存基址。近年来，武义县文物部门对徐氏宗祠进行了全面修缮，恢复了明代建筑风貌，并辟为“徐氏历史文化陈列馆”，免费向公众开放。游客可在此了解浙中宗族文化，欣赏明清建筑三雕艺术。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                正厅梁架采用“冬瓜梁”扁作做法，肩部雕饰卷草纹，脊檩下方用雕花垫板，为明代浙中祠堂典型特征。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                清代咸丰年间，太平军过境，宗祠部分建筑被毁，光绪年间由徐氏后裔集资修复，现存木雕多为光绪年重雕。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                祠前古樟一株，树龄约四百年，枝繁叶茂，与古祠相伴，荫蔽乡人。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，石楠塘徐氏宗祠不仅是徐氏后裔祭祖寻根的精神家园，也成为研究明清浙中宗族制度、建筑艺术和乡土文化的宝贵实例，吸引着众多文史爱好者和学生前来参观学习。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 明清宗祠 · 三雕艺术 · 宗族文化 ·
+              武义胜迹
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《武义县志》《浙江宗祠》《金华文物志》、武义县文物局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

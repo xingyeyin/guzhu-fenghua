@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>怀帮会馆 · 药商故里 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">怀帮会馆 · 万里茶道药商故里</h1>
+      <img
+        src="images/huaibanghuiguan.jpg"
+        alt="河南禹州怀帮会馆"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-store"></i>
+            <h3>药都中枢 · 怀商传奇</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">怀帮会馆</span
+              >位于河南省禹州市（原禹县）老城区西大街，是清代怀庆府（今河南焦作沁阳、温县、武陟一带）药商在禹州建立的同乡同业会馆。禹州素有“药都”之称，自明代起即为全国四大中药材集散地之一，有“药不到禹州不香”之誉。怀庆府所产“四大怀药”（怀山药、怀地黄、怀牛膝、怀菊花）名冠天下，怀商为拓展药材贸易，于清同治十一年（1872年）集资兴建此会馆，历时七年建成，成为禹州规模最大、保存最完整的商业会馆建筑。
+            </p>
+            <p>
+              怀帮会馆坐北朝南，原占地约5000平方米，现存建筑面积约1500平方米，沿中轴线依次为照壁、山门、戏楼、拜殿、正殿及东西厢房。正殿面阔五间，进深三间，单檐悬山顶，绿色琉璃瓦剪边，檐下施五踩重昂斗拱，殿内梁枋满绘旋子彩画，金碧辉煌。会馆以“药材交易、同乡互助、祭祀药王”为三大功能，每年农历四月二十八（药王孙思邈诞辰）举行盛大药王庙会，各地药商云集，盛况空前。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">1872</span> 年始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">1500㎡</span> 现存面积
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">药都禹州</span> 文化地标
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-leaf"></i>
+                “四大怀药”明清时期列为宫廷贡品，怀帮会馆正是怀商通过禹州药市将怀药行销全国的枢纽。
+              </li>
+              <li>
+                <i class="fas fa-truck-fast"></i>
+                怀帮会馆与山西会馆、江西会馆、十三帮会馆并称禹州“四大会馆”，见证了清代禹州“十里药材行，万商云集”的繁华。
+              </li>
+              <li>
+                <i class="fas fa-gavel"></i>
+                会馆现存碑刻《怀帮创建会馆碑记》详细记录了捐资商号及银两数额，是研究清代商业史的珍贵档案。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “禹州药材甲天下，怀帮会馆冠诸帮。商贾辐辏，货贿充盈，实为中原巨镇。”——
+              清·同治《禹州志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 河南省文物保护单位 · 万里茶道遗产点 ·
+              清代会馆建筑典范
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-building"></i>
+            <h3>雕梁画栋 · 商脉流芳</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              怀帮会馆以木雕、石雕、砖雕“三绝”著称。正殿檐下额枋透雕“药王采药”“八仙过海”“商旅图”等故事，人物须眉毕现；拜殿前四根青石檐柱，通体浮雕缠枝牡丹、莲花及暗八仙图案，刀法细腻；山门砖雕“福禄寿”三星高照，两侧“怀庆八景”图版保存完整。戏楼为二层歇山式建筑，后台化妆间、前台“出将”“入相”门俱全，每年庙会仍会邀请怀梆剧团演出。
+            </p>
+            <p>
+              2019年，禹州市启动怀帮会馆整体修缮与活化利用工程，恢复药王殿陈设，设立“禹州中药文化博物馆”分馆，展示传统中药炮制工具、百年药方、怀商老账本等藏品。会馆内开辟“怀商讲堂”，定期举办中医药文化讲座与非遗体验（如手工搓丸、切制山药）。2021年，怀帮会馆入选“万里茶道”申遗预备名录，成为中蒙俄三国联合申报世界文化遗产的重要节点。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-hand-holding-heart"></i>
+                会馆正殿供奉药王孙思邈，两侧配祀历代名医华佗、张仲景、李时珍等，是中医药行业精神的象征。
+              </li>
+              <li>
+                <i class="fas fa-scroll"></i>
+                馆藏清光绪年间《怀药交易合同》及“怀帮公议”规矩碑，记录了防止假冒伪劣、公平交易的商会自律规则。
+              </li>
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                每年重阳节举办“怀商文化节”，重现当年开市、过秤、封签等传统药材交易仪式，吸引游客沉浸式体验。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              2023年，数字化保护项目上线，游客通过AR扫描建筑构件可观看木雕故事动画；VR全景游馆系统则还原了清代鼎盛时期会馆内外熙攘的交易场景。怀帮会馆现为禹州市爱国主义教育基地和中小学生研学旅行基地，免费对外开放。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-china-railway"></i> 万里茶道申遗点 ·
+              中药文化活态传承 · 清代商业建筑杰作
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《禹州志》《怀帮会馆碑记》《万里茶道河南段遗产点调查》、禹州市文物管理处档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

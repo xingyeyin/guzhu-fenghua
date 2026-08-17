@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>黄梅高塔寺塔 · 北宋密檐孤例 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">黄梅高塔寺塔 · 北宋密檐孤例</h1>
+      <img
+        src="images/gaotasi.jpg"
+        alt="黄梅高塔寺塔"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-tower-cell"></i>
+            <h3>荆楚古塔 · 北宋遗构</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">高塔寺塔</span
+              >（又称百尺塔、高塔寺砖塔）位于湖北省黄冈市黄梅县城东南隅，始建于北宋大中祥符年间（1008–1016年），是湖北现存最古老、保存最完整的密檐式砖塔之一。据《黄梅县志》记载，塔为高塔寺附属建筑，该寺唐代即已存在，宋代扩建，塔为寺僧智缘募化主持修建，用以供奉舍利及藏经。塔因寺得名，历经宋、元、明、清多次地震与战火，主体仍巍然屹立，被誉为“荆楚第一古塔”。
+            </p>
+            <p>
+              高塔寺塔为八角十三层密檐式实心砖塔，通高约32米。塔身底层较高，南面辟门，以上各层均设佛龛。自第二层起，塔檐逐层紧密收分，形成流畅的抛物线轮廓。塔身外壁镶嵌砖雕佛像、菩萨、飞天及花卉图案，刀法古朴，线条流畅。塔顶置铁铸塔刹，由覆钵、相轮、宝珠组成。塔身底层内设塔心室，供奉石雕佛像，顶部藻井为八角攒尖式。塔砖上刻有“大中祥符”“募缘僧智缘”等铭文，为断代提供了确凿依据。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">北宋大中祥符</span> 建塔
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">32m</span> 塔高
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">十三层</span> 密檐
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-dragon"></i>
+                塔身砖雕“二龙戏珠”“双凤朝阳”等图案，融合佛教与中原传统祥瑞文化，为宋代砖雕艺术珍品。
+              </li>
+              <li>
+                <i class="fas fa-earth-asia"></i>
+                该塔是湖北宋代密檐式砖塔的典型代表，对研究长江中游地区宋代建筑技术与佛教传播有重要意义。
+              </li>
+              <li>
+                <i class="fas fa-magnifying-glass"></i>
+                1990年维修时，在塔心室壁发现宋代佛经残页、宋代铜钱及模印“崇宁通宝”纹样的砖块。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “高塔寺塔，宋祥符中建，十三级，高百尺。砖皆印模，佛像庄严，为邑中胜概。”
+              —— 清·光绪《黄梅县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 宋代密檐式砖塔 ·
+              湖北现存最早古塔
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>浮屠沧桑 · 保护新生</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              高塔寺塔历史上曾遭雷击致塔顶稍有损坏，明代万历年间、清代康熙年间均有修缮。20世纪60年代，塔基砖石被盗掘，危及结构安全。1988年，黄梅县人民政府拨款进行了大规模维修，加固塔基，补配缺损砖雕，并安装避雷针。2006年，高塔寺塔被公布为第六批全国重点文物保护单位。近年实施了安防和数字化监测工程，对塔体变形、风化情况进行实时监控。
+            </p>
+            <p>
+              如今高塔寺遗址被辟为塔园公园，周边绿化美化，成为黄梅市民休闲场所和游客打卡地。每逢中秋，当地举办“登高塔·赏明月”民俗活动，重现古人“百尺塔上月”的诗意。文物部门在塔旁设立“高塔寺塔历史文化陈列室”，展示塔模、出土文物拓片及宋代黄梅佛教史图片。未来计划建设考古遗址公园。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-leaf"></i>
+                塔园内植有百年桂花树，秋季桂香与古塔相融，形成“古塔桂风”一景。
+              </li>
+              <li>
+                <i class="fas fa-draw-polygon"></i>
+                2015年进行三维激光扫描，建立数字化模型，为修缮和虚拟展示提供精准数据。
+              </li>
+              <li>
+                <i class="fas fa-graduation-cap"></i>
+                高塔寺塔被列为黄冈市中小学生研学实践教育基地，开设有“古塔测绘”“宋代砖雕艺术”等课程。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              塔身砖铭“智缘”及相关摩崖题刻已全部数字化存档，游客可在线上平台放大浏览高清拓片。黄梅县正以高塔寺塔为核心，串联五祖寺、四祖寺等禅宗祖庭，打造“禅宗文化走廊”，推动文旅融合。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 全国重点文物保护单位 · 宋塔典范
+              · 黄梅地标
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《黄梅县志》《湖北古塔》《中国文物地图集·湖北分册》、黄梅县博物馆档案
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

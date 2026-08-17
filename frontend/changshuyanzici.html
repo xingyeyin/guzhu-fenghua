@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>常熟言子祠 · 明代祠庙 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 统一模板样式 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        transition: all 0.35s;
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink"
+        ><i class="fas fa-arrow-left"></i> 返回地图</a
+      >
+      <h1 class="detail-title">常熟言子祠</h1>
+      <img
+        src="images/changshuyanzici.jpg"
+        alt="常熟言子祠"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-graduation-cap"></i>
+            <h3>贤祠崇祀 · 明代遗构</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              常熟言子祠位于江苏省苏州市常熟市虞山街道，始建于明代，是祭祀孔子弟子言偃（子游）的专祠。言偃字子游，吴地人，是孔门七十二贤中唯一的南方弟子，被后世尊为“南方夫子”。言子祠坐北朝南，现存正殿、东西庑及门厅等建筑，正殿为明代遗构，具有典型的明代江南木构风格。言子祠是常熟地区保存最为完整的明代祭祀建筑，也是江南地区纪念言子的重要场所。
+            </p>
+            <p>
+              据清光绪《常昭合志》载：“言子祠，在虞山麓，明成化年间建，嘉靖、万历重修。正殿三楹，规制谨严，每岁春秋，有司致祭。”
+              正殿面阔三间，进深二间，单檐硬山顶，前廊设船篷轩，檐下斗拱一斗三升，梁架为抬梁式与穿斗式结合，用材精当。殿内供言子塑像，两侧配祀其弟子。祠内原有明、清碑刻十余通，现存部分记载了言子生平及历代修缮情况。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">明成化</span> 年间建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">硬山顶</span> 正殿
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">南方夫子</span> 专祠
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                言偃是孔子唯一南方弟子，晚年返乡传播儒学，对吴地文化影响深远，被誉为“文开吴会”。
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                明代著名学者、常熟人张洪曾撰《言子祠碑记》，赞“道启东南，文风蔚兴”。
+              </li>
+              <li>
+                <i class="fas fa-university"></i>
+                言子祠与常熟文庙相邻，形成“庙学合一”的格局，是江南儒学文化传承的圣地。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “言子祠，在虞山麓，明成化建，正殿三楹，祭先贤言偃。每岁仲春、仲秋上丁致祭。”——清光绪《常昭合志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 常熟市文物保护单位 · 明代祠庙 ·
+              言偃纪念建筑
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-palette"></i>
+            <h3>江南儒风 · 木构精华</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              言子祠正殿梁架为明代原构，脊檩下保留有明代墨书题记“大明成化十五年岁次己亥重建”，为确认建筑年代提供了确凿证据。梁架采用“扁作”做法，月梁造形卷杀柔和，檩、枋之间的斗拱用“蜂头”式，具有明代江南建筑的典型特征。殿内前廊设船篷轩，荷包梁、轩梁雕有花卉、云纹，刀法圆润，彩绘为明代早期原作，青绿底色，描金缠枝莲纹，保存较好。
+            </p>
+            <p>
+              祠内保存明、清碑刻共6通，其中明嘉靖年间《重建言子祠记》由苏州知府王仪撰文，记载了当时修缮的详细过程。祠前古银杏一株，树龄约400年，秋季金黄璀璨，与古祠红墙相映。20世纪80年代，常熟市政府对言子祠进行了全面修缮，恢复了明式建筑风貌。现言子祠与常熟文庙、翁同龢纪念馆等串联成儒学文化游览线路，免费向公众开放。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-microscope"></i>
+                殿内木柱采用江南常见的“包镶”做法，内部杉木，外包楠木，既美观又防腐。
+              </li>
+              <li>
+                <i class="fas fa-history"></i>
+                清代乾隆年间，言子祠曾作为虞山书院的一部分，为常熟培养了大批儒学人才。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                祠前古银杏一株，树龄约400年，每年深秋落叶满地，景色如画。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              如今，言子祠是常熟市重要的儒学教育基地，每年春秋两季仍有社会各界人士前来祭拜先贤言子，弘扬尊师重教的传统美德。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 明代木构 · 儒学文化 · 言偃故里 ·
+              常熟胜迹
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《常昭合志》《苏州文物志》《江苏古建筑》、常熟市文物局资料
+      </div>
+    </div>
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+    <script src="js/main.js"></script>
+    <script>
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (
+          backLink &&
+          (!backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#")
+        )
+          backLink.setAttribute("href", "ditu.html");
+      })();
+    </script>
+  </body>
+</html>

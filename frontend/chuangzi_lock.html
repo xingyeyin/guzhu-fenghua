@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>海口川字闸 · 昆明古代水利工程｜古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">海口川字闸 · 昆明古代水利工程</h1>
+      <img
+        src="images/chuangzi_lock.jpg"
+        alt="昆明海口川字闸"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：历史沿革与水利价值 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-water"></i>
+            <h3>百年闸桥 · 海口锁钥</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">海口川字闸</span>，又名<span
+                class="highlight-person"
+                >白鱼口闸</span
+              >，位于云南省昆明市西山区海口镇海口河（螳螂川）上。海口河是滇池唯一的出水河道，川字闸坐落在滇池出水口咽喉处，是控制滇池水位、保障下游灌溉和航运的多功能水闸。因闸分为三孔，每孔以闸墩相隔，俯视形如“川”字，故得名“川字闸”。
+            </p>
+            <p>
+              海口闸的历史可追溯至明代。为调节滇池水位，明弘治十四年（1501年）始建石闸，后历经清康熙、乾隆、嘉庆、道光等朝屡次修缮与改建。现存川字闸为清道光十六年（1836年）云贵总督<span
+                class="highlight-person"
+                >伊里布</span
+              >主持修建，闸体为三孔石拱桥与闸门结合结构，每孔桥洞既是泄洪通道，又设有木质闸槽，可安放闸板调节水量。这座闸桥合一的古代水利设施至今仍在发挥作用，是研究云南水利史和古代桥梁技术的“活化石”。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">1836</span> 年重建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">三孔</span> 石拱
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">桥闸合一</span> 全国罕见
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i> 2019年10月7日，被国务院公布为<span
+                  class="highlight-person"
+                  >第八批全国重点文物保护单位</span
+                >，编号8-0451-3-254。
+              </li>
+              <li>
+                <i class="fas fa-leaf"></i>
+                海口川字闸是滇池流域现存规模最大、保存最完整的古代水闸，至今仍能调节水位，具有极高的水利科学价值。
+              </li>
+              <li>
+                <i class="fas fa-timeline"></i>
+                川字闸见证了明代以来滇池水系的治理变迁，是昆明城市发展史和水利工程史上的重要地标。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “滇池之水，由海口河入螳螂川，达金沙江。海口置石闸，以时启闭，旱则蓄，涝则泄，利益滇中数百年。”——
+              道光《昆明县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 第八批国保 ·
+              滇池唯一出水口
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：闸桥合一的建筑奇观 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-archway"></i>
+            <h3>三孔石拱 · 闸桥一体</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              川字闸全长约<span class="highlight-number">109米</span
+              >，桥面宽约<span class="highlight-number">5米</span>，由<span
+                class="highlight-number"
+                >三孔石拱桥</span
+              >组成。桥墩为船形分水尖，以青石条砌筑，上游方向尖锐，可有效分水减灾。每孔桥洞跨径约8—10米，拱券采用纵联砌置法，结构坚固。桥面两侧设石护栏，望柱雕有莲瓣、云纹等装饰。
+            </p>
+            <p>
+              闸体采用<span class="highlight-person">桥闸合一</span
+              >的设计——每孔桥洞的底部设有石槽，可安插木质闸板；闸板通过绞关升降，以控制水流。洪水期可下闸板削减下泄流量，枯水期可提起闸板保障下游用水。这种将交通桥梁与水利闸门融为一体的营造方式，在中国古代水利工程中极为罕见，体现了清代云南匠人的巧妙构思和高超技艺。桥中部原建有闸房，用于管理闸板启闭，后因年久拆除，但闸槽等遗迹保存完好。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-gavel"></i>
+                船形分水墩、拱券纵联砌筑法均为明清云南石拱桥的典型做法，川字闸是其中规模最大、功能最综合的实例。
+              </li>
+              <li>
+                <i class="fas fa-water-ladder"></i> 石闸采用<span
+                  class="highlight-person"
+                  >木闸板+绞关升降</span
+                >系统，是传统水工技术的活态样本，保留了大量历史信息。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                闸上石雕护栏、望柱雕刻精美，兼具功能性与艺术性，是清代滇中石作工艺的代表作。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 三孔石拱 · 船形分水墩 ·
+              绞关闸槽遗迹
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片三：滇池水位的总开关 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-chart-line"></i>
+            <h3>滇池控制枢纽 · 千年治水史</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              海口河是滇池唯一的出水口，其水量调控直接影响滇池水位及下游螳螂川、普渡河流域的防洪与灌溉。海口川字闸作为海口河上最关键的节制闸，自建成后一直是滇池水利的核心工程。
+            </p>
+            <p>
+              明清两代，地方官府定期对海口闸进行疏浚和管理，制定严格的启闭规则。据清代档案记载，每年雨季前需下闸板控制水位，减少滇池周边农田内涝；旱季则提闸放水，保障下游灌溉。川字闸的使用一直延续至20世纪现代水闸建成之后。如今，虽然在旁边已建新式闸门，但川字闸仍保留着完整的古代水利设施形态，作为文物向公众展示其历史风貌和科技成就。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-history"></i>
+                海口河最早的闸坝建于明代，清代逐步完善，川字闸是这一过程的集大成者。
+              </li>
+              <li>
+                <i class="fas fa-church"></i>
+                闸体南端原有海口龙王庙，已毁，但遗址仍存，与川字闸共同构成海口河文化遗产群。
+              </li>
+              <li>
+                <i class="fas fa-ruler-combined"></i>
+                川字闸至今仍在低水位运行，对研究古代水利工程的可持续性具有现实参考意义。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “海口闸乃滇池之咽喉，启闭得宜，则水旱无虞，田畴丰稔。”——
+              清·孙髯翁《拟修海口六河疏》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-id-card"></i> 滇池唯一出水口 · 明清治水工程核心 ·
+              水利遗产活态传承
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片四：保护修缮与时代新生 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>科学保护 · 水利丰碑</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              川字闸入选国保以来，昆明市西山区文物部门积极争取专项资金，对闸体、桥面、护栏以及周边环境实施系统性保护。2020—2022年，实施了川字闸保护修缮工程，对局部风化石材进行replace，修复缺损的望柱、栏板，疏通闸槽淤泥，并在闸体上下游设置警示标志。
+            </p>
+            <p>
+              同时，围绕川字闸建设了文物保护标志碑、解说牌与游览步道，将其打造成海口河沿岸一处集历史教育、水利科普和休闲观光于一体的文物景点。修缮始终坚持“最小干预”和“石作传统工艺”原则，最大限度保留了清代石闸的原貌和构件。目前川字闸免费对外开放，游客可登闸观景，感受古人“闸桥合一”的匠心智慧。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                川字闸被纳入昆明市“水利文化遗产”研学路线，定期面向中小学生开展水利科普与文物保护宣传。
+              </li>
+              <li>
+                <i class="fas fa-camera"></i>
+                闸上可观周围山水风光，尤其是雨季泄洪时水势壮观，是摄影爱好者钟爱的拍摄点。
+              </li>
+              <li>
+                <i class="fas fa-dove"></i>
+                与周边的海口林场、石龙坝水电站等共同打造滇池西岸工业与水利文化遗产旅游带。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              2023年，昆明市启动“海口河古水利遗产整体保护规划”，将川字闸与海口河沿线古代闸、坝、堤、渠整体申报世界灌溉工程遗产，川字闸作为核心文物点，将承载更加深远的文化使命。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 科学修缮 · 免费开放 ·
+              灌溉遗产申报核心
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《昆明县志》《云南水利志》、昆明市西山区文物管理所、第八批全国重点文物保护单位名录、云南日报等
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

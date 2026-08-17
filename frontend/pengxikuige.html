@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>蓬溪奎阁 · 清代木构建筑珍品 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">蓬溪奎阁 · 清代木构建筑珍品</h1>
+      <img
+        src="images/pengxikuige.jpg"
+        alt="蓬溪奎阁"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-landmark"></i>
+            <h3>川中木阁 · 文脉象征</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">蓬溪奎阁</span
+              >位于四川省遂宁市蓬溪县赤城镇奎阁公园内，当地人亦呼为“奎星阁”“魁星楼”，是清代阁楼式建筑的杰出代表。始建于清嘉庆六年（1801年），知县<span
+                class="highlight-person"
+                >李忻</span
+              >在修建鳌峙堰之后，为振兴文教、彰显治县功绩而捐俸督造，咸丰五年（1855年）按“五行八卦六十四爻”理念进行扩建[reference:0]。阁高25.53米，明基占地188平方米，开窗104道，悬铃40响，为重檐盔顶井干式结构[reference:1]。阁内八根内柱直通五层承驭诸角，采用穿逗抬梁式混合结构，外观典雅而结构稳固，被公认为“川中木阁建筑之上品”[reference:2][reference:3]。
+            </p>
+            <p>
+              奎阁坐北朝南，由条石塔基、木构塔身与宝顶三部分组成[reference:4]。塔基为正八边形，高2.4米，前后施垂带式踏道，青石色泽沉稳，历经两百年风雨犹显厚重[reference:5]。塔身同样为正八边形，共五层，柱头紧密叠构：底层立内柱八根，逐层墩接至顶层，檐柱与内柱之间置抬梁，层层收分，轮廓端庄[reference:6]。塔顶由束腰须弥座状刹座与葫芦形刹尖组成，顶部八角攒尖与盔顶相融，更添敦厚大气的造型风格。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">1801年</span> 嘉庆始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">104窗</span> 通透明亮
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">40铃</span> 风过有声
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-pen-fancy"></i>
+                阁内供奉奎星与仓颉两位文神，科举之年士子考前必来祭拜，寄托“魁星点斗、独占鳌头”的宏愿。
+              </li>
+              <li>
+                <i class="fas fa-water"></i>
+                芝溪水绕阁而过，“鳌峙流泉”被誉为蓬溪八景之首，沿河书法墙由中国书法家协会原主席沈鹏题写，书韵绵长[reference:7]。
+              </li>
+              <li>
+                <i class="fas fa-gavel"></i>
+                2013年3月5日被国务院公布为第七批全国重点文物保护单位，编号7-1335-3-633[reference:8]。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “鳌峙堰成，文运大兴。次年蓬溪中掇乙科者四人，继登甲榜者二人，诚为千古佳话。”——清·咸丰《蓬溪县志》
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 清代木构精品 ·
+              川中文脉象征
+            </div>
+          </div>
+        </div>
+
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-tree"></i>
+            <h3>匠心独运 · 精雕细琢</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              蓬溪奎阁不仅是结构奇巧的清构佳作，也是一座工艺繁复的木雕殿堂。柱础、撑栱、雀替、角梁端头遍布珍稀雕饰，以圆雕与高浮雕为主，刀法圆熟，题材囊括戏曲人物、祥瑞灵兽、吉祥花卉，生动细致[reference:9][reference:10]。自底层至顶层的八根内柱是建筑最富独创性的节点：进入塔身首立八根檐柱，檐柱与内柱之间置抬梁，抬梁上立柱构成上一层檐柱的支座，如此周而复始逐层叠构，既节约了整木大料，又兼具结构通透与外观厚重之利[reference:11]。第五层穿枋之上设承重梁，正中竖刹心木，八根角梁通过刹心木汇结，对梁架起到稳固归束的作用。
+            </p>
+            <p>
+              塔身每层飞檐各有角度，翘角弧度舒展，檐脊上堆塑卷草纹。楼层之间设木梯，由底层可盘旋登顶，俯瞰蓬溪全貌[reference:12]。2001年进行全面修缮，随后将奎阁纳入蓬溪“书法之乡”整体文化布局，以奎阁公园为依托，融入现代城市生活[reference:13]。现奎阁公园内新增石栏、望柱、假山、喷泉与广场景观，常年举办“送蛴蟆”民俗文化巡游、书法研学、非遗展演等活动，让这座历经沧桑的古阁持续承担文教功能，传承百年文脉。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-church"></i>
+                奎阁内部木结构为穿斗、抬梁混合式，梁柱之间严丝合缝，既保证结构安全，又简化耗材，是清代川中工匠力学与美学的完美融合。
+              </li>
+              <li>
+                <i class="fas fa-flask"></i>
+                200余年除屋面局部渗漏外，主体结构无严重损坏，被古建筑专家誉为“中国古代木构断代鉴定不可多得的范本”[reference:14]。
+              </li>
+              <li>
+                <i class="fas fa-chalkboard-user"></i>
+                与全国重点文保单位鹫峰寺塔相距仅数百米，构成“双塔凌云、一阁辉映”的蓬溪历史文化核心走廊。
+              </li>
+            </ul>
+            <hr class="card-divider" />
+            <p>
+              2023年后蓬溪持续以奎阁为中心推出“国保打卡研学游”，联动当地大石书法村、高峰山、宝梵寺等文化遗产点，让这座两百余年的木阁古塔在新时代依然岿然屹立，蓬溪人“工诗文、擅书画”的文风更自奎阁延绵至今。
+            </p>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 全国重点文保 · 清代川中木构瑰宝
+              · 遂宁市爱国主义教育基地
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：《蓬溪县志》、蓬溪县文物管理所档案、遂宁市文化广播电视和旅游局、百度百科、川观新闻等
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

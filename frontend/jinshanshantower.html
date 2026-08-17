@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>巾山塔群 · 一山四塔守望千年府城 | 古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">巾山东大塔 · 南山殿塔 · 千年府城守望者</h1>
+      <img
+        src="images/jinshanshantower.jpg"
+        alt="浙江临海巾山塔群"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：双塔辉映 · 文风水韵 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-tower-cell"></i>
+            <h3>双塔辉映 · 文风水韵</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              巾山，位于临海古城东南隅，三面临街，南濒灵江，海拔仅百余米，却是千年台州府城的文化制高点。相传皇华真人得道飞升时头巾飘落化为此山，两峰如帢帻，故名“巾山”。<span
+                class="highlight-person"
+                >巾山东大塔</span
+              >，俗称大文峰塔，矗立于东峰之巅，又称“万年塔”。塔始建于北宋（一说五代），为砖混结构，<span
+                class="highlight-person"
+                >五级六面</span
+              >，菱角牙子叠涩出挑，塔内中空，有级螺旋而上，层层有窗，通高<span
+                class="highlight-number"
+                >21.68米</span
+              >，铁铸葫芦宝瓶刹。[reference:0]
+            </p>
+            <p>
+              双塔原为砖木混合结构，明正德年间突发火灾致塔表木构尽毁，清咸丰年间完全毁圮。现存东大塔为<span
+                class="highlight-number"
+                >清同治四年（1865年）</span
+              >台州知府刘璈主持重建，改为砖石实心结构，塔门之上旧题“文笔冲霄”四字，塔身每层置佛龛与窗，龛内供奉陶佛坐像，二层壸门上题“梵音、成就、宝胜、弥陀”等灰塑额塔。[reference:1]内壁间嵌有“修造郡守刘”“监工庠生李向荣”等九种篆隶铭文砖。巾山东大塔是<span
+                class="highlight-person"
+                >台州府城的标志性建筑</span
+              >，塔基石砌部分为南宋遗存，是为数不多见证千年府城变迁的历史记忆。大小双塔又有阴阳之分，大者为阳、小者为阴，朝夕相伴，和睦伫立，象征着吉祥与希望。[reference:2]
+            </p>
+
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">北宋</span> 始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">21.68m</span> 东大塔高
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">国保</span> 第八批
+              </div>
+            </div>
+
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                2019年10月，巾山东大塔与南山殿塔并入第七批全国重点文物保护单位千佛塔，更名为“巾山塔群”，列入第八批全国重点文物保护单位。[reference:3]
+              </li>
+              <li>
+                <i class="fas fa-feather-alt"></i>
+                东大塔又名“文峰塔”，既是佛塔，也是风水塔，以祈愿国泰民安、府地人才辈出，科甲连连。[reference:4]
+              </li>
+              <li>
+                <i class="fas fa-gem"></i>
+                2021年启动百年首次大规模修缮，按传统工艺定制脊瓦，最大限度恢复清代原貌，成为可阅读的活历史。[reference:5]
+              </li>
+            </ul>
+
+            <div class="quote-touch">
+              “两峰如恰，其顶双塔差肩屹立。”—— 宋·嘉定《赤城志》
+            </div>
+
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 全国重点文物保护单位 · 文峰风水塔 ·
+              台州府城文化地标
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：英雄纪念 · 南山忠魂 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-dragon"></i>
+            <h3>忠烈报国 · 精魂浩气</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">南山殿塔</span
+              >位于巾山西南坡南山殿（天宁寺）前，是巾山塔群中最为特殊的一座。它并非佛塔，而是<span
+                class="highlight-person"
+                >一座纪念性塔</span
+              >，为祭祀唐代安史之乱中死守睢阳的忠烈名将<span
+                class="highlight-person"
+                >张巡</span
+              >所建——城破玉碎，浩气长存，百姓感念其精忠报国，建塔以志万世流芳。[reference:6][reference:7]
+            </p>
+            <p>
+              南山殿塔始建于<span class="highlight-person"
+                >明万历四十六年（1618年）</span
+              >，楼阁式砖塔，<span class="highlight-person">五级六面</span
+              >，各层均有腰檐及平座，以菱角牙子叠涩出挑，建筑风格与东大塔相仿。塔内自二层起每层中间辟壸门形佛龛，龛内设石佛像，塔体外叠嵌明“万历四十六年”模印砖铭。[reference:8]因多次遭受雷击，塔刹已毁，塔顶损毁严重，现通高<span
+                class="highlight-number"
+                >16.3米</span
+              >，总体残存旧观，犹显沧桑古意。塔周天宁寺暖黄色的院墙与古朴的塔体相互映衬，塔顶杂草丛生，愈发彰显其岁月深长。[reference:9]
+            </p>
+
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-church"></i>
+                南山殿塔形式、结构均与东大塔、西小塔相似，是巾山塔群中形制最为独特的纪念塔，体现了唐代忠义精神在后世的持久回响。[reference:10]
+              </li>
+              <li>
+                <i class="fas fa-palette"></i>
+                塔体装饰明快，各层腰檐平座保存尚好，外壁模印万历铭文砖，是研究明代嘉靖—万历间刻铭时间的珍贵实物。[reference:11]
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                巾山是临海历史文化名城的标志之一，山顶古木参天，庵院楼阁掩映其间，古人摩崖题刻多处，素为游览胜境。景区已于近年完成品质提升，实现了从城市公园向景区的融合转型。[reference:12]
+              </li>
+            </ul>
+
+            <div class="quote-touch">
+              “精忠报国一代名将，浩气长存千古流芳。”—— 天宁寺 南山殿塔纪念张巡
+            </div>
+
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 明代纪念性砖塔 · 张巡忠烈祭祀 ·
+              巾山塔群重要组成
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        资料来源：浙江省文物局《临海市又添二处“国保”》、中国新闻网《国家历史文化名城浙江临海》、百度百科《巾山塔群》、台州市人民政府官网、360doc等。
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转（与长椿寺一致）
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

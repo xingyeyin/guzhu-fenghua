@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>丽江文庙 · 改土归流后的文化丰碑｜古筑风华</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- 统一全局样式 -->
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      /* 仅保留本页面独有样式，完全复刻长椿寺页面风格 */
+      .main-content {
+        max-width: 1200px;
+        margin: 90px auto 40px;
+        padding: 0 2rem;
+      }
+      .detail-title {
+        font-size: 32px;
+        margin-bottom: 20px;
+        color: #222;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 15px;
+        padding: 4px 8px;
+        color: #2d5f54;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        cursor: pointer;
+        background-color: transparent;
+        border-radius: 20px;
+      }
+      .back-link:hover {
+        transform: translateX(-4px);
+        color: #1f4a41;
+        background-color: rgba(45, 95, 84, 0.1);
+      }
+      .detail-img {
+        width: 100%;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .detail-img:hover {
+        transform: scale(1.01);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+      }
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+      }
+      .heritage-card {
+        background: rgba(255, 255, 255, 0.4);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        transition: all 0.35s cubic-bezier(0.2, 0, 0, 1);
+      }
+      .heritage-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 20px 32px rgba(0, 0, 0, 0.15);
+      }
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      .card-header i {
+        color: #2d5f54;
+        font-size: 20px;
+      }
+      .card-header h3 {
+        font-size: 20px;
+        color: #222;
+      }
+      .card-body p {
+        margin-bottom: 18px;
+        text-align: justify;
+        font-size: 15px;
+        color: #333;
+        line-height: 1.9;
+      }
+      .feature-list {
+        list-style: none;
+        margin: 20px 0;
+      }
+      .feature-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 15px;
+        line-height: 1.8;
+        padding: 4px 0;
+        border-radius: 12px;
+      }
+      .feature-list li i {
+        color: #2d5f54;
+        margin-top: 4px;
+        width: 20px;
+        text-align: center;
+      }
+      .stat-row {
+        display: flex;
+        gap: 12px;
+        margin: 24px 0;
+      }
+      .stat-item {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.6);
+        padding: 10px 12px;
+        border-radius: 50px;
+        text-align: center;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+      .stat-number {
+        font-weight: bold;
+        color: #2d5f54;
+      }
+      .quote-touch {
+        border-left: 3px solid #2d5f54;
+        padding: 12px 0 12px 16px;
+        margin: 24px 0;
+        font-style: italic;
+        color: #555;
+        font-size: 14px;
+      }
+      .badge-category {
+        display: inline-block;
+        background: rgba(45, 95, 84, 0.15);
+        color: #2d5f54;
+        padding: 8px 16px;
+        border-radius: 50px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      hr.card-divider {
+        border: none;
+        height: 1px;
+        background: #ddd;
+        margin: 24px 0;
+      }
+      .footer {
+        text-align: center;
+        padding: 30px 20px;
+        font-size: 14px;
+        color: #666;
+      }
+      .highlight-person {
+        color: #2d5f54;
+        font-weight: 600;
+      }
+      @media (max-width: 768px) {
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+        .main-content {
+          margin-top: 80px;
+          padding: 0 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 统一导航栏，结构完全与首页一致，样式由 style.css 提供 -->
+    <header class="navbar transparent">
+      <div class="nav-container">
+        <div class="logo">
+          <a href="index.html" class="calligraphy">古筑风华</a>
+        </div>
+        <nav class="nav-menu" id="navMenu">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="jianzhuxuejia.html">建筑学家</a></li>
+            <li><a href="guji.html">古籍</a></li>
+            <li><a href="ditu.html" class="active">地图</a></li>
+            <li>
+              <a href="gerenzhongxin.html"
+                ><i class="far fa-user-circle"></i> 个人中心</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <div class="menu-toggle" id="mobileToggle">
+          <i class="fas fa-bars"></i>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <a href="ditu.html" class="back-link" id="backToMapLink">
+        <i class="fas fa-arrow-left"></i> 返回地图
+      </a>
+      <h1 class="detail-title">丽江文庙 · 改土归流后的文化丰碑</h1>
+      <img
+        src="images/lijiangwenmiao.jpg"
+        alt="云南丽江文庙"
+        class="detail-img"
+        onerror="
+          this.onerror = null;
+          this.src = 'images/placeholder.jpg';
+        "
+      />
+
+      <div class="cards-grid">
+        <!-- 卡片一：历史沿革 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-history"></i>
+            <h3>改土归流 · 儒学兴教</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              <span class="highlight-person">丽江文庙</span
+              >位于云南省丽江市古城区金虹山南麓，始建于清康熙三十六年（1696年），由孔氏六十六代孙孔兴询历时三年建成；雍正三年（1725年），丽江设府后的首任流官知府杨馝与教授万咸燕将文庙改迁至现址存续至今<sup>1</sup>。文庙与同期修建的武庙并称“文武双庙”，是丽江最早传播孔儒文化的官方庙学机构<sup>1</sup>。
+            </p>
+            <p>
+              丽江文庙的诞生与清雍正年间推行的“改土归流”政策密切相关——西南少数民族地区由土司世袭统治改为中央政府委派流官治理，木氏土司降为土通判，清政府遂在丽江设立城池、广建学校，以推行中原文教<sup>2</sup>。此后一百八十余年间，纳西族考取了翰林2人、进士7人、举人60余人及贡生200余人，开启了丽江近现代文明的先声<sup>3</sup>。
+            </p>
+            <div class="stat-row">
+              <div class="stat-item">
+                <span class="stat-number">1696</span> 年始建
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">1976㎡</span> 占地面积
+              </div>
+              <div class="stat-item">
+                <span class="stat-number">古城区保</span> 文保单位
+              </div>
+            </div>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                “改土归流”后汉族与纳西族文化交流融合的重要历史实物见证。
+              </li>
+              <li>
+                <i class="fas fa-dove"></i>
+                自1723年“改土归流”开科至清末，丽江纳西族共考取翰林2人、进士7人、举人60余人以及副榜、优贡和贡生200余人<sup>3</sup>。
+              </li>
+              <li>
+                <i class="fas fa-leaf"></i>
+                1988年被公布为县级文物保护单位，2002年划归古城区管辖，现为丽江市重点文物保护单位<sup>1</sup>。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “丽江文庙、武庙是丽江‘改土归流’后，丽江纳西族接受和学习汉文化的实物见证，是促进纳西族近现代文明、促进纳西族经济文化发展的历史见证。”——云南网
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-tag"></i> 改土归流文化产证 ·
+              古城区重点文物保护单位 · 多民族文化融合
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片二：现存建筑与文物价值 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-church"></i>
+            <h3>崇圣遗存 · 光耀古今</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              文庙主体建筑在20世纪60年代和1996年丽江大地震中损毁严重，文明坊、泮池、棂星门、大成门、明伦堂、魁星阁、大成殿等已不复存<sup>1</sup>。现存建筑为<span
+                class="highlight-person"
+                >崇圣祠、东庑、西庑及院落</span
+              >，属清光绪年间重建之遗构<sup>1</sup>。
+            </p>
+            <p>
+              <span class="highlight-person">崇圣祠</span
+              >坐北朝南，为抬梁式土木结构，单檐悬山顶，面阔五开间共<span
+                class="highlight-number"
+                >20.97米</span
+              >，进深四开间共<span class="highlight-number">10.55米</span
+              >，建筑面积<span class="highlight-number">282.24平方米</span
+              ><sup>4</sup>。<span class="highlight-person">东庑</span
+              >单檐悬山顶，面阔五开间共<span class="highlight-number"
+                >15.86米</span
+              >，进深三开间共<span class="highlight-number">5.1米</span
+              >，两侧对称分布西庑、院落<sup>4</sup>。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-tree"></i>
+                文庙崇圣祠、东庑等主体建筑至今仍保留着明代建筑古朴的风格，布局严谨，工艺精细<sup>1</sup>。
+              </li>
+              <li>
+                <i class="fas fa-palette"></i>
+                建筑彩绘使用传统矿物颜料绘制，画工精致，线条工整，用色以纳西族地区喜好的蓝、绿色为主，整体色彩搭配素雅<sup>1</sup>。
+              </li>
+              <li>
+                <i class="fas fa-gem"></i>
+                丽江文庙、武庙整体保留明代建筑用材粗硕、追求实用性的特色，兼具官式建筑的气派与滇西北民居的灵动<sup>1</sup>。
+              </li>
+            </ul>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 崇圣祠明代风格 · 五开间悬山顶 ·
+              蓝绿色矿物彩绘 · 民族建筑融合范本
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片三：建筑特色 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-chalkboard-user"></i>
+            <h3>纳汉交融 · 质朴古风</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              丽江文庙严格遵循儒家礼制，沿中轴线布局，以宫殿式建筑为主体，同时融入纳西族、白族等民族的建筑风格，因地制宜，沿坡地布置建筑，展现了多元文化融合的特质<sup>1</sup>。其整体风格保持了明代建筑古朴的特点，用材粗硕，无过度雕琢，体现出滇西北边疆地区文庙的独特气韵<sup>1</sup>。
+            </p>
+            <p>
+              建筑彩绘使用传统矿物颜料，以朱砂红、石绿、群青等色彩在木构件上层层晕染，历百余年仍清晰可辨。瓦件、木雕的装饰细节与武庙建筑群遥相呼应，构成丽江古城北门坡鲜有的明清官式建筑群落<sup>4</sup>。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-dragon"></i>
+                汉族抬梁式梁架与纳西族土木结构建造技法交织互融，体现了滇西北明清建筑的地方衍变脉络。
+              </li>
+              <li>
+                <i class="fas fa-fort-awesome"></i>
+                清代雍正三年（1725年）改迁今址后，文庙与武庙并立，在国内现存卫城格局中极为少见。
+              </li>
+              <li>
+                <i class="fas fa-puzzle-piece"></i>
+                据《乾隆丽江府志》等文献记载，文庙曾历经12次修缮与扩建，历史信息极为丰富<sup>1</sup>。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “丽江文庙、武庙整体风格还保持了明代建筑古朴的特点，用材粗硕，追求实用性。整个建筑群严谨宏伟，建筑工艺精细，用色以纳西族地区喜好的蓝、绿为主，整体色彩搭配素雅，具有较高的艺术价值。”——云南网
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-id-card"></i> 明代建筑“化石” · 三族建筑技艺融合 ·
+              丽江文化交融见证
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片四：保护修缮与开庙迎新 -->
+        <div class="heritage-card">
+          <div class="card-header">
+            <i class="fas fa-hand-holding-heart"></i>
+            <h3>修复如故 · 文脈永续</h3>
+          </div>
+          <div class="card-body">
+            <p>
+              2019年12月，丽江古城保护管理局正式启动文庙、武庙修缮工程，总投资逾千万元，由具备专业文物修缮资质的团队承担<sup>5</sup>。修缮严格遵循<span
+                class="highlight-person"
+                >“修旧如旧”“最小干预”</span
+              >原则，整体秉承原形式、原结构、原工艺，同时尊重明清古法，采用揭顶落架、旧料编号归档等传统技法<sup>6</sup>。
+            </p>
+            <p>
+              工程对武庙大殿、文庙崇圣祠的梁架腐朽进行更换，恢复东庑、西庑的旧有规制，并重建了早已消失的西庑和山门。2020年修缮工程全面复工后进入攻坚阶段<sup>6</sup>，按照总体规划，修缮完成后文庙将与周边古城历史文化节点串连，展现世界文化遗产丽江古城完整的人文坐标与多元一体的民族文脉，向海内外公众重新敞开大门<sup>7</sup>。
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i class="fas fa-crown"></i>
+                总投资逾千万元的文庙武庙修缮工程得到省、市、区各级政府及民众高度关注，2020年被古城区列为重点文物保护与文旅融合项目。
+              </li>
+              <li>
+                <i class="fas fa-church"></i>
+                参照清《乾隆丽江府志》《光绪丽江府志》以及周边文庙形制定义设计原则，所有木雕按1:1参照历史参照图案手工雕刻还原<sup>4</sup>。
+              </li>
+              <li>
+                <i class="fas fa-tree"></i>
+                修复后文庙将与近旁的武庙、北门坡古街区形成完整历史建筑链，活化利用为丽江古城北片区的文化新地标。
+              </li>
+            </ul>
+            <div class="quote-touch">
+              “文物修缮必须遵循修旧补旧、最少干预等原则进行。”——
+              丽江大觉园林古建筑有限公司 李丽昆<sup>5</sup>
+            </div>
+            <div class="badge-category">
+              <i class="fas fa-university"></i> 大修百年文庙 · 原形式原工艺 ·
+              世界文化遗产重要组成
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style="
+          margin-top: 30px;
+          font-size: 14px;
+          color: #666;
+          text-align: right;
+        "
+      >
+        <i class="fas fa-history"></i>
+        参考资料：1. 云南网文庙修缮报道 2. 丽江文庙百科 3.
+        丽江融媒体武庙“重生”记 4. 丽江文庙概况 5. 丽江日报文庙修缮报道 6.
+        澎湃新闻文庙修缮复工
+      </div>
+    </div>
+
+    <div class="footer">
+      © 古筑风华——中国古代建筑数字博物馆 | 文化传承 · 智慧创新
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+      // 确保返回地图链接正常跳转
+      (function () {
+        const backLink = document.getElementById("backToMapLink");
+        if (backLink && backLink.tagName === "A") {
+          if (
+            !backLink.getAttribute("href") ||
+            backLink.getAttribute("href") === "#"
+          ) {
+            backLink.setAttribute("href", "ditu.html");
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
